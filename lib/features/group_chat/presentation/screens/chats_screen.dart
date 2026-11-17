@@ -236,18 +236,43 @@ class _ChatsScreenState extends State<ChatsScreen> {
                     child: CustomScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
-                          sliver: SliverList(
-                            delegate: SliverChildListDelegate([
-                              if (AuthService.canAccessForge(_user))
-                                _buildGroupActionsRow(context),
-                              if (conversations.isEmpty) ...[
-                                // Empty state: cover cards are main content
-                                if (joinable.isEmpty)
-                                  GuideAnchor(
-                                    id: GuideIds.chatsFirst,
-                                    child: Padding(
+                        if (conversations.isEmpty) ...[
+                          SliverPadding(
+                            padding: EdgeInsets.fromLTRB(
+                              16,
+                              16,
+                              16,
+                              joinable.isEmpty ? 110 : 0,
+                            ),
+                            sliver: SliverToBoxAdapter(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (AuthService.canAccessForge(_user))
+                                    _buildGroupActionsRow(context),
+                                  if (joinable.isEmpty)
+                                    GuideAnchor(
+                                      id: GuideIds.chatsFirst,
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                          4,
+                                          16,
+                                          4,
+                                          24,
+                                        ),
+                                        child: Text(
+                                          'Group chats are always going. Walk in and say something.',
+                                          style: EverloreTheme.aiText.copyWith(
+                                            fontSize: 16,
+                                            color: EverloreTheme.parchment
+                                                .withValues(alpha: 0.88),
+                                            height: 1.45,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  else
+                                    Padding(
                                       padding: const EdgeInsets.fromLTRB(
                                         4,
                                         16,
@@ -264,51 +289,45 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                         ),
                                       ),
                                     ),
-                                  )
-                                else ...[
-                                  Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      4,
-                                      16,
-                                      4,
-                                      24,
-                                    ),
-                                    child: Text(
-                                      'Group chats are always going. Walk in and say something.',
-                                      style: EverloreTheme.aiText.copyWith(
-                                        fontSize: 16,
-                                        color: EverloreTheme.parchment
-                                            .withValues(alpha: 0.88),
-                                        height: 1.45,
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    height: 210,
-                                    child: ListView.separated(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount: joinable.length,
-                                      separatorBuilder: (_, __) =>
-                                          const SizedBox(width: 14),
-                                      itemBuilder: (context, index) {
-                                        final card = GroupCoverCard(
-                                          template: joinable[index],
-                                          width: 132,
-                                          height: 198,
-                                        );
-                                        if (index == 0) {
-                                          return GuideAnchor(
-                                            id: GuideIds.chatsFirst,
-                                            child: card,
-                                          );
-                                        }
-                                        return card;
-                                      },
-                                    ),
-                                  ),
                                 ],
-                              ] else ...[
-                                // Conversations list
+                              ),
+                            ),
+                          ),
+                          if (joinable.isNotEmpty)
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
+                              sliver: SliverGrid(
+                                gridDelegate:
+                                    const SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 2,
+                                      crossAxisSpacing: 14,
+                                      mainAxisSpacing: 14,
+                                      childAspectRatio: 2 / 3,
+                                    ),
+                                delegate: SliverChildBuilderDelegate(
+                                  (context, index) {
+                                    final card = GroupCoverCard(
+                                      template: joinable[index],
+                                    );
+                                    if (index == 0) {
+                                      return GuideAnchor(
+                                        id: GuideIds.chatsFirst,
+                                        child: card,
+                                      );
+                                    }
+                                    return card;
+                                  },
+                                  childCount: joinable.length,
+                                ),
+                              ),
+                            ),
+                        ] else ...[
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, 110),
+                            sliver: SliverList(
+                              delegate: SliverChildListDelegate([
+                                if (AuthService.canAccessForge(_user))
+                                  _buildGroupActionsRow(context),
                                 for (
                                   var i = 0;
                                   i < conversations.length;
@@ -325,25 +344,50 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                       indent: 72,
                                     ),
                                 ],
-
-                                // Join a group section below conversations
                                 if (joinable.isNotEmpty) ...[
                                   const SizedBox(height: 32),
-                                  Text(
-                                    'JOIN A GROUP',
-                                    style: EverloreTheme.ui(
-                                      size: 11,
-                                      weight: FontWeight.w700,
-                                      color: EverloreTheme.goldDim,
-                                      spacing: 1.4,
-                                    ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'JOIN A GROUP',
+                                        style: EverloreTheme.ui(
+                                          size: 11,
+                                          weight: FontWeight.w700,
+                                          color: EverloreTheme.goldDim,
+                                          spacing: 1.4,
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () =>
+                                            context.push('/groups/all'),
+                                        style: TextButton.styleFrom(
+                                          padding: EdgeInsets.zero,
+                                          minimumSize: Size.zero,
+                                          tapTargetSize: MaterialTapTargetSize
+                                              .shrinkWrap,
+                                        ),
+                                        child: Text(
+                                          'See all',
+                                          style: EverloreTheme.ui(
+                                            size: 12,
+                                            weight: FontWeight.w600,
+                                            color: EverloreTheme.gold,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                   const SizedBox(height: 14),
                                   SizedBox(
                                     height: 210,
                                     child: ListView.separated(
                                       scrollDirection: Axis.horizontal,
-                                      itemCount: joinable.length,
+                                      itemCount:
+                                          joinable.length > 8
+                                              ? 8
+                                              : joinable.length,
                                       separatorBuilder: (_, __) =>
                                           const SizedBox(width: 14),
                                       itemBuilder: (context, index) {
@@ -356,10 +400,10 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                     ),
                                   ),
                                 ],
-                              ],
-                            ]),
+                              ]),
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
