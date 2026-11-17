@@ -23,6 +23,7 @@ import 'package:everlore/shared/widgets/everlore_nav_bar.dart';
 import 'package:everlore/screens/settings_screen.dart';
 import 'features/moderation/presentation/blocked_content_screen.dart';
 import 'features/keepsakes/presentation/keepsakes_screen.dart';
+import 'features/group_chat/presentation/screens/all_groups_screen.dart';
 import 'features/group_chat/presentation/screens/chats_screen.dart';
 import 'features/group_chat/presentation/screens/create_group_screen.dart';
 import 'features/group_chat/presentation/screens/group_preview_screen.dart';
@@ -83,9 +84,12 @@ final router = GoRouter(
       path: '/auth',
       name: 'auth',
       // `?from=story` is how a guest is sent here from a story that asked them
-      // to sign in; they are returned to it afterwards.
+      // to sign in; they are returned to it afterwards. `?from=world` is a
+      // signed-out player entering a world from its page: they pop back to
+      // it and carry on into the world.
       builder: (context, state) => AuthScreen(
         returnToStory: state.uri.queryParameters['from'] == 'story',
+        returnToWorld: state.uri.queryParameters['from'] == 'world',
       ),
     ),
     GoRoute(
@@ -168,6 +172,11 @@ final router = GoRouter(
         create: (_) => MyGroupsCubit()..load(),
         child: const MyGroupsScreen(),
       ),
+    ),
+    GoRoute(
+      path: '/groups/all',
+      name: 'all_groups',
+      builder: (context, state) => const AllGroupsScreen(),
     ),
     GoRoute(
       path: '/chronicle/:instanceId',

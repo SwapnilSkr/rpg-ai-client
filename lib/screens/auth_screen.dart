@@ -31,6 +31,30 @@ typedef SendCodeFn = Future<bool> Function(String phone);
 typedef VerifyCodeFn =
     Future<User> Function({required String phone, required String code});
 
+/// Where the screen goes once a sign-in has succeeded.
+enum AuthExit { popWithSuccess, popPlain, stay, byOnboarding }
+
+/// The post-sign-in decision, kept pure so it can be tested. World mode wins
+/// over everything (new account or not, guest or not) and never reaches the
+/// onboarding; it falls back to the old routing only when it cannot pop.
+@visibleForTesting
+AuthExit authExitAfterSignIn({
+  required bool wasGuest,
+  required bool returnToStory,
+  required bool returnToWorld,
+  required bool canPop,
+  required bool onProfileTab,
+}) {
+  if (returnToWorld && canPop) return AuthExit.popWithSuccess;
+  if (wasGuest) {
+    // Back to the story that asked, with the same save and the same turn.
+    if (returnToStory && canPop) return AuthExit.popPlain;
+    // From the profile there is nowhere to go: it now shows the account.
+    if (onProfileTab) return AuthExit.stay;
+  }
+  return AuthExit.byOnboarding;
+}
+
 class AuthScreen extends StatefulWidget {
   const AuthScreen({
     super.key,
@@ -38,12 +62,18 @@ class AuthScreen extends StatefulWidget {
     this.sendCode = AuthService.sendOtp,
     this.verifyCode = AuthService.verifyOtp,
     this.returnToStory = false,
+    this.returnToWorld = false,
   });
   final String? title;
 
   /// A guest sent here from a story that asked them to sign in. Signing in
   /// returns them to that story instead of starting over at Discover.
   final bool returnToStory;
+
+  /// A signed-out player sent here from a world's page (`?from=world`). Any
+  /// sign-in pops back with `true` so the world page carries on into the
+  /// world; a brand-new account skips the interests onboarding.
+  final bool returnToWorld;
 
   /// Seams for tests; production always uses [AuthService].
   final SendCodeFn sendCode;
@@ -182,16 +212,29 @@ class AuthScreenState extends State<AuthScreen> {
     _successMessage = null;
   }
 
-  /// After sign-in: interests onboarding for new accounts; Discover otherwise.
+  /// After sign-in: back to the world or story that asked; interests
+  /// onboarding for new accounts; Discover otherwise.
   Future<void> _routeAfterAuth({bool wasGuest = false}) async {
-    if (wasGuest && mounted) {
-      // Back to the story that asked, with the same save and the same turn.
-      if (widget.returnToStory && context.canPop()) {
+    if (!mounted) return;
+    final exit = authExitAfterSignIn(
+      wasGuest: wasGuest,
+      returnToStory: widget.returnToStory,
+      returnToWorld: widget.returnToWorld,
+      canPop: context.canPop(),
+      onProfileTab: _isProfileTab(context),
+    );
+    switch (exit) {
+      case AuthExit.popWithSuccess:
+        // `true` is what tells the world page that sign-in succeeded.
+        context.pop(true);
+        return;
+      case AuthExit.popPlain:
         context.pop();
         return;
-      }
-      // From the profile there is nowhere to go: it now shows the account.
-      if (_isProfileTab(context)) return;
+      case AuthExit.stay:
+        return;
+      case AuthExit.byOnboarding:
+        break;
     }
     final user = await AuthService.getCachedUser();
     final onboarded = await InterestsStore.hasCompletedOnboarding(user: user);

@@ -121,6 +121,8 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
       context,
       widget.templateId,
       isSentient: _data?.template?['is_sentient'] == true,
+      worldTitle: _data?.template?['title'] as String?,
+      coverUrl: _data?.template?['image_url'] as String?,
     );
     if (mounted) unawaited(_load());
   }

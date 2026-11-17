@@ -106,6 +106,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
       context,
       templateId: widget.templateId,
       worldTitle: title,
+      coverUrl: _template?.imageUrl,
       isSentient: _template?.isSentient ?? false,
     );
   }

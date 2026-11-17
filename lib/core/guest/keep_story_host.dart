@@ -92,7 +92,10 @@ class _KeepStoryHostState extends State<KeepStoryHost> {
         final here = _currentLocation();
         final isStory =
             here != null && (here == '/play' || here.startsWith('/play/'));
-        final target = isStory ? '/auth?from=story' : '/auth';
+        // A world's page also gets the guest back where they were, not Explore:
+        // `from=story` pops a signed-in guest back to whatever page asked.
+        final isWorldPage = here != null && here.startsWith('/templates/');
+        final target = isStory || isWorldPage ? '/auth?from=story' : '/auth';
         router.push(target);
       } else {
         _cooldownUntil = DateTime.now().add(widget.cooldown);

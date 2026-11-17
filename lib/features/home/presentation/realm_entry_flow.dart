@@ -19,6 +19,7 @@ import '../data/home_repository.dart';
 import '../../personas/data/persona_repository.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
+import '../../../shared/widgets/world_opening_loader.dart';
 import '../../../shared/widgets/everlore_notice.dart';
 import '../../../shared/text_format.dart';
 
@@ -37,14 +38,17 @@ Future<void> enterRealmFromTemplate(
   BuildContext context, {
   required String templateId,
   required String worldTitle,
+  String? coverUrl,
   bool isSentient = false,
 }) async {
   final loggedIn = await AuthService.isLoggedIn();
   if (!context.mounted) return;
 
   if (!loggedIn) {
-    context.push('/auth');
-    return;
+    // The auth screen pops with `true` after a sign-in; back or cancel pops
+    // with nothing and leaves the player on the world page.
+    final signedIn = await context.push<bool>('/auth?from=world');
+    if (signedIn != true || !context.mounted) return;
   }
 
   final status = await showEverloreSessionLoading<RealmPlayStatus>(
@@ -55,7 +59,13 @@ Future<void> enterRealmFromTemplate(
   if (!context.mounted || status == null) return;
 
   if (!status.hasPlayed) {
-    await beginNewRealmStory(context, templateId, isSentient: isSentient);
+    await beginNewRealmStory(
+      context,
+      templateId,
+      isSentient: isSentient,
+      worldTitle: worldTitle,
+      coverUrl: coverUrl,
+    );
     return;
   }
 
@@ -72,7 +82,13 @@ Future<void> enterRealmFromTemplate(
       if (id != null) context.push('/play/$id');
       break;
     case RealmEntryChoice.beginAnew:
-      await beginNewRealmStory(context, templateId, isSentient: isSentient);
+      await beginNewRealmStory(
+      context,
+      templateId,
+      isSentient: isSentient,
+      worldTitle: worldTitle,
+      coverUrl: coverUrl,
+    );
       break;
   }
 }
@@ -81,6 +97,8 @@ Future<void> beginNewRealmStory(
   BuildContext context,
   String templateId, {
   bool isSentient = false,
+  String? worldTitle,
+  String? coverUrl,
 }) async {
   try {
     String? personaId;
@@ -89,9 +107,10 @@ Future<void> beginNewRealmStory(
       if (!context.mounted || choice == null) return;
       personaId = choice.personaId;
     }
-    final instance = await showEverloreSessionLoading(
+    final instance = await showWorldOpening(
       context,
-      message: 'Opening the gate',
+      title: worldTitle ?? '',
+      coverUrl: coverUrl,
       task: () =>
           HomeRepository.createInstance(templateId, personaId: personaId),
     );
