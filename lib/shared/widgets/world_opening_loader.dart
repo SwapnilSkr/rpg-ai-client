@@ -191,6 +191,10 @@ class WorldOpeningViewState extends State<WorldOpeningView>
                           child: EverloreNetworkImage(
                             imageUrl: widget.coverUrl!,
                             fit: BoxFit.cover,
+                            // Same decode width as the world page's hero, so
+                            // the picture already on screen is reused at once
+                            // instead of decoded again behind a blank frame.
+                            memCacheWidth: 1080,
                           ),
                         ),
                       ),
