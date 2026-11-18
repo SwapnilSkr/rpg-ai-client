@@ -17,6 +17,8 @@ import 'widgets/echoes_filter_bar.dart';
 import '../../play/presentation/widgets/narrative_bubble.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
+import '../../../../shared/widgets/page_skeletons.dart';
 
 class ChronicleScreen extends StatelessWidget {
   final String instanceId;
@@ -142,29 +144,9 @@ class _ChronicleViewState extends State<_ChronicleView> {
                     _ChronicleHeader(activeTab: state.activeTab),
                     Expanded(
                       child: state.isLoading
-                          ? const Center(
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  SizedBox(
-                                    width: 28,
-                                    height: 28,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 1.5,
-                                      color: EverloreTheme.gold,
-                                    ),
-                                  ),
-                                  SizedBox(height: 14),
-                                  Text(
-                                    'Unrolling the scroll...',
-                                    style: TextStyle(
-                                      color: EverloreTheme.ash,
-                                      fontSize: 13,
-                                      fontStyle: FontStyle.italic,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                          ? const ListRowSkeleton(
+                              count: 6,
+                              padding: EdgeInsets.fromLTRB(16, 16, 16, 80),
                             )
                           : state.activeTab == ChronicleTab.recap
                           ? _buildRecap(context, state)
@@ -217,14 +199,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(0, 8, 0, 80),
                 child: Center(
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.8,
-                      color: EverloreTheme.gold,
-                    ),
-                  ),
+                  child: EverloreRing(size: 22),
                 ),
               ),
             )
@@ -307,14 +282,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
               child: Padding(
                 padding: EdgeInsets.fromLTRB(0, 8, 0, 80),
                 child: Center(
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.8,
-                      color: EverloreTheme.gold,
-                    ),
-                  ),
+                  child: EverloreRing(size: 22),
                 ),
               ),
             )

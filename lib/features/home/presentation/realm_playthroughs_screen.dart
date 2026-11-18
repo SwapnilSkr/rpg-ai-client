@@ -6,8 +6,9 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/app_icons.dart';
 import '../../../shared/models/realm_play_status.dart';
-import '../../../shared/widgets/everlore_session_loader.dart';
+import '../../../shared/widgets/page_skeletons.dart';
 import '../../../shared/widgets/neu.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/realm_backdrop.dart';
 import '../data/home_repository.dart';
@@ -196,8 +197,17 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
 
   Widget _buildBody(BuildContext context) {
     if (_isLoading) {
-      return const Center(
-        child: EverloreSessionLoader(message: 'Gathering your stories'),
+      return Padding(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          MediaQuery.paddingOf(context).top + kToolbarHeight + 8,
+          20,
+          0,
+        ),
+        child: const ListRowSkeleton(
+          count: 6,
+          padding: EdgeInsets.zero,
+        ),
       );
     }
     if (_error != null) {
@@ -310,14 +320,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
               child: Padding(
                 padding: EdgeInsets.only(bottom: 24),
                 child: Center(
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.8,
-                      color: EverloreTheme.gold,
-                    ),
-                  ),
+                  child: EverloreRing(size: 22),
                 ),
               ),
             )

@@ -6,6 +6,7 @@ import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
 import '../../../shared/widgets/everlore_session_loader.dart';
 import '../../../shared/widgets/everlore_notice.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../../templates/data/template_repository.dart';
 import '../data/moderation_repository.dart';
 
@@ -359,14 +360,7 @@ class _BlockRow extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: busy
-                ? const SizedBox(
-                    height: 14,
-                    width: 14,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: EverloreTheme.gold,
-                    ),
-                  )
+                ? const EverloreRing(size: 14)
                 : Text(
                     'Undo',
                     style: EverloreTheme.ui(

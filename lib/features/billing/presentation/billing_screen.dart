@@ -9,10 +9,11 @@ import '../../../shared/models/user.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../../../core/telemetry/telemetry_vocabulary.dart';
-import '../../../shared/widgets/everlore_session_loader.dart';
+import '../../../shared/widgets/page_skeletons.dart';
 import '../../../shared/widgets/ink_mark.dart';
 import '../data/billing_repository.dart';
 import '../../../shared/widgets/everlore_notice.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 
 /// `paywall_shown` with where the screen was opened from (the route's
 /// `source` query). A missing or unknown source is left out, not guessed.
@@ -213,11 +214,7 @@ class _BillingScreenState extends State<BillingScreen> {
                 ),
                 Expanded(
                   child: _loading
-                      ? const Center(
-                          child: EverloreSessionLoader(
-                            message: 'Opening the ledger',
-                          ),
-                        )
+                      ? const BillingCardsSkeleton()
                       : _error != null
                       ? Center(
                           child: TextButton(
@@ -547,13 +544,9 @@ class _PurchaseCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               busy
-                  ? SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: accent,
-                      ),
+                  ? EverloreRing(
+                      size: 18,
+                      color: accent,
                     )
                   : Text(
                       price ?? '—',

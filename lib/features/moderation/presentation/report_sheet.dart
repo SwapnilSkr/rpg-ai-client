@@ -3,6 +3,7 @@ import '../../../core/telemetry/telemetry.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/widgets/everlore_notice.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../data/moderation_repository.dart';
 
 /// Opens the report flow for a world.
@@ -455,13 +456,9 @@ class _ReportSheetState extends State<_ReportSheet> {
                 elevation: 0,
               ),
               child: _submitting
-                  ? const SizedBox(
-                      height: 18,
-                      width: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: EverloreTheme.void0,
-                      ),
+                  ? const EverloreRing(
+                      size: 18,
+                      color: EverloreTheme.void0,
                     )
                   : Text(
                       'SEND REPORT',

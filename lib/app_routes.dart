@@ -121,11 +121,40 @@ final router = GoRouter(
     GoRoute(
       path: '/play/:instanceId',
       name: 'play',
+      // A fade, not a slide: the opening screen the player just watched hands
+      // over to the story on the same cover.
+      // Kept beside pageBuilder so the route can still be built without a
+      // transition (tests read it); the router itself uses pageBuilder.
       builder: (context, state) => PlayScreen(
         instanceId: state.pathParameters['instanceId']!,
         focusEventId: state.uri.queryParameters['event'],
         starter: state.uri.queryParameters['starter'] == '1',
       ),
+      pageBuilder: (context, state) {
+        final extra = state.extra is Map ? state.extra as Map : const {};
+        String? text(String key) {
+          final v = extra[key];
+          return v is String && v.trim().isNotEmpty ? v : null;
+        }
+
+        final cut = extra['cut'] == '1';
+        return CustomTransitionPage<void>(
+          key: state.pageKey,
+          transitionDuration: cut
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          reverseTransitionDuration: const Duration(milliseconds: 250),
+          child: PlayScreen(
+            instanceId: state.pathParameters['instanceId']!,
+            focusEventId: state.uri.queryParameters['event'],
+            starter: state.uri.queryParameters['starter'] == '1',
+            openingTitle: text('title'),
+            openingCover: text('cover'),
+          ),
+          transitionsBuilder: (context, animation, secondary, child) =>
+              FadeTransition(opacity: animation, child: child),
+        );
+      },
     ),
     GoRoute(
       path: '/group-preview/:templateId',

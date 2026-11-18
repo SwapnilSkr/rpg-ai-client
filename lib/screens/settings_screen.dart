@@ -13,6 +13,7 @@ import '../core/telemetry/telemetry.dart';
 import '../shared/models/user.dart';
 import '../shared/widgets/age_confirm_dialog.dart';
 import '../shared/widgets/everlore_notice.dart';
+import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/settings_group.dart';
 import 'reminder_switch_row.dart';
 import 'sharing_switch_row.dart';
@@ -196,14 +197,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _body() {
     if (!_loaded) {
       return const Center(
-        child: SizedBox(
-          width: 24,
-          height: 24,
-          child: CircularProgressIndicator(
-            color: EverloreTheme.gold,
-            strokeWidth: 2,
-          ),
-        ),
+        child: EverloreRing(size: 28),
       );
     }
     final user = _user;

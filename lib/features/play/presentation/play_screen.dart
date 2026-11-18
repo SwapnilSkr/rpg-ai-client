@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../state/play_cubit.dart';
+import '../../../shared/widgets/world_opening_loader.dart';
 import 'widgets/narrative_bubble.dart';
 import 'widgets/player_input.dart';
 import 'widgets/world_state_bar.dart';
@@ -36,6 +37,7 @@ import '../../../core/guide/guide_controller.dart';
 import '../../../core/guide/guide_flows.dart';
 import '../../../core/guide/guide_ids.dart';
 import '../../../shared/widgets/everlore_notice.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
 import '../../../shared/widgets/ink_mark.dart';
 import '../../billing/data/billing_repository.dart';
@@ -89,17 +91,31 @@ class PlayScreen extends StatelessWidget {
   /// back goes to Explore instead of closing the app.
   final bool starter;
 
+  /// The world's title and cover, when the player came through the opening
+  /// screen. The first load then keeps that picture up and the story fades in
+  /// over it; a deep link or a notification has neither and shows the plain
+  /// loader.
+  final String? openingTitle;
+  final String? openingCover;
+
   const PlayScreen({
     super.key,
     required this.instanceId,
     this.focusEventId,
     this.cubit,
     this.starter = false,
+    this.openingTitle,
+    this.openingCover,
   });
 
   @override
   Widget build(BuildContext context) {
-    final view = _PlayView(focusEventId: focusEventId, starter: starter);
+    final view = _PlayView(
+      focusEventId: focusEventId,
+      starter: starter,
+      openingTitle: openingTitle,
+      openingCover: openingCover,
+    );
     final provided = cubit != null
         ? BlocProvider<PlayCubit>.value(value: cubit!, child: view)
         : BlocProvider(
@@ -199,8 +215,19 @@ class PlayScreen extends StatelessWidget {
 class _PlayView extends StatefulWidget {
   final String? focusEventId;
   final bool starter;
+  final String? openingTitle;
+  final String? openingCover;
 
-  const _PlayView({this.focusEventId, this.starter = false});
+  const _PlayView({
+    this.focusEventId,
+    this.starter = false,
+    this.openingTitle,
+    this.openingCover,
+  });
+
+  bool get hasOpening =>
+      (openingTitle ?? '').trim().isNotEmpty ||
+      (openingCover ?? '').trim().isNotEmpty;
 
   @override
   State<_PlayView> createState() => _PlayViewState();
@@ -1932,8 +1959,16 @@ class _PlayViewState extends State<_PlayView> {
                     // the column it scrolls in always exists.
                     child: GuideAnchor(
                       id: GuideIds.playNarrativeArea,
-                      child: state.isLoading && state.events.isEmpty
-                          ? const _LoadingNarrative()
+                      child: _NarrativeHandover(
+                        enabled: widget.hasOpening,
+                        child: state.isLoading && state.events.isEmpty
+                          ? (widget.hasOpening
+                                ? WorldOpeningView(
+                                    title: widget.openingTitle ?? '',
+                                    coverUrl: widget.openingCover,
+                                    startVisible: true,
+                                  )
+                                : const _LoadingNarrative())
                           : state.events.isEmpty
                           ? const _EmptyNarrative()
                           : Builder(
@@ -2206,6 +2241,7 @@ class _PlayViewState extends State<_PlayView> {
                                 );
                               },
                             ),
+                      ),
                     ),
                   ),
 
@@ -2512,35 +2548,7 @@ class _PlayHeader extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           const SizedBox(height: 3),
-                          Row(
-                            children: [
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 220),
-                                child: EvIcon(
-                                  isConnected
-                                      ? AppIcons.realmActive
-                                      : AppIcons.reconnecting,
-                                  key: ValueKey(isConnected),
-                                  size: 18,
-                                ),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                isConnected ? 'Connected' : 'Reconnecting…',
-                                style: EverloreTheme.ui(
-                                  size: 11,
-                                  spacing: 0.5,
-                                  color: isConnected
-                                      ? EverloreTheme.ash.withValues(
-                                          alpha: 0.75,
-                                        )
-                                      : EverloreTheme.crimson.withValues(
-                                          alpha: 0.85,
-                                        ),
-                                ),
-                              ),
-                            ],
-                          ),
+                          PlayConnectionStatus(isConnected: isConnected),
                         ],
                       ),
                     ),
@@ -2660,14 +2668,7 @@ class _OlderHistoryLoader extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (isLoading)
-                  const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.5,
-                      color: EverloreTheme.gold,
-                    ),
-                  )
+                  const EverloreRing(size: 18)
                 else
                   const EvIcon(AppIcons.chronicle, size: 18),
                 const SizedBox(width: 8),
@@ -2915,6 +2916,111 @@ class _RuneButton extends StatelessWidget {
   }
 }
 
+/// Fades the story in over the opening screen instead of cutting to it. Off
+/// (a plain pass-through) when the screen was opened without a cover.
+class _NarrativeHandover extends StatelessWidget {
+  final bool enabled;
+  final Widget child;
+  const _NarrativeHandover({required this.enabled, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!enabled) return child;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 250),
+      child: child,
+    );
+  }
+}
+
+/// The "Connected" / "Reconnecting…" line under the title.
+///
+/// The first connection of a screen is not a drop, so it shows nothing (at the
+/// same height, so nothing jumps) unless it takes longer than [grace]. After
+/// the socket has been up once, any loss shows "Reconnecting…" at once.
+@visibleForTesting
+class PlayConnectionStatus extends StatefulWidget {
+  final bool isConnected;
+  final Duration grace;
+
+  const PlayConnectionStatus({
+    super.key,
+    required this.isConnected,
+    this.grace = const Duration(seconds: 4),
+  });
+
+  @override
+  State<PlayConnectionStatus> createState() => _PlayConnectionStatusState();
+}
+
+class _PlayConnectionStatusState extends State<PlayConnectionStatus> {
+  bool _everConnected = false;
+  bool _graceOver = false;
+  Timer? _graceTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _everConnected = widget.isConnected;
+    if (!_everConnected) {
+      _graceTimer = Timer(widget.grace, () {
+        if (mounted) setState(() => _graceOver = true);
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(PlayConnectionStatus old) {
+    super.didUpdateWidget(old);
+    if (widget.isConnected && !_everConnected) {
+      _everConnected = true;
+      _graceTimer?.cancel();
+    }
+  }
+
+  @override
+  void dispose() {
+    _graceTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final connected = widget.isConnected;
+    // Hidden only while the very first connection is still in its grace.
+    final hidden = !connected && !_everConnected && !_graceOver;
+    return Visibility(
+      visible: !hidden,
+      maintainSize: true,
+      maintainAnimation: true,
+      maintainState: true,
+      child: Row(
+        children: [
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 220),
+            child: EvIcon(
+              connected ? AppIcons.realmActive : AppIcons.reconnecting,
+              key: ValueKey(connected),
+              size: 18,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            connected ? 'Connected' : 'Reconnecting…',
+            style: EverloreTheme.ui(
+              size: 11,
+              spacing: 0.5,
+              color: connected
+                  ? EverloreTheme.ash.withValues(alpha: 0.75)
+                  : EverloreTheme.crimson.withValues(alpha: 0.85),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _LoadingNarrative extends StatelessWidget {
   const _LoadingNarrative();
 
@@ -2924,14 +3030,7 @@ class _LoadingNarrative extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(
-            width: 26,
-            height: 26,
-            child: CircularProgressIndicator(
-              strokeWidth: 1.5,
-              color: EverloreTheme.gold,
-            ),
-          ),
+          const EverloreRing(size: 26),
           const SizedBox(height: 18),
           Text(
             'Opening the tome…',
@@ -2961,14 +3060,7 @@ class _RewindVeil extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(
-              width: 26,
-              height: 26,
-              child: CircularProgressIndicator(
-                strokeWidth: 1.5,
-                color: EverloreTheme.gold,
-              ),
-            ),
+            const EverloreRing(size: 26),
             const SizedBox(height: 18),
             Text(
               'Rewinding to this turn…',

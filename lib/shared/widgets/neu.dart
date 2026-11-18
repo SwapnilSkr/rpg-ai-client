@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../app/theme/nexus_theme.dart';
 import '../app_icons.dart';
+import 'everlore_ring.dart';
 import 'everlore_sheet.dart';
 
 /// Neumorphic / skeuomorphic UI primitives for the "Crossing the Threshold"
@@ -51,6 +52,7 @@ class NeuButton extends StatefulWidget {
   final bool primary;
   final IconData? icon;
   final Color? accent;
+  final String? loadingLabel;
   const NeuButton({
     super.key,
     required this.label,
@@ -59,6 +61,7 @@ class NeuButton extends StatefulWidget {
     this.primary = true,
     this.icon,
     this.accent,
+    this.loadingLabel,
   });
 
   @override
@@ -71,20 +74,46 @@ class _NeuButtonState extends State<NeuButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null && !widget.loading;
+    // A waiting button is busy, not unavailable: it keeps its lit plate so the
+    // ring and its word stay readable on it.
+    final lit = enabled || widget.loading;
     final base = widget.accent ?? EverloreTheme.gold;
     final fg = widget.primary
         ? EverloreTheme.void0
         : (widget.accent ?? EverloreTheme.parchment);
+    final loadingFg = widget.primary
+        ? EverloreTheme.void0
+        : (widget.accent ?? EverloreTheme.gold);
 
     final content = widget.loading
-        ? SizedBox(
-            height: 20,
-            width: 20,
-            child: CircularProgressIndicator(
-              strokeWidth: 1.8,
-              color: widget.primary ? EverloreTheme.void0 : base,
-            ),
-          )
+        ? (widget.loadingLabel != null
+            ? Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  EverloreRing(
+                    size: 16,
+                    color: loadingFg,
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    widget.loadingLabel!,
+                    style: TextStyle(
+                      fontFamily: EverloreTheme.uiFamily,
+                      color: loadingFg,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
+                ],
+              )
+            : Center(
+                child: EverloreRing(
+                  size: 18,
+                  color: loadingFg,
+                ),
+              ))
         : Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -124,7 +153,7 @@ class _NeuButtonState extends State<NeuButton> {
                 ? LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: enabled
+                    colors: lit
                         ? [
                             Color.lerp(base, EverloreTheme.goldGlow, 0.5)!,
                             base,
@@ -138,10 +167,10 @@ class _NeuButtonState extends State<NeuButton> {
                 ? null
                 : Border.all(
                     color: (widget.accent ?? EverloreTheme.goldDim).withValues(
-                      alpha: enabled ? 0.45 : 0.2,
+                      alpha: lit ? 0.45 : 0.2,
                     ),
                   ),
-            boxShadow: widget.primary && enabled && !_pressed
+            boxShadow: widget.primary && lit && !_pressed
                 ? [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.4),

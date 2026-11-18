@@ -11,6 +11,7 @@ import 'widgets/voice_picker.dart';
 import 'widgets/image_forge.dart';
 import 'widgets/autofill_card.dart';
 import 'widgets/world_status_chip.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
 
 // ─────────────────────────────────────────────
@@ -641,13 +642,9 @@ class _ForgeButton extends StatelessWidget {
         ),
         child: Center(
           child: isSubmitting
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: EverloreTheme.void1,
-                  ),
+              ? const EverloreRing(
+                  size: 20,
+                  color: EverloreTheme.void0,
                 )
               // The label is unconstrained inside a Row that also carries
               // "Back", so at large system text the last word of the whole

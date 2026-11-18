@@ -13,7 +13,6 @@ import '../../../shared/models/world_template.dart';
 import '../../templates/data/template_repository.dart';
 import '../../../core/telemetry/telemetry_vocabulary.dart';
 import '../../../shared/models/persona.dart';
-import '../../../shared/widgets/everlore_session_loader.dart';
 import '../../../shared/widgets/neu.dart';
 import '../data/home_repository.dart';
 import '../../personas/data/persona_repository.dart';
@@ -32,16 +31,60 @@ class RealmEntryResult {
   const RealmEntryResult({required this.choice, this.instanceId});
 }
 
+/// The calls the entry flow makes, so a test can stand in for the network and
+/// the continue sheet. Production uses the defaults.
+class RealmEntryApi {
+  final Future<RealmPlayStatus> Function(String templateId)? getPlayStatus;
+  final Future<WorldInstance> Function(String templateId, {String? personaId})?
+  createInstance;
+  final Future<RealmEntryResult?> Function(
+    BuildContext context, {
+    required String worldTitle,
+    required RealmPlayStatus status,
+  })?
+  continueSheet;
+
+  const RealmEntryApi({
+    this.getPlayStatus,
+    this.createInstance,
+    this.continueSheet,
+  });
+
+  Future<RealmPlayStatus> status(String id) =>
+      (getPlayStatus ?? HomeRepository.getPlayStatus)(id);
+
+  Future<WorldInstance> create(String id, {String? personaId}) =>
+      createInstance != null
+      ? createInstance!(id, personaId: personaId)
+      : HomeRepository.createInstance(id, personaId: personaId);
+
+  Future<RealmEntryResult?> askContinue(
+    BuildContext context, {
+    required String worldTitle,
+    required RealmPlayStatus status,
+  }) => (continueSheet ?? showRealmContinueSheet)(
+    context,
+    worldTitle: worldTitle,
+    status: status,
+  );
+}
+
 /// Checks whether the player has visited this world before and guides them to
 /// continue an existing story or begin a fresh one.
+///
+/// One opening screen covers the status check and, for a first visit to a
+/// world that needs no persona, the save being created too, so the player sees
+/// the cover, the title and then the story, never a second loader.
 Future<void> enterRealmFromTemplate(
   BuildContext context, {
   required String templateId,
   required String worldTitle,
   String? coverUrl,
   bool isSentient = false,
+  RealmEntryApi api = const RealmEntryApi(),
+  Future<bool> Function()? isLoggedIn,
 }) async {
-  final loggedIn = await AuthService.isLoggedIn();
+  final loggedIn = await (isLoggedIn ?? AuthService.isLoggedIn)();
   if (!context.mounted) return;
 
   if (!loggedIn) {
@@ -51,46 +94,115 @@ Future<void> enterRealmFromTemplate(
     if (signedIn != true || !context.mounted) return;
   }
 
-  final status = await showEverloreSessionLoading<RealmPlayStatus>(
-    context,
-    message: 'Checking your path',
-    task: () => HomeRepository.getPlayStatus(templateId),
-  );
+  RealmPlayStatus? status;
+  WorldInstance? created;
+  try {
+    await showWorldOpening<void>(
+      context,
+      title: worldTitle,
+      coverUrl: coverUrl,
+      fadeOutAtEnd: () => created == null,
+      task: () async {
+        status = await api.status(templateId);
+        // A sentient world asks for a persona first, which needs the screen,
+        // so only the other worlds are created inside this same task.
+        if (!status!.hasPlayed && !isSentient) {
+          created = await api.create(templateId);
+        }
+      },
+    );
+  } catch (e) {
+    if (!context.mounted) return;
+    showEverloreNotice(
+      context,
+      userFacingError(e, fallback: 'Could not enter that realm.'),
+      tone: NoticeTone.error,
+    );
+    return;
+  }
   if (!context.mounted || status == null) return;
 
-  if (!status.hasPlayed) {
+  if (created != null) {
+    _openCreated(context, created!, worldTitle, coverUrl);
+    return;
+  }
+
+  if (!status!.hasPlayed) {
     await beginNewRealmStory(
       context,
       templateId,
       isSentient: isSentient,
       worldTitle: worldTitle,
       coverUrl: coverUrl,
+      api: api,
     );
     return;
   }
 
-  final result = await showRealmContinueSheet(
+  final result = await api.askContinue(
     context,
     worldTitle: worldTitle,
-    status: status,
+    status: status!,
   );
   if (!context.mounted || result == null) return;
 
   switch (result.choice) {
     case RealmEntryChoice.continueStory:
-      final id = result.instanceId ?? status.latestInstanceId;
-      if (id != null) context.push('/play/$id');
+      final id = result.instanceId ?? status!.latestInstanceId;
+      if (id != null) {
+        context.push(
+          '/play/$id',
+          extra: playOpeningExtra(worldTitle, coverUrl),
+        );
+      }
       break;
     case RealmEntryChoice.beginAnew:
       await beginNewRealmStory(
-      context,
-      templateId,
-      isSentient: isSentient,
-      worldTitle: worldTitle,
-      coverUrl: coverUrl,
-    );
+        context,
+        templateId,
+        isSentient: isSentient,
+        worldTitle: worldTitle,
+        coverUrl: coverUrl,
+        api: api,
+      );
       break;
   }
+}
+
+/// The title and cover the opening screen hands to `/play/:id`, so the story
+/// can fade in over the same picture. Null when there is nothing to show.
+Map<String, String>? playOpeningExtra(
+  String? title,
+  String? coverUrl, {
+  bool fromOpening = false,
+}) {
+  final t = title?.trim() ?? '';
+  final c = coverUrl?.trim() ?? '';
+  if (t.isEmpty && c.isEmpty) return null;
+  return {
+    if (t.isNotEmpty) 'title': t,
+    if (c.isNotEmpty) 'cover': c,
+    // Straight from the opening screen the story cuts in: its first frame is
+    // the same cover and title, and a fade would let the world page behind
+    // show through while the opening screen closes.
+    if (fromOpening) 'cut': '1',
+  };
+}
+
+void _openCreated(
+  BuildContext context,
+  WorldInstance instance,
+  String? worldTitle,
+  String? coverUrl,
+) {
+  if (instance.template?['kind'] == 'group') {
+    context.push('/group/${instance.id}');
+    return;
+  }
+  context.push(
+    '/play/${instance.id}',
+    extra: playOpeningExtra(worldTitle, coverUrl, fromOpening: true),
+  );
 }
 
 Future<void> beginNewRealmStory(
@@ -99,6 +211,7 @@ Future<void> beginNewRealmStory(
   bool isSentient = false,
   String? worldTitle,
   String? coverUrl,
+  RealmEntryApi api = const RealmEntryApi(),
 }) async {
   try {
     String? personaId;
@@ -111,15 +224,11 @@ Future<void> beginNewRealmStory(
       context,
       title: worldTitle ?? '',
       coverUrl: coverUrl,
-      task: () =>
-          HomeRepository.createInstance(templateId, personaId: personaId),
+      fadeOutAtEnd: () => false,
+      task: () => api.create(templateId, personaId: personaId),
     );
     if (!context.mounted || instance == null) return;
-    if (instance.template?['kind'] == 'group') {
-      context.push('/group/${instance.id}');
-      return;
-    }
-    context.push('/play/${instance.id}');
+    _openCreated(context, instance, worldTitle, coverUrl);
   } catch (e) {
     if (!context.mounted) return;
     final msg = userFacingError(e, fallback: 'Could not enter that realm.');

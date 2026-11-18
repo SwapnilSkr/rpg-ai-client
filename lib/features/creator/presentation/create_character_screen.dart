@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../state/create_character_cubit.dart';
 import '../../home/presentation/realm_entry_flow.dart';
 import 'widgets/voice_picker.dart';
@@ -791,13 +792,9 @@ class _PrimaryBtn extends StatelessWidget {
         ),
         child: Center(
           child: busy
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: EverloreTheme.parchment,
-                  ),
+              ? const EverloreRing(
+                  size: 20,
+                  color: EverloreTheme.parchment,
                 )
               : Row(
                   mainAxisSize: MainAxisSize.min,

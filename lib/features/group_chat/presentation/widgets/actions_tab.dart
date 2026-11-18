@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
@@ -54,10 +55,7 @@ class _ActionsTabState extends State<ActionsTab> {
       builder: (context, state) {
         if (state.actionsLoading && state.actions.isEmpty) {
           return const Center(
-            child: CircularProgressIndicator(
-              color: EverloreTheme.gold,
-              strokeWidth: 2,
-            ),
+            child: EverloreRing(size: 28),
           );
         }
 
@@ -121,14 +119,7 @@ class _ActionsTabState extends State<ActionsTab> {
                   return const Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
                     child: Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          color: EverloreTheme.gold,
-                          strokeWidth: 2,
-                        ),
-                      ),
+                      child: EverloreRing(size: 20),
                     ),
                   );
                 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
+import '../../../shared/widgets/page_skeletons.dart';
 import '../data/chronicle_repository.dart';
 import '../data/location_journal.dart';
 import '../../../shared/text_format.dart';
@@ -48,15 +49,9 @@ class _LocationJournalScreenState extends State<LocationJournalScreen> {
               future: _future,
               builder: (context, snap) {
                 if (snap.connectionState != ConnectionState.done) {
-                  return const Center(
-                    child: SizedBox(
-                      width: 26,
-                      height: 26,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1.5,
-                        color: EverloreTheme.gold,
-                      ),
-                    ),
+                  return const ListRowSkeleton(
+                    count: 6,
+                    padding: EdgeInsets.fromLTRB(16, 16, 16, 80),
                   );
                 }
                 if (snap.hasError || !snap.hasData) {

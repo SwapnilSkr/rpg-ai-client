@@ -7,6 +7,7 @@ import 'package:everlore/core/guide/guide_controller.dart';
 import 'package:everlore/core/storage/secure_storage.dart';
 import 'package:everlore/screens/auth_screen.dart';
 import 'package:everlore/shared/models/user.dart';
+import 'package:everlore/shared/widgets/everlore_ring.dart';
 import 'package:everlore/shared/widgets/neu.dart';
 import 'package:everlore/shared/widgets/settings_group.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -232,13 +233,12 @@ void main() {
         ),
       );
 
-      // Icon replaced by CircularProgressIndicator
+      // Icon replaced by the gold ring
       expect(find.byIcon(Icons.delete_outline_rounded), findsNothing);
-      final spinnerFinder = find.byType(CircularProgressIndicator);
+      final spinnerFinder = find.byType(EverloreRing);
       expect(spinnerFinder, findsOneWidget);
 
-      final spinnerWidget = tester.widget<CircularProgressIndicator>(spinnerFinder);
-      expect(spinnerWidget.strokeWidth, equals(2.0));
+      final spinnerWidget = tester.widget<EverloreRing>(spinnerFinder);
       expect(spinnerWidget.color, equals(EverloreTheme.crimson));
 
       // Container size is 16x16

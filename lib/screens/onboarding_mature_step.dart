@@ -7,6 +7,7 @@ import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
 import '../shared/widgets/age_confirm_dialog.dart';
 import '../shared/widgets/neu.dart';
+import '../shared/widgets/everlore_ring.dart';
 
 /// Fourth step of post-auth onboarding: mature themes choice.
 ///
@@ -143,10 +144,7 @@ class _OnboardingMatureStepState extends State<OnboardingMatureStep> {
                         if (_saving) ...[
                           const SizedBox(height: 24),
                           const Center(
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: EverloreTheme.gold,
-                            ),
+                            child: EverloreRing(size: 20),
                           ),
                         ],
                         const Spacer(flex: 3),

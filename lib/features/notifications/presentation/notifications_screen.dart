@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
+import '../../../shared/widgets/everlore_ring.dart';
+import '../../../shared/widgets/page_skeletons.dart';
 import '../models/app_notification.dart';
 import '../state/notifications_cubit.dart';
 import '../state/notifications_state.dart';
@@ -118,11 +120,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             }
 
             if (state.isLoading || !state.hasLoaded) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  strokeWidth: 1.5,
-                  color: EverloreTheme.goldDim,
-                ),
+              return const ListRowSkeleton(
+                count: 6,
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 40),
               );
             }
 
@@ -181,8 +181,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
                     child: Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1.5,
+                      child: EverloreRing(
+                        size: 20,
                         color: EverloreTheme.goldDim,
                       ),
                     ),

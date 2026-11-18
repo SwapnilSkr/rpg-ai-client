@@ -12,12 +12,13 @@ import '../../../core/auth/auth_service.dart';
 import '../../../shared/app_icons.dart';
 import '../../../shared/models/user.dart';
 import '../../../shared/models/world_template.dart';
-import '../../../shared/widgets/everlore_session_loader.dart';
+import '../../../shared/widgets/page_skeletons.dart';
 import '../../../shared/widgets/everlore_top_bar.dart';
 import '../../../shared/widgets/neu.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/realm_backdrop.dart';
 import '../../../shared/widgets/everlore_notice.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../../../app/layout/responsive.dart';
 import '../data/world_review_notice_store.dart';
 import 'widgets/publish_world_sheet.dart';
@@ -152,9 +153,7 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                   showBack: true,
                 ),
                 Expanded(
-                  child: Center(
-                    child: EverloreSessionLoader(message: 'Opening your forge'),
-                  ),
+                  child: ListRowSkeleton(count: 6),
                 ),
               ],
             ),
@@ -284,7 +283,7 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                           physics: const AlwaysScrollableScrollPhysics(),
                           slivers: [
                             if (state.isLoading && state.worlds.isEmpty)
-                              const SliverFillRemaining(child: _LoadingView())
+                              const ListRowSkeleton.sliver(count: 6)
                             else if (!state.isLoading && state.worlds.isEmpty)
                               SliverFillRemaining(
                                 child: _EmptyForgeView(
@@ -455,10 +454,7 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                                   child: Padding(
                                     padding: EdgeInsets.only(bottom: 130),
                                     child: Center(
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: EverloreTheme.gold,
-                                      ),
+                                      child: EverloreRing(),
                                     ),
                                   ),
                                 ),
@@ -756,16 +752,6 @@ class _EmptyForgeView extends StatelessWidget {
   }
 }
 
-class _LoadingView extends StatelessWidget {
-  const _LoadingView();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: EverloreSessionLoader(message: 'Consulting the archives'),
-    );
-  }
-}
 
 InputDecoration _creatorSearchDecoration() => InputDecoration(
   hintText: 'Search your worlds',

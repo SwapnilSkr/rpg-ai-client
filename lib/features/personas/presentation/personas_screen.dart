@@ -10,8 +10,9 @@ import 'package:flutter/material.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/models/persona.dart';
 import '../../../shared/widgets/everlore_top_bar.dart';
-import '../../../shared/widgets/everlore_session_loader.dart';
+import '../../../shared/widgets/page_skeletons.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../../../shared/widgets/realm_backdrop.dart';
 import '../data/persona_repository.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
@@ -311,14 +312,8 @@ class _PersonasScreenState extends State<PersonasScreen> {
                       padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
                       children: [
                         if (_loading)
-                          const Padding(
-                            padding: EdgeInsets.only(top: 64),
-                            child: Center(
-                              child: EverloreSessionLoader(
-                                message: 'Gathering personas',
-                              ),
-                            ),
-                          )
+                          for (var i = 0; i < 6; i++)
+                            const ListRowItemSkeleton(leadingSquare: true)
                         else if (_error != null)
                           _EmptyPersonaState(text: _error!, action: _load)
                         else if (_personas.isEmpty)
@@ -347,10 +342,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
                             const Padding(
                               padding: EdgeInsets.all(18),
                               child: Center(
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: EverloreTheme.gold,
-                                ),
+                                child: EverloreRing(size: 20),
                               ),
                             ),
                         ],

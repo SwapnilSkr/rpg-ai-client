@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/telemetry/telemetry.dart';
 import '../../../../../app/theme/nexus_theme.dart';
 import '../../../../../shared/models/world_template.dart';
+import '../../../../../shared/widgets/everlore_ring.dart';
 import '../../../../../shared/widgets/everlore_sheet.dart';
 
 /// Modal sheet for publishing a world as private or public.
@@ -201,13 +202,9 @@ class PublishWorldSheetState extends State<PublishWorldSheet> {
                   ),
                 ),
                 child: _isSubmitting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: EverloreTheme.void0,
-                        ),
+                    ? const EverloreRing(
+                        size: 20,
+                        color: EverloreTheme.void0,
                       )
                     : Text(
                         actionText,

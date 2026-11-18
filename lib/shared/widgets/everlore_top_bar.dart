@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme/nexus_theme.dart';
 import '../../features/billing/data/billing_repository.dart';
 import 'ink_mark.dart';
+import 'everlore_ring.dart';
 import '../../app/layout/responsive.dart';
 import '../../features/notifications/presentation/widgets/notifications_bell_button.dart';
 
@@ -268,13 +269,9 @@ class _InkBalanceChipState extends State<EverloreInkBalanceChip>
                 ),
                 const SizedBox(width: 5),
                 if (_loading && wallet == null)
-                  const SizedBox(
-                    width: 12,
-                    height: 12,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 1.5,
-                      color: EverloreTheme.goldDim,
-                    ),
+                  const EverloreRing(
+                    size: 12,
+                    color: EverloreTheme.goldDim,
                   )
                 else if (isUnlimited)
                   const Icon(
@@ -347,10 +344,9 @@ class EverloreTopBarIcon extends StatelessWidget {
             ],
           ),
           child: isLoading
-              ? const Padding(
-                  padding: EdgeInsets.all(11),
-                  child: CircularProgressIndicator(
-                    strokeWidth: 1.5,
+              ? const Center(
+                  child: EverloreRing(
+                    size: 18,
                     color: EverloreTheme.goldDim,
                   ),
                 )

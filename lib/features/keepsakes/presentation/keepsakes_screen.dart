@@ -11,6 +11,7 @@ import '../../../../core/guide/guide_trigger.dart';
 import '../../../../shared/widgets/everlore_top_bar.dart';
 import '../../../../shared/widgets/loading_shimmer.dart';
 import '../../../../shared/widgets/neu.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/widgets/realm_backdrop.dart';
 import '../data/keepsakes_repository.dart';
 import '../models/keepsake_item.dart';
@@ -372,14 +373,10 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Center(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: EverloreTheme.goldDim,
-                  ),
+              child: const Center(
+                child: EverloreRing(
+                  size: 24,
+                  color: EverloreTheme.goldDim,
                 ),
               ),
             ),

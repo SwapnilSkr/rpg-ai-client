@@ -6,6 +6,7 @@ import '../../../../../shared/app_icons.dart';
 import '../../../../../shared/models/world_template.dart';
 import '../../../../../shared/widgets/mature_content_chip.dart';
 import '../../../../../shared/widgets/everlore_network_image.dart';
+import '../../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/text_format.dart';
 import 'world_status_chip.dart';
 
@@ -473,13 +474,9 @@ class MyWorldCard extends StatelessWidget {
                     ? const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 1.8,
-                              color: EverloreTheme.crimson,
-                            ),
+                          EverloreRing(
+                            size: 16,
+                            color: EverloreTheme.crimson,
                           ),
                           SizedBox(width: 8),
                           Text(
@@ -597,11 +594,7 @@ class _ActionProgress extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          width: 15,
-          height: 15,
-          child: CircularProgressIndicator(strokeWidth: 1.6, color: color),
-        ),
+        EverloreRing(size: 15, color: color),
         const SizedBox(width: 7),
         Text(
           label,

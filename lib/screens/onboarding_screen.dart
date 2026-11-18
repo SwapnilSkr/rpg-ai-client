@@ -13,6 +13,7 @@ import '../shared/models/user.dart';
 import '../shared/widgets/keyboard_aware_scroll.dart';
 import '../shared/widgets/player_avatar.dart';
 import '../shared/widgets/realm_backdrop.dart';
+import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/neu.dart';
 import 'onboarding_interests_step.dart';
 import 'onboarding_mature_step.dart';
@@ -166,10 +167,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const CircularProgressIndicator(
-                strokeWidth: 2,
-                color: EverloreTheme.gold,
-              ),
+              const EverloreRing(size: 28),
               if (_starting) ...[
                 const SizedBox(height: 20),
                 Text(
@@ -427,7 +425,8 @@ class _NameStepState extends State<_NameStep> {
         Padding(
           padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
           child: NeuButton(
-            label: widget.saving ? 'Saving…' : 'Continue',
+            label: 'Continue',
+            loadingLabel: 'Saving…',
             loading: widget.saving,
             onTap: ready && !widget.saving ? widget.onContinue : null,
           ),
@@ -557,7 +556,8 @@ class _GenderStep extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
           child: NeuButton(
-            label: saving ? 'Saving…' : 'Continue',
+            label: 'Continue',
+            loadingLabel: 'Saving…',
             loading: saving,
             onTap: selected != null && !saving ? onContinue : null,
           ),

@@ -27,10 +27,11 @@ import '../shared/models/world_template.dart';
 import '../shared/narrative_styles.dart';
 import '../shared/widgets/everlore_empty_state.dart';
 import '../shared/widgets/everlore_network_image.dart';
-import '../shared/widgets/everlore_session_loader.dart';
+import '../shared/widgets/page_skeletons.dart';
 import '../shared/widgets/everlore_top_bar.dart';
 import '../shared/widgets/mature_content_chip.dart';
 import '../shared/widgets/neu.dart';
+import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/realm_backdrop.dart';
 
 /// The default landing after auth — an art-led, interest-ranked explore feed.
@@ -732,8 +733,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   Widget _buildBody() {
     if (_tab == 1) {
       if (_isLoading && _groupTemplates.isEmpty) {
-        return const Center(
-          child: EverloreSessionLoader(message: 'Discovering group chats'),
+        return const CoverGridSkeleton(
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 110),
         );
       }
       final query = _searchController.text.trim().toLowerCase();
@@ -797,8 +798,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     }
 
     if (_isLoading) {
-      return const Center(
-        child: EverloreSessionLoader(message: 'Discovering realms'),
+      return const CoverGridSkeleton(
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 110),
       );
     }
     if (_error != null) {
@@ -944,14 +945,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             if (_isLoadingMore)
               const Padding(
                 padding: EdgeInsets.only(top: 8, bottom: 10),
-                child: SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 1.8,
-                    color: EverloreTheme.gold,
-                  ),
-                ),
+                child: EverloreRing(size: 22),
               ),
           ],
         ),

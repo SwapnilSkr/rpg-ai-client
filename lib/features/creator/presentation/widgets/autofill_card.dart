@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/telemetry/telemetry.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/widgets/everlore_sheet.dart';
 
 /// "Summon a draft" entry point shown at the top of the creation flows.
@@ -101,13 +102,9 @@ class AutofillLauncher extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: busy
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: EverloreTheme.violetBright,
-                          ),
+                      ? const EverloreRing(
+                          size: 18,
+                          color: EverloreTheme.violetBright,
                         )
                       : const Icon(
                           Icons.auto_awesome,

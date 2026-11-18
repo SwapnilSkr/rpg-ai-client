@@ -4,6 +4,7 @@ import 'package:everlore/app/theme/nexus_theme.dart';
 import 'package:everlore/core/network/api_client.dart';
 import 'package:everlore/features/creator/presentation/widgets/publish_world_sheet.dart';
 import 'package:everlore/features/group_chat/data/group_create_repository.dart';
+import 'package:everlore/shared/widgets/everlore_ring.dart';
 import 'package:everlore/features/group_chat/models/group_draft.dart';
 import 'package:everlore/features/group_chat/presentation/screens/create_group_screen.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_art_backdrop.dart';
@@ -300,7 +301,7 @@ void main() {
 
       // While saving: spinner shows, "Save" is gone
       expect(find.text('Save'), findsNothing);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(EverloreRing), findsOneWidget);
 
       completer.complete();
       await tester.pumpAndSettle();

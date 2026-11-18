@@ -14,10 +14,11 @@ import '../state/home_cubit.dart';
 import 'widgets/realm_group_card.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/app_icons.dart';
-import '../../../../shared/widgets/everlore_session_loader.dart';
+import '../../../../shared/widgets/page_skeletons.dart';
 import '../../../../shared/widgets/everlore_top_bar.dart';
 import '../../../../shared/widgets/neu.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/widgets/realm_backdrop.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -214,8 +215,10 @@ class _HomeViewState extends State<_HomeView> {
                               physics: const AlwaysScrollableScrollPhysics(),
                               slivers: [
                                 if (state.isLoading && state.realms.isEmpty)
-                                  const SliverFillRemaining(
-                                    child: _LoadingView(),
+                                  const ListRowSkeleton.sliver(
+                                    count: 6,
+                                    padding:
+                                        EdgeInsets.fromLTRB(16, 8, 16, 100),
                                   )
                                 else if (state.needsSignIn &&
                                     state.realms.isEmpty)
@@ -271,10 +274,7 @@ class _HomeViewState extends State<_HomeView> {
             return const Padding(
               padding: EdgeInsets.all(20),
               child: Center(
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: EverloreTheme.gold,
-                ),
+                child: EverloreRing(),
               ),
             );
           }
@@ -314,16 +314,6 @@ class _HomeViewState extends State<_HomeView> {
   }
 }
 
-class _LoadingView extends StatelessWidget {
-  const _LoadingView();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: EverloreSessionLoader(message: 'Summoning your realms'),
-    );
-  }
-}
 
 class _UnauthView extends StatelessWidget {
   const _UnauthView();

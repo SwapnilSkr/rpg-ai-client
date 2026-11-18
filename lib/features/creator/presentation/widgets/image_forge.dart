@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 
 /// Reusable avatar/background generator used in world + character creation.
 ///
@@ -232,14 +233,7 @@ class _Spinner extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(
-            width: 26,
-            height: 26,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.2,
-              color: EverloreTheme.gold,
-            ),
-          ),
+          const EverloreRing(size: 26),
           const SizedBox(height: 10),
           Text(
             label,

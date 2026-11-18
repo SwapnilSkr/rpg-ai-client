@@ -12,6 +12,11 @@ Future<T?> showWorldOpening<T>(
   required String title,
   String? coverUrl,
   required Future<T> Function() task,
+
+  /// Asked once the task is done. Return false when the next thing on screen
+  /// is the story itself opening over the same cover: fading the opening
+  /// screen out first would flash the page underneath.
+  bool Function()? fadeOutAtEnd,
 }) async {
   final key = GlobalKey<WorldOpeningViewState>();
 
@@ -33,7 +38,7 @@ Future<T?> showWorldOpening<T>(
 
   try {
     final result = await task();
-    if (key.currentState != null) {
+    if (key.currentState != null && (fadeOutAtEnd?.call() ?? true)) {
       await key.currentState!.fadeOut();
     }
     return result;
@@ -49,10 +54,15 @@ class WorldOpeningView extends StatefulWidget {
   final String title;
   final String? coverUrl;
 
+  /// Skips the fade-in, for when this is shown inline in place of a loader
+  /// that follows the dialog version and the picture is already on screen.
+  final bool startVisible;
+
   const WorldOpeningView({
     super.key,
     required this.title,
     this.coverUrl,
+    this.startVisible = false,
   });
 
   @override
@@ -69,7 +79,9 @@ class WorldOpeningViewState extends State<WorldOpeningView>
   late final AnimationController _pulseController;
 
   Timer? _stageTimer;
-  int _stageIndex = 0;
+  // Inline, the dialog's lines have already played; restarting at the first
+  // would flash a line the player has read.
+  late int _stageIndex = widget.startVisible ? _stages.length - 1 : 0;
 
   static const List<String> _stages = [
     'Opening the gate…',
@@ -84,6 +96,7 @@ class WorldOpeningViewState extends State<WorldOpeningView>
     _entranceController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 250),
+      value: widget.startVisible ? 1.0 : 0.0,
     )..forward();
 
     _exitController = AnimationController(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/nexus_theme.dart';
+import 'everlore_ring.dart';
 
 /// Section header label above a [SettingsGroup].
 ///
@@ -122,13 +123,9 @@ class SettingsNavRow extends StatelessWidget {
                   height: 24,
                   child: Center(
                     child: busy
-                        ? SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: iconColor,
-                            ),
+                        ? EverloreRing(
+                            size: 16,
+                            color: iconColor,
                           )
                         : Icon(
                             icon,

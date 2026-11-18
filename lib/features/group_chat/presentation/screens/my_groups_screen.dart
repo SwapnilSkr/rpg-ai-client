@@ -8,6 +8,8 @@ import 'package:everlore/features/group_chat/state/my_groups_cubit.dart';
 import 'package:everlore/shared/models/world_template.dart';
 import 'package:everlore/shared/widgets/everlore_empty_state.dart';
 import 'package:everlore/shared/widgets/everlore_notice.dart';
+import 'package:everlore/shared/widgets/everlore_ring.dart';
+import 'package:everlore/shared/widgets/page_skeletons.dart';
 import 'package:everlore/shared/widgets/everlore_top_bar.dart';
 import '../widgets/create_group/group_delete_sheet.dart';
 import '../widgets/group_cover_card.dart';
@@ -81,15 +83,8 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
               },
               builder: (context, state) {
                 if (state.isLoading && state.groups.isEmpty) {
-                  return const Center(
-                    child: SizedBox(
-                      width: 32,
-                      height: 32,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: EverloreTheme.gold,
-                      ),
-                    ),
+                  return const CoverGridSkeleton(
+                    padding: EdgeInsets.fromLTRB(16, 12, 16, 32),
                   );
                 }
 
@@ -143,14 +138,7 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 16),
                             child: Center(
-                              child: SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: EverloreTheme.gold,
-                                ),
-                              ),
+                              child: EverloreRing(size: 20),
                             ),
                           ),
                         ),

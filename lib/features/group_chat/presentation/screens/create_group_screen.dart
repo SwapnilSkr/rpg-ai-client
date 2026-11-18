@@ -5,6 +5,7 @@ import 'package:everlore/app/theme/nexus_theme.dart';
 import 'package:everlore/features/group_chat/state/create_group_cubit.dart';
 import 'package:everlore/features/group_chat/state/create_group_state.dart';
 import 'package:everlore/shared/widgets/everlore_notice.dart';
+import 'package:everlore/shared/widgets/everlore_ring.dart';
 import 'package:everlore/shared/widgets/everlore_top_bar.dart';
 import '../widgets/create_group/group_art_backdrop.dart';
 import '../widgets/create_group/group_delete_sheet.dart';
@@ -141,14 +142,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                             child: Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: state.isSaving
-                                  ? const SizedBox(
-                                      width: 16,
-                                      height: 16,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: EverloreTheme.gold,
-                                      ),
-                                    )
+                                  ? const EverloreRing(size: 16)
                                   : state.needsSave
                                   ? GestureDetector(
                                       onTap: !state.isBusy
@@ -303,14 +297,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
     }
 
     return const Center(
-      child: SizedBox(
-        width: 32,
-        height: 32,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: EverloreTheme.gold,
-        ),
-      ),
+      child: EverloreRing(size: 28),
     );
   }
 }

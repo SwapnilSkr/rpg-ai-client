@@ -665,7 +665,8 @@ class AuthScreenState extends State<AuthScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: NeuButton(
-                  label: _isSavingName ? 'Saving…' : 'Save',
+                  label: 'Save',
+                  loadingLabel: 'Saving…',
                   loading: _isSavingName,
                   onTap: nameReady && !_isSavingName ? _saveNameEdit : null,
                 ),
@@ -922,7 +923,8 @@ class AuthScreenState extends State<AuthScreen> {
       ),
       const SizedBox(height: 28),
       NeuButton(
-        label: _isGoogleLoading ? 'Signing in…' : 'Continue with Google',
+        label: 'Continue with Google',
+        loadingLabel: 'Signing in…',
         icon: Icons.g_mobiledata,
         primary: false,
         loading: _isGoogleLoading,
@@ -1162,11 +1164,10 @@ class PhoneTabState extends State<PhoneTab> {
               ),
               const SizedBox(height: 14),
               NeuButton(
-                label: widget.isLoading
-                    ? 'Sending the code…'
-                    : (_holding && _cooldown > 0)
+                label: (_holding && _cooldown > 0)
                     ? 'Try again in ${_clock(_cooldown)}'
                     : 'Send the Code',
+                loadingLabel: 'Sending code…',
                 loading: widget.isLoading,
                 onTap:
                     (widget.isLoading ||
@@ -1248,11 +1249,10 @@ class PhoneTabState extends State<PhoneTab> {
               const SizedBox(height: 18),
               if (widget.needsNewCode)
                 NeuButton(
-                  label: widget.isLoading
-                      ? 'Sending the code…'
-                      : (_holding && _cooldown > 0)
+                  label: (_holding && _cooldown > 0)
                       ? 'Try again in ${_clock(_cooldown)}'
                       : 'Send new code',
+                  loadingLabel: 'Sending code…',
                   loading: widget.isLoading,
                   onTap:
                       (widget.isLoading ||
@@ -1263,7 +1263,8 @@ class PhoneTabState extends State<PhoneTab> {
                 )
               else
                 NeuButton(
-                  label: widget.isLoading ? 'Verifying…' : 'Enter the Realm',
+                  label: 'Enter the Realm',
+                  loadingLabel: 'Checking…',
                   accent: EverloreTheme.aether,
                   loading: widget.isLoading,
                   onTap: (widget.isLoading || !hasValidOtp)

@@ -6,9 +6,10 @@ import '../../../shared/narrative_styles.dart';
 import '../data/template_repository.dart';
 import '../data/interest_ranking.dart';
 import '../../../../app/theme/nexus_theme.dart';
-import '../../../../shared/widgets/everlore_session_loader.dart';
+import '../../../../shared/widgets/page_skeletons.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/widgets/realm_backdrop.dart';
 import '../../../../shared/widgets/mature_content_chip.dart';
 import '../../moderation/data/moderation_repository.dart';
@@ -195,14 +196,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
                   child: Padding(
                     padding: EdgeInsets.only(bottom: 24),
                     child: Center(
-                      child: SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 1.8,
-                          color: EverloreTheme.gold,
-                        ),
-                      ),
+                      child: EverloreRing(size: 22),
                     ),
                   ),
                 ),
@@ -350,10 +344,9 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
 
   Widget _buildContent(BuildContext context) {
     if (_isLoading) {
-      return const SliverFillRemaining(
-        child: Center(
-          child: EverloreSessionLoader(message: 'Discovering worlds'),
-        ),
+      return const CoverGridSkeleton.sliver(
+        count: 6,
+        padding: EdgeInsets.fromLTRB(20, 8, 20, 90),
       );
     }
 

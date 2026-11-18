@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../models/turn_media.dart';
 
 /// Fullscreen viewer for picture and video media.
@@ -190,7 +191,7 @@ class _VideoPlayerViewState extends State<_VideoPlayerView> {
 
     if (_controller == null || !_initialized) {
       return const Center(
-        child: CircularProgressIndicator(color: EverloreTheme.gold),
+        child: EverloreRing(size: 28),
       );
     }
 

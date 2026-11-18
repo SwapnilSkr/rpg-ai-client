@@ -5,6 +5,7 @@ import '../../../core/auth/auth_service.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../shared/models/user.dart';
 import '../../../shared/models/world_template.dart';
+import '../../../shared/widgets/everlore_ring.dart';
 import '../data/creator_repository.dart';
 import 'forge_world_screen.dart';
 
@@ -24,14 +25,7 @@ class ForgeWorldRoute extends StatelessWidget {
           return const Scaffold(
             backgroundColor: EverloreTheme.void1,
             body: Center(
-              child: SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(
-                  strokeWidth: 1.5,
-                  color: EverloreTheme.gold,
-                ),
-              ),
+              child: EverloreRing(size: 28),
             ),
           );
         }
@@ -78,14 +72,7 @@ class ForgeWorldRoute extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SizedBox(
-                        width: 28,
-                        height: 28,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 1.5,
-                          color: EverloreTheme.gold,
-                        ),
-                      ),
+                      EverloreRing(size: 28),
                       SizedBox(height: 14),
                       Text(
                         'Loading world…',

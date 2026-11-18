@@ -8,7 +8,7 @@ import '../../home/presentation/realm_entry_flow.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/mature_content_chip.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
-import '../../../../shared/widgets/everlore_session_loader.dart';
+import '../../../../shared/widgets/page_skeletons.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
 import '../../../../shared/widgets/story_prose.dart';
 import '../../../../shared/widgets/realm_backdrop.dart';
@@ -116,8 +116,9 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: _isLoading
-          ? const Center(
-              child: EverloreSessionLoader(message: 'Opening the realm'),
+          ? DetailHeroSkeleton(
+              onBack: () =>
+                  context.canPop() ? context.pop() : context.go('/templates'),
             )
           : _template == null
           ? _buildNotFound(context)

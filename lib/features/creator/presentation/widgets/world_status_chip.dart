@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../app/theme/nexus_theme.dart';
 import '../../../../../shared/models/world_template.dart';
+import '../../../../../shared/widgets/everlore_ring.dart';
 
 /// Renders the review and visibility status of a world template.
 ///
@@ -71,13 +72,9 @@ class WorldStatusChip extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (isWorking)
-                SizedBox(
-                  width: 11,
-                  height: 11,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 1.4,
-                    color: color,
-                  ),
+                EverloreRing(
+                  size: 11,
+                  color: color,
                 )
               else
                 Icon(_statusIcon(state), size: 11, color: color),
