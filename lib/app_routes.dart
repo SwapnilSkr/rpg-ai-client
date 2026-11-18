@@ -34,6 +34,7 @@ import 'features/group_chat/state/create_group_cubit.dart';
 import 'features/group_chat/state/my_groups_cubit.dart';
 import 'features/notifications/presentation/notifications_screen.dart';
 import 'features/notifications/state/notifications_cubit.dart';
+import 'core/whats_new/whats_new_page.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -261,6 +262,13 @@ final router = GoRouter(
       path: '/notifications',
       name: 'notifications',
       builder: (context, state) => const NotificationsScreen(),
+    ),
+    GoRoute(
+      path: '/whats-new/:build',
+      name: 'whats_new',
+      builder: (context, state) => WhatsNewPage(
+        releaseBuild: int.tryParse(state.pathParameters['build'] ?? '') ?? 0,
+      ),
     ),
     GoRoute(
       path: '/blocked-content',

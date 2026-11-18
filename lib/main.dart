@@ -23,6 +23,7 @@ import 'core/telemetry/telemetry.dart';
 import 'core/notifications/notification_opener.dart';
 import 'core/update/presentation/update_host.dart';
 import 'core/update/update_cubit.dart';
+import 'core/whats_new/whats_new_launcher.dart';
 import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
 import 'features/notifications/state/notifications_cubit.dart';
@@ -167,7 +168,17 @@ class _EverloreAppState extends State<EverloreApp> {
         () => !_storyScreens.contains(_screenName);
     // The update check runs at start and again after each sign-in. It never
     // blocks startup: it is fire-and-forget with its own 3 s timeout.
-    unawaited(UpdateCubit.instance.check(UpdateTrigger.start));
+    // "What's new" is a once-per-build sheet after an update, on the same
+    // gate. It runs after the start's update check settles so the update
+    // sheet and the must-update screen win; it never runs again until the
+    // next start.
+    WhatsNewLauncher.instance.canInterrupt =
+        () => !_storyScreens.contains(_screenName);
+    unawaited(
+      UpdateCubit.instance
+          .check(UpdateTrigger.start)
+          .then((_) => WhatsNewLauncher.instance.onStart()),
+    );
     AuthService.sessionEpoch.addListener(_onSessionEpoch);
     // Guide arcs are screen-scoped: leaving the surface ends the running arc
     // rather than trailing a tip onto the next one. Modal sheets do not change
@@ -212,6 +223,7 @@ class _EverloreAppState extends State<EverloreApp> {
     if (screen != null) Telemetry.instance.screen(screen);
     _screenName = screen;
     UpdateCubit.instance.interruptionEnded();
+    WhatsNewLauncher.instance.interruptionEnded();
   }
 
   /// Where the update sheet waits: story screens (a turn may be streaming or a
@@ -277,6 +289,9 @@ class _EverloreAppState extends State<EverloreApp> {
             BlocProvider<ChatsCubit>.value(value: _chats),
             BlocProvider<NotificationsCubit>.value(value: _notifications),
             BlocProvider<UpdateCubit>.value(value: UpdateCubit.instance),
+            BlocProvider<WhatsNewLauncher>.value(
+              value: WhatsNewLauncher.instance,
+            ),
           ],
           child: NotificationBannerHost(
             child: UpdateHost(

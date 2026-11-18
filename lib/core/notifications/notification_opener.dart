@@ -19,12 +19,16 @@ class NotificationTap {
   final String? thread;
   final String? mediaId;
 
+  /// The release a `whats_new` tap opens.
+  final int? releaseBuild;
+
   const NotificationTap({
     required this.type,
     required this.instanceId,
     this.characterId,
     this.thread,
     this.mediaId,
+    this.releaseBuild,
   });
 
   factory NotificationTap.fromItem(AppNotification n) => NotificationTap(
@@ -33,6 +37,7 @@ class NotificationTap {
     characterId: n.characterId,
     thread: n.thread,
     mediaId: n.mediaId,
+    releaseBuild: n.releaseBuild,
   );
 
   /// A system message's data, or null when it names nothing the app opens.
@@ -49,6 +54,14 @@ class NotificationTap {
     // A new-release nudge names no save; it only runs the update check.
     if (kind == NotificationKind.appUpdate) {
       return NotificationTap(type: type!, instanceId: '');
+    }
+    // A release note names a build, never a save. The build rides as text in
+    // a push's data.
+    if (kind == NotificationKind.whatsNew) {
+      final raw = data['build'];
+      final build = raw is int ? raw : int.tryParse('$raw');
+      if (build == null || build <= 0) return null;
+      return NotificationTap(type: type!, instanceId: '', releaseBuild: build);
     }
     final instanceId = text('instanceId');
     if (kind == null || instanceId == null) return null;
@@ -90,6 +103,7 @@ class NotificationTap {
         return Place.play(instanceId);
       case NotificationKind.filmReady:
       case NotificationKind.appUpdate:
+      case NotificationKind.whatsNew:
       case null:
         return null;
     }
@@ -97,6 +111,10 @@ class NotificationTap {
 
   bool get opensUpdate =>
       NotificationKind.fromWire(type) == NotificationKind.appUpdate;
+
+  bool get opensWhatsNew =>
+      NotificationKind.fromWire(type) == NotificationKind.whatsNew &&
+      releaseBuild != null;
 
   bool get opensFilm =>
       NotificationKind.fromWire(type) == NotificationKind.filmReady &&
@@ -161,6 +179,10 @@ class NotificationOpener {
       final run = onUpdateTap;
       if (run == null) return OpenResult.nothing;
       run();
+      return OpenResult.opened;
+    }
+    if (tap.opensWhatsNew) {
+      _push('/whats-new/${tap.releaseBuild}');
       return OpenResult.opened;
     }
     if (tap.opensFilm) {
