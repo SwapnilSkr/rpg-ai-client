@@ -160,6 +160,10 @@ class _EverloreAppState extends State<EverloreApp> {
     // A new-release push has no save; tapping it runs the update check now.
     NotificationOpener.instance.onUpdateTap = () =>
         unawaited(UpdateCubit.instance.check(UpdateTrigger.push));
+    // The update sheet never lands on a story screen; it waits for the next
+    // screen the player opens. The must-update screen ignores this.
+    UpdateCubit.instance.canInterrupt =
+        () => !_storyScreens.contains(_screenName);
     // The update check runs at start and again after each sign-in. It never
     // blocks startup: it is fire-and-forget with its own 3 s timeout.
     unawaited(UpdateCubit.instance.check(UpdateTrigger.start));
@@ -205,7 +209,13 @@ class _EverloreAppState extends State<EverloreApp> {
     // The route's declared name, never the path with ids in it.
     final screen = routeNameOf(router.routerDelegate.currentConfiguration);
     if (screen != null) Telemetry.instance.screen(screen);
+    _screenName = screen;
+    UpdateCubit.instance.interruptionEnded();
   }
+
+  /// Story screens, where a turn may be streaming or a scene playing.
+  static const _storyScreens = {'play', 'group_chat'};
+  String? _screenName;
 
   /// Where the player actually is, pushed routes included.
   ///
