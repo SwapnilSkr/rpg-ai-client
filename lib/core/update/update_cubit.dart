@@ -57,11 +57,13 @@ enum UpdateTrigger { start, signIn, resume, push, screenChange }
 ///
 /// Compared by build number (never the version string):
 /// - build below `min_build` -> [UpdateBlocked], even when Play says none;
-/// - build below `latest_build` and Play reports one -> [UpdateSheet];
-/// - anything else, and any error or a timeout -> [UpdateIdle].
+/// - Play reports an update -> [UpdateSheet], whatever the server's
+///   `latest_build` says and even when the server did not answer; the notes
+///   are the server's only when its `latest_build` >= Play's version code;
+/// - anything else, and a Play error -> [UpdateIdle].
 ///
 /// The sheet shows at most once per app start (a push tap is the exception:
-/// the player asked), is put off for 3 days by "Later" (per build), and waits
+/// the player asked), is put off for 3 days by "Later" (per Play version code), and waits
 /// while [canInterrupt] says no. The UI sets [canInterrupt] to false during a
 /// streaming turn or on a duel/scene screen, and calls [interruptionEnded]
 /// when that stops being true so a waiting sheet can appear.
@@ -85,6 +87,8 @@ class UpdateCubit extends Cubit<UpdateState> {
   /// The app's own instance, provided at the app root.
   static final UpdateCubit instance = UpdateCubit();
 
+  static const fallbackStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.everloreapp';
   static const laterFor = Duration(days: 3);
   static const resumeAfter = Duration(hours: 6);
 
@@ -101,17 +105,30 @@ class UpdateCubit extends Cubit<UpdateState> {
   bool Function() canInterrupt = () => true;
 
   bool _sheetShownThisStart = false;
-  bool _checking = false;
   bool _deferred = false;
   DateTime? _backgroundedAt;
   StreamSubscription<void>? _downloadSub;
 
   /// Runs one check. Safe to call from anywhere, any number of times: it does
   /// nothing while another check runs or an update is already in progress.
-  Future<void> check(UpdateTrigger trigger) async {
-    if (_checking || isClosed) return;
-    if (state is! UpdateIdle) return;
-    _checking = true;
+  ///
+  /// A call while a check is running waits for that check instead of returning
+  /// at once, so a caller (the What's new sheet) can be sure any update sheet
+  /// has already been decided before it shows its own.
+  Future<void> check(UpdateTrigger trigger) {
+    final running = _inFlight;
+    if (running != null) return running;
+    if (isClosed || state is! UpdateIdle) return Future.value();
+    final run = _run(trigger);
+    _inFlight = run;
+    return run.whenComplete(() {
+      if (identical(_inFlight, run)) _inFlight = null;
+    });
+  }
+
+  Future<void>? _inFlight;
+
+  Future<void> _run(UpdateTrigger trigger) async {
     try {
       // The limit is on the network call only (see [_decide]): wrapping the
       // whole decision threw away answers that arrived in time but were then
@@ -122,43 +139,67 @@ class UpdateCubit extends Cubit<UpdateState> {
       if (next is! UpdateIdle) emit(next);
     } catch (_) {
       // Any error means no nudge.
-    } finally {
-      _checking = false;
     }
   }
 
   Future<UpdateState> _decide(UpdateTrigger trigger) async {
-    final info = ReleaseInfo.tryParse(
-      await _fetch('/app/release').timeout(timeout),
-    );
-    if (info == null) return const UpdateIdle();
+    // The server only adds words and the minimum build, so a failed or slow
+    // answer no longer ends the decision. The limit is on this call alone.
+    ReleaseInfo? info;
+    try {
+      info = ReleaseInfo.tryParse(
+        await _fetch('/app/release').timeout(timeout),
+      );
+    } catch (_) {
+      info = null;
+    }
     final build = await _currentBuild();
-    if (build == null) return const UpdateIdle();
 
     // The one place the server alone decides, whatever Play says.
-    if (info.minBuild > 0 && build < info.minBuild) return UpdateBlocked(info);
-
-    if (build >= info.latestBuild) return const UpdateIdle();
-
-    final asked = trigger == UpdateTrigger.push;
-    if (!asked) {
-      if (_sheetShownThisStart) return const UpdateIdle();
-      final d = await _store.readDismissal();
-      if (d != null &&
-          d.build == info.latestBuild &&
-          _now().difference(d.at) < laterFor) {
-        return const UpdateIdle();
+    if (info != null && build != null) {
+      if (info.minBuild > 0 && build < info.minBuild) {
+        return UpdateBlocked(info);
       }
     }
 
-    if (!await _play.checkForUpdate()) return const UpdateIdle();
+    final asked = trigger == UpdateTrigger.push;
+    if (!asked && _sheetShownThisStart) return const UpdateIdle();
+
+    final play = await _play.checkForUpdate();
+    if (!play.available) return const UpdateIdle();
+
+    // "Later" is keyed by what Play would install; the server's build only
+    // when Play gives no code.
+    final code = play.availableVersionCode;
+    final key = code ?? info?.latestBuild;
+    if (!asked && key != null) {
+      final d = await _store.readDismissal();
+      if (d != null && d.build == key && _now().difference(d.at) < laterFor) {
+        return const UpdateIdle();
+      }
+    }
 
     if (!canInterrupt()) {
       _deferred = true;
       return const UpdateIdle();
     }
     _deferred = false;
-    return UpdateSheet(info);
+
+    // The server's notes only when it already knows the build Play offers.
+    final serverKnows =
+        info != null &&
+        (code == null
+            ? info.latestBuild > (build ?? 0)
+            : info.latestBuild >= code);
+    return UpdateSheet(
+      ReleaseInfo(
+        latestBuild: key ?? 0,
+        latestVersion: info?.latestVersion ?? '',
+        minBuild: info?.minBuild ?? 0,
+        notes: serverKnows ? info.notes : const [],
+        storeUrl: info?.storeUrl ?? fallbackStoreUrl,
+      ),
+    );
   }
 
   /// The UI calls this when a streaming turn or a duel/scene screen ends (or
@@ -215,7 +256,7 @@ class UpdateCubit extends Cubit<UpdateState> {
     }
   }
 
-  /// "Later" on the sheet: remembered for 3 days, for this build.
+  /// "Later" on the sheet: remembered for 3 days, for this Play version.
   Future<void> later() async {
     final s = state;
     if (s is! UpdateSheet) return;
@@ -240,7 +281,8 @@ class UpdateCubit extends Cubit<UpdateState> {
     final s = state;
     if (s is! UpdateBlocked) return false;
     try {
-      if (await _play.checkForUpdate() && await _play.performImmediate()) {
+      if ((await _play.checkForUpdate()).available &&
+          await _play.performImmediate()) {
         return true;
       }
     } catch (_) {}

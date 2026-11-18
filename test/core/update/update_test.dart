@@ -29,7 +29,8 @@ class Rig {
     this.timeout = const Duration(milliseconds: 50),
     Future<dynamic> Function(String)? fetch,
     Duration buildDelay = Duration.zero,
-  }) : play = FakePlayUpdates(available: available) {
+    int? playCode = 18,
+  }) : play = FakePlayUpdates(available: available, versionCode: playCode) {
     this.response = response ?? payload();
     cubit = UpdateCubit(
       play: play,
@@ -68,14 +69,14 @@ void main() {
     expect(r.cubit.state, isA<UpdateBlocked>());
   });
 
-  test('equal to latest is idle', () async {
-    final r = Rig(build: 20);
+  test('up to date (Play says none) is idle', () async {
+    final r = Rig(build: 20, available: false);
     await r.cubit.check(UpdateTrigger.start);
     expect(r.cubit.state, isA<UpdateIdle>());
   });
 
-  test('behind and Play says none is idle', () async {
-    final r = Rig(available: false);
+  test('Play says none is idle, even when the server is ahead', () async {
+    final r = Rig(available: false, response: payload(latest: 99));
     await r.cubit.check(UpdateTrigger.start);
     expect(r.cubit.state, isA<UpdateIdle>());
   });
@@ -85,15 +86,77 @@ void main() {
     await r.cubit.check(UpdateTrigger.start);
     final s = r.cubit.state;
     expect(s, isA<UpdateSheet>());
-    expect((s as UpdateSheet).info.latestBuild, 20);
+    expect((s as UpdateSheet).info.notes, ['Faster stories']);
   });
+
+  test(
+    'Play available, server latest_build 0: sheet with empty notes',
+    () async {
+      final r = Rig(
+        build: 17,
+        response: {...payload(latest: 0), 'notes': <String>[]},
+      );
+      await r.cubit.check(UpdateTrigger.start);
+      final s = r.cubit.state;
+      expect(s, isA<UpdateSheet>());
+      expect((s as UpdateSheet).info.notes, isEmpty);
+    },
+  );
+
+  test('Play available and the fetch fails: sheet, store url valid', () async {
+    final r = Rig(fetch: (_) async => throw StateError('offline'));
+    await r.cubit.check(UpdateTrigger.start);
+    final s = r.cubit.state;
+    expect(s, isA<UpdateSheet>());
+    expect((s as UpdateSheet).info.notes, isEmpty);
+    expect(s.info.storeUrl, UpdateCubit.fallbackStoreUrl);
+    expect(Uri.parse(s.info.storeUrl).scheme, 'https');
+  });
+
+  test('Play available and the fetch times out: sheet', () async {
+    final r = Rig(fetch: (_) => Completer<dynamic>().future);
+    await r.cubit.check(UpdateTrigger.start);
+    expect(r.cubit.state, isA<UpdateSheet>());
+  });
+
+  test('server latest_build >= Play code: its notes are used', () async {
+    final r = Rig(response: payload(latest: 18), playCode: 18);
+    await r.cubit.check(UpdateTrigger.start);
+    expect((r.cubit.state as UpdateSheet).info.notes, ['Faster stories']);
+  });
+
+  test('server latest_build < Play code: empty notes', () async {
+    final r = Rig(response: payload(latest: 17), playCode: 18);
+    await r.cubit.check(UpdateTrigger.start);
+    expect((r.cubit.state as UpdateSheet).info.notes, isEmpty);
+  });
+
+  test(
+    'Later on code 18, then Play reports 19 within 3 days: asks again',
+    () async {
+      final r = Rig();
+      await r.cubit.check(UpdateTrigger.start);
+      await r.cubit.later();
+      r.clock = r.clock.add(const Duration(hours: 1));
+      r.play.versionCode = 19;
+      final next = UpdateCubit(
+        play: r.play,
+        store: r.store,
+        fetch: (_) async => r.response,
+        currentBuild: () async => 17,
+        now: () => r.clock,
+      );
+      await next.check(UpdateTrigger.start);
+      expect(next.state, isA<UpdateSheet>());
+    },
+  );
 
   test('Later suppresses for 3 days, then asks again', () async {
     final r = Rig();
     await r.cubit.check(UpdateTrigger.start);
     await r.cubit.later();
     expect(r.cubit.state, isA<UpdateIdle>());
-    expect(r.store.value?.build, 20);
+    expect(r.store.value?.build, 18);
 
     // A fresh app start (new cubit, same prefs) two days later: quiet.
     r.clock = r.clock.add(const Duration(days: 2));
@@ -121,7 +184,7 @@ void main() {
 
   test('a newer build than the dismissed one asks again at once', () async {
     final r = Rig();
-    r.store.value = UpdateDismissal(19, r.clock);
+    r.store.value = UpdateDismissal(17, r.clock);
     await r.cubit.check(UpdateTrigger.start);
     expect(r.cubit.state, isA<UpdateSheet>());
   });
@@ -146,8 +209,8 @@ void main() {
     expect(r.cubit.state, isA<UpdateSheet>());
   });
 
-  test('timeout is idle', () async {
-    final r = Rig(fetch: (_) => Completer<dynamic>().future);
+  test('timeout with Play saying none is idle', () async {
+    final r = Rig(available: false, fetch: (_) => Completer<dynamic>().future);
     await r.cubit.check(UpdateTrigger.start);
     expect(r.cubit.state, isA<UpdateIdle>());
   });
@@ -160,10 +223,33 @@ void main() {
     expect(r.cubit.state, isA<UpdateSheet>());
   });
 
-  test('a fetch error is idle', () async {
-    final r = Rig(fetch: (_) async => throw StateError('offline'));
+  test('a fetch error with Play saying none is idle', () async {
+    final r = Rig(
+      available: false,
+      fetch: (_) async => throw StateError('offline'),
+    );
     await r.cubit.check(UpdateTrigger.start);
     expect(r.cubit.state, isA<UpdateIdle>());
+  });
+
+  // The What's new sheet waits on a check; it must see the update sheet that
+  // check decides, not an early return while the first one is still running.
+  test('a second check waits for the one in flight', () async {
+    final gate = Completer<void>();
+    final r = Rig(fetch: (_) async {
+      await gate.future;
+      return payload();
+    });
+    final first = r.cubit.check(UpdateTrigger.start);
+    var secondDone = false;
+    final second = r.cubit
+        .check(UpdateTrigger.screenChange)
+        .then((_) => secondDone = true);
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+    expect(secondDone, isFalse);
+    gate.complete();
+    await Future.wait([first, second]);
+    expect(r.cubit.state, isA<UpdateSheet>());
   });
 
   test('a Play error is idle', () async {
@@ -173,7 +259,7 @@ void main() {
     expect(r.cubit.state, isA<UpdateIdle>());
   });
 
-  test('a bad payload is idle, even one that would block', () async {
+  test('a bad payload never blocks (Play none: idle)', () async {
     for (final bad in <Object?>[
       null,
       'nope',
@@ -183,7 +269,7 @@ void main() {
       payload(notes: ['a', 'b', 'c', 'd']),
       payload(notes: [1]),
     ]) {
-      final r = Rig(build: 1, fetch: (_) async => bad);
+      final r = Rig(build: 1, available: false, fetch: (_) async => bad);
       await r.cubit.check(UpdateTrigger.start);
       expect(r.cubit.state, isA<UpdateIdle>(), reason: '$bad');
     }

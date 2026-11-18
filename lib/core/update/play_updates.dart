@@ -15,13 +15,22 @@ enum FlexibleStart {
   failed,
 }
 
+/// Play's answer to "is an update available for this install".
+class PlayUpdateInfo {
+  final bool available;
+
+  /// The version code Play would install; null when Play gives none.
+  final int? availableVersionCode;
+  const PlayUpdateInfo({required this.available, this.availableVersionCode});
+}
+
 /// Play's in-app update side, behind a seam so tests need no plugin. Play, not
 /// our server, decides whether an update reaches this phone.
 abstract class PlayUpdates {
-  /// Whether Play reports an update available for this install. False for a
-  /// sideloaded or debug build and for one not rolled out here yet. Throws on
-  /// a plugin error; callers treat that as "no".
-  Future<bool> checkForUpdate();
+  /// What Play reports for this install. Not available for a sideloaded or
+  /// debug build and for one not rolled out here yet. Throws on a plugin
+  /// error; callers treat that as "no".
+  Future<PlayUpdateInfo> checkForUpdate();
 
   Future<FlexibleStart> startFlexible();
 
@@ -39,9 +48,12 @@ class RealPlayUpdates implements PlayUpdates {
   const RealPlayUpdates();
 
   @override
-  Future<bool> checkForUpdate() async {
+  Future<PlayUpdateInfo> checkForUpdate() async {
     final info = await InAppUpdate.checkForUpdate();
-    return info.updateAvailability == UpdateAvailability.updateAvailable;
+    return PlayUpdateInfo(
+      available: info.updateAvailability == UpdateAvailability.updateAvailable,
+      availableVersionCode: info.availableVersionCode,
+    );
   }
 
   @override
@@ -75,9 +87,13 @@ class FakePlayUpdates implements PlayUpdates {
     this.immediateOk = true,
     this.downloadDelay = const Duration(seconds: 2),
     this.checkError = false,
+    this.versionCode = 18,
   });
 
   bool available;
+
+  /// The version code the fake reports; null means Play gives none.
+  int? versionCode;
   FlexibleStart flexible;
   bool immediateOk;
 
@@ -95,10 +111,13 @@ class FakePlayUpdates implements PlayUpdates {
   void finishDownload() => _downloaded.add(null);
 
   @override
-  Future<bool> checkForUpdate() async {
+  Future<PlayUpdateInfo> checkForUpdate() async {
     checks++;
     if (checkError) throw StateError('play unavailable');
-    return available;
+    return PlayUpdateInfo(
+      available: available,
+      availableVersionCode: versionCode,
+    );
   }
 
   @override

@@ -142,7 +142,8 @@ void main() {
 
       expect(rig.cubit.state, isA<UpdateIdle>());
       final dismissal = await rig.store.readDismissal();
-      expect(dismissal?.build, 20);
+      // "Later" is keyed by the version Play offers (the fake's 18).
+      expect(dismissal?.build, 18);
       expect(find.text('A new Everlore is here'), findsNothing);
     });
 
@@ -165,7 +166,8 @@ void main() {
 
       expect(rig.cubit.state, isA<UpdateIdle>());
       final dismissal = await rig.store.readDismissal();
-      expect(dismissal?.build, 20);
+      // "Later" is keyed by the version Play offers (the fake's 18).
+      expect(dismissal?.build, 18);
       expect(find.text('A new Everlore is here'), findsNothing);
     });
 
@@ -309,7 +311,8 @@ void main() {
 
   group('Idle and Downloading', () {
     testWidgets('idle shows nothing extra', (tester) async {
-      final rig = TestRig(build: 20);
+      // Play has nothing newer, so nothing shows.
+      final rig = TestRig(build: 20, available: false);
       await rig.cubit.check(UpdateTrigger.start);
       expect(rig.cubit.state, isA<UpdateIdle>());
 
