@@ -7,6 +7,7 @@ import '../../../core/guide/guide_trigger.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/auth/auth_service.dart';
+import '../../../core/network/api_client.dart';
 import '../../../shared/models/realm_play_status.dart';
 import '../../../shared/models/world_instance.dart';
 import '../../../shared/models/world_template.dart';
@@ -44,11 +45,18 @@ class RealmEntryApi {
   })?
   continueSheet;
 
+  /// Ends a session the server has refused. Defaults to the real sign-out;
+  /// a test swaps it so secure storage is never touched.
+  final Future<void> Function()? signOutHook;
+
   const RealmEntryApi({
     this.getPlayStatus,
     this.createInstance,
     this.continueSheet,
+    this.signOutHook,
   });
+
+  Future<void> signOut() => (signOutHook ?? AuthService.logout)();
 
   Future<RealmPlayStatus> status(String id) =>
       (getPlayStatus ?? HomeRepository.getPlayStatus)(id);
@@ -83,6 +91,7 @@ Future<void> enterRealmFromTemplate(
   bool isSentient = false,
   RealmEntryApi api = const RealmEntryApi(),
   Future<bool> Function()? isLoggedIn,
+  bool retriedAfterSignIn = false,
 }) async {
   final loggedIn = await (isLoggedIn ?? AuthService.isLoggedIn)();
   if (!context.mounted) return;
@@ -113,6 +122,21 @@ Future<void> enterRealmFromTemplate(
     );
   } catch (e) {
     if (!context.mounted) return;
+    if (_isExpiredSession(e) && !retriedAfterSignIn) {
+      if (await _signInAgain(context, api) && context.mounted) {
+        await enterRealmFromTemplate(
+          context,
+          templateId: templateId,
+          worldTitle: worldTitle,
+          coverUrl: coverUrl,
+          isSentient: isSentient,
+          api: api,
+          isLoggedIn: isLoggedIn,
+          retriedAfterSignIn: true,
+        );
+      }
+      return;
+    }
     showEverloreNotice(
       context,
       userFacingError(e, fallback: 'Could not enter that realm.'),
@@ -135,6 +159,8 @@ Future<void> enterRealmFromTemplate(
       worldTitle: worldTitle,
       coverUrl: coverUrl,
       api: api,
+      isLoggedIn: isLoggedIn,
+      retriedAfterSignIn: retriedAfterSignIn,
     );
     return;
   }
@@ -164,9 +190,25 @@ Future<void> enterRealmFromTemplate(
         worldTitle: worldTitle,
         coverUrl: coverUrl,
         api: api,
+        isLoggedIn: isLoggedIn,
+        retriedAfterSignIn: retriedAfterSignIn,
       );
       break;
   }
+}
+
+/// True when the server refused the stored sign-in itself (expired, revoked,
+/// or issued by another server), as opposed to any other failure.
+bool _isExpiredSession(Object e) => e is ApiException && e.statusCode == 401;
+
+/// Ends the dead session and sends the player to sign in. True only when they
+/// signed in and the screen is still there to carry on; back or cancel is a
+/// quiet stop on the world page.
+Future<bool> _signInAgain(BuildContext context, RealmEntryApi api) async {
+  await api.signOut();
+  if (!context.mounted) return false;
+  final signedIn = await context.push<bool>('/auth?from=world');
+  return signedIn == true && context.mounted;
 }
 
 /// The title and cover the opening screen hands to `/play/:id`, so the story
@@ -212,6 +254,8 @@ Future<void> beginNewRealmStory(
   String? worldTitle,
   String? coverUrl,
   RealmEntryApi api = const RealmEntryApi(),
+  Future<bool> Function()? isLoggedIn,
+  bool retriedAfterSignIn = false,
 }) async {
   try {
     String? personaId;
@@ -231,6 +275,21 @@ Future<void> beginNewRealmStory(
     _openCreated(context, instance, worldTitle, coverUrl);
   } catch (e) {
     if (!context.mounted) return;
+    if (_isExpiredSession(e) && !retriedAfterSignIn) {
+      if (await _signInAgain(context, api) && context.mounted) {
+        await enterRealmFromTemplate(
+          context,
+          templateId: templateId,
+          worldTitle: worldTitle ?? '',
+          coverUrl: coverUrl,
+          isSentient: isSentient,
+          api: api,
+          isLoggedIn: isLoggedIn,
+          retriedAfterSignIn: true,
+        );
+      }
+      return;
+    }
     final msg = userFacingError(e, fallback: 'Could not enter that realm.');
     showEverloreNotice(
       context,

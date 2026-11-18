@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:everlore/core/network/api_client.dart';
 import 'package:everlore/features/home/presentation/realm_entry_flow.dart';
 import 'package:everlore/features/play/presentation/play_screen.dart';
 import 'package:everlore/shared/models/realm_play_status.dart';
@@ -39,12 +40,17 @@ void main() {
   late List<String> calls;
   late Object? playExtra;
   late String? playLocation;
+  // What the auth screen pops with; null is back or cancel.
+  bool? authResult;
+  late int authPushed;
 
   Future<BuildContext> pumpHost(WidgetTester tester) async {
     watcher = _DialogWatcher();
     calls = [];
     playExtra = null;
     playLocation = null;
+    authResult = null;
+    authPushed = 0;
     final router = GoRouter(
       observers: [watcher],
       routes: [
@@ -52,6 +58,17 @@ void main() {
           path: '/',
           builder: (context, state) =>
               const Scaffold(body: Text('world page')),
+        ),
+        GoRoute(
+          path: '/auth',
+          builder: (context, state) {
+            authPushed++;
+            // Pop once the route is built, as a finished sign-in would.
+            WidgetsBinding.instance.addPostFrameCallback(
+              (_) => Navigator.of(context).pop(authResult),
+            );
+            return const Scaffold(body: Text('sign in'));
+          },
         ),
         GoRoute(
           path: '/play/:id',
@@ -158,6 +175,90 @@ void main() {
     expect(openWhenSheetAsked, 0);
     expect(watcher.pushed, 1);
     expect(playLocation, '/play/old1');
+  });
+
+  group('an expired sign-in', () {
+    ApiException expired() => ApiException(statusCode: 401, message: '');
+
+    Future<void> run(
+      WidgetTester tester,
+      BuildContext context,
+      List<Object> statusOutcomes,
+    ) async {
+      var n = 0;
+      final done = enterRealmFromTemplate(
+        context,
+        templateId: 'w1',
+        worldTitle: 'The Iron Verdict',
+        isLoggedIn: () async => true,
+        api: RealmEntryApi(
+          getPlayStatus: (id) async {
+            calls.add('status');
+            final o = statusOutcomes[n++];
+            if (o is Exception) throw o;
+            return o as RealmPlayStatus;
+          },
+          createInstance: (id, {personaId}) async {
+            calls.add('create');
+            return _instance('inst1');
+          },
+          signOutHook: () async => calls.add('signOut'),
+        ),
+      );
+      await step(tester);
+      await done;
+      await step(tester);
+    }
+
+    testWidgets('signs out, signs in, then enters the world', (tester) async {
+      final context = await pumpHost(tester);
+      authResult = true;
+      await run(tester, context, [
+        expired(),
+        const RealmPlayStatus(hasPlayed: false),
+      ]);
+      expect(calls, ['status', 'signOut', 'status', 'create']);
+      expect(authPushed, 1);
+      expect(playLocation, '/play/inst1');
+    });
+
+    testWidgets('backing out of sign-in leaves the player quietly', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      authResult = null;
+      await run(tester, context, [expired()]);
+      expect(calls, ['status', 'signOut']);
+      expect(authPushed, 1);
+      expect(playLocation, isNull);
+      expect(find.text('world page'), findsOneWidget);
+      expect(find.text('Could not enter that realm.'), findsNothing);
+    });
+
+    testWidgets('a second 401 retries once, then shows the notice', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      authResult = true;
+      await run(tester, context, [expired(), expired()]);
+      expect(calls, ['status', 'signOut', 'status']);
+      expect(authPushed, 1, reason: 'no second sign-in, no loop');
+      expect(playLocation, isNull);
+      expect(find.text('Could not enter that realm.'), findsOneWidget);
+    });
+
+    testWidgets('another error keeps the notice and the session', (
+      tester,
+    ) async {
+      final context = await pumpHost(tester);
+      authResult = true;
+      await run(tester, context, [
+        ApiException(statusCode: 500, message: 'boom'),
+      ]);
+      expect(calls, ['status']);
+      expect(authPushed, 0);
+      expect(find.text('Could not enter that realm.'), findsOneWidget);
+    });
   });
 
   group('connection label', () {
