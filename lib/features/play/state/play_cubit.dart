@@ -685,6 +685,12 @@ class PlayCubit extends Cubit<PlayState> {
               .toList() ??
           [];
       final focused = msg['focused_character_id']?.toString();
+      // A card the codex did not hold before is a new Lore Tome entry; a
+      // refresh of known ones, or the first fill of an empty codex, is not.
+      final hasNewEntry =
+          state.characters.isNotEmpty &&
+          incoming.any((c) => !state.characters.any((o) => o.id == c.id));
+      if (hasNewEntry) unawaited(_rating.notePayoff(RatingTrigger.lore));
       emit(
         state.copyWith(
           characters: incoming,
@@ -1299,6 +1305,10 @@ class PlayCubit extends Cubit<PlayState> {
         events[idx] = ev.copyWith(media: mediaList);
         LocalDb.insertEvent(_stripTempMedia(events[idx])).ignore();
         emit(state.copyWith(events: events));
+        // The picture the player asked for is now on screen.
+        if (kind == MediaKind.picture) {
+          unawaited(_rating.notePayoff(RatingTrigger.picture));
+        }
       }
     });
 

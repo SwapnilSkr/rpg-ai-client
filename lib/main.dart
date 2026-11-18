@@ -24,9 +24,12 @@ import 'core/notifications/notification_opener.dart';
 import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
 import 'features/notifications/state/notifications_cubit.dart';
+import 'core/rating/rating_prompt.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The review prompt's quiet period counts from here.
+  RatingPrompt.instance.attachLifecycle();
   // Started first and awaited just before runApp: its disk and device reads
   // overlap the startup work below instead of adding to the first frame, and
   // the error handlers still exist before the app runs. It never throws: a

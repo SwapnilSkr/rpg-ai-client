@@ -40,6 +40,20 @@ void main() {
       );
     });
 
+    test('review_prompt_shown takes trigger and attempt, both optional', () {
+      expect(validateEvent('review_prompt_shown', {}), isNull);
+      expect(
+        validateEvent('review_prompt_shown', {'trigger': 'voice', 'attempt': 2}),
+        isNull,
+      );
+      expect(
+        validateEvent('review_prompt_shown', {'trigger': 'sound'}),
+        isNotNull,
+      );
+      expect(validateEvent('review_prompt_shown', {'attempt': 3}), isNotNull);
+      expect(validateEvent('review_prompt_shown', {'attempt': 0}), isNotNull);
+    });
+
     test('an invalid track call is dropped in release and asserts in debug', () async {
       final rig = Rig();
       await rig.start();
@@ -77,7 +91,7 @@ void main() {
       final rig = Rig();
       await rig.start();
       rig.telemetry.track('persona_created');
-      rig.telemetry.track('review_prompt_shown');
+      rig.telemetry.track('review_prompt_shown', {'trigger': 'lore', 'attempt': 1});
       await rig.telemetry.settle();
       await rig.telemetry.flush();
       final seqs = eventsOf(rig.transport).map((e) => e['seq'] as int).toList();

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../../core/rating/rating_prompt.dart';
+
 /// Manages playback of spoken dialogue lines using just_audio.
 ///
 /// Ensures only one line plays at a time.
@@ -33,6 +35,8 @@ class AudioPlaybackController extends ChangeNotifier {
         if (!_isPlaying && state.processingState == ProcessingState.completed) {
           _activeEventId = null;
           _activeLineId = null;
+          // Played to the end: stop() goes idle, never completed.
+          unawaited(RatingPrompt.instance.notePayoff(RatingTrigger.voice));
         }
         notifyListeners();
       }

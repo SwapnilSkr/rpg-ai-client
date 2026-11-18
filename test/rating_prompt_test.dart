@@ -2,6 +2,10 @@ import 'dart:async';
 import 'package:everlore/core/network/ws_manager.dart';
 import 'package:everlore/core/rating/rating_prompt.dart';
 import 'package:everlore/features/play/state/play_cubit.dart';
+import 'package:everlore/core/telemetry/telemetry.dart';
+import 'telemetry/fakes.dart';
+import 'dart:convert';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -88,6 +92,50 @@ class _TestWsManager extends Fake implements WsManager {
   void emitError(Map<String, dynamic> msg) => _errCtrl.add(msg);
 }
 
+class _FakeTimers {
+  void Function()? _cb;
+  Duration? delay;
+  int created = 0;
+  bool cancelled = false;
+  Object? pending;
+  _FakeTimer? _timer;
+
+  Timer create(Duration d, void Function() cb) {
+    created++;
+    delay = d;
+    _cb = cb;
+    cancelled = false;
+    _timer = _FakeTimer(this);
+    pending = _timer;
+    return _timer!;
+  }
+
+  /// Runs the stored callback as the platform timer would, cancelled or not
+  /// (a cancel racing a fire must still be safe).
+  Future<void> fire() async {
+    final cb = _cb;
+    _cb = null;
+    pending = null;
+    cb?.call();
+    await pumpEventQueue();
+  }
+}
+
+class _FakeTimer implements Timer {
+  _FakeTimer(this._owner);
+  final _FakeTimers _owner;
+  @override
+  void cancel() {
+    _owner.cancelled = true;
+    _owner.pending = null;
+  }
+
+  @override
+  bool get isActive => _owner.pending != null;
+  @override
+  int get tick => 0;
+}
+
 class _RecordingRatingPrompt extends Fake implements RatingPrompt {
   int recordSuccessfulTurnCalls = 0;
   int recordSetbackCalls = 0;
@@ -101,6 +149,12 @@ class _RecordingRatingPrompt extends Fake implements RatingPrompt {
   Future<void> recordSetback() async {
     recordSetbackCalls++;
   }
+
+  final payoffs = <RatingTrigger>[];
+  @override
+  Future<void> notePayoff(RatingTrigger trigger) async {
+    payoffs.add(trigger);
+  }
 }
 
 void main() {
@@ -109,71 +163,114 @@ void main() {
   group('RatingPromptPolicy pure logic', () {
     const policy = RatingPromptPolicy();
     final now = DateTime(2026, 10, 21, 12, 0);
+    final session = now.subtract(const Duration(minutes: 10));
+    String? check(
+      RatingPromptState s, {
+      RatingTrigger t = RatingTrigger.lore,
+      DateTime? at,
+      DateTime? since,
+    }) => policy.blocker(
+      s,
+      at ?? now,
+      sessionStartedAt: since ?? session,
+      trigger: t,
+    );
 
-    test('refuses when successful turns < 20', () {
-      const state = RatingPromptState(
-        successfulTurns: 19,
-        cleanStreak: 19,
-        requested: false,
-      );
-      expect(policy.shouldAsk(state, now), isFalse);
-      expect(policy.blocker(state, now), contains('successful turns (19/20)'));
+    test('refuses below 6 turns', () {
+      const s = RatingPromptState(successfulTurns: 5, cleanStreak: 5);
+      expect(check(s), contains('successful turns (5/6)'));
     });
 
     test('refuses when clean streak < 3', () {
-      const state = RatingPromptState(
-        successfulTurns: 20,
-        cleanStreak: 2,
-        requested: false,
-      );
-      expect(policy.shouldAsk(state, now), isFalse);
-      expect(policy.blocker(state, now), contains('clean streak (2/3)'));
+      const s = RatingPromptState(successfulTurns: 8, cleanStreak: 2);
+      expect(check(s), contains('clean streak (2/3)'));
     });
 
-    test('refuses when already requested on this install', () {
-      const state = RatingPromptState(
+    test('allows at 6 turns with a streak of 3', () {
+      const s = RatingPromptState(successfulTurns: 6, cleanStreak: 3);
+      expect(check(s), isNull);
+    });
+
+    test('turns fallback needs 10 turns', () {
+      const nine = RatingPromptState(successfulTurns: 9, cleanStreak: 9);
+      const ten = RatingPromptState(successfulTurns: 10, cleanStreak: 10);
+      expect(check(nine, t: RatingTrigger.turns), contains('turn fallback'));
+      expect(check(ten, t: RatingTrigger.turns), isNull);
+    });
+
+    test('refuses in the first 2 minutes of the app being open', () {
+      const s = RatingPromptState(successfulTurns: 8, cleanStreak: 8);
+      final just = now.subtract(const Duration(minutes: 1, seconds: 59));
+      final past = now.subtract(const Duration(minutes: 2));
+      expect(check(s, since: just), contains('first 2 minutes'));
+      expect(check(s, since: past), isNull);
+    });
+
+    test('second try only after 30 days', () {
+      final s = RatingPromptState(
+        successfulTurns: 12,
+        cleanStreak: 5,
+        attempts: 1,
+        lastAttemptAt: now.subtract(const Duration(days: 29)),
+      );
+      expect(check(s), contains('in cooldown'));
+      expect(
+        check(s, at: now.add(const Duration(days: 1))),
+        isNull,
+      );
+    });
+
+    test('never a third try', () {
+      final s = RatingPromptState(
         successfulTurns: 50,
         cleanStreak: 50,
-        requested: true,
+        attempts: 2,
+        lastAttemptAt: now.subtract(const Duration(days: 400)),
       );
-      expect(policy.shouldAsk(state, now), isFalse);
-      expect(policy.blocker(state, now), contains('already requested'));
+      expect(check(s), contains('already tried 2/2'));
+    });
+  });
+
+  group('legacy state', () {
+    test('requested:true counts as try 1 at its last_attempt_at', () {
+      final s = RatingPromptState.fromJson({
+        'successful_turns': 21,
+        'clean_streak': 4,
+        'last_attempt_at': '2026-10-01T10:00:00.000',
+        'requested': true,
+      });
+      expect(s.attempts, 1);
+      expect(s.lastAttemptAt, DateTime(2026, 10, 1, 10));
     });
 
-    test('refuses during 60-day cooldown after prior attempt', () {
-      final state = RatingPromptState(
-        successfulTurns: 25,
-        cleanStreak: 5,
-        lastAttemptAt: now.subtract(const Duration(days: 30)),
-        requested: false,
-      );
-      expect(policy.shouldAsk(state, now), isFalse);
-      expect(policy.blocker(state, now), contains('in cooldown'));
+    test('old JSON without the new fields parses to defaults', () {
+      final s = RatingPromptState.fromJson({
+        'successful_turns': 3,
+        'clean_streak': 1,
+      });
+      expect(s.attempts, 0);
+      expect(s.requested, isFalse);
     });
 
-    test(
-      'allows when all conditions met and cooldown elapsed (>= 60 days)',
-      () {
-        final state = RatingPromptState(
-          successfulTurns: 20,
-          cleanStreak: 3,
-          lastAttemptAt: now.subtract(const Duration(days: 60)),
-          requested: false,
-        );
-        expect(policy.shouldAsk(state, now), isTrue);
-        expect(policy.blocker(state, now), isNull);
-      },
-    );
-
-    test('allows on clean first-time qualification', () {
-      const state = RatingPromptState(
-        successfulTurns: 20,
-        cleanStreak: 3,
-        lastAttemptAt: null,
-        requested: false,
+    test('requested without a timestamp restarts the cooldown from now', () async {
+      FlutterSecureStorage.setMockInitialValues({
+        'rating_prompt_state':
+            '{"successful_turns":30,"clean_streak":30,"requested":true}',
+      });
+      final now = DateTime(2026, 11, 18, 12);
+      final client = _FakeReviewClient();
+      final timers = _FakeTimers();
+      final service = RatingPrompt(
+        client: client,
+        now: () => now,
+        timerFactory: timers.create,
       );
-      expect(policy.shouldAsk(state, now), isTrue);
-      expect(policy.blocker(state, now), isNull);
+      service.handleLifecycle(AppLifecycleState.resumed);
+      await service.notePayoff(RatingTrigger.lore);
+      expect(timers.pending, isNull, reason: 'try 1 just counted; cooldown');
+      final st = await service.getStateForTesting();
+      expect(st.attempts, 1);
+      expect(st.lastAttemptAt, now);
     });
   });
 
@@ -194,7 +291,7 @@ void main() {
         successfulTurns: 22,
         cleanStreak: 5,
         lastAttemptAt: DateTime(2026, 10, 21, 10, 0),
-        requested: true,
+        attempts: 1,
       );
 
       await store.write(expected);
@@ -232,316 +329,194 @@ void main() {
     );
   });
 
-  group('RatingPrompt service requirements', () {
+  group('RatingPrompt service', () {
     late _FakeReviewClient client;
-    late DateTime simulatedNow;
+    late _FakeTimers timers;
+    late DateTime now;
+    late RatingPrompt service;
+    late Rig rig;
 
-    setUp(() {
+    // Opened 10 minutes before the first moment, so the quiet period is over.
+    setUp(() async {
       FlutterSecureStorage.setMockInitialValues({});
+      rig = Rig();
+      await rig.start();
+      Telemetry.replaceInstance(rig.telemetry);
       client = _FakeReviewClient();
-      simulatedNow = DateTime(2026, 10, 21, 12, 0);
+      timers = _FakeTimers();
+      now = DateTime(2026, 11, 18, 12, 0);
+      service = RatingPrompt(
+        client: client,
+        now: () => now,
+        timerFactory: timers.create,
+      );
+      now = now.add(const Duration(minutes: 10));
     });
 
-    RatingPrompt createService({RatingPromptStore? store}) {
-      return RatingPrompt(
-        store: store ?? const RatingPromptStore(),
-        client: client,
-        now: () => simulatedNow,
-      );
+    Future<void> turns(int n) async {
+      for (var i = 0; i < n; i++) {
+        await service.recordSuccessfulTurn();
+      }
     }
 
-    test(
-      '19 clean turns → no call; 20th → isAvailable + requestReview called once',
-      () async {
-        final service = createService();
-
-        for (int i = 1; i <= 19; i++) {
-          await service.recordSuccessfulTurn();
-          expect(
-            client.isAvailableCalls,
-            0,
-            reason: 'Turn $i should not prompt',
-          );
-          expect(client.requestReviewCalls, 0);
-        }
-
-        await service.recordSuccessfulTurn(); // 20th turn
-        expect(
-          client.isAvailableCalls,
-          1,
-          reason: '20th turn should check availability',
-        );
-        expect(
-          client.requestReviewCalls,
-          1,
-          reason: '20th turn should request review',
-        );
-
-        final state = await service.getStateForTesting();
-        expect(state.successfulTurns, 20);
-        expect(state.cleanStreak, 20);
-        expect(state.requested, isTrue);
-        expect(state.lastAttemptAt, equals(simulatedNow));
-      },
-    );
-
-    test('turn 21+ after a request → never called again', () async {
-      final service = createService();
-
-      for (int i = 1; i <= 20; i++) {
-        await service.recordSuccessfulTurn();
-      }
-      expect(client.requestReviewCalls, 1);
-
-      // Subsequent turns 21 to 25
-      for (int i = 21; i <= 25; i++) {
-        simulatedNow = simulatedNow.add(const Duration(days: 1));
-        await service.recordSuccessfulTurn();
-        expect(
-          client.isAvailableCalls,
-          1,
-          reason: 'Should not re-query availability',
-        );
-        expect(
-          client.requestReviewCalls,
-          1,
-          reason: 'Turn $i must not re-prompt',
-        );
-      }
+    test('not eligible at 5 turns: a payoff starts nothing', () async {
+      await turns(5);
+      await service.notePayoff(RatingTrigger.picture);
+      expect(timers.pending, isNull);
+      expect(client.requestReviewCalls, 0);
     });
 
-    test(
-      'a setback on turn 19 → turn 20 and 21 don\'t ask, turn 22 (3rd clean) does',
-      () async {
-        final service = createService();
+    test('6 turns + streak 3: a payoff asks after 3 s', () async {
+      await turns(6);
+      expect(timers.pending, isNull, reason: 'a turn alone is not a payoff');
+      await service.notePayoff(RatingTrigger.lore);
+      expect(timers.pending, isNotNull);
+      expect(timers.delay, const Duration(seconds: 3));
+      expect(client.requestReviewCalls, 0, reason: 'not before the delay');
 
-        // 19 clean turns
-        for (int i = 1; i <= 19; i++) {
-          await service.recordSuccessfulTurn();
-        }
-        expect(client.requestReviewCalls, 0);
-
-        // Setback occurs (error, resting, refund, or paywall)
-        await service.recordSetback();
-        var state = await service.getStateForTesting();
-        expect(state.cleanStreak, 0);
-        expect(state.successfulTurns, 19);
-
-        // Turn 20 (1st clean turn after setback)
-        await service.recordSuccessfulTurn();
-        expect(
-          client.requestReviewCalls,
-          0,
-          reason: 'Turn 20 has clean streak 1 < 3',
-        );
-
-        // Turn 21 (2nd clean turn after setback)
-        await service.recordSuccessfulTurn();
-        expect(
-          client.requestReviewCalls,
-          0,
-          reason: 'Turn 21 has clean streak 2 < 3',
-        );
-
-        // Turn 22 (3rd clean turn after setback) -> qualifies!
-        await service.recordSuccessfulTurn();
-        expect(
-          client.isAvailableCalls,
-          1,
-          reason: 'Turn 22 has clean streak 3 and >= 20 turns',
-        );
-        expect(client.requestReviewCalls, 1);
-
-        state = await service.getStateForTesting();
-        expect(state.successfulTurns, 22);
-        expect(state.cleanStreak, 3);
-        expect(state.requested, isTrue);
-      },
-    );
-
-    test(
-      'unavailable on turn 20 → no request, no retry on turns 21..N until clock passes 60 days, then asks again',
-      () async {
-        client.isAvailableResult = false;
-        final service = createService();
-
-        // Turns 1 to 20
-        for (int i = 1; i <= 20; i++) {
-          await service.recordSuccessfulTurn();
-        }
-
-        expect(client.isAvailableCalls, 1);
-        expect(
-          client.requestReviewCalls,
-          0,
-          reason: 'No review request if unavailable',
-        );
-
-        var state = await service.getStateForTesting();
-        expect(state.requested, isFalse);
-        expect(state.lastAttemptAt, equals(simulatedNow));
-
-        // Turns 21 to 25 within the 60-day window
-        for (int i = 21; i <= 25; i++) {
-          simulatedNow = simulatedNow.add(const Duration(days: 5));
-          await service.recordSuccessfulTurn();
-          expect(
-            client.isAvailableCalls,
-            1,
-            reason: 'Cooldown active; turn $i should not query',
-          );
-          expect(client.requestReviewCalls, 0);
-        }
-
-        // Turn on day 59 after attempt (still in cooldown)
-        simulatedNow = DateTime(
-          2026,
-          10,
-          21,
-          12,
-          0,
-        ).add(const Duration(days: 59));
-        await service.recordSuccessfulTurn();
-        expect(
-          client.isAvailableCalls,
-          1,
-          reason: 'Day 59 is still in cooldown',
-        );
-
-        // Now Play becomes available and 60 days have passed
-        client.isAvailableResult = true;
-        simulatedNow = DateTime(
-          2026,
-          10,
-          21,
-          12,
-          0,
-        ).add(const Duration(days: 60));
-
-        await service.recordSuccessfulTurn();
-        expect(
-          client.isAvailableCalls,
-          2,
-          reason: 'Cooldown elapsed; asks again',
-        );
-        expect(
-          client.requestReviewCalls,
-          1,
-          reason: 'Review requested on eligible retry',
-        );
-
-        state = await service.getStateForTesting();
-        expect(state.requested, isTrue);
-      },
-    );
-
-    test('plugin throwing counts as an attempt and doesn\'t crash', () async {
-      client.throwOnAvailable = true;
-      final service = createService();
-
-      // Turns 1 to 19
-      for (int i = 1; i <= 19; i++) {
-        await service.recordSuccessfulTurn();
-      }
-
-      // 20th turn triggers attempt, client throws, but service does not throw
-      await expectLater(service.recordSuccessfulTurn(), completes);
+      await timers.fire();
       expect(client.isAvailableCalls, 1);
+      expect(client.requestReviewCalls, 1);
+      final st = await service.getStateForTesting();
+      expect(st.attempts, 1);
+      expect(st.lastAttemptAt, now);
+    });
+
+    test('a setback inside the 3 s cancels; the next trigger can fire',
+        () async {
+      await turns(6);
+      await service.notePayoff(RatingTrigger.picture);
+      await service.recordSetback();
+      expect(timers.cancelled, isTrue);
       expect(client.requestReviewCalls, 0);
 
-      final state = await service.getStateForTesting();
-      expect(state.successfulTurns, 20);
-      expect(state.lastAttemptAt, equals(simulatedNow));
-      expect(state.requested, isFalse);
+      // The delay still ran out on a stale timer: the re-check catches it.
+      await timers.fire();
+      expect(client.requestReviewCalls, 0);
 
-      // Turn 21 right after does not throw and does not re-attempt (in cooldown)
-      await expectLater(service.recordSuccessfulTurn(), completes);
-      expect(
-        client.isAvailableCalls,
-        1,
-        reason: 'Cooldown active after throwing attempt',
-      );
+      await turns(3);
+      await service.notePayoff(RatingTrigger.voice);
+      await timers.fire();
+      expect(client.requestReviewCalls, 1);
     });
 
-    test(
-      'plugin throwing on requestReview counts as an attempt and doesn\'t crash',
-      () async {
-        client.throwOnRequest = true;
-        final service = createService();
+    test('the app leaving the front inside the 3 s cancels', () async {
+      await turns(6);
+      await service.notePayoff(RatingTrigger.lore);
+      service.handleLifecycle(AppLifecycleState.paused);
+      expect(timers.cancelled, isTrue);
+      await timers.fire();
+      expect(client.requestReviewCalls, 0);
+    });
 
-        for (int i = 1; i <= 19; i++) {
-          await service.recordSuccessfulTurn();
-        }
+    test('a trigger in the first 2 minutes is ignored', () async {
+      await turns(6);
+      service.handleLifecycle(AppLifecycleState.paused);
+      now = now.add(const Duration(minutes: 5));
+      service.handleLifecycle(AppLifecycleState.resumed); // opened again
+      now = now.add(const Duration(seconds: 90));
+      await service.notePayoff(RatingTrigger.picture);
+      expect(timers.pending, isNull);
 
-        await expectLater(service.recordSuccessfulTurn(), completes);
-        expect(client.isAvailableCalls, 1);
-        expect(client.requestReviewCalls, 1);
+      now = now.add(const Duration(seconds: 31));
+      await service.notePayoff(RatingTrigger.picture);
+      expect(timers.pending, isNotNull);
+    });
 
-        final state = await service.getStateForTesting();
-        expect(state.lastAttemptAt, equals(simulatedNow));
-        expect(state.requested, isFalse);
+    test('turn-10 fallback fires on a plain successful turn', () async {
+      await turns(9);
+      expect(timers.pending, isNull);
+      await turns(1);
+      expect(timers.pending, isNotNull);
+      await timers.fire();
+      expect(client.requestReviewCalls, 1);
+    });
 
-        // Next turn is suppressed by cooldown
-        await service.recordSuccessfulTurn();
-        expect(client.isAvailableCalls, 1);
-      },
-    );
+    test('second try only after 30 days, never a third', () async {
+      await turns(6);
+      await service.notePayoff(RatingTrigger.lore);
+      await timers.fire();
+      expect(client.requestReviewCalls, 1);
 
-    test(
-      'state survives a new store/service instance (persistence round-trip)',
-      () async {
-        final service1 = createService();
+      now = now.add(const Duration(days: 29));
+      await service.notePayoff(RatingTrigger.lore);
+      expect(timers.pending, isNull);
 
-        for (int i = 1; i <= 20; i++) {
-          await service1.recordSuccessfulTurn();
-        }
-        expect(client.requestReviewCalls, 1);
+      now = now.add(const Duration(days: 1));
+      await service.notePayoff(RatingTrigger.lore);
+      await timers.fire();
+      expect(client.requestReviewCalls, 2);
+      expect((await service.getStateForTesting()).attempts, 2);
 
-        // Fresh service instance with fresh store instance sharing same storage
-        final service2 = createService();
-        final reloadedState = await service2.getStateForTesting();
+      now = now.add(const Duration(days: 365));
+      await service.notePayoff(RatingTrigger.lore);
+      await turns(12);
+      expect(timers.pending, isNull);
+      expect(client.requestReviewCalls, 2);
+    });
 
-        expect(reloadedState.successfulTurns, 20);
-        expect(reloadedState.cleanStreak, 20);
-        expect(reloadedState.requested, isTrue);
+    test('unavailable uses the cooldown but not a try', () async {
+      client.isAvailableResult = false;
+      await turns(6);
+      await service.notePayoff(RatingTrigger.lore);
+      await timers.fire();
+      expect(client.requestReviewCalls, 0);
+      var st = await service.getStateForTesting();
+      expect(st.attempts, 0);
+      expect(st.lastAttemptAt, now);
 
-        // Recording another turn on service2 does not prompt
-        await service2.recordSuccessfulTurn();
-        expect(
-          client.requestReviewCalls,
-          1,
-          reason: 'Already requested state persisted',
-        );
-      },
-    );
+      await service.notePayoff(RatingTrigger.lore);
+      expect(timers.pending, isNull, reason: 'in cooldown');
 
-    test('rapid serialized turns do not double-request', () async {
-      final service = createService();
+      client.isAvailableResult = true;
+      now = now.add(const Duration(days: 30));
+      await service.notePayoff(RatingTrigger.lore);
+      await timers.fire();
+      expect(client.requestReviewCalls, 1);
+      st = await service.getStateForTesting();
+      expect(st.attempts, 1);
+    });
 
-      // Fast-forward to turn 19
-      for (int i = 1; i <= 19; i++) {
-        await service.recordSuccessfulTurn();
-      }
+    test('a throwing plugin does not crash and is not a try', () async {
+      client.throwOnRequest = true;
+      await turns(6);
+      await service.notePayoff(RatingTrigger.lore);
+      await timers.fire();
+      expect(client.requestReviewCalls, 1);
+      final st = await service.getStateForTesting();
+      expect(st.attempts, 0);
+      expect(st.lastAttemptAt, now);
+    });
 
-      // Fire turn 20 and turn 21 concurrently without awaiting the first
-      final f1 = service.recordSuccessfulTurn();
-      final f2 = service.recordSuccessfulTurn();
-      await Future.wait([f1, f2]);
+    test('two triggers at once make one ask', () async {
+      await turns(6);
+      await Future.wait([
+        service.notePayoff(RatingTrigger.lore),
+        service.notePayoff(RatingTrigger.picture),
+      ]);
+      expect(timers.created, 1);
+      await timers.fire();
+      expect(client.requestReviewCalls, 1);
+    });
 
-      expect(
-        client.isAvailableCalls,
-        1,
-        reason: 'Only one check made across concurrent calls',
-      );
-      expect(
-        client.requestReviewCalls,
-        1,
-        reason: 'Only one request made across concurrent calls',
-      );
-
-      final state = await service.getStateForTesting();
-      expect(state.successfulTurns, 21);
-      expect(state.requested, isTrue);
+    test('telemetry carries trigger and attempt', () async {
+      await turns(6);
+      await service.notePayoff(RatingTrigger.voice);
+      await timers.fire();
+      now = now.add(const Duration(days: 30));
+      await service.notePayoff(RatingTrigger.picture);
+      await timers.fire();
+      await rig.telemetry.settle();
+      await rig.telemetry.flush();
+      final shown = [
+        for (final b in rig.transport.bodies)
+          for (final e in jsonDecode(b)['events'] as List)
+            if (e['name'] == 'review_prompt_shown') e['props'],
+      ];
+      expect(shown, [
+        {'trigger': 'voice', 'attempt': 1},
+        {'trigger': 'picture', 'attempt': 2},
+      ]);
     });
   });
 

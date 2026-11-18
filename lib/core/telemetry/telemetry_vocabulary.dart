@@ -271,7 +271,10 @@ final Map<String, Map<String, PropSpec>> telemetryEvents = {
   },
   'push_opened': {},
   'reminder_opened': {'nth': _intRange(1, 3, required: true)},
-  'review_prompt_shown': {},
+  'review_prompt_shown': {
+    'trigger': _oneOf(['lore', 'picture', 'voice', 'turns']),
+    'attempt': _intRange(1, 2),
+  },
   'analytics_opted_out': {},
 };
 
