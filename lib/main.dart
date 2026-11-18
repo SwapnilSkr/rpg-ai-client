@@ -21,6 +21,7 @@ import 'core/push/push_service.dart';
 import 'core/reminders/reminder_service.dart';
 import 'core/telemetry/telemetry.dart';
 import 'core/notifications/notification_opener.dart';
+import 'core/update/presentation/update_host.dart';
 import 'core/update/update_cubit.dart';
 import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
@@ -213,8 +214,17 @@ class _EverloreAppState extends State<EverloreApp> {
     UpdateCubit.instance.interruptionEnded();
   }
 
-  /// Story screens, where a turn may be streaming or a scene playing.
-  static const _storyScreens = {'play', 'group_chat'};
+  /// Where the update sheet waits: story screens (a turn may be streaming or a
+  /// scene playing), and the screens before Home, which navigate away on their
+  /// own and would close the sheet under the player (counted as "Later").
+  static const _storyScreens = {
+    'play',
+    'group_chat',
+    'splash',
+    'welcome',
+    'auth',
+    'onboarding',
+  };
   String? _screenName;
 
   /// Where the player actually is, pushed routes included.
@@ -269,9 +279,11 @@ class _EverloreAppState extends State<EverloreApp> {
             BlocProvider<UpdateCubit>.value(value: UpdateCubit.instance),
           ],
           child: NotificationBannerHost(
-            child: GuideHost(
-              child: KeepStoryHost(
-                child: DismissKeyboard(child: child ?? const SizedBox.shrink()),
+            child: UpdateHost(
+              child: GuideHost(
+                child: KeepStoryHost(
+                  child: DismissKeyboard(child: child ?? const SizedBox.shrink()),
+                ),
               ),
             ),
           ),

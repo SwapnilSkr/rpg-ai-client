@@ -73,7 +73,7 @@ class UpdateCubit extends Cubit<UpdateState> {
     Future<int?> Function()? currentBuild,
     Future<bool> Function(String url)? openUrl,
     DateTime Function()? now,
-    this.timeout = const Duration(seconds: 3),
+    this.timeout = const Duration(seconds: 8),
   }) : _play = play ?? createPlayUpdates(),
        _store = store ?? const SecureUpdateStore(),
        _fetch = fetch ?? ApiClient.get,
@@ -113,9 +113,10 @@ class UpdateCubit extends Cubit<UpdateState> {
     if (state is! UpdateIdle) return;
     _checking = true;
     try {
-      final next = await _decide(
-        trigger,
-      ).timeout(timeout, onTimeout: () => const UpdateIdle());
+      // The limit is on the network call only (see [_decide]): wrapping the
+      // whole decision threw away answers that arrived in time but were then
+      // slowed by local reads on a cold start, so the sheet never showed.
+      final next = await _decide(trigger);
       if (isClosed) return;
       if (next is UpdateSheet) _sheetShownThisStart = true;
       if (next is! UpdateIdle) emit(next);
@@ -127,7 +128,9 @@ class UpdateCubit extends Cubit<UpdateState> {
   }
 
   Future<UpdateState> _decide(UpdateTrigger trigger) async {
-    final info = ReleaseInfo.tryParse(await _fetch('/app/release'));
+    final info = ReleaseInfo.tryParse(
+      await _fetch('/app/release').timeout(timeout),
+    );
     if (info == null) return const UpdateIdle();
     final build = await _currentBuild();
     if (build == null) return const UpdateIdle();

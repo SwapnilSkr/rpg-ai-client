@@ -28,13 +28,17 @@ class Rig {
     bool available = true,
     this.timeout = const Duration(milliseconds: 50),
     Future<dynamic> Function(String)? fetch,
+    Duration buildDelay = Duration.zero,
   }) : play = FakePlayUpdates(available: available) {
     this.response = response ?? payload();
     cubit = UpdateCubit(
       play: play,
       store: store,
       fetch: fetch ?? (_) async => this.response,
-      currentBuild: () async => build,
+      currentBuild: () async {
+        await Future<void>.delayed(buildDelay);
+        return build;
+      },
       openUrl: (u) async {
         opened.add(u);
         return true;
@@ -146,6 +150,14 @@ void main() {
     final r = Rig(fetch: (_) => Completer<dynamic>().future);
     await r.cubit.check(UpdateTrigger.start);
     expect(r.cubit.state, isA<UpdateIdle>());
+  });
+
+  // Regression (emulator, 2026-11-18): the answer arrived in time, then slow
+  // local reads on a cold start ran past the limit and the sheet was dropped.
+  test('slow local reads after a timely answer still show the sheet', () async {
+    final r = Rig(buildDelay: const Duration(milliseconds: 120));
+    await r.cubit.check(UpdateTrigger.start);
+    expect(r.cubit.state, isA<UpdateSheet>());
   });
 
   test('a fetch error is idle', () async {
