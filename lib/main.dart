@@ -127,8 +127,7 @@ class _EverloreAppState extends State<EverloreApp> {
   /// Tells the server whether the player is looking, so a reply that finishes
   /// while the app is in the background is announced.
   late final AppLifecycleListener _lifecycle = AppLifecycleListener(
-    onStateChange: (state) =>
-        WsManager().setForeground(state == AppLifecycleState.resumed),
+    onStateChange: (state) => WsManager().applyLifecycle(state),
   );
 
   @override
@@ -145,6 +144,9 @@ class _EverloreAppState extends State<EverloreApp> {
     // One account's chats must never show to the next.
     _signedOutSub = AuthService.onSignedOut.listen((_) {
       _chats.reset();
+      // The Chats tab stays mounted through sign-out; read the public groups
+      // again or it sits empty until the app restarts.
+      unawaited(_chats.refresh());
       _notifications.reset();
     });
     // A tap from a system message has no row in hand; a save that turns out

@@ -21,7 +21,13 @@ import '../widgets/member_avatar.dart';
 
 /// Chats tab screen: lists conversations and joinable group chats.
 class ChatsScreen extends StatefulWidget {
-  const ChatsScreen({super.key});
+  const ChatsScreen({super.key, this.readCachedUser, this.resolveUser});
+
+  /// Seams for tests; the app uses [AuthService].
+  @visibleForTesting
+  final Future<User?> Function()? readCachedUser;
+  @visibleForTesting
+  final Future<User?> Function()? resolveUser;
 
   @override
   State<ChatsScreen> createState() => _ChatsScreenState();
@@ -30,10 +36,17 @@ class ChatsScreen extends StatefulWidget {
 class _ChatsScreenState extends State<ChatsScreen> {
   User? _user;
 
+  /// The saved profile has been read. The "Make your own group" row sits above
+  /// the list, so laying the list out before this is known puts the row in a
+  /// moment later and moves everything under it. The loaded layout waits for
+  /// this (the saved profile is a local read, so the wait is the skeleton the
+  /// list already shows) and the live profile only refines it.
+  bool _userKnown = false;
+
   @override
   void initState() {
     super.initState();
-    _loadUser();
+    _primeUser();
     AuthService.sessionEpoch.addListener(_loadUser);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -48,10 +61,29 @@ class _ChatsScreenState extends State<ChatsScreen> {
     super.dispose();
   }
 
-  Future<void> _loadUser() async {
-    final user = await AuthService.resolveSessionUser();
+  Future<void> _primeUser() async {
+    User? cached;
+    try {
+      cached = await (widget.readCachedUser ?? AuthService.getCachedUser)();
+    } catch (_) {
+      // Unreadable is the same as signed out for this row.
+    }
     if (mounted) {
-      setState(() => _user = user);
+      setState(() {
+        _user = cached;
+        _userKnown = true;
+      });
+    }
+    await _loadUser();
+  }
+
+  Future<void> _loadUser() async {
+    final user = await (widget.resolveUser ?? AuthService.resolveSessionUser)();
+    if (mounted) {
+      setState(() {
+        _user = user;
+        _userKnown = true;
+      });
     }
   }
 
@@ -208,7 +240,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
             child: BlocBuilder<ChatsCubit, ChatsState>(
               builder: (context, state) {
                 // Show shimmer only while not yet loaded
-                if (state.isLoading && !state.hasLoaded) {
+                if ((state.isLoading && !state.hasLoaded) || !_userKnown) {
                   return Padding(
                     padding: const EdgeInsets.fromLTRB(16, 20, 16, 110),
                     child: Column(

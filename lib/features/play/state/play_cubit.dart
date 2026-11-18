@@ -379,6 +379,24 @@ class PlayState extends Equatable {
       (isGenerating && !(nextTurnReady && !narrativeStreaming));
 }
 
+/// The player's last turn whose end this client did not see.
+class _UnconfirmedTurn {
+  final String input;
+  final Set<String> priorIds;
+  final GameEvent draft;
+  const _UnconfirmedTurn({
+    required this.input,
+    required this.priorIds,
+    required this.draft,
+  });
+}
+
+class _CatchUp {
+  final _UnconfirmedTurn turn;
+  final bool saved;
+  const _CatchUp(this.turn, this.saved);
+}
+
 class PlayCubit extends Cubit<PlayState> {
   final WsManager _ws;
   final String instanceId;
@@ -423,6 +441,21 @@ class PlayCubit extends Cubit<PlayState> {
   Timer? _streamRevealTimer;
   Timer? _generationWatchdog;
   Timer? _reconciliationTimer;
+
+  /// A turn whose end this client never saw: the watchdog fired with prose on
+  /// screen, so the reply may still have been saved by the server. Settled by
+  /// the next snapshot — saved turn shown, or the retry error.
+  _UnconfirmedTurn? _unconfirmed;
+
+  /// A snapshot this cubit asked for to catch up (a reconnect, a watchdog).
+  bool _catchUpPending = false;
+
+  /// The player tapped Retry on an unconfirmed turn: send it only if the
+  /// snapshot shows the server does not have it.
+  bool _retryOnVerify = false;
+  bool _wasDisconnected = false;
+  Timer? _verifyTimer;
+  static const _verifyTimeout = Duration(seconds: 20);
 
   /// A message waiting to dispatch. Two producers share the slot:
   ///
@@ -603,6 +636,7 @@ class PlayCubit extends Cubit<PlayState> {
       // The snapshot replaces every bubble. A settling turn that was not saved
       // yet still lands through its own completion, matched by its server id.
       _settlingEventId = null;
+      final catchUp = _takeCatchUp(events);
       final memories =
           (data['memories'] as List?)
               ?.map((e) => Memory.fromJson(e))
@@ -625,6 +659,7 @@ class PlayCubit extends Cubit<PlayState> {
       final operation = data['operation'] as Map?;
       final operationKind = operation?['kind']?.toString();
       final rewindSnapshotReady = state.isRewinding && _rewindRequestCompleted;
+      if (catchUp != null && !catchUp.saved) events.add(catchUp.turn.draft);
 
       emit(
         state.copyWith(
@@ -646,6 +681,7 @@ class PlayCubit extends Cubit<PlayState> {
           notice: rewindSnapshotReady ? null : state.notice,
         ),
       );
+      if (catchUp != null) _applyCatchUp(catchUp);
       unawaited(_refreshInk());
       if (!_openTracked) {
         _openTracked = true;
@@ -1222,7 +1258,20 @@ class PlayCubit extends Cubit<PlayState> {
 
     _connectionSub = _ws.onConnectionState.listen((connected) {
       emit(state.copyWith(isConnected: connected));
-      if (connected && _queuedMessage != null) _ws.loadInstance(instanceId);
+      if (!connected) {
+        _wasDisconnected = true;
+        return;
+      }
+      // Frames sent while the socket was down never arrive, so a turn that was
+      // in flight (or never confirmed) is settled from the saved story. One
+      // load per reconnect, shared with the queued-message reconcile.
+      final reconnected = _wasDisconnected;
+      _wasDisconnected = false;
+      if (_queuedMessage != null ||
+          (reconnected && _turnNeedsCatchUp()) ||
+          _unconfirmed != null) {
+        _requestCatchUp();
+      }
     });
 
     unawaited(_checkMediaUsage());
@@ -1668,6 +1717,17 @@ class PlayCubit extends Cubit<PlayState> {
     final pending = state.lastFailedInput;
     if (pending == null || pending.trim().isEmpty) return;
     if (state.isGenerating || state.replayingEventId != null) return;
+    // The server may already hold this turn (it keeps writing while the app is
+    // away). Ask the save first; [_applyCatchUp] sends it only if it is absent.
+    if (_unconfirmed != null && !_retryOnVerify) {
+      _retryOnVerify = true;
+      emit(state.copyWith(error: null, canRetry: false));
+      _requestCatchUp();
+      _verifyTimer?.cancel();
+      _verifyTimer = Timer(_verifyTimeout, _giveUpVerifying);
+      return;
+    }
+    _retryOnVerify = false;
     // The retained prose was a recovery draft, never a persisted turn. Remove
     // it immediately before resending so the retried turn cannot leave two
     // copies of the same player action in the visible timeline.
@@ -2283,12 +2343,19 @@ class PlayCubit extends Cubit<PlayState> {
           idx >= 0 && ((events[idx].aiResponse ?? '').trim().isNotEmpty);
 
       if (hasVisibleText) {
-        // A dropped socket can look identical to a failed provider stream. Do
-        // not silently discard the prose the player just saw; retain it as an
-        // explicitly unsaved draft and let the existing retry affordance carry
-        // their action forward.
-        final failedInput = events[idx].playerInput;
+        // A dropped socket can look identical to a failed provider stream, and
+        // the server keeps writing while the app is away, so the scene was
+        // very likely saved. Keep the prose, ask the save, and say "lost" only
+        // if the save lacks this turn ([_applyCatchUp]).
         _awaitingRetryReplacement = false;
+        _unconfirmed = _UnconfirmedTurn(
+          input: events[idx].playerInput ?? '',
+          priorIds: {
+            for (final e in events)
+              if (!e.isOptimistic && e.id.isNotEmpty) e.id,
+          },
+          draft: events[idx],
+        );
         emit(
           state.copyWith(
             events: events,
@@ -2296,14 +2363,17 @@ class PlayCubit extends Cubit<PlayState> {
             narrativeStreaming: false,
             choicesPreview: false,
             notice: null,
-            error:
-                'We lost the connection before this scene could be saved. Please try again.',
-            canRetry: true,
-            lastFailedInput: failedInput,
+            error: null,
+            canRetry: false,
+            lastFailedInput: null,
             hasQueuedSend: false,
             restoreComposerText: _takeQueuedSend(),
           ),
         );
+        // Not connected: the reconnect handler loads it as soon as it is back.
+        if (_ws.isConnected) _requestCatchUp();
+        _verifyTimer?.cancel();
+        _verifyTimer = Timer(_verifyTimeout, _giveUpVerifying);
         return;
       }
 
@@ -2321,6 +2391,113 @@ class PlayCubit extends Cubit<PlayState> {
         ),
       );
     });
+  }
+
+  /// A turn is in flight: sent, with no end seen yet.
+  bool _turnNeedsCatchUp() =>
+      _unconfirmed != null ||
+      (state.isGenerating &&
+          state.replayingEventId == null &&
+          state.events.any((e) => e.isOptimistic));
+
+  void _requestCatchUp() {
+    _catchUpPending = true;
+    _ws.loadInstance(instanceId);
+  }
+
+  /// Reads the turn a snapshot has to settle, and whether the save holds it.
+  /// Null when this snapshot is not a catch-up.
+  _CatchUp? _takeCatchUp(List<GameEvent> saved) {
+    final asked = _catchUpPending;
+    _catchUpPending = false;
+    _UnconfirmedTurn? turn = _unconfirmed;
+    if (turn == null) {
+      if (!asked || !_turnNeedsCatchUp()) return null;
+      final draft = state.events.lastWhere((e) => e.isOptimistic);
+      turn = _UnconfirmedTurn(
+        input: draft.playerInput ?? '',
+        priorIds: {
+          for (final e in state.events)
+            if (!e.isOptimistic && e.id.isNotEmpty) e.id,
+        },
+        draft: draft,
+      );
+    }
+    // The optimistic bubble has no server id, so the turn is recognised by its
+    // input among the events that were not there before it was sent.
+    final input = turn.input.trim();
+    final isSaved = saved.any(
+      (e) =>
+          !e.isOptimistic &&
+          e.id.isNotEmpty &&
+          // The server writes a turn's event once, with its whole reply
+          // (worker/processors/generation.processor.ts:3203), so a saved
+          // turn is a finished one; an empty reply is not.
+          (e.aiResponse ?? '').trim().isNotEmpty &&
+          !turn!.priorIds.contains(e.id) &&
+          (input.isEmpty || (e.playerInput ?? '').trim() == input),
+    );
+    return _CatchUp(turn, isSaved);
+  }
+
+  void _applyCatchUp(_CatchUp c) {
+    final wasWatchdog = _unconfirmed != null;
+    if (c.saved) {
+      // The saved reply replaces the draft: nothing was lost, nothing to retry.
+      _unconfirmed = null;
+      _retryOnVerify = false;
+      _verifyTimer?.cancel();
+      _clearGenerationTimers();
+      _streamBuffer = '';
+      _streamTarget = '';
+      _awaitingRetryReplacement = false;
+      _proseStreamEnded = false;
+      _activeProseEnded = false;
+      _activeJobId = null;
+      _playerTurnsInFlight = 0;
+      emit(
+        state.copyWith(
+          isGenerating: false,
+          narrativeStreaming: false,
+          choicesPreview: false,
+          nextTurnReady: false,
+          notice: null,
+          error: null,
+          canRetry: false,
+          lastFailedInput: null,
+        ),
+      );
+      return;
+    }
+    if (!wasWatchdog) return; // still generating on the server: keep waiting
+    // The save was just read and lacks the turn, so Retry may send it.
+    _showUnsavedError();
+    _unconfirmed = null;
+    _verifyTimer?.cancel();
+    if (_retryOnVerify) retryLastFailed();
+  }
+
+  void _showUnsavedError() {
+    final turn = _unconfirmed;
+    if (turn == null) return;
+    emit(
+      state.copyWith(
+        notice: null,
+        error:
+            'We lost the connection before this scene could be saved. Please try again.',
+        canRetry: true,
+        lastFailedInput: turn.input,
+      ),
+    );
+  }
+
+  /// No snapshot came back in time. Today's error stays, with Retry; Retry
+  /// itself asks the save again before it sends anything.
+  void _giveUpVerifying() {
+    _verifyTimer = null;
+    if (_unconfirmed == null || isClosed) return;
+    _retryOnVerify = false;
+    _showUnsavedError();
   }
 
   void _queueMessage(String message) {
@@ -2384,7 +2561,16 @@ class PlayCubit extends Cubit<PlayState> {
   /// stops being the optimistic one (so every path that drives "the" in-flight
   /// bubble now drives the new one) and its chips go, as the player moved on.
   List<GameEvent> _beginTurn() {
-    final events = [...state.events];
+    // A new turn supersedes one that was never confirmed, and its unsaved
+    // draft goes with it.
+    final dropDraft = _unconfirmed != null;
+    _unconfirmed = null;
+    _retryOnVerify = false;
+    _verifyTimer?.cancel();
+    final events = [
+      for (final e in state.events)
+        if (!(dropDraft && e.isOptimistic)) e,
+    ];
     if (_canOverlapNextTurn()) {
       final idx = events.lastIndexWhere((e) => e.isOptimistic);
       if (idx >= 0) {
@@ -2873,6 +3059,7 @@ class PlayCubit extends Cubit<PlayState> {
     await _generationResetSub.cancel();
     await _memorySub.cancel();
     await _errorSub.cancel();
+    _verifyTimer?.cancel();
     await _connectionSub.cancel();
     await _instanceSub.cancel();
     await _characterCodexSub.cancel();

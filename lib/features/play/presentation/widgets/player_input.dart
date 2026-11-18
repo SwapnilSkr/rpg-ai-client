@@ -19,6 +19,10 @@ class PlayerInput extends StatefulWidget {
   final bool hasQueuedSend;
 
   final bool isConnected;
+
+  /// The socket has not connected once yet. The composer stays shut but does
+  /// not say "Reconnecting…": the first connection is not a drop.
+  final bool connecting;
   final ValueChanged<String> onSend;
 
   /// Explicit world controls shown while the composer is empty.
@@ -72,6 +76,7 @@ class PlayerInput extends StatefulWidget {
     required this.worldActionsLocked,
     required this.hasQueuedSend,
     required this.isConnected,
+    this.connecting = false,
     required this.onSend,
     this.onContinue,
     this.onAdvance,
@@ -332,7 +337,7 @@ class _PlayerInputState extends State<PlayerInput> {
   }
 
   String _hintText() {
-    if (!widget.isConnected) return 'Reconnecting…';
+    if (!widget.isConnected && !widget.connecting) return 'Reconnecting…';
     if (widget.composerLocked) {
       return widget.notice ?? 'The story unfolds…';
     }

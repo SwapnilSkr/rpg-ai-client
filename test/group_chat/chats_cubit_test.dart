@@ -73,16 +73,20 @@ void main() {
   late List<WorldTemplate> templates;
   var clock = _t0.add(const Duration(minutes: 100));
 
+  var session = true;
+
   ChatsCubit make({ChatsReadMarks? marks}) => ChatsCubit(
     repository: repo,
     marks: marks ?? const ChatsReadMarks(),
     loadTemplates: () async => templates,
+    hasSession: () async => session,
     now: () => clock,
   );
 
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
     repo = _Repo();
+    session = true;
     templates = [];
     clock = _t0.add(const Duration(minutes: 100));
   });
@@ -380,6 +384,51 @@ void main() {
     await Future.wait([read, again]);
 
     expect(cubit.state.conversations.map((c) => c.key), ['new']);
+    await cubit.close();
+  });
+
+  test('after sign-out the public groups are joinable', () async {
+    repo.script.add(() async => _rows([_row('m', template: 'mine')]));
+    templates = [_template('mine'), _template('other')];
+    final cubit = make();
+    await cubit.refresh();
+    expect(cubit.state.joinable.map((t) => t.id), ['other']);
+
+    cubit.reset();
+    session = false;
+    repo.script.add(() async => throw StateError('401'));
+    await cubit.refresh();
+    expect(cubit.state.conversations, isEmpty);
+    expect(cubit.state.joinable.map((t) => t.id), ['mine', 'other']);
+    expect(cubit.state.hasError, isFalse);
+    await cubit.close();
+  });
+
+  test('a failed rows read while signed in keeps joinable empty', () async {
+    repo.script.add(() async => throw StateError('500'));
+    templates = [_template('other')];
+    final cubit = make();
+    await cubit.refresh();
+    expect(cubit.state.joinable, isEmpty);
+    expect(cubit.state.hasError, isTrue);
+    await cubit.close();
+  });
+
+  test('a read begun before sign-out is not drawn', () async {
+    final gate = Completer<List<GroupChatRow>>();
+    repo.script.add(() => gate.future);
+    templates = [_template('other')];
+    final cubit = make();
+    final read = cubit.refresh();
+    await Future<void>.delayed(Duration.zero);
+
+    cubit.reset();
+    session = false;
+    gate.complete(_rows([_row('old', template: 'other')]));
+    await read;
+
+    expect(cubit.state.conversations, isEmpty);
+    expect(cubit.state.joinable, isEmpty);
     await cubit.close();
   });
 }

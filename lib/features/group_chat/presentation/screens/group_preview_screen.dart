@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../core/errors/user_message.dart';
+import '../../../../core/guest/guest_session.dart';
+import '../../../../core/network/api_client.dart';
 import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
@@ -15,6 +17,7 @@ import '../../../../shared/models/world_template.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/everlore_notice.dart';
 import '../../../../shared/widgets/everlore_session_loader.dart';
+import '../../../../shared/widgets/neu.dart';
 import '../../../home/data/home_repository.dart';
 import '../../../templates/data/template_repository.dart';
 import '../../models/group_chat_models.dart';
@@ -56,12 +59,67 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
   /// A create is running: a second tap must not make a second save.
   bool _joining = false;
 
+  /// A guest's Join was refused for want of an account. The sheet that asked
+  /// them to sign in is the whole answer; if they come back signed in, the
+  /// join they tapped carries on by itself.
+  bool _joinPending = false;
+  ModalRoute<dynamic>? _coveredRoute;
+  bool _wasCovered = false;
+
   @override
   void initState() {
     super.initState();
+    GuestSession.instance.isGuestListenable.addListener(_onGuestChanged);
     _chats = context.read<ChatsCubit>();
     _template = widget.template;
     _loadData();
+  }
+
+  @override
+  void dispose() {
+    GuestSession.instance.isGuestListenable.removeListener(_onGuestChanged);
+    _coveredRoute?.secondaryAnimation?.removeStatusListener(_onCoverStatus);
+    super.dispose();
+  }
+
+  void _onGuestChanged() {
+    if (!_joinPending || GuestSession.instance.isGuest) return;
+    _resumeJoin();
+  }
+
+  /// Watches for a page (the sign-in page) being laid over this one and
+  /// taken away again. Sign-in saves the account while that page is still on
+  /// top, so the join waits for this page to be showing again; backing out
+  /// still a guest drops it.
+  void _watchCover() {
+    if (_coveredRoute != null) return;
+    final route = ModalRoute.of(context);
+    final cover = route?.secondaryAnimation;
+    if (route == null || cover == null) return;
+    _coveredRoute = route;
+    cover.addStatusListener(_onCoverStatus);
+  }
+
+  void _onCoverStatus(AnimationStatus status) {
+    if (status == AnimationStatus.forward ||
+        status == AnimationStatus.completed) {
+      _wasCovered = true;
+    } else if (status == AnimationStatus.dismissed && _wasCovered) {
+      _wasCovered = false;
+      if (GuestSession.instance.isGuest) {
+        _joinPending = false;
+      } else {
+        _resumeJoin();
+      }
+    }
+  }
+
+  void _resumeJoin() {
+    if (!mounted || !_joinPending) return;
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) return;
+    _joinPending = false;
+    unawaited(_handleAction());
   }
 
   Future<void> _loadData() async {
@@ -184,7 +242,11 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
               (widget.createSave ?? HomeRepository.createInstance)(template.id),
         );
       } catch (e) {
-        if (mounted) {
+        if (e is ApiException && e.code == 'sign_in_required') {
+          // The sheet is already asking; a notice would be a second message.
+          _joinPending = true;
+          if (mounted) _watchCover();
+        } else if (mounted) {
           showEverloreNotice(
             context,
             userFacingError(e, fallback: 'Could not join that group.'),
@@ -517,25 +579,12 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
                   top: false,
                   child: SizedBox(
                     height: 52,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: EverloreTheme.gold,
-                        foregroundColor: EverloreTheme.void0,
-                        elevation: 4,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      onPressed: _isLoading ? null : _handleAction,
-                      child: Text(
-                        _existingSave != null ? 'Open' : 'Join',
-                        style: EverloreTheme.ui(
-                          size: 15,
-                          weight: FontWeight.w700,
-                          spacing: 1.2,
-                          color: EverloreTheme.void0,
-                        ),
-                      ),
+                    // The existing-save check is a wait, not a refusal: the
+                    // button stays lit with its ring rather than going dark.
+                    child: NeuButton(
+                      label: _existingSave != null ? 'Open' : 'Join',
+                      loading: _isLoading,
+                      onTap: _handleAction,
                     ),
                   ),
                 ),

@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../../../core/telemetry/telemetry.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
+import '../../../core/auth/auth_service.dart';
 import '../../../core/network/api_client.dart';
 
 class BillingWallet {
@@ -50,7 +52,11 @@ const _allProductIds = {
 };
 
 class BillingRepository {
-  BillingRepository._();
+  BillingRepository._() {
+    // The balance belongs to the account. Without this the next header to
+    // mount after a sign-out painted the previous account's Ink from the cache.
+    AuthService.onSignedOut.listen((_) => clearWallet());
+  }
   static final BillingRepository instance = BillingRepository._();
 
   final InAppPurchase _play = InAppPurchase.instance;
@@ -60,12 +66,29 @@ class BillingRepository {
   bool _started = false;
   BillingWallet? _cachedWallet;
   Future<BillingWallet>? _refreshInFlight;
+  int _accountGeneration = 0;
   Map<String, dynamic>? _cachedCatalog;
 
   /// Last known wallet, or null before the first read. Synchronous on purpose:
   /// a surface that only wants to *mention* the balance should not be able to
   /// start a request to do it.
   BillingWallet? get cachedWallet => _cachedWallet;
+
+  /// Tests seed a balance without the network.
+  @visibleForTesting
+  void debugSetWallet(BillingWallet wallet) {
+    _cachedWallet = wallet;
+    _walletChanges.add(wallet);
+  }
+
+  /// Forgets the balance (sign-out). A read already in flight belongs to the
+  /// account that started it and is dropped when it lands.
+  @visibleForTesting
+  void clearWallet() {
+    _accountGeneration++;
+    _cachedWallet = null;
+    _refreshInFlight = null;
+  }
 
   Stream<BillingWallet> get walletChanges => _walletChanges.stream;
   Stream<String> get errors => _errors.stream;
@@ -84,14 +107,22 @@ class BillingRepository {
   Future<BillingWallet> refreshWallet() {
     final current = _refreshInFlight;
     if (current != null) return current;
+    final generation = _accountGeneration;
     final future = () async {
       final response = await ApiClient.get('/billing/me');
       final wallet = await _walletWithCatalog(response);
+      if (generation != _accountGeneration) {
+        // Signed out (or into another account) while this was on the wire.
+        _cachedWallet = null;
+        return wallet;
+      }
       _walletChanges.add(wallet);
       return wallet;
     }();
     _refreshInFlight = future;
-    return future.whenComplete(() => _refreshInFlight = null);
+    return future.whenComplete(() {
+      if (generation == _accountGeneration) _refreshInFlight = null;
+    });
   }
 
   Future<void> refreshInBackground() async {

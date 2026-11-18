@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import '../config/env.dart';
@@ -8,7 +9,24 @@ import '../config/env.dart';
 class WsManager {
   static final WsManager _instance = WsManager._internal();
   factory WsManager() => _instance;
-  WsManager._internal();
+  WsManager._internal()
+    : _openSocket = WebSocketChannel.connect,
+      _watchConnectivity = true,
+      _now = DateTime.now;
+
+  /// A manager with its own socket factory and no connectivity plugin.
+  @visibleForTesting
+  WsManager.forTest(
+    WebSocketChannel Function(Uri uri) openSocket, {
+    DateTime Function()? now,
+  }) : _openSocket = openSocket,
+       _watchConnectivity = false,
+       _now = now ?? DateTime.now;
+
+  final DateTime Function() _now;
+
+  final WebSocketChannel Function(Uri uri) _openSocket;
+  final bool _watchConnectivity;
 
   WebSocketChannel? _channel;
   StreamSubscription<dynamic>? _socketSub;
@@ -174,13 +192,66 @@ class WsManager {
     _reconnectAttempts = 0;
     await _openChannel();
 
-    _connectivitySub ??= Connectivity().onConnectivityChanged.listen((result) {
-      if (result.isEmpty || result.first == ConnectivityResult.none) return;
-      if (_userInitiatedDisconnect || _token == null) return;
-      if (_isConnected && _channel != null) return;
-      _reconnectAttempts = 0;
-      unawaited(_openChannel());
+    if (_watchConnectivity) {
+      _connectivitySub ??= Connectivity().onConnectivityChanged.listen((
+        result,
+      ) {
+        if (result.isEmpty || result.first == ConnectivityResult.none) return;
+        _reconnectNow();
+      });
+    }
+  }
+
+  /// Reconnect right now, whatever the attempt count says. Used when the app
+  /// comes back to the front, the network returns, or a send finds the socket
+  /// given up on: the only time the retry cap may not decide.
+  void _reconnectNow() {
+    if (_userInitiatedDisconnect || _token == null) return;
+    if (_isConnected && _channel != null) return;
+    // A handshake in progress is already the reconnect; opening another would
+    // only restart it.
+    if (_channel != null && _awaitingHandshake) return;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    _reconnectAttempts = 0;
+    unawaited(_openChannel());
+  }
+
+  DateTime? _awaySince;
+  Timer? _probeTimer;
+  bool _probeAnswered = false;
+  static const _probeAfterAway = Duration(seconds: 20);
+  static const _probeWait = Duration(seconds: 5);
+
+  /// After a long time away the socket may be half-open: [_isConnected] true
+  /// over a dead connection. Ask it something; any frame back means it lives,
+  /// silence for [_probeWait] means it does not, so replace it.
+  void _probeAfterReturn() {
+    if (!_isConnected || _channel == null) return;
+    _probeAnswered = false;
+    try {
+      _channel!.sink.add(jsonEncode({'action': 'ping'}));
+    } catch (_) {
+      _onDisconnected();
+      return;
+    }
+    final epoch = _connectionEpoch;
+    _probeTimer?.cancel();
+    _probeTimer = Timer(_probeWait, () {
+      if (_probeAnswered || epoch != _connectionEpoch || !_isConnected) return;
+      unawaited(_replaceDeadSocket());
     });
+  }
+
+  /// Tells listeners the connection dropped (so they catch up on what it
+  /// missed), then opens a fresh one.
+  Future<void> _replaceDeadSocket() async {
+    if (_userInitiatedDisconnect || _token == null) return;
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
+    _reconnectAttempts = 0;
+    await _closeChannelOnly(notifyDisconnected: true);
+    await _openChannel();
   }
 
   Uri _playWsUri(String token) {
@@ -193,7 +264,10 @@ class WsManager {
   Future<void> _closeChannelOnly({required bool notifyDisconnected}) async {
     _pingTimer?.cancel();
     _pingTimer = null;
-    await _socketSub?.cancel();
+    _probeTimer?.cancel();
+    _probeTimer = null;
+    // Cancelling stops delivery at once; the returned future is not needed.
+    unawaited(_socketSub?.cancel());
     _socketSub = null;
 
     final ch = _channel;
@@ -221,7 +295,7 @@ class WsManager {
 
     try {
       final uri = _playWsUri(_token!);
-      final channel = WebSocketChannel.connect(uri);
+      final channel = _openSocket(uri);
       _channel = channel;
       _awaitingHandshake = true;
 
@@ -251,6 +325,7 @@ class WsManager {
   }
 
   void _onMessage(dynamic data) {
+    _probeAnswered = true;
     Map<String, dynamic> msg;
     try {
       msg = jsonDecode(data as String) as Map<String, dynamic>;
@@ -371,6 +446,8 @@ class WsManager {
   void _onDisconnected() {
     _pingTimer?.cancel();
     _pingTimer = null;
+    _probeTimer?.cancel();
+    _probeTimer = null;
     _awaitingHandshake = false;
     final was = _isConnected;
     _isConnected = false;
@@ -389,6 +466,9 @@ class WsManager {
 
   void _scheduleReconnect() {
     if (_userInitiatedDisconnect || _token == null) return;
+    // Away, retries only burn the cap (and the battery). Coming back to the
+    // front reconnects at once ([setForeground]).
+    if (!_foreground) return;
     if (_reconnectAttempts >= _maxReconnectAttempts) return;
     _reconnectTimer?.cancel();
     final delay = Duration(
@@ -408,7 +488,36 @@ class WsManager {
   void setForeground(bool foreground) {
     if (_foreground == foreground) return;
     _foreground = foreground;
+    if (!foreground) {
+      // A retry pending from before the app left would run unwatched.
+      _reconnectTimer?.cancel();
+      _reconnectTimer = null;
+      _awaySince = _now();
+    }
     _sendPresence();
+    if (foreground) {
+      final away = _awaySince == null
+          ? Duration.zero
+          : _now().difference(_awaySince!);
+      _awaySince = null;
+      _reconnectNow();
+      if (away >= _probeAfterAway) _probeAfterReturn();
+    }
+  }
+
+  /// Maps the app lifecycle to presence. `inactive` is the notification shade
+  /// or a system dialog over a story still in view, so it changes nothing.
+  void applyLifecycle(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        setForeground(true);
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        setForeground(false);
+      case AppLifecycleState.inactive:
+        break;
+    }
   }
 
   void _sendPresence() {
@@ -438,6 +547,12 @@ class WsManager {
     // surface, so the player resends once reconnected (the optimistic turn is
     // torn down by the error handler). `load_instance` is an idempotent
     // reconcile, safe to queue; `ping` is pointless offline, dropped silently.
+    // A send after the retries gave up starts the cycle again.
+    if (_channel == null &&
+        !(_reconnectTimer?.isActive ?? false) &&
+        _reconnectAttempts >= _maxReconnectAttempts) {
+      _reconnectNow();
+    }
     final action = message['action']?.toString() ?? '';
     if (action == 'load_instance') {
       _offlineQueue.add(message);

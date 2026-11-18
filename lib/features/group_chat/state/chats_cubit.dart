@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/storage/secure_storage.dart';
 import '../../../shared/models/world_template.dart';
 import '../../templates/data/template_repository.dart';
 import '../data/group_chat_repository.dart';
@@ -11,6 +12,11 @@ import 'chats_state.dart';
 
 /// Loads the group templates a player can still join.
 typedef LoadGroupTemplates = Future<List<WorldTemplate>> Function();
+
+/// Whether a session (a signed-in account or a guest) is stored on the device.
+typedef HasSession = Future<bool> Function();
+
+Future<bool> _storedSession() async => (await SecureStore.getToken()) != null;
 
 Future<List<WorldTemplate>> _publishedGroupTemplates() async {
   final result = await TemplateRepository.listPublished(
@@ -32,6 +38,7 @@ class ChatsCubit extends Cubit<ChatsState> {
   final GroupChatRepository _repo;
   final ChatsReadMarks _marksStore;
   final LoadGroupTemplates _loadTemplates;
+  final HasSession _hasSession;
   final DateTime Function() _now;
 
   Map<String, DateTime>? _marks;
@@ -55,10 +62,12 @@ class ChatsCubit extends Cubit<ChatsState> {
     GroupChatRepository repository = const HttpGroupChatRepository(),
     ChatsReadMarks marks = const ChatsReadMarks(),
     LoadGroupTemplates? loadTemplates,
+    HasSession? hasSession,
     DateTime Function()? now,
   }) : _repo = repository,
        _marksStore = marks,
        _loadTemplates = loadTemplates ?? _publishedGroupTemplates,
+       _hasSession = hasSession ?? _storedSession,
        _now = now ?? DateTime.now,
        super(const ChatsState());
 
@@ -108,10 +117,18 @@ class ChatsCubit extends Cubit<ChatsState> {
       onError: (Object _) => null,
     );
     List<GroupChatRow>? rows;
-    try {
-      rows = await _repo.chats();
-    } catch (_) {
-      rows = null;
+    // No session at all (signed out) means no saves: the rows are known to be
+    // empty, so the public groups can be offered. A failed read while a
+    // session exists still leaves them unknown.
+    final signedIn = await _hasSession();
+    if (!signedIn) {
+      rows = const [];
+    } else {
+      try {
+        rows = await _repo.chats();
+      } catch (_) {
+        rows = null;
+      }
     }
     final templates = await templatesFuture;
     // A newer read is queued: drawing this one would only flicker. A reset

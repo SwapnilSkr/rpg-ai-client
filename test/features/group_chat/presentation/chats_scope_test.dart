@@ -9,6 +9,7 @@ import 'package:everlore/features/group_chat/state/group_chat_cubit.dart';
 import 'package:everlore/shared/models/world_instance.dart';
 import 'package:everlore/shared/models/world_template.dart';
 import 'package:everlore/core/guide/guide_controller.dart';
+import 'package:everlore/shared/widgets/neu.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -44,7 +45,7 @@ void main() {
     await guide.onSignedOut();
   });
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => FlutterSecureStorage.setMockInitialValues({}));
+  setUp(() => FlutterSecureStorage.setMockInitialValues({'auth_token': 't'}));
 
   testWidgets('a route pushed above the shell reads ChatsCubit and marks', (
     tester,
@@ -235,7 +236,7 @@ void main() {
       await tester.pump();
       // The loader covers the button, but a double tap can still land
       // before it does: call the handler again while the create runs.
-      tester.widget<ElevatedButton>(find.byType(ElevatedButton)).onPressed!();
+      tester.widget<NeuButton>(find.byType(NeuButton)).onTap!();
       await tester.pump();
       expect(creates, 1);
 

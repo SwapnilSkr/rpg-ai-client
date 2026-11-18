@@ -21,6 +21,7 @@ import 'widgets/the_ink_rests_dialog.dart';
 import 'widgets/anchored_menu_popup.dart';
 import 'widgets/reminder_ask_sheet.dart';
 import 'widgets/starter_story_link.dart';
+import '../../../../core/reminders/reminder_ask_gate.dart';
 import '../../../../core/reminders/reminder_service.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../shared/app_icons.dart';
@@ -253,7 +254,24 @@ class _PlayViewState extends State<_PlayView> {
   bool _inkModalVisible = false;
   bool _restModalVisible = false;
   bool _reminderSheetOpen = false;
+  final _reminderGate = ReminderAskGate();
+  Timer? _reminderRecheck;
   bool _playerTurnSent = false;
+
+  // The first connection of a screen is not a drop: the composer says
+  // "Reconnecting…" only once the socket has been up, or after the same
+  // grace [PlayConnectionStatus] gives it.
+  bool _everConnected = false;
+  bool _connectGraceOver = false;
+  Timer? _connectGraceTimer;
+
+  // The opening screen stays until there is story to show. It is let go for
+  // good once it has gone, or after [_openingPatience] so a world that never
+  // produces a line cannot hold the player behind it.
+  bool _openingReleased = false;
+  bool _openingGaveUp = false;
+  Timer? _openingTimer;
+  static const _openingPatience = Duration(seconds: 20);
 
   bool _hasSentFirstTurn(PlayState state) {
     if (_playerTurnSent) return true;
@@ -327,7 +345,19 @@ class _PlayViewState extends State<_PlayView> {
       Place.play(context.read<PlayCubit>().instanceId),
     );
     _scrollController.addListener(_updateFollowLatest);
+    _everConnected = context.read<PlayCubit>().state.isConnected;
+    if (!_everConnected) {
+      _connectGraceTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) setState(() => _connectGraceOver = true);
+      });
+    }
+    if (widget.hasOpening) {
+      _openingTimer = Timer(_openingPatience, () {
+        if (mounted) setState(() => _openingGaveUp = true);
+      });
+    }
     ReminderService.instance.askNow.addListener(_onReminderAskNowChanged);
+    _reminderGate.attach();
     // The arcs are otherwise driven entirely by state *changes*, and a
     // listener never sees the state it was mounted with. A story whose turns
     // are already loaded when the screen opens therefore produced no change
@@ -548,8 +578,12 @@ class _PlayViewState extends State<_PlayView> {
 
   @override
   void dispose() {
+    _connectGraceTimer?.cancel();
+    _openingTimer?.cancel();
     OnScreen.instance.leave(this);
     ReminderService.instance.askNow.removeListener(_onReminderAskNowChanged);
+    _reminderRecheck?.cancel();
+    _reminderGate.detach();
     _glowTimer?.cancel();
     _scrollController.removeListener(_updateFollowLatest);
     _composerDraft.dispose();
@@ -1023,8 +1057,37 @@ class _PlayViewState extends State<_PlayView> {
         return;
       }
 
+      // The player has to have had time to read. Held, not dropped: ask again
+      // when the window should have passed.
+      final wait = _reminderGate.waitFor(composerInUse: _composerInUse());
+      if (wait == null || wait > Duration.zero) {
+        _reminderRecheck?.cancel();
+        _reminderRecheck = Timer(wait ?? const Duration(seconds: 1), () {
+          _reminderRecheck = null;
+          _maybeShowReminderSheet();
+        });
+        return;
+      }
+
       _showReminderSheet();
     });
+  }
+
+  /// The composer has words in it or the keyboard is up on it.
+  bool _composerInUse() {
+    var inUse = false;
+    void visit(Element e) {
+      if (inUse) return;
+      final w = e.widget;
+      if (w is EditableText) {
+        inUse = w.focusNode.hasFocus || w.controller.text.trim().isNotEmpty;
+        return;
+      }
+      e.visitChildren(visit);
+    }
+
+    _composerKey.currentContext?.visitChildElements(visit);
+    return inUse || (_composerDraft.value?.trim().isNotEmpty ?? false);
   }
 
   Future<void> _showReminderSheet() async {
@@ -1811,6 +1874,9 @@ class _PlayViewState extends State<_PlayView> {
         }
         _maybeShowOnboarding(ctx);
         _maybeGuide(state);
+        _reminderGate.noteRevealing(
+          state.isGenerating || state.narrativeStreaming,
+        );
         _maybeShowReminderSheet();
       },
       builder: (context, state) {
@@ -1821,6 +1887,24 @@ class _PlayViewState extends State<_PlayView> {
             : null;
         final accent = EverloreTheme.sceneAccent(latestTag);
         final showStarterLink = widget.starter && !_hasSentFirstTurn(state);
+        if (state.isConnected && !_everConnected) {
+          _everConnected = true;
+          _connectGraceTimer?.cancel();
+        }
+        final firstConnect =
+            !state.isConnected && !_everConnected && !_connectGraceOver;
+        if (!_openingReleased &&
+            !playOpeningHeld(
+              hasOpening: widget.hasOpening,
+              hasEvents: state.events.isNotEmpty,
+              hasError: state.error != null,
+              gaveUp: _openingGaveUp,
+            )) {
+          // Latched: a later reset or an empty window never brings it back.
+          _openingReleased = true;
+          _openingTimer?.cancel();
+        }
+        final showOpening = widget.hasOpening && !_openingReleased;
 
         return Scaffold(
           backgroundColor: EverloreTheme.void0,
@@ -1959,16 +2043,8 @@ class _PlayViewState extends State<_PlayView> {
                     // the column it scrolls in always exists.
                     child: GuideAnchor(
                       id: GuideIds.playNarrativeArea,
-                      child: _NarrativeHandover(
-                        enabled: widget.hasOpening,
-                        child: state.isLoading && state.events.isEmpty
-                          ? (widget.hasOpening
-                                ? WorldOpeningView(
-                                    title: widget.openingTitle ?? '',
-                                    coverUrl: widget.openingCover,
-                                    startVisible: true,
-                                  )
-                                : const _LoadingNarrative())
+                      child: state.isLoading && state.events.isEmpty
+                          ? const _LoadingNarrative()
                           : state.events.isEmpty
                           ? const _EmptyNarrative()
                           : Builder(
@@ -2241,7 +2317,6 @@ class _PlayViewState extends State<_PlayView> {
                                 );
                               },
                             ),
-                      ),
                     ),
                   ),
 
@@ -2251,6 +2326,7 @@ class _PlayViewState extends State<_PlayView> {
                     worldActionsLocked: state.worldActionsLocked,
                     hasQueuedSend: state.hasQueuedSend,
                     isConnected: state.isConnected,
+                    connecting: firstConnect,
                     notice: state.notice,
                     onSend: (msg) => context.read<PlayCubit>().sendMessage(msg),
                     onContinue: () => context.read<PlayCubit>().continueStory(),
@@ -2302,6 +2378,19 @@ class _PlayViewState extends State<_PlayView> {
                     draft: _composerDraft,
                   ),
                 ],
+              ),
+
+              // The opening screen covers the whole play screen, header
+              // included, exactly as the dialog before it did, so nothing on
+              // it moves at the hand-over. It fades away over the story once
+              // there is some, rather than a loader being swapped inside the
+              // story column.
+              Positioned.fill(
+                child: PlayOpeningOverlay(
+                  show: showOpening,
+                  title: widget.openingTitle ?? '',
+                  coverUrl: widget.openingCover,
+                ),
               ),
 
               if (state.isRewinding)
@@ -2916,19 +3005,53 @@ class _RuneButton extends StatelessWidget {
   }
 }
 
-/// Fades the story in over the opening screen instead of cutting to it. Off
-/// (a plain pass-through) when the screen was opened without a cover.
-class _NarrativeHandover extends StatelessWidget {
-  final bool enabled;
-  final Widget child;
-  const _NarrativeHandover({required this.enabled, required this.child});
+/// Whether the opening screen must still be up: until the first story content
+/// exists, loaded or not. A new world's
+/// opening line arrives after the snapshot, and dropping the screen at "loaded"
+/// left the story area dark and empty for that wait. An error, or having
+/// waited long enough ([gaveUp]), lets it go so the player can see why.
+@visibleForTesting
+bool playOpeningHeld({
+  required bool hasOpening,
+  required bool hasEvents,
+  required bool hasError,
+  required bool gaveUp,
+}) {
+  if (!hasOpening || hasEvents || hasError || gaveUp) return false;
+  return true;
+}
+
+/// The opening screen drawn over the whole play screen, faded out over the
+/// story when [show] turns false. Same view, same full-screen frame as the
+/// dialog it follows, so the title and line stay where they were.
+@visibleForTesting
+class PlayOpeningOverlay extends StatelessWidget {
+  final bool show;
+  final String title;
+  final String? coverUrl;
+
+  const PlayOpeningOverlay({
+    super.key,
+    required this.show,
+    required this.title,
+    this.coverUrl,
+  });
 
   @override
   Widget build(BuildContext context) {
-    if (!enabled) return child;
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 250),
-      child: child,
+    return AbsorbPointer(
+      absorbing: show,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 250),
+        child: show
+            ? WorldOpeningView(
+                key: const ValueKey('opening'),
+                title: title,
+                coverUrl: coverUrl,
+                startVisible: true,
+              )
+            : const SizedBox.shrink(key: ValueKey('story')),
+      ),
     );
   }
 }

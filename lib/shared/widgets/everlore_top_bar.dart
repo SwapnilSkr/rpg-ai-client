@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/nexus_theme.dart';
+import '../../core/auth/auth_service.dart';
 import '../../features/billing/data/billing_repository.dart';
 import 'ink_mark.dart';
 import 'everlore_ring.dart';
@@ -165,6 +166,7 @@ class _InkBalanceChipState extends State<EverloreInkBalanceChip>
     with WidgetsBindingObserver {
   BillingWallet? _wallet;
   StreamSubscription<BillingWallet>? _walletSub;
+  StreamSubscription<void>? _signedOutSub;
   bool _loading = true;
 
   @override
@@ -178,8 +180,25 @@ class _InkBalanceChipState extends State<EverloreInkBalanceChip>
       _walletSub = BillingRepository.instance.walletChanges.listen((wallet) {
         if (mounted) setState(() => _wallet = wallet);
       });
+      // The balance is the account's. Signing out empties it (the readout
+      // shows a dash, never the last account's number), and the next sign-in
+      // reads the new account's.
+      _signedOutSub = AuthService.onSignedOut.listen((_) {
+        if (!mounted) return;
+        setState(() {
+          _wallet = null;
+          _loading = false;
+        });
+      });
+      AuthService.sessionEpoch.addListener(_onSessionEpoch);
       _loadWallet(forceRefresh: true);
     }
+  }
+
+  Future<void> _onSessionEpoch() async {
+    // Sign-out bumps this too, with the token already gone: nothing to read.
+    if (!await AuthService.isLoggedIn() || !mounted) return;
+    await _loadWallet(forceRefresh: true);
   }
 
   @override
@@ -218,6 +237,8 @@ class _InkBalanceChipState extends State<EverloreInkBalanceChip>
     if (widget.previewWallet == null) {
       WidgetsBinding.instance.removeObserver(this);
       _walletSub?.cancel();
+      _signedOutSub?.cancel();
+      AuthService.sessionEpoch.removeListener(_onSessionEpoch);
     }
     super.dispose();
   }

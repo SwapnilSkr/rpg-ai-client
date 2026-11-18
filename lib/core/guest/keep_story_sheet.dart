@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/nexus_theme.dart';
 import '../../shared/widgets/everlore_sheet.dart';
+import 'guest_session.dart';
 
 /// The player's choice in [KeepStorySheet].
 enum KeepStoryResult {
@@ -16,6 +17,13 @@ enum KeepStoryResult {
 /// Spec: `everlore-docs/phases/first-run.md` FR-5.
 class KeepStorySheet extends StatefulWidget {
   const KeepStorySheet({super.key});
+
+  /// The guest has played nothing yet (they were stopped at a door, not
+  /// mid-story), so the sheet cannot say they have played a part.
+  @visibleForTesting
+  static String bodyFor(int turnsUsed) => turnsUsed == 0
+      ? 'Sign in to join. Your name and everything you do from here stay yours.'
+      : "You've played the first part as a guest. Sign in and everything you've done stays yours: this story, your name and your choices.";
 
   /// Presents the sheet on the root navigator.
   static Future<KeepStoryResult?> show(BuildContext context) {
@@ -61,7 +69,7 @@ class _KeepStorySheetState extends State<KeepStorySheet> {
             ),
             const SizedBox(height: 8),
             Text(
-              "You've played the first part as a guest. Sign in and everything you've done stays yours: this story, your name and your choices.",
+              KeepStorySheet.bodyFor(GuestSession.instance.turnsUsed),
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 16,
                 color: EverloreTheme.ash,

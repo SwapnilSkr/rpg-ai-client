@@ -18,6 +18,9 @@ class KeepStoryHost extends StatefulWidget {
   final Widget child;
   final Duration cooldown;
 
+  /// A router other than the app's, for tests.
+  final GoRouter? routerOverride;
+
   /// True while the sheet is on screen, so a guide arc can hold back rather
   /// than open under it.
   static final ValueNotifier<bool> sheetShowing = ValueNotifier<bool>(false);
@@ -26,6 +29,7 @@ class KeepStoryHost extends StatefulWidget {
     super.key,
     required this.child,
     this.cooldown = const Duration(seconds: 60),
+    this.routerOverride,
   });
 
   @override
@@ -36,6 +40,8 @@ class _KeepStoryHostState extends State<KeepStoryHost> {
   late int _lastCount;
   bool _showing = false;
   DateTime? _cooldownUntil;
+
+  GoRouter get _router => widget.routerOverride ?? router;
 
   @visibleForTesting
   bool get isShowing => _showing;
@@ -75,7 +81,7 @@ class _KeepStoryHostState extends State<KeepStoryHost> {
       return;
     }
 
-    final navContext = router.routerDelegate.navigatorKey.currentContext;
+    final navContext = _router.routerDelegate.navigatorKey.currentContext;
     if (navContext == null || !navContext.mounted) return;
 
     final location = _currentLocation();
@@ -90,13 +96,13 @@ class _KeepStoryHostState extends State<KeepStoryHost> {
 
       if (result == KeepStoryResult.signIn) {
         final here = _currentLocation();
-        final isStory =
-            here != null && (here == '/play' || here.startsWith('/play/'));
-        // A world's page also gets the guest back where they were, not Explore:
-        // `from=story` pops a signed-in guest back to whatever page asked.
-        final isWorldPage = here != null && here.startsWith('/templates/');
-        final target = isStory || isWorldPage ? '/auth?from=story' : '/auth';
-        router.push(target);
+        // Any pushed page (a story, a world, a group) gets the guest back
+        // where they were: `from=story` pops a signed-in guest to whatever
+        // page asked. A tab root has nothing to return to, and Profile now
+        // shows the account, so both keep the plain route.
+        final pushed = _router.canPop() && here != '/profile';
+        final target = pushed ? '/auth?from=story' : '/auth';
+        _router.push(target);
       } else {
         _cooldownUntil = DateTime.now().add(widget.cooldown);
       }
@@ -108,7 +114,7 @@ class _KeepStoryHostState extends State<KeepStoryHost> {
 
   String? _currentLocation() {
     try {
-      final config = router.routerDelegate.currentConfiguration;
+      final config = _router.routerDelegate.currentConfiguration;
       final last = config.matches.isEmpty ? null : config.matches.last;
       if (last is ImperativeRouteMatch) return last.matches.uri.path;
       return config.uri.path;

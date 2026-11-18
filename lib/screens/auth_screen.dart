@@ -1192,7 +1192,7 @@ class PhoneTabState extends State<PhoneTab> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Speak the code we sent.',
+          'Enter the code we sent.',
           textAlign: TextAlign.center,
           style: GoogleFonts.ebGaramond(color: EverloreTheme.ash, fontSize: 15),
         ),
