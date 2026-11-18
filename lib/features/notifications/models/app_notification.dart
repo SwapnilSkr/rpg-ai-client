@@ -6,7 +6,8 @@ enum NotificationKind {
   groupDirect('group_direct'),
   groupSelfie('group_selfie'),
   filmReady('film_ready'),
-  storyReply('story_reply');
+  storyReply('story_reply'),
+  appUpdate('app_update');
 
   const NotificationKind(this.wire);
   final String wire;

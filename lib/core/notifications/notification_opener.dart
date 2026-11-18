@@ -46,6 +46,10 @@ class NotificationTap {
 
     final type = text('type');
     final kind = NotificationKind.fromWire(type);
+    // A new-release nudge names no save; it only runs the update check.
+    if (kind == NotificationKind.appUpdate) {
+      return NotificationTap(type: type!, instanceId: '');
+    }
     final instanceId = text('instanceId');
     if (kind == null || instanceId == null) return null;
     final tap = NotificationTap(
@@ -85,10 +89,14 @@ class NotificationTap {
         }
         return Place.play(instanceId);
       case NotificationKind.filmReady:
+      case NotificationKind.appUpdate:
       case null:
         return null;
     }
   }
+
+  bool get opensUpdate =>
+      NotificationKind.fromWire(type) == NotificationKind.appUpdate;
 
   bool get opensFilm =>
       NotificationKind.fromWire(type) == NotificationKind.filmReady &&
@@ -126,6 +134,7 @@ class NotificationOpener {
     Future<bool> Function(String mediaId)? openFilm,
     void Function(String message)? notice,
     this.onGone,
+    this.onUpdateTap,
   }) : _saveExists = saveExists ?? _remoteSaveExists,
        _push = push ?? _routerPush,
        _openFilm = openFilm ?? _viewFilm,
@@ -143,7 +152,17 @@ class NotificationOpener {
   /// them. Set by the app wiring; a tap from a row also gets [OpenResult.gone].
   void Function(String instanceId)? onGone;
 
+  /// Runs the update check; a new-release push has no save to open. Set by the
+  /// app wiring.
+  void Function()? onUpdateTap;
+
   Future<OpenResult> open(NotificationTap tap) async {
+    if (tap.opensUpdate) {
+      final run = onUpdateTap;
+      if (run == null) return OpenResult.nothing;
+      run();
+      return OpenResult.opened;
+    }
     if (tap.opensFilm) {
       if (await _openFilm(tap.mediaId!)) return OpenResult.opened;
       _notice('That film is no longer there.');

@@ -21,6 +21,7 @@ import 'core/push/push_service.dart';
 import 'core/reminders/reminder_service.dart';
 import 'core/telemetry/telemetry.dart';
 import 'core/notifications/notification_opener.dart';
+import 'core/update/update_cubit.dart';
 import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
 import 'features/notifications/state/notifications_cubit.dart';
@@ -127,7 +128,11 @@ class _EverloreAppState extends State<EverloreApp> {
   /// Tells the server whether the player is looking, so a reply that finishes
   /// while the app is in the background is announced.
   late final AppLifecycleListener _lifecycle = AppLifecycleListener(
-    onStateChange: (state) => WsManager().applyLifecycle(state),
+    onStateChange: (state) {
+      WsManager().applyLifecycle(state);
+      // A return after hours away checks for a new release again.
+      UpdateCubit.instance.onLifecycle(state);
+    },
   );
 
   @override
@@ -152,6 +157,13 @@ class _EverloreAppState extends State<EverloreApp> {
     // A tap from a system message has no row in hand; a save that turns out
     // to be gone takes its rows with it.
     NotificationOpener.instance.onGone = _notifications.removeForSave;
+    // A new-release push has no save; tapping it runs the update check now.
+    NotificationOpener.instance.onUpdateTap = () =>
+        unawaited(UpdateCubit.instance.check(UpdateTrigger.push));
+    // The update check runs at start and again after each sign-in. It never
+    // blocks startup: it is fire-and-forget with its own 3 s timeout.
+    unawaited(UpdateCubit.instance.check(UpdateTrigger.start));
+    AuthService.sessionEpoch.addListener(_onSessionEpoch);
     // Guide arcs are screen-scoped: leaving the surface ends the running arc
     // rather than trailing a tip onto the next one. Modal sheets do not change
     // location, so sheet-bound arcs (the Realm Menu) survive.
@@ -175,6 +187,17 @@ class _EverloreAppState extends State<EverloreApp> {
         ..addCallback(guide.handleSystemBack)
         ..takePriority();
     });
+  }
+
+  int _lastEpoch = AuthService.sessionEpoch.value;
+
+  /// The epoch bumps on sign-in and sign-out; the check's own rules (once per
+  /// start, "Later") make the extra one after a sign-out harmless.
+  void _onSessionEpoch() {
+    final now = AuthService.sessionEpoch.value;
+    if (now == _lastEpoch) return;
+    _lastEpoch = now;
+    unawaited(UpdateCubit.instance.check(UpdateTrigger.signIn));
   }
 
   void _onRouteChanged() {
@@ -208,6 +231,8 @@ class _EverloreAppState extends State<EverloreApp> {
     _signedOutSub?.cancel();
     _chats.close();
     NotificationOpener.instance.onGone = null;
+    NotificationOpener.instance.onUpdateTap = null;
+    AuthService.sessionEpoch.removeListener(_onSessionEpoch);
     _notifications.close();
     _lifecycle.dispose();
     _guideBack?.removeCallback(guide.handleSystemBack);
@@ -231,6 +256,7 @@ class _EverloreAppState extends State<EverloreApp> {
           providers: [
             BlocProvider<ChatsCubit>.value(value: _chats),
             BlocProvider<NotificationsCubit>.value(value: _notifications),
+            BlocProvider<UpdateCubit>.value(value: UpdateCubit.instance),
           ],
           child: NotificationBannerHost(
             child: GuideHost(
