@@ -262,6 +262,7 @@ class _NotificationRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final unread = item.isUnread;
     final isFilm = item.kind == NotificationKind.filmReady;
+    final isWhatsNew = item.kind == NotificationKind.whatsNew;
 
     return Semantics(
       button: true,
@@ -274,7 +275,7 @@ class _NotificationRow extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildAvatar(isFilm),
+              _buildAvatar(isFilm, isWhatsNew),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -336,6 +337,8 @@ class _NotificationRow extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       item.body,
+                      maxLines: isWhatsNew ? 1 : null,
+                      overflow: isWhatsNew ? TextOverflow.ellipsis : null,
                       style: EverloreTheme.aiText.copyWith(
                         fontSize: 15,
                         height: 1.45,
@@ -354,7 +357,27 @@ class _NotificationRow extends StatelessWidget {
     );
   }
 
-  Widget _buildAvatar(bool isFilm) {
+  Widget _buildAvatar(bool isFilm, bool isWhatsNew) {
+    if (isWhatsNew) {
+      return Container(
+        width: 56,
+        height: 56,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: EverloreTheme.void2,
+          border: Border.all(
+            color: EverloreTheme.goldDim,
+            width: 1.0,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: const Icon(
+          Icons.auto_awesome,
+          size: 24,
+          color: EverloreTheme.gold,
+        ),
+      );
+    }
     final fallback = Container(
       width: 56,
       height: 56,

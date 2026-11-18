@@ -1,27 +1,312 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../app/theme/nexus_theme.dart';
+import '../../shared/widgets/everlore_ring.dart';
+import 'presentation/whats_new_card.dart';
+import 'presentation/whats_new_skeleton.dart';
+import 'release_note.dart';
 import 'whats_new_cubit.dart';
 
-/// Placeholder for `/whats-new/:build`; the UI agent replaces the body. It
-/// owns a [WhatsNewCubit] and loads [releaseBuild]; read [WhatsNewState] and call
-/// `updateToGet()` for the "Update to get this" button.
+/// The "What's new" page at `/whats-new/:build`.
+///
+/// Shows published release notes formatted like an Everlore tome page:
+/// top bar with back control, gold all-caps label, large title, version and
+/// formatted date, optional intro, and cards with optional 16:9 images.
+/// If the player's own build is behind, offers a pinned "Update to get this" button.
 class WhatsNewPage extends StatelessWidget {
   final int releaseBuild;
-  const WhatsNewPage({super.key, required this.releaseBuild});
+  final WhatsNewCubit? cubit;
+
+  const WhatsNewPage({
+    super.key,
+    required this.releaseBuild,
+    this.cubit,
+  });
 
   @override
   Widget build(BuildContext context) {
+    if (cubit != null) {
+      return BlocProvider.value(
+        value: cubit!,
+        child: const _WhatsNewPageView(),
+      );
+    }
     return BlocProvider(
       create: (_) => WhatsNewCubit()..load(releaseBuild),
-      child: Scaffold(
-        body: BlocBuilder<WhatsNewCubit, WhatsNewState>(
-          builder: (context, state) => Center(
-            child: Text(switch (state) {
-              WhatsNewLoading() => '',
-              WhatsNewReady(:final note) => note.title,
-              WhatsNewGone() => 'This update note is no longer here.',
-            }),
+      child: const _WhatsNewPageView(),
+    );
+  }
+}
+
+class _WhatsNewPageView extends StatelessWidget {
+  const _WhatsNewPageView();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<WhatsNewCubit, WhatsNewState>(
+      builder: (context, state) {
+        return Scaffold(
+          backgroundColor: EverloreTheme.void1,
+          appBar: AppBar(
+            backgroundColor: EverloreTheme.void1,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            leading: IconButton(
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 18,
+                color: EverloreTheme.ash,
+              ),
+              tooltip: 'Back',
+              onPressed: () {
+                final nav = Navigator.maybeOf(context);
+                if (nav != null && nav.canPop()) {
+                  nav.pop();
+                } else {
+                  try {
+                    context.go('/');
+                  } catch (_) {}
+                }
+              },
+            ),
+          ),
+          bottomNavigationBar: switch (state) {
+            WhatsNewReady(:final behind) when behind => _UpdateToGetBar(
+              onUpdate: () => context.read<WhatsNewCubit>().updateToGet(),
+            ),
+            _ => null,
+          },
+          body: switch (state) {
+            WhatsNewLoading() => const WhatsNewSkeleton(),
+            WhatsNewReady(:final note) => _WhatsNewContent(note: note),
+            WhatsNewGone() => const _WhatsNewGoneView(),
+          },
+        );
+      },
+    );
+  }
+}
+
+class _WhatsNewContent extends StatelessWidget {
+  final ReleaseNote note;
+
+  const _WhatsNewContent({required this.note});
+
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  String _formatDate(DateTime date) {
+    final m = _months[date.month - 1];
+    return '$m ${date.day}, ${date.year}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      children: [
+        Text(
+          "WHAT'S NEW",
+          style: EverloreTheme.serifDisplay(
+            size: 11,
+            color: EverloreTheme.gold,
+            weight: FontWeight.w700,
+            spacing: 2.0,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          note.title,
+          style: EverloreTheme.aiText.copyWith(
+            fontSize: 30,
+            color: EverloreTheme.parchment,
+            height: 1.2,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Version ${note.version} · ${_formatDate(note.publishedAt)}',
+          style: EverloreTheme.ui(
+            size: 13,
+            color: EverloreTheme.ash,
+          ),
+        ),
+        if (note.intro != null && note.intro!.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(
+            note.intro!,
+            style: EverloreTheme.aiText.copyWith(
+              fontSize: 17,
+              color: EverloreTheme.parchment.withValues(alpha: 0.85),
+              height: 1.5,
+            ),
+          ),
+        ],
+        const SizedBox(height: 24),
+        for (int i = 0; i < note.items.length; i++) ...[
+          if (i > 0) const SizedBox(height: 14),
+          WhatsNewCard(item: note.items[i]),
+        ],
+      ],
+    );
+  }
+}
+
+class _WhatsNewGoneView extends StatelessWidget {
+  const _WhatsNewGoneView();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'This update note is no longer here.',
+              textAlign: TextAlign.center,
+              style: EverloreTheme.aiText.copyWith(
+                fontSize: 16,
+                color: EverloreTheme.ash,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextButton(
+              onPressed: () {
+                final nav = Navigator.maybeOf(context);
+                if (nav != null && nav.canPop()) {
+                  nav.pop();
+                } else {
+                  try {
+                    context.go('/');
+                  } catch (_) {}
+                }
+              },
+              style: TextButton.styleFrom(
+                foregroundColor: EverloreTheme.gold,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: Text(
+                'Back',
+                style: EverloreTheme.ui(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  color: EverloreTheme.gold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _UpdateToGetBar extends StatefulWidget {
+  final Future<UpdateToGetResult> Function() onUpdate;
+
+  const _UpdateToGetBar({required this.onUpdate});
+
+  @override
+  State<_UpdateToGetBar> createState() => _UpdateToGetBarState();
+}
+
+class _UpdateToGetBarState extends State<_UpdateToGetBar> {
+  bool _opening = false;
+
+  Future<void> _handlePressed() async {
+    if (_opening) return;
+    setState(() => _opening = true);
+    try {
+      await widget.onUpdate();
+    } finally {
+      if (mounted) {
+        setState(() => _opening = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: EverloreTheme.void1,
+        border: Border(
+          top: BorderSide(
+            color: EverloreTheme.goldDim.withValues(alpha: 0.20),
+            width: 0.8,
+          ),
+        ),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: FilledButton(
+              onPressed: _opening ? null : _handlePressed,
+              style: FilledButton.styleFrom(
+                backgroundColor: EverloreTheme.gold,
+                foregroundColor: EverloreTheme.void0,
+                disabledBackgroundColor:
+                    EverloreTheme.gold.withValues(alpha: 0.7),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: _opening
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const EverloreRing(
+                          size: 18,
+                          color: EverloreTheme.void0,
+                          delay: Duration.zero,
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          'Opening…',
+                          style: EverloreTheme.ui(
+                            size: 15,
+                            weight: FontWeight.w700,
+                            color: EverloreTheme.void0,
+                          ),
+                        ),
+                      ],
+                    )
+                  : Text(
+                      'Update to get this',
+                      style: EverloreTheme.ui(
+                        size: 15,
+                        weight: FontWeight.w700,
+                        color: EverloreTheme.void0,
+                      ),
+                    ),
+            ),
           ),
         ),
       ),

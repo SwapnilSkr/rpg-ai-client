@@ -237,6 +237,27 @@ class _BannerCard extends StatelessWidget {
   }
 
   Widget _buildAvatar() {
+    if (item.kind == NotificationKind.whatsNew) {
+      return Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: EverloreTheme.void2,
+          border: Border.all(
+            color: EverloreTheme.goldDim,
+            width: 1.0,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: const Icon(
+          Icons.auto_awesome,
+          size: 20,
+          color: EverloreTheme.gold,
+        ),
+      );
+    }
+
     final isFilm = item.kind == NotificationKind.filmReady;
     final fallback = Container(
       width: 44,

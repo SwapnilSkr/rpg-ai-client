@@ -23,6 +23,7 @@ import 'core/telemetry/telemetry.dart';
 import 'core/notifications/notification_opener.dart';
 import 'core/update/presentation/update_host.dart';
 import 'core/update/update_cubit.dart';
+import 'core/whats_new/presentation/whats_new_host.dart';
 import 'core/whats_new/whats_new_launcher.dart';
 import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
@@ -295,9 +296,11 @@ class _EverloreAppState extends State<EverloreApp> {
           ],
           child: NotificationBannerHost(
             child: UpdateHost(
-              child: GuideHost(
-                child: KeepStoryHost(
-                  child: DismissKeyboard(child: child ?? const SizedBox.shrink()),
+              child: WhatsNewHost(
+                child: GuideHost(
+                  child: KeepStoryHost(
+                    child: DismissKeyboard(child: child ?? const SizedBox.shrink()),
+                  ),
                 ),
               ),
             ),
