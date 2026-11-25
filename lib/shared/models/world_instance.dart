@@ -1,3 +1,5 @@
+import '../story_language.dart';
+
 class WorldInstance {
   static const _unset = Object();
   final String id;
@@ -23,6 +25,12 @@ class WorldInstance {
   /// the player persona from client-side miss-audit / track suggestions without
   /// a persona fetch.
   final String? personaName;
+
+  /// Language the narrator writes in ('en' when the server sends none).
+  final String replyLanguage;
+
+  /// Languages the server offers for this story; empty hides the choice.
+  final List<StoryLanguage> replyLanguages;
   final InstanceMeta meta;
   final DateTime? createdAt;
   // Enriched from list endpoint
@@ -44,6 +52,8 @@ class WorldInstance {
     this.focusCharacterId,
     this.personaId,
     this.personaName,
+    this.replyLanguage = 'en',
+    this.replyLanguages = const [],
     this.meta = const InstanceMeta(),
     this.createdAt,
     this.template,
@@ -58,15 +68,50 @@ class WorldInstance {
     Object? focusCharacterId = _unset,
     Object? personaId = _unset,
     Object? personaName = _unset,
+    String? replyLanguage,
+    List<StoryLanguage>? replyLanguages,
+  }) {
+    return _copy(
+      narrationPov: narrationPov,
+      mode: mode,
+      messageLength: messageLength,
+      narrativeStyleOverride: narrativeStyleOverride,
+      narrationTone: narrationTone,
+      focusCharacterId: focusCharacterId,
+      personaId: personaId,
+      personaName: personaName,
+      replyLanguage: replyLanguage,
+      replyLanguages: replyLanguages,
+    );
+  }
+
+  /// The one place every field is carried over. [copyWith],
+  /// [applyStateDiff] and [applyInstanceState] all go through it, so a field
+  /// added here can't be dropped by one of them (two of them once rebuilt the
+  /// object by hand and lost the tone and voice).
+  WorldInstance _copy({
+    Map<String, num>? worldState,
+    Map<String, dynamic>? activeFlags,
+    SceneInfo? currentScene,
+    String? narrationPov,
+    String? mode,
+    String? messageLength,
+    Object? narrativeStyleOverride = _unset,
+    String? narrationTone,
+    Object? focusCharacterId = _unset,
+    Object? personaId = _unset,
+    Object? personaName = _unset,
+    String? replyLanguage,
+    List<StoryLanguage>? replyLanguages,
   }) {
     return WorldInstance(
       id: id,
       templateId: templateId,
       templateVersion: templateVersion,
       playerId: playerId,
-      worldState: worldState,
-      activeFlags: activeFlags,
-      currentScene: currentScene,
+      worldState: worldState ?? this.worldState,
+      activeFlags: activeFlags ?? this.activeFlags,
+      currentScene: currentScene ?? this.currentScene,
       narrationPov: narrationPov ?? this.narrationPov,
       mode: mode ?? this.mode,
       messageLength: messageLength ?? this.messageLength,
@@ -83,6 +128,8 @@ class WorldInstance {
       personaName: identical(personaName, _unset)
           ? this.personaName
           : personaName as String?,
+      replyLanguage: replyLanguage ?? this.replyLanguage,
+      replyLanguages: replyLanguages ?? this.replyLanguages,
       meta: meta,
       createdAt: createdAt,
       template: template,
@@ -119,6 +166,12 @@ class WorldInstance {
       personaName: json['persona_snapshot'] is Map
           ? (json['persona_snapshot']['name'] as String?)?.toString()
           : null,
+      replyLanguage:
+          (json['reply_language'] is String &&
+              (json['reply_language'] as String).trim().isNotEmpty)
+          ? (json['reply_language'] as String).trim().toLowerCase()
+          : 'en',
+      replyLanguages: StoryLanguage.parseList(json['reply_languages']),
       meta: json['meta'] != null
           ? InstanceMeta.fromJson(json['meta'])
           : const InstanceMeta(),
@@ -137,25 +190,9 @@ class WorldInstance {
   WorldInstance applyInstanceState(Map<String, dynamic> snapshot) {
     final merged = applyStateDiff(snapshot);
     final scene = snapshot['current_scene'];
-    return WorldInstance(
-      id: merged.id,
-      templateId: merged.templateId,
-      templateVersion: merged.templateVersion,
-      playerId: merged.playerId,
-      worldState: merged.worldState,
-      activeFlags: merged.activeFlags,
-      currentScene: scene is Map
-          ? SceneInfo.fromJson(Map<String, dynamic>.from(scene))
-          : merged.currentScene,
-      narrationPov: merged.narrationPov,
-      mode: merged.mode,
-      messageLength: merged.messageLength,
-      focusCharacterId: merged.focusCharacterId,
-      personaId: merged.personaId,
-      personaName: merged.personaName,
-      meta: merged.meta,
-      createdAt: merged.createdAt,
-      template: merged.template,
+    if (scene is! Map) return merged;
+    return merged._copy(
+      currentScene: SceneInfo.fromJson(Map<String, dynamic>.from(scene)),
     );
   }
 
@@ -174,24 +211,7 @@ class WorldInstance {
       newFlags.addAll(Map<String, dynamic>.from(diff['active_flags']));
     }
 
-    return WorldInstance(
-      id: id,
-      templateId: templateId,
-      templateVersion: templateVersion,
-      playerId: playerId,
-      worldState: newState,
-      activeFlags: newFlags,
-      currentScene: currentScene,
-      narrationPov: narrationPov,
-      mode: mode,
-      messageLength: messageLength,
-      focusCharacterId: focusCharacterId,
-      personaId: personaId,
-      personaName: personaName,
-      meta: meta,
-      createdAt: createdAt,
-      template: template,
-    );
+    return _copy(worldState: newState, activeFlags: newFlags);
   }
 }
 

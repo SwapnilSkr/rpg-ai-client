@@ -197,7 +197,13 @@ final Map<String, Map<String, PropSpec>> telemetryEvents = {
       'tone',
       'focus',
       'persona',
+      'language',
     ], required: true),
+  },
+  'language_offer_shown': {},
+  'language_offer_answered': {
+    'answer': _oneOf(['yes', 'no'], required: true),
+    'code': _slugProp(required: true),
   },
   'chronicle_tab': {
     'tab': _oneOf([

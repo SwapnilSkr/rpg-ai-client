@@ -1,5 +1,6 @@
 import '../../../core/network/api_client.dart';
 import '../../../shared/models/event.dart';
+import '../../../shared/story_language.dart';
 import '../../../shared/models/memory.dart';
 import '../../../shared/models/character_profile.dart';
 import '../../../shared/models/relation_candidate.dart';
@@ -427,8 +428,10 @@ class ChronicleRepository {
         .toList();
   }
 
-  /// Update in-chat session settings (POV, chat mode, reply length) for an instance.
-  static Future<void> updateSettings(
+  /// Update in-chat session settings (POV, chat mode, reply length, story
+  /// language) for an instance. Older servers answer with none of the language
+  /// fields; [SettingsUpdateResult] then carries nulls and `false`.
+  static Future<SettingsUpdateResult> updateSettings(
     String instanceId, {
     String? narrationPov,
     String? mode,
@@ -437,11 +440,12 @@ class ChronicleRepository {
     String? narrationTone,
     String? focusCharacterId,
     String? personaId,
+    String? replyLanguage,
     bool clearFocusCharacter = false,
     bool clearNarrativeStyleOverride = false,
     bool clearPersona = false,
   }) async {
-    await ApiClient.patch(
+    final response = await ApiClient.patch(
       '/instances/$instanceId/settings',
       body: {
         if (narrationPov != null) 'narration_pov': narrationPov,
@@ -455,7 +459,38 @@ class ChronicleRepository {
         if (clearFocusCharacter) 'focus_character_id': null,
         if (personaId != null) 'persona_id': personaId,
         if (clearPersona) 'persona_id': null,
+        if (replyLanguage != null) 'reply_language': replyLanguage,
       },
+    );
+    return SettingsUpdateResult.fromJson(response);
+  }
+}
+
+/// What `PATCH /instances/:id/settings` says back about the story's language.
+class SettingsUpdateResult {
+  /// True when the server rewrote the opening in the new language, so the
+  /// transcript on the phone is stale.
+  final bool openingChanged;
+  final String? replyLanguage;
+  final List<StoryLanguage>? replyLanguages;
+
+  const SettingsUpdateResult({
+    this.openingChanged = false,
+    this.replyLanguage,
+    this.replyLanguages,
+  });
+
+  factory SettingsUpdateResult.fromJson(Object? json) {
+    if (json is! Map) return const SettingsUpdateResult();
+    final lang = json['reply_language'];
+    return SettingsUpdateResult(
+      openingChanged: json['opening_changed'] == true,
+      replyLanguage: lang is String && lang.trim().isNotEmpty
+          ? lang.trim().toLowerCase()
+          : null,
+      replyLanguages: json['reply_languages'] is List
+          ? StoryLanguage.parseList(json['reply_languages'])
+          : null,
     );
   }
 }

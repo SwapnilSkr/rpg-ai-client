@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show VoidCallback, visibleForTesting;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -16,6 +17,8 @@ import '../../../shared/models/event.dart';
 import '../../../shared/models/world_instance.dart';
 import '../../../shared/models/world_template.dart';
 import '../../../shared/models/memory.dart';
+import '../../../shared/story_language.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../../shared/models/character_profile.dart';
 import '../../../shared/models/relation_candidate.dart';
 import '../../billing/data/billing_repository.dart';
@@ -65,6 +68,19 @@ String playerErrorMessage(Map<String, dynamic> msg, String fallback) {
   if (text.isEmpty || !isAuthoredSocketError(msg)) return fallback;
   return text;
 }
+
+String _devicePrimaryLanguage() {
+  final locales = ui.PlatformDispatcher.instance.locales;
+  return locales.isEmpty ? '' : locales.first.languageCode.toLowerCase();
+}
+
+const _offerDoneKey = 'story_language_offer_done';
+
+Future<bool> _readStoredOfferDone() async =>
+    (await const FlutterSecureStorage().read(key: _offerDoneKey)) == 'true';
+
+Future<void> _writeStoredOfferDone() =>
+    const FlutterSecureStorage().write(key: _offerDoneKey, value: 'true');
 
 /// Sentinel so [PlayState.copyWith] can distinguish "leave unchanged" from
 /// "set to null" for nullable fields like [replayingEventId].
@@ -140,6 +156,15 @@ class PlayState extends Equatable {
   final bool hasOlderEvents;
   final bool isLoadingOlder;
 
+  /// The language the story could be switched to, offered once in a new story
+  /// whose first language the phone speaks. Decided by the cubit alone; null
+  /// is no offer.
+  final StoryLanguage? storyLanguageOffer;
+
+  /// The offer was accepted and the story is being switched. The offer stays
+  /// in place meanwhile: the opening may take a few seconds to come back.
+  final bool isSwitchingLanguage;
+
   /// The player input of a turn that failed to send (lock held, error, or
   /// offline), preserved so it can be resent with one tap instead of being
   /// silently lost. Cleared on a successful send or when the error is dismissed.
@@ -212,6 +237,8 @@ class PlayState extends Equatable {
     this.totalEvents = 0,
     this.hasOlderEvents = false,
     this.isLoadingOlder = false,
+    this.storyLanguageOffer,
+    this.isSwitchingLanguage = false,
     this.lastFailedInput,
     this.canRetry = false,
     this.notice,
@@ -249,6 +276,8 @@ class PlayState extends Equatable {
     int? totalEvents,
     bool? hasOlderEvents,
     bool? isLoadingOlder,
+    Object? storyLanguageOffer = _kUnset,
+    bool? isSwitchingLanguage,
     Object? lastFailedInput = _kUnset,
     bool? canRetry,
     Object? notice = _kUnset,
@@ -287,6 +316,10 @@ class PlayState extends Equatable {
       totalEvents: totalEvents ?? this.totalEvents,
       hasOlderEvents: hasOlderEvents ?? this.hasOlderEvents,
       isLoadingOlder: isLoadingOlder ?? this.isLoadingOlder,
+      storyLanguageOffer: identical(storyLanguageOffer, _kUnset)
+          ? this.storyLanguageOffer
+          : storyLanguageOffer as StoryLanguage?,
+      isSwitchingLanguage: isSwitchingLanguage ?? this.isSwitchingLanguage,
       lastFailedInput: identical(lastFailedInput, _kUnset)
           ? this.lastFailedInput
           : lastFailedInput as String?,
@@ -346,6 +379,8 @@ class PlayState extends Equatable {
     totalEvents,
     hasOlderEvents,
     isLoadingOlder,
+    storyLanguageOffer,
+    isSwitchingLanguage,
     lastFailedInput,
     canRetry,
     notice,
@@ -562,6 +597,117 @@ class PlayCubit extends Cubit<PlayState> {
 
   final Future<void> Function()? _onRefreshInk;
   final RatingPrompt _rating;
+  final String Function() _phoneLanguage;
+  final Future<bool> Function() _readOfferDone;
+  final Future<void> Function() _writeOfferDone;
+  final Future<SettingsUpdateResult> Function(
+    String instanceId, {
+    String? narrationPov,
+    String? mode,
+    String? messageLength,
+    String? narrativeStyleOverride,
+    String? narrationTone,
+    String? focusCharacterId,
+    String? personaId,
+    String? replyLanguage,
+    bool clearFocusCharacter,
+    bool clearNarrativeStyleOverride,
+    bool clearPersona,
+  })
+  _saveSettings;
+  final Future<void> Function(String instanceId) _clearInstanceCache;
+
+  /// Whether this device has already answered, or chosen a language itself.
+  /// Unknown until read, and an unknown flag offers nothing.
+  bool _offerDone = true;
+  bool _offerShownTracked = false;
+
+  /// The accepted offer while its save is in flight.
+  StoryLanguage? _switchingOffer;
+
+  /// Every state passes through here, so the offer is always judged against
+  /// the state it will sit beside and never needs its own bookkeeping.
+  @override
+  void emit(PlayState state) =>
+      super.emit(
+        state.copyWith(
+          storyLanguageOffer: _offerFor(state),
+          isSwitchingLanguage: _switchingOffer != null,
+        ),
+      );
+
+  StoryLanguage? _offerFor(PlayState s) {
+    if (_switchingOffer != null) return s.isGenerating ? null : _switchingOffer;
+    final inst = s.instance;
+    if (_offerDone || inst == null || s.isLoading || s.isGenerating) {
+      return null;
+    }
+    if (s.template?.kind == 'group' || inst.replyLanguage != 'en') return null;
+    if (s.totalEvents > 1 ||
+        s.events.any((e) => (e.playerInput ?? '').trim().isNotEmpty)) {
+      return null;
+    }
+    final code = _phoneLanguage();
+    if (code == 'en' || storyLanguageOfferText(code) == null) return null;
+    for (final language in inst.replyLanguages) {
+      if (language.code != code) continue;
+      if (!_offerShownTracked) {
+        _offerShownTracked = true;
+        Telemetry.instance.track('language_offer_shown');
+      }
+      return language;
+    }
+    return null;
+  }
+
+  Future<void> _loadOfferFlag() async {
+    try {
+      _offerDone = await _readOfferDone();
+    } catch (_) {
+      return; // unreadable: stay quiet rather than ask every visit
+    }
+    if (!isClosed) emit(state);
+  }
+
+  /// The phone said yes. A failed save leaves the offer standing.
+  Future<bool> acceptLanguageOffer() async {
+    final offer = state.storyLanguageOffer;
+    if (offer == null || _switchingOffer != null) return false;
+    _switchingOffer = offer;
+    final bool saved;
+    try {
+      saved = await updateSettings(replyLanguage: offer.code);
+    } finally {
+      _switchingOffer = null;
+    }
+    if (!isClosed) emit(state);
+    if (saved) {
+      Telemetry.instance.track('language_offer_answered', {
+        'answer': 'yes',
+        'code': offer.code,
+      });
+    }
+    return saved;
+  }
+
+  /// Not now: hidden for good on this device.
+  Future<void> dismissLanguageOffer() async {
+    final offer = state.storyLanguageOffer;
+    if (offer == null || _switchingOffer != null) return;
+    Telemetry.instance.track('language_offer_answered', {
+      'answer': 'no',
+      'code': offer.code,
+    });
+    await _markOfferDone();
+  }
+
+  Future<void> _markOfferDone() async {
+    _offerDone = true;
+    if (!isClosed) emit(state);
+    try {
+      await _writeOfferDone();
+    } catch (_) {}
+  }
 
   PlayCubit({
     required this.instanceId,
@@ -570,7 +716,30 @@ class PlayCubit extends Cubit<PlayState> {
     AudioPlaybackController? audio,
     Future<void> Function()? onRefreshInk,
     RatingPrompt? rating,
+    String Function()? phoneLanguage,
+    Future<bool> Function()? readLanguageOfferDone,
+    Future<void> Function()? writeLanguageOfferDone,
+    Future<SettingsUpdateResult> Function(
+      String instanceId, {
+      String? narrationPov,
+      String? mode,
+      String? messageLength,
+      String? narrativeStyleOverride,
+      String? narrationTone,
+      String? focusCharacterId,
+      String? personaId,
+      String? replyLanguage,
+      bool clearFocusCharacter,
+      bool clearNarrativeStyleOverride,
+      bool clearPersona,
+    })? saveSettings,
+    Future<void> Function(String instanceId)? clearInstanceCache,
   })  : _ws = ws ?? WsManager(),
+        _phoneLanguage = phoneLanguage ?? _devicePrimaryLanguage,
+        _readOfferDone = readLanguageOfferDone ?? _readStoredOfferDone,
+        _writeOfferDone = writeLanguageOfferDone ?? _writeStoredOfferDone,
+        _saveSettings = saveSettings ?? ChronicleRepository.updateSettings,
+        _clearInstanceCache = clearInstanceCache ?? LocalDb.clearInstanceCache,
         _mediaRepo = mediaRepo ?? MediaRepository(),
         audioController = audio ?? AudioPlaybackController.instance,
         _onRefreshInk = onRefreshInk,
@@ -608,13 +777,24 @@ class PlayCubit extends Cubit<PlayState> {
   void _init() {
     audioController.addListener(_onAudioChanged);
     _loadCachedEvents();
+    unawaited(_loadOfferFlag());
     _connectAndLoad();
 
     _instanceSub = _ws.onInstanceLoaded.listen((msg) {
       final data = msg['data'];
       if (data == null) return;
 
-      final instance = WorldInstance.fromJson(data['instance']);
+      var instance = WorldInstance.fromJson(data['instance']);
+      // The frame carries the story's language beside the instance; a frame
+      // without it (older server, group) leaves what the instance said.
+      if (data['reply_language'] is String && data['reply_languages'] is List) {
+        instance = instance.copyWith(
+          replyLanguage: (data['reply_language'] as String)
+              .trim()
+              .toLowerCase(),
+          replyLanguages: StoryLanguage.parseList(data['reply_languages']),
+        );
+      }
       if (instance.id != instanceId) {
         _clearHeldSpokenLines();
         return;
@@ -2070,6 +2250,7 @@ class PlayCubit extends Cubit<PlayState> {
     String? narrationTone,
     String? focusCharacterId,
     String? personaId,
+    String? replyLanguage,
     bool clearFocusCharacter = false,
     bool clearNarrativeStyleOverride = false,
     bool clearPersona = false,
@@ -2099,8 +2280,15 @@ class PlayCubit extends Cubit<PlayState> {
             ? inst.personaId != null
             : personaId != null && personaId != inst.personaId)
           'persona',
+        if (replyLanguage != null && replyLanguage != inst.replyLanguage)
+          'language',
       ],
     ];
+    // Only a real change is sent; the sheet may resend the current language.
+    final sendLanguage =
+        inst != null &&
+        replyLanguage != null &&
+        replyLanguage != inst.replyLanguage;
     if (inst != null) {
       // Apply non-focus fields first, then touch focus ONLY when explicitly
       // clearing or setting it (copyWith's _unset sentinel keeps it otherwise).
@@ -2112,6 +2300,7 @@ class PlayCubit extends Cubit<PlayState> {
             ? null
             : narrativeStyleOverride,
         narrationTone: narrationTone,
+        replyLanguage: sendLanguage ? replyLanguage : null,
       );
       if (clearFocusCharacter) {
         nextInst = nextInst.copyWith(focusCharacterId: null);
@@ -2126,7 +2315,7 @@ class PlayCubit extends Cubit<PlayState> {
       emit(state.copyWith(instance: nextInst));
     }
     try {
-      await ChronicleRepository.updateSettings(
+      final result = await _saveSettings(
         instanceId,
         narrationPov: narrationPov,
         mode: mode,
@@ -2135,12 +2324,30 @@ class PlayCubit extends Cubit<PlayState> {
         narrationTone: narrationTone,
         focusCharacterId: focusCharacterId,
         personaId: personaId,
+        replyLanguage: sendLanguage ? replyLanguage : null,
         clearFocusCharacter: clearFocusCharacter,
         clearNarrativeStyleOverride: clearNarrativeStyleOverride,
         clearPersona: clearPersona,
       );
       for (final setting in changed) {
         Telemetry.instance.track('story_settings_changed', {'setting': setting});
+      }
+      if (sendLanguage) {
+        // Any explicit language choice settles the offer for good.
+        final current = state.instance;
+        if (current != null &&
+            (result.replyLanguage != null || result.replyLanguages != null)) {
+          emit(
+            state.copyWith(
+              instance: current.copyWith(
+                replyLanguage: result.replyLanguage,
+                replyLanguages: result.replyLanguages,
+              ),
+            ),
+          );
+        }
+        await _markOfferDone();
+        if (result.openingChanged) await _reloadAfterOpeningChange();
       }
       return true;
     } catch (_) {
@@ -2152,6 +2359,24 @@ class PlayCubit extends Cubit<PlayState> {
       );
       return false;
     }
+  }
+
+  /// The server rewrote the opening in the new language: drop the stale local
+  /// copy and pull the fresh one. Unlike [resetChat] the screen is not blanked,
+  /// and a turn that is generating, settling, replaying or rewinding is left
+  /// alone (the next load of the story picks the opening up).
+  Future<void> _reloadAfterOpeningChange() async {
+    if (state.isGenerating ||
+        state.isRewinding ||
+        state.replayingEventId != null ||
+        _settlingEventId != null) {
+      return;
+    }
+    try {
+      await _clearInstanceCache(instanceId);
+    } catch (_) {}
+    if (isClosed) return;
+    _ws.loadInstance(instanceId);
   }
 
   /// Reset the entire playthrough to its opening line. Server wipes all events,
