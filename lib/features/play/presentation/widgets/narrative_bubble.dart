@@ -654,7 +654,8 @@ class _NarratorPanel extends StatelessWidget {
                                         tag: sceneTag!,
                                         accent: accent,
                                       ),
-                                    if (replayVariants.length > 1)
+                                    if (replayVariants.length > 1 &&
+                                        onSelectReplayVariant != null)
                                       _ReplayArrows(
                                         count: replayVariants.length,
                                         selectedIndex: selectedReplayIndex.clamp(

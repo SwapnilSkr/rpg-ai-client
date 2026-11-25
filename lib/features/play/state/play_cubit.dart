@@ -562,6 +562,13 @@ class PlayCubit extends Cubit<PlayState> {
   String? _pendingVariantEventId;
   int? _pendingVariantIndex;
 
+  /// Voice lines belong to one version's prose (they hold positions in it), so
+  /// each version's are kept by its text and never drawn over another's.
+  final Map<String, List<SpokenLine>> _spokenLinesOfVersion = {};
+
+  @visibleForTesting
+  int? get pendingVariantIndex => _pendingVariantIndex;
+
   /// Held spoken lines that arrived before their event landed (keyed by eventId).
   final Map<String, List<SpokenLine>> _heldSpokenLines = {};
   final Map<String, Timer> _heldSpokenLinesTimers = {};
@@ -839,6 +846,7 @@ class PlayCubit extends Cubit<PlayState> {
       final operation = data['operation'] as Map?;
       final operationKind = operation?['kind']?.toString();
       final rewindSnapshotReady = state.isRewinding && _rewindRequestCompleted;
+      _keepBrowsedVariant(events);
       if (catchUp != null && !catchUp.saved) events.add(catchUp.turn.draft);
 
       emit(
@@ -1174,6 +1182,9 @@ class PlayCubit extends Cubit<PlayState> {
               .toList() ??
           const <ReplayVariant>[];
       final selected = (msg['selected_index'] as num?)?.toInt() ?? 0;
+      // The new version is the one on screen now; an older one browsed before
+      // the replay must not be committed in its place.
+      if (eventId == _pendingVariantEventId) _clearPendingVariant();
       final narrative = msg['narrative']?.toString() ?? _replayBuffer;
       _finishReplayReveal(eventId, narrative);
       final selectedVariant = selected >= 0 && selected < variants.length
@@ -2384,8 +2395,7 @@ class PlayCubit extends Cubit<PlayState> {
   /// default state; we clear local cache and reload the fresh opening turn.
   Future<void> resetChat() async {
     if (state.isGenerating || state.replayingEventId != null) return;
-    _pendingVariantEventId = null;
-    _pendingVariantIndex = null;
+    _clearPendingVariant();
     _clearHeldSpokenLines();
     emit(
       state.copyWith(
@@ -2464,6 +2474,11 @@ class PlayCubit extends Cubit<PlayState> {
     final next = aiResponse.trim();
     if (next.isEmpty || next == (event.aiResponse ?? '').trim()) return;
 
+    // An edit belongs to the version on screen: committed later, the pick would
+    // put that version's old text back over the edit.
+    await _flushPendingVariant();
+    if (isClosed || state.isGenerating) return;
+
     final idx = state.events.indexWhere((e) => e.id == event.id);
     if (idx < 0) return;
 
@@ -2531,7 +2546,10 @@ class PlayCubit extends Cubit<PlayState> {
     // the first token lands, then streams in — exactly like a fresh turn.
     final events = [...state.events];
     final idx = events.indexWhere((e) => e.id == event.id);
-    if (idx >= 0) events[idx] = events[idx].copyWith(aiResponse: '');
+    if (idx >= 0) {
+      _rememberSpokenLines(events[idx]);
+      events[idx] = events[idx].copyWith(aiResponse: '');
+    }
 
     emit(
       state.copyWith(
@@ -3226,19 +3244,56 @@ class PlayCubit extends Cubit<PlayState> {
     final next = [...state.events];
     final idx = next.indexWhere((e) => e.id == event.id);
     if (idx >= 0) {
-      next[idx] = next[idx].copyWith(
-        aiResponse: event.replayVariants[index].narrative,
-        modelUsed: event.replayVariants[index].modelUsed,
-        selectedReplayIndex: index,
-        // Show the browsed variant's OWN chips + presence + underline mentions
-        // (all stored per variant) so the preview is internally consistent.
-        choices: event.replayVariants[index].choices,
-        presentCharacters: event.replayVariants[index].presentCharacters,
-        trackableMentions: event.replayVariants[index].trackableMentions,
-      );
+      next[idx] = _showVariant(next[idx], event.replayVariants[index], index);
     }
     emit(state.copyWith(events: next, error: null));
     _trackStoryAction('pick_variant');
+  }
+
+  GameEvent _showVariant(GameEvent event, ReplayVariant variant, int index) {
+    _rememberSpokenLines(event);
+    return event.copyWith(
+      aiResponse: variant.narrative,
+      modelUsed: variant.modelUsed,
+      selectedReplayIndex: index,
+      // Show the browsed variant's OWN chips + presence + underline mentions
+      // (all stored per variant) so the preview is internally consistent.
+      choices: variant.choices,
+      presentCharacters: variant.presentCharacters,
+      trackableMentions: variant.trackableMentions,
+      spokenLines: _spokenLinesOfVersion[variant.narrative] ?? const [],
+    );
+  }
+
+  void _rememberSpokenLines(GameEvent event) {
+    final prose = event.aiResponse;
+    if (prose == null || event.spokenLines.isEmpty) return;
+    _spokenLinesOfVersion[prose] = event.spokenLines;
+  }
+
+  /// A reload carries the server's pick. Keep showing the version the player
+  /// had browsed to, or forget it when that turn is no longer the latest, so
+  /// what is committed next is always what is on screen.
+  void _keepBrowsedVariant(List<GameEvent> events) {
+    final index = _pendingVariantIndex;
+    if (index == null) return;
+    final latest = events.isEmpty ? null : events.last;
+    if (latest == null ||
+        latest.id != _pendingVariantEventId ||
+        index >= latest.replayVariants.length) {
+      _clearPendingVariant();
+      return;
+    }
+    events[events.length - 1] = _showVariant(
+      latest,
+      latest.replayVariants[index],
+      index,
+    );
+  }
+
+  void _clearPendingVariant() {
+    _pendingVariantEventId = null;
+    _pendingVariantIndex = null;
   }
 
   /// Commit a pending variant selection to the backend so the chosen prose
@@ -3247,8 +3302,7 @@ class PlayCubit extends Cubit<PlayState> {
   Future<void> _flushPendingVariant() async {
     final id = _pendingVariantEventId;
     final index = _pendingVariantIndex;
-    _pendingVariantEventId = null;
-    _pendingVariantIndex = null;
+    _clearPendingVariant();
     if (id == null || index == null) return;
     try {
       final updated = await ChronicleRepository.selectReplayVariant(id, index);

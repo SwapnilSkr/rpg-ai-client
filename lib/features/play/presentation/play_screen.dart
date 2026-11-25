@@ -2277,9 +2277,16 @@ class _PlayViewState extends State<_PlayView> {
                                                 .read<PlayCubit>()
                                                 .continueStory()
                                           : null,
-                                      onSelectReplayVariant: (index) => context
-                                          .read<PlayCubit>()
-                                          .selectReplayVariant(event, index),
+                                      // Only the latest turn's version can
+                                      // still change the story.
+                                      onSelectReplayVariant: isLatest
+                                          ? (index) => context
+                                                .read<PlayCubit>()
+                                                .selectReplayVariant(
+                                                  event,
+                                                  index,
+                                                )
+                                          : null,
                                       loadingVoiceLineId: state.loadingVoiceEventId == event.id
                                           ? state.loadingVoiceLineId
                                           : null,
