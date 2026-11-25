@@ -21,10 +21,12 @@ import 'widgets/the_ink_rests_dialog.dart';
 import 'widgets/anchored_menu_popup.dart';
 import 'widgets/reminder_ask_sheet.dart';
 import 'widgets/starter_story_link.dart';
+import 'widgets/language_offer_line.dart';
 import '../../../../core/reminders/reminder_ask_gate.dart';
 import '../../../../core/reminders/reminder_service.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../shared/app_icons.dart';
+import '../../../shared/story_language.dart';
 import '../../../shared/models/event.dart';
 import '../../../shared/models/character_profile.dart';
 import '../../../shared/models/persona.dart';
@@ -1192,7 +1194,7 @@ class _PlayViewState extends State<_PlayView> {
               // opened — the player asked to be here, so the arc is welcome.
               child: GuideOnEnter(
                 flow: GuideFlows.sceneSettings,
-                child: _SettingsSheet(
+                child: SettingsSheet(
                   artAsset: 'assets/art/forge-muse.webp',
                   initialPov: instance?.narrationPov ?? 'third',
                   initialMode: instance?.mode ?? kDefaultChatMode,
@@ -1205,6 +1207,8 @@ class _PlayViewState extends State<_PlayView> {
                   // template-scoped protagonist cards from the first-entry sheet instead.
                   isGmWorld: !(cubit.state.template?.isSentient ?? false),
                   personas: personas,
+                  initialReplyLanguage: instance?.replyLanguage ?? 'en',
+                  replyLanguages: instance?.replyLanguages ?? const [],
                   onClose: () => Navigator.of(dialogContext).pop(),
                   onApply:
                       (
@@ -1214,6 +1218,7 @@ class _PlayViewState extends State<_PlayView> {
                         tone,
                         length,
                         personaId,
+                        replyLanguage,
                       ) async {
                         final saved = await cubit.updateSettings(
                           narrationPov: pov,
@@ -1224,6 +1229,7 @@ class _PlayViewState extends State<_PlayView> {
                           messageLength: length,
                           personaId: personaId,
                           clearPersona: personaId == null,
+                          replyLanguage: replyLanguage,
                         );
                         if (!saved || !mounted || !context.mounted) {
                           return false;
@@ -2320,6 +2326,15 @@ class _PlayViewState extends State<_PlayView> {
                     ),
                   ),
 
+                  LanguageOfferSlot(
+                    offer: state.storyLanguageOffer,
+                    isSwitching: state.isSwitchingLanguage,
+                    onAccept: () =>
+                        context.read<PlayCubit>().acceptLanguageOffer(),
+                    onDecline: () =>
+                        context.read<PlayCubit>().dismissLanguageOffer(),
+                  ),
+
                   PlayerInput(
                     key: _composerKey,
                     composerLocked: state.composerLocked,
@@ -3323,7 +3338,8 @@ class _DraggableSettingsDrawerState extends State<_DraggableSettingsDrawer> {
 /// Changes are STAGED locally and only committed when the player taps "Apply".
 /// The button stays disabled until something actually differs from the saved
 /// values, so the player gets a clear, deliberate save action plus feedback.
-class _SettingsSheet extends StatefulWidget {
+@visibleForTesting
+class SettingsSheet extends StatefulWidget {
   final String artAsset;
   final String initialPov;
   final String initialMode;
@@ -3334,6 +3350,8 @@ class _SettingsSheet extends StatefulWidget {
   final String? initialPersonaId;
   final bool isGmWorld;
   final List<Persona> personas;
+  final String initialReplyLanguage;
+  final List<StoryLanguage> replyLanguages;
   final Future<bool> Function(
     String pov,
     String mode,
@@ -3341,13 +3359,15 @@ class _SettingsSheet extends StatefulWidget {
     String tone,
     String length,
     String? personaId,
+    String replyLanguage,
   )
   onApply;
   final VoidCallback? onClose;
   final VoidCallback onReset;
   final VoidCallback onDelete;
 
-  const _SettingsSheet({
+  const SettingsSheet({
+    super.key,
     required this.artAsset,
     required this.initialPov,
     required this.initialMode,
@@ -3358,6 +3378,8 @@ class _SettingsSheet extends StatefulWidget {
     required this.initialPersonaId,
     required this.isGmWorld,
     required this.personas,
+    this.initialReplyLanguage = 'en',
+    this.replyLanguages = const [],
     required this.onApply,
     required this.onReset,
     required this.onDelete,
@@ -3365,16 +3387,17 @@ class _SettingsSheet extends StatefulWidget {
   });
 
   @override
-  State<_SettingsSheet> createState() => _SettingsSheetState();
+  State<SettingsSheet> createState() => _SettingsSheetState();
 }
 
-class _SettingsSheetState extends State<_SettingsSheet> {
+class _SettingsSheetState extends State<SettingsSheet> {
   late String _pov;
   late String _mode;
   String? _voiceOverride;
   late String _tone;
   late String _length;
   String? _personaId;
+  late String _replyLanguage;
   bool _isApplying = false;
 
   bool get _dirty =>
@@ -3383,7 +3406,9 @@ class _SettingsSheetState extends State<_SettingsSheet> {
       _voiceOverride != widget.initialVoiceOverride ||
       _tone != widget.initialTone ||
       _length != widget.initialLength ||
-      (!widget.isGmWorld && _personaId != widget.initialPersonaId);
+      (!widget.isGmWorld && _personaId != widget.initialPersonaId) ||
+      (widget.replyLanguages.isNotEmpty &&
+          _replyLanguage != widget.initialReplyLanguage);
 
   @override
   void initState() {
@@ -3393,6 +3418,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
     _voiceOverride = widget.initialVoiceOverride;
     _tone = widget.initialTone;
     _length = widget.initialLength;
+    _replyLanguage = widget.initialReplyLanguage;
     // Clamp to a selectable value: the saved persona may have been deleted, or
     // the list may have failed to load. A non-null DropdownButton value that is
     // absent from the items asserts at build time.
@@ -3879,6 +3905,44 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                                 ],
                               ),
                             ),
+                            if (widget.replyLanguages.isNotEmpty) ...[
+                              const SizedBox(height: 20),
+                              const _SettingsLabel(
+                                icon: AppIcons.voice,
+                                label: 'STORY LANGUAGE',
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  for (
+                                    int i = 0;
+                                    i < widget.replyLanguages.length;
+                                    i++
+                                  ) ...[
+                                    if (i > 0) const SizedBox(width: 8),
+                                    _SegOption(
+                                      label: widget.replyLanguages[i].label,
+                                      selected:
+                                          _replyLanguage ==
+                                          widget.replyLanguages[i].code,
+                                      onTap: () => setState(
+                                        () => _replyLanguage =
+                                            widget.replyLanguages[i].code,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Replies from your next message are in this language.',
+                                style: EverloreTheme.ui(
+                                  size: 11,
+                                  color: EverloreTheme.ash,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 22),
 
                             // Deliberate save: disabled until a setting actually changes, so the
@@ -3898,6 +3962,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                                           widget.isGmWorld
                                               ? widget.initialPersonaId
                                               : _personaId,
+                                          _replyLanguage,
                                         );
                                         if (mounted) {
                                           setState(() => _isApplying = false);
@@ -4169,29 +4234,43 @@ class _SegOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: GestureDetector(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        // The subtree is excluded so the label isn't read twice, so the tap has
+        // to be declared here for screen readers.
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: selected
-                ? EverloreTheme.violet.withValues(alpha: 0.15)
-                : EverloreTheme.void3,
-            border: Border.all(
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            constraints: const BoxConstraints(minHeight: 44.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
               color: selected
-                  ? EverloreTheme.violet.withValues(alpha: 0.5)
-                  : EverloreTheme.goldDim.withValues(alpha: 0.2),
+                  ? EverloreTheme.violet.withValues(alpha: 0.15)
+                  : EverloreTheme.void3,
+              border: Border.all(
+                color: selected
+                    ? EverloreTheme.violet.withValues(alpha: 0.5)
+                    : EverloreTheme.goldDim.withValues(alpha: 0.2),
+              ),
             ),
-          ),
-          child: Center(
-            child: Text(
-              label,
-              style: EverloreTheme.ui(
-                size: 13,
-                color: selected ? EverloreTheme.parchment : EverloreTheme.ash,
-                weight: selected ? FontWeight.w600 : FontWeight.w400,
+            child: Center(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: EverloreTheme.ui(
+                  size: 13,
+                  color: selected ? EverloreTheme.parchment : EverloreTheme.ash,
+                  weight: selected ? FontWeight.w600 : FontWeight.w400,
+                ),
               ),
             ),
           ),
