@@ -1,12 +1,10 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../app/theme/nexus_theme.dart';
 import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
 import '../shared/widgets/age_confirm_dialog.dart';
-import '../shared/widgets/neu.dart';
 import '../shared/widgets/everlore_ring.dart';
 
 /// Fourth step of post-auth onboarding: mature themes choice.
@@ -69,93 +67,46 @@ class _OnboardingMatureStepState extends State<OnboardingMatureStep> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              const topPadding = 20.0;
-              const bottomPadding = 24.0;
-              final availableHeight = math.max(
-                0.0,
-                constraints.maxHeight - topPadding - bottomPadding,
-              );
-
-              return SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  28,
-                  topPadding,
-                  28,
-                  bottomPadding,
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: availableHeight,
-                  ),
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Spacer(flex: 2),
-                        const Center(child: ForgeMark(size: 60)),
-                        const SizedBox(height: 18),
-                        Text(
-                          'Mature themes',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.cinzel(
-                            color: EverloreTheme.gold,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'Some worlds can include romance, violence and mature themes. '
-                          'You can change this any time in your profile.',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.ebGaramond(
-                            color: EverloreTheme.ash,
-                            fontSize: 16,
-                            height: 1.5,
-                          ),
-                        ),
-                        const SizedBox(height: 32),
-                        _MatureChoiceCard(
-                          label: 'Keep it gentle',
-                          onTap: _saving ? null : _onKeepGentle,
-                        ),
-                        const SizedBox(height: 12),
-                        _MatureChoiceCard(
-                          label: 'Allow mature themes',
-                          onTap: _saving ? null : _onAllowMature,
-                        ),
-                        if (_error != null) ...[
-                          const SizedBox(height: 16),
-                          Text(
-                            _error!,
-                            textAlign: TextAlign.center,
-                            style: EverloreTheme.ui(
-                              color: EverloreTheme.crimson,
-                              size: 13,
-                              weight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                        if (_saving) ...[
-                          const SizedBox(height: 24),
-                          const Center(
-                            child: EverloreRing(size: 20),
-                          ),
-                        ],
-                        const Spacer(flex: 3),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
+        _MatureChoiceCard(
+          label: 'Keep it gentle',
+          onTap: _saving ? null : _onKeepGentle,
+        ),
+        const SizedBox(height: 10),
+        _MatureChoiceCard(
+          label: 'Allow mature themes',
+          onTap: _saving ? null : _onAllowMature,
+        ),
+        const SizedBox(height: 14),
+        Text(
+          'You can change this any time in your profile.',
+          textAlign: TextAlign.center,
+          style: GoogleFonts.ebGaramond(
+            color: EverloreTheme.ash,
+            fontSize: 14,
+            height: 1.4,
           ),
         ),
+        if (_error != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            _error!,
+            textAlign: TextAlign.center,
+            style: EverloreTheme.ui(
+              color: EverloreTheme.crimson,
+              size: 13,
+              weight: FontWeight.w500,
+            ),
+          ),
+        ],
+        if (_saving) ...[
+          const SizedBox(height: 14),
+          const Center(
+            child: EverloreRing(size: 20),
+          ),
+        ],
       ],
     );
   }

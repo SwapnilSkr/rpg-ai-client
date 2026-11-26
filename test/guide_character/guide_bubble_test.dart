@@ -139,7 +139,7 @@ void main() {
     // teardown fails on a pending Timer
   });
 
-  testWidgets('both tails lay out without overflow', (t) async {
+  testWidgets('all tails lay out without overflow', (t) async {
     for (final tail in GuideBubbleTail.values) {
       await t.pumpWidget(
         _host(GuideBubble(text: 'Hello there, traveller.', tail: tail)),
@@ -147,5 +147,21 @@ void main() {
       await t.pump(const Duration(seconds: 2));
       expect(t.takeException(), isNull);
     }
+  });
+
+  testWidgets('GuideBubbleTail.right pads the right side, not the left', (t) async {
+    await t.pumpWidget(
+      _host(const GuideBubble(text: 'Hello there, traveller.', tail: GuideBubbleTail.right)),
+    );
+    final paddingWidget = t.widget<Padding>(
+      find.descendant(
+        of: find.byType(GuideBubble),
+        matching: find.byType(Padding),
+      ).first,
+    );
+    final insets = paddingWidget.padding as EdgeInsets;
+    expect(insets.right, greaterThan(insets.left));
+    expect(insets.right, 28.0);
+    expect(insets.left, 14.0);
   });
 }

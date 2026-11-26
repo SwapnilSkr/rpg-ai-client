@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../app/theme/nexus_theme.dart';
 import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
+import '../core/guide/character/guide_bubble.dart';
 import '../core/guide/character/guide_figure.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
@@ -15,20 +16,19 @@ import '../features/home/presentation/realm_entry_flow.dart';
 import '../shared/models/user.dart';
 import '../shared/models/world_template.dart';
 import '../shared/widgets/everlore_ring.dart';
-import '../shared/widgets/keyboard_aware_scroll.dart';
 import '../shared/widgets/neu.dart';
 import '../shared/widgets/player_avatar.dart';
 import '../shared/widgets/realm_backdrop.dart';
-import 'onboarding_guide_header.dart';
 import 'onboarding_mature_step.dart';
 import 'onboarding_pick_step.dart';
 
-/// Post-auth onboarding with the guide (Noa) at the top:
+/// Post-auth onboarding rebuilt around the full-body guide (Noa):
 /// hello → name → gender → mature → pick, then straight into the chosen story.
 ///
-/// One question per step. The header holds Noa and her comic bubble, fixed
-/// while the step body transitions underneath. Neumorphic chrome and shared
-/// [RealmBackdrop] with portraits turned off.
+/// Her full body stands on the right, behind an answer panel docked at the
+/// bottom that rides the keyboard. She never moves when the keyboard opens or
+/// the step changes. Her comic speech bubble sits on the top-left with a
+/// right-pointing tail aimed at her face.
 class OnboardingScreen extends StatefulWidget {
   final StarterChoicesLoader? starterChoicesLoader;
   final GuideManifest? guideManifest;
@@ -241,66 +241,227 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       resizeToAvoidBottomInset: false,
       body: RealmBackdrop(
         showPortraits: false,
-        child: SafeArea(
-          child: Column(
-            children: [
-              _OnboardingProgress(step: _step.index, total: _stepCount),
-              OnboardingGuideHeader(
-                controller: _guideCtrl,
-                line: _bubbleText,
-                manifest: widget.guideManifest,
-              ),
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: _transitionMs),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  transitionBuilder: (child, anim) {
-                    final slide = Tween<Offset>(
-                      begin: Offset(0.06 * _slideDir, 0),
-                      end: Offset.zero,
-                    ).animate(anim);
-                    return FadeTransition(
-                      opacity: anim,
-                      child: SlideTransition(position: slide, child: child),
-                    );
-                  },
-                  child: switch (_step) {
-                    OnboardingStep.hello => _HelloStep(
-                      key: const ValueKey('hello'),
-                      onBegin: () => _goToStep(OnboardingStep.name),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final height = constraints.maxHeight;
+            final scale = width / 390.0;
+            final safePadding = MediaQuery.paddingOf(context);
+            final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+
+            const dotsTop = 8.0;
+            const dotsHeight = 15.0;
+            final dotsBottom = safePadding.top + dotsTop + dotsHeight;
+
+            // Her height is the screen's safe-area height minus the dots row.
+            // She bleeds slightly off the right edge (-14 at 390 wide, scaled).
+            final safeAreaHeight = height - safePadding.top - safePadding.bottom;
+            final figureHeight = safeAreaHeight - (dotsTop + dotsHeight);
+            final figureTop = dotsBottom;
+
+            // High enough that her raised hand on the hello step clears the bubble.
+            final bubbleTop = figureTop + 18.0 * scale;
+            final bubbleLeft = 18.0 * scale;
+            final bubbleWidth = width * 0.50;
+
+            return Stack(
+              clipBehavior: Clip.hardEdge,
+              children: [
+                // Faint warm radial halo behind her (gold at ~10% alpha).
+                Positioned(
+                  top: figureTop,
+                  right: -60.0 * scale,
+                  width: 340.0 * scale,
+                  height: 520.0 * scale,
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(
+                          Radius.elliptical(
+                            340.0 * scale / 2,
+                            520.0 * scale / 2,
+                          ),
+                        ),
+                        gradient: RadialGradient(
+                          colors: [
+                            EverloreTheme.gold.withValues(alpha: 0.10),
+                            Colors.transparent,
+                          ],
+                        ),
+                      ),
                     ),
-                    OnboardingStep.name => _NameStep(
-                      key: const ValueKey('name'),
-                      controller: _nameCtrl,
-                      focusNode: _nameFocus,
-                      saving: _saving,
-                      error: _error,
-                      onContinue: _saveName,
-                    ),
-                    OnboardingStep.gender => _GenderStep(
-                      key: const ValueKey('gender'),
-                      selected: _gender,
-                      saving: _saving,
-                      onSelect: (g) => setState(() => _gender = g),
-                      onContinue: () => _saveGender(_gender),
-                      onSkip: () => _saveGender(null),
-                    ),
-                    OnboardingStep.mature => OnboardingMatureStep(
-                      key: const ValueKey('mature'),
-                      onComplete: _onMatureComplete,
-                    ),
-                    OnboardingStep.pick => OnboardingPickStep(
-                      key: const ValueKey('pick'),
-                      choices: _starterChoices,
-                      selectedCardId: _pickedCardId,
-                      onPick: _onPickStory,
-                    ),
-                  },
+                  ),
                 ),
-              ),
-            ],
-          ),
+
+                // Her: full body, standing on the right, crop: 1.0.
+                Positioned(
+                  top: figureTop,
+                  right: -14.0 * scale,
+                  height: figureHeight,
+                  child: SizedBox(
+                    height: figureHeight,
+                    child: GuideFigure(
+                      controller: _guideCtrl,
+                      crop: 1.0,
+                      manifest: widget.guideManifest,
+                    ),
+                  ),
+                ),
+
+                // Progress dots: 5 thin bars centred at the top.
+                Positioned(
+                  top: safePadding.top + dotsTop,
+                  left: 0,
+                  right: 0,
+                  child: _OnboardingProgress(
+                    step: _step.index,
+                    total: _stepCount,
+                  ),
+                ),
+
+                // "NOA" name label on the hello step only, above the bubble.
+                if (_step == OnboardingStep.hello)
+                  Positioned(
+                    top: bubbleTop - 22.0,
+                    left: 20.0 * scale,
+                    child: Text(
+                      guideName.toUpperCase(),
+                      style: GoogleFonts.cinzel(
+                        color: EverloreTheme.gold,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 2.16,
+                      ),
+                    ),
+                  ),
+
+                // Comic speech bubble: top left, ~50% width, tail on right.
+                Positioned(
+                  top: bubbleTop,
+                  left: bubbleLeft,
+                  width: bubbleWidth,
+                  child: GuideBubble(
+                    text: _bubbleText,
+                    tail: GuideBubbleTail.right,
+                  ),
+                ),
+
+                // Answer panel: docked at bottom, drawn over her lower body.
+                // Rides the keyboard and returns to bottom when it closes.
+                AnimatedPositioned(
+                  key: const ValueKey('onboarding.panel'),
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  left: 0,
+                  right: 0,
+                  bottom: keyboard,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.55),
+                          blurRadius: 40,
+                          offset: const Offset(0, -18),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(22),
+                      ),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(22),
+                            ),
+                            border: Border(
+                              top: BorderSide(
+                                color: EverloreTheme.gold.withValues(
+                                  alpha: 0.35,
+                                ),
+                                width: 1.0,
+                              ),
+                            ),
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                EverloreTheme.void1.withValues(alpha: 0.86),
+                                EverloreTheme.void1,
+                              ],
+                              stops: const [0.0, 0.25],
+                            ),
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              20,
+                              22,
+                              20,
+                              keyboard > 0 ? 16 : 26 + safePadding.bottom,
+                            ),
+                            child: AnimatedSwitcher(
+                              duration: const Duration(
+                                milliseconds: _transitionMs,
+                              ),
+                              switchInCurve: Curves.easeOutCubic,
+                              switchOutCurve: Curves.easeInCubic,
+                              transitionBuilder: (child, anim) {
+                                final slide = Tween<Offset>(
+                                  begin: Offset(0.06 * _slideDir, 0),
+                                  end: Offset.zero,
+                                ).animate(anim);
+                                return FadeTransition(
+                                  opacity: anim,
+                                  child: SlideTransition(
+                                    position: slide,
+                                    child: child,
+                                  ),
+                                );
+                              },
+                              child: switch (_step) {
+                                OnboardingStep.hello => _HelloStep(
+                                  key: const ValueKey('hello'),
+                                  onBegin: () => _goToStep(OnboardingStep.name),
+                                ),
+                                OnboardingStep.name => _NameStep(
+                                  key: const ValueKey('name'),
+                                  controller: _nameCtrl,
+                                  focusNode: _nameFocus,
+                                  saving: _saving,
+                                  error: _error,
+                                  onContinue: _saveName,
+                                ),
+                                OnboardingStep.gender => _GenderStep(
+                                  key: const ValueKey('gender'),
+                                  selected: _gender,
+                                  saving: _saving,
+                                  onSelect: (g) => setState(() => _gender = g),
+                                  onContinue: () => _saveGender(_gender),
+                                  onSkip: () => _saveGender(null),
+                                ),
+                                OnboardingStep.mature => OnboardingMatureStep(
+                                  key: const ValueKey('mature'),
+                                  onComplete: _onMatureComplete,
+                                ),
+                                OnboardingStep.pick => OnboardingPickStep(
+                                  key: const ValueKey('pick'),
+                                  choices: _starterChoices,
+                                  selectedCardId: _pickedCardId,
+                                  onPick: _onPickStory,
+                                ),
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -315,7 +476,7 @@ class _OnboardingProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(total, (i) {
@@ -351,17 +512,9 @@ class _HelloStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
-      child: Column(
-        children: [
-          const Spacer(),
-          NeuButton(
-            label: "Let's begin",
-            onTap: onBegin,
-          ),
-        ],
-      ),
+    return NeuButton(
+      label: "Let's begin",
+      onTap: onBegin,
     );
   }
 }
@@ -405,76 +558,44 @@ class _NameStepState extends State<_NameStep> {
   Widget build(BuildContext context) {
     final ready = widget.controller.text.trim().length >= 2;
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-              const topPadding = 20.0;
-              const bottomPadding = 20.0;
-              final availableHeight = keyboard > 0
-                  ? 0.0
-                  : math.max(
-                      0.0,
-                      constraints.maxHeight - topPadding - bottomPadding,
-                    );
-
-              return KeyboardAwareScroll(
-                padding: const EdgeInsets.fromLTRB(
-                  28,
-                  topPadding,
-                  28,
-                  bottomPadding,
-                ),
-                closedBottomSlack: bottomPadding,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: availableHeight,
-                  ),
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Spacer(flex: 2),
-                        KeyboardAwareInputGroup(
-                          focusNode: widget.focusNode,
-                          child: NeuField(
-                            controller: widget.controller,
-                            focusNode: widget.focusNode,
-                            hintText: 'Your name',
-                            autofillHints: const [AutofillHints.name],
-                            onChanged: (_) {},
-                          ),
-                        ),
-                        if (widget.error != null) ...[
-                          const SizedBox(height: 14),
-                          Text(
-                            widget.error!,
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.ebGaramond(
-                              color: EverloreTheme.ember,
-                              fontSize: 15,
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
-                        const Spacer(flex: 3),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
+        Text(
+          'Your name',
+          style: EverloreTheme.ui(
+            size: 13,
+            weight: FontWeight.w500,
+            color: EverloreTheme.ash,
+            spacing: 0.6,
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
-          child: NeuButton(
-            label: 'Continue',
-            loadingLabel: 'Saving…',
-            loading: widget.saving,
-            onTap: ready && !widget.saving ? widget.onContinue : null,
+        const SizedBox(height: 10),
+        NeuField(
+          controller: widget.controller,
+          focusNode: widget.focusNode,
+          hintText: 'Your name',
+          autofillHints: const [AutofillHints.name],
+          onChanged: (_) {},
+        ),
+        if (widget.error != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            widget.error!,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.ebGaramond(
+              color: EverloreTheme.ember,
+              fontSize: 15,
+              height: 1.4,
+            ),
           ),
+        ],
+        const SizedBox(height: 12),
+        NeuButton(
+          label: 'Continue',
+          loadingLabel: 'Saving…',
+          loading: widget.saving,
+          onTap: ready && !widget.saving ? widget.onContinue : null,
         ),
       ],
     );
@@ -500,94 +621,69 @@ class _GenderStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Align(
-          alignment: Alignment.topRight,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(0, 4, 8, 0),
-            child: TextButton(
-              onPressed: saving ? null : onSkip,
-              child: Text(
-                'Skip for now',
-                style: TextStyle(
-                  fontFamily: EverloreTheme.uiFamily,
-                  color: EverloreTheme.ash,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'You are…',
+              style: EverloreTheme.ui(
+                size: 13,
+                weight: FontWeight.w500,
+                color: EverloreTheme.ash,
+                spacing: 0.6,
+              ),
+            ),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: saving ? null : onSkip,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 2,
+                  horizontal: 4,
+                ),
+                child: Text(
+                  'Skip',
+                  style: TextStyle(
+                    fontFamily: EverloreTheme.uiFamily,
+                    color: EverloreTheme.ash,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              const topPadding = 8.0;
-              const bottomPadding = 20.0;
-              final availableHeight = math.max(
-                0.0,
-                constraints.maxHeight - topPadding - bottomPadding,
-              );
-
-              return SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  28,
-                  topPadding,
-                  28,
-                  bottomPadding,
-                ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: availableHeight,
-                  ),
-                  child: IntrinsicHeight(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Spacer(flex: 2),
-                        _GenderOption(
-                          label: 'Male',
-                          gender: PlayerGender.male,
-                          selected: selected == PlayerGender.male,
-                          onTap: saving
-                              ? null
-                              : () => onSelect(PlayerGender.male),
-                        ),
-                        const SizedBox(height: 12),
-                        _GenderOption(
-                          label: 'Female',
-                          gender: PlayerGender.female,
-                          selected: selected == PlayerGender.female,
-                          onTap: saving
-                              ? null
-                              : () => onSelect(PlayerGender.female),
-                        ),
-                        const SizedBox(height: 12),
-                        _GenderOption(
-                          label: 'Non-binary',
-                          gender: PlayerGender.nonBinary,
-                          selected: selected == PlayerGender.nonBinary,
-                          onTap: saving
-                              ? null
-                              : () => onSelect(PlayerGender.nonBinary),
-                        ),
-                        const Spacer(flex: 3),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
+        const SizedBox(height: 10),
+        _GenderOption(
+          label: 'Male',
+          gender: PlayerGender.male,
+          selected: selected == PlayerGender.male,
+          onTap: saving ? null : () => onSelect(PlayerGender.male),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
-          child: NeuButton(
-            label: 'Continue',
-            loadingLabel: 'Saving…',
-            loading: saving,
-            onTap: selected != null && !saving ? onContinue : null,
-          ),
+        const SizedBox(height: 9),
+        _GenderOption(
+          label: 'Female',
+          gender: PlayerGender.female,
+          selected: selected == PlayerGender.female,
+          onTap: saving ? null : () => onSelect(PlayerGender.female),
+        ),
+        const SizedBox(height: 9),
+        _GenderOption(
+          label: 'Non-binary',
+          gender: PlayerGender.nonBinary,
+          selected: selected == PlayerGender.nonBinary,
+          onTap: saving ? null : () => onSelect(PlayerGender.nonBinary),
+        ),
+        const SizedBox(height: 12),
+        NeuButton(
+          label: 'Continue',
+          loadingLabel: 'Saving…',
+          loading: saving,
+          onTap: selected != null && !saving ? onContinue : null,
         ),
       ],
     );
@@ -615,52 +711,38 @@ class _GenderOption extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOut,
-        padding: const EdgeInsets.fromLTRB(10, 10, 18, 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: selected
-                ? [
-                    EverloreTheme.gold.withValues(alpha: 0.22),
-                    EverloreTheme.gold.withValues(alpha: 0.08),
-                  ]
-                : [EverloreTheme.void3, EverloreTheme.void2],
-          ),
+          borderRadius: BorderRadius.circular(14),
+          color: EverloreTheme.void2,
           border: Border.all(
             color: selected
-                ? EverloreTheme.gold.withValues(alpha: 0.85)
-                : EverloreTheme.goldDim.withValues(alpha: 0.22),
-            width: selected ? 1.4 : 1,
+                ? EverloreTheme.gold
+                : EverloreTheme.void4,
+            width: 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
-              blurRadius: 10,
-              offset: const Offset(2, 4),
-            ),
-            if (selected)
-              BoxShadow(
-                color: EverloreTheme.gold.withValues(alpha: 0.16),
-                blurRadius: 14,
-              ),
-          ],
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: EverloreTheme.gold.withValues(alpha: 0.16),
+                    blurRadius: 10,
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           children: [
-            PlayerAvatar(gender: gender, size: 52, showRim: true),
-            const SizedBox(width: 14),
+            PlayerAvatar(gender: gender, size: 38, showRim: true),
+            const SizedBox(width: 12),
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(
-                  fontFamily: EverloreTheme.uiFamily,
+                style: EverloreTheme.ui(
                   color: selected
                       ? EverloreTheme.parchment
                       : EverloreTheme.parchment.withValues(alpha: 0.85),
-                  fontSize: 16,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  size: 16,
+                  weight: selected ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
             ),
@@ -668,7 +750,7 @@ class _GenderOption extends StatelessWidget {
               const Icon(
                 Icons.check_rounded,
                 color: EverloreTheme.gold,
-                size: 22,
+                size: 20,
               ),
           ],
         ),

@@ -85,44 +85,45 @@ class _OnboardingPickStepState extends State<OnboardingPickStep> {
     final choices = widget.choices;
     final isLoading = choices.loading && choices.cards.isEmpty;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (isLoading)
-            _buildSkeletonGrid()
-          else
-            _buildCardsGrid(choices.cards),
-          if (!choices.exhausted && !isLoading && choices.cards.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Center(
-              child: TextButton(
-                onPressed: choices.loading ? null : () => choices.showOthers(),
-                style: TextButton.styleFrom(
-                  foregroundColor: EverloreTheme.ash,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (isLoading)
+          _buildSkeletonGrid()
+        else
+          _buildCardsGrid(choices.cards),
+        if (!choices.exhausted && !isLoading && choices.cards.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Center(
+            child: TextButton(
+              onPressed: choices.loading ? null : () => choices.showOthers(),
+              style: TextButton.styleFrom(
+                foregroundColor: EverloreTheme.ash,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 6,
                 ),
-                child: Text(
-                  'Show me others',
-                  style: EverloreTheme.ui(
-                    size: 14,
-                    color: EverloreTheme.ash,
-                  ),
+              ),
+              child: Text(
+                'Show me others',
+                style: EverloreTheme.ui(
+                  size: 14,
+                  color: EverloreTheme.ash,
                 ),
               ),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 
   Widget _buildSkeletonGrid() {
     return GridView.builder(
+      // A grid adds the screen's safe-area insets as padding by default; it sits
+      // inside the answer panel, not at a screen edge.
+      padding: EdgeInsets.zero,
       key: const ValueKey('starter.cards.skeleton'),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -130,7 +131,7 @@ class _OnboardingPickStepState extends State<OnboardingPickStep> {
         crossAxisCount: 2,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
-        childAspectRatio: 170 / 196,
+        childAspectRatio: 170 / 158,
       ),
       itemCount: 4,
       itemBuilder: (context, index) => Container(
@@ -153,6 +154,9 @@ class _OnboardingPickStepState extends State<OnboardingPickStep> {
 
   Widget _buildCardsGrid(List<WorldTemplate> cards) {
     return GridView.builder(
+      // A grid adds the screen's safe-area insets as padding by default; it sits
+      // inside the answer panel, not at a screen edge.
+      padding: EdgeInsets.zero,
       key: const ValueKey('starter.cards.grid'),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -160,7 +164,7 @@ class _OnboardingPickStepState extends State<OnboardingPickStep> {
         crossAxisCount: 2,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
-        childAspectRatio: 170 / 196,
+        childAspectRatio: 170 / 158,
       ),
       itemCount: cards.length,
       itemBuilder: (context, index) {
@@ -236,14 +240,14 @@ class _StarterCard extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(10, 28, 10, 10),
+                  padding: const EdgeInsets.fromLTRB(10, 28, 10, 9),
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        Color(0xD9000000),
+                        Color(0xE0000000),
                       ],
                     ),
                   ),
@@ -269,7 +273,7 @@ class _StarterCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: EverloreTheme.aiText.copyWith(
                             color: const Color(0xFFCFC6B8),
-                            fontSize: 11.5,
+                            fontSize: 12,
                             height: 1.25,
                           ),
                         ),
@@ -285,18 +289,18 @@ class _StarterCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 6,
-                      vertical: 2,
+                      vertical: 3,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.55),
-                      borderRadius: BorderRadius.circular(4),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     child: Text(
                       shelf.toUpperCase(),
                       style: EverloreTheme.ui(
                         color: EverloreTheme.gold,
-                        size: 10,
-                        spacing: 0.8,
+                        size: 9.5,
+                        spacing: 1.0,
                         weight: FontWeight.w600,
                       ),
                     ),

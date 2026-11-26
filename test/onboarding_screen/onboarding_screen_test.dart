@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,7 +7,9 @@ import 'package:everlore/core/onboarding/interests_store.dart';
 import 'package:everlore/core/onboarding/onboarding_flow.dart';
 import 'package:everlore/screens/onboarding_screen.dart';
 import 'package:everlore/shared/models/world_template.dart';
+import 'package:everlore/shared/widgets/neu.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -83,11 +86,111 @@ Future<void> _pumpUntil(
   }
 }
 
+class _MockHttpClient extends Fake implements HttpClient {
+  @override
+  Future<HttpClientRequest> putUrl(Uri url) async => _MockHttpRequest();
+  @override
+  Future<HttpClientRequest> getUrl(Uri url) async => _MockHttpRequest();
+  @override
+  Future<HttpClientRequest> postUrl(Uri url) async => _MockHttpRequest();
+  @override
+  Future<HttpClientRequest> openUrl(String method, Uri url) async =>
+      _MockHttpRequest();
+}
+
+class _MockHttpRequest extends Fake implements HttpClientRequest {
+  @override
+  final HttpHeaders headers = _MockHttpHeaders();
+  @override
+  bool followRedirects = true;
+  @override
+  int maxRedirects = 5;
+  @override
+  bool persistentConnection = true;
+  @override
+  int contentLength = 0;
+  @override
+  void add(List<int> data) {}
+  @override
+  Future<void> addStream(Stream<List<int>> stream) async =>
+      stream.listen((_) {}).asFuture();
+  @override
+  Future<HttpClientResponse> close() async => _MockHttpResponse();
+}
+
+class _MockHttpHeaders extends Fake implements HttpHeaders {
+  final Map<String, String> _map = {'content-type': 'application/json'};
+  @override
+  void set(String name, Object value, {bool preserveHeaderCase = false}) {}
+  @override
+  void add(String name, Object value, {bool preserveHeaderCase = false}) {}
+  @override
+  String? value(String name) => _map[name.toLowerCase()];
+  @override
+  void forEach(void Function(String name, List<String> values) action) {
+    _map.forEach((k, v) => action(k, [v]));
+  }
+}
+
+class _MockHttpResponse extends Fake implements HttpClientResponse {
+  @override
+  int get statusCode => 200;
+  @override
+  String get reasonPhrase => 'OK';
+  @override
+  int get contentLength => utf8.encode(_body).length;
+  @override
+  HttpClientResponseCompressionState get compressionState =>
+      HttpClientResponseCompressionState.notCompressed;
+  @override
+  bool get isRedirect => false;
+  @override
+  bool get persistentConnection => false;
+  @override
+  List<RedirectInfo> get redirects => const [];
+  @override
+  final HttpHeaders headers = _MockHttpHeaders();
+
+  static final String _body = jsonEncode({
+    'id': 'u1',
+    'email': 'a@b.c',
+    'username': 'u',
+    'tier': 'free',
+    'preferences': {
+      'player_name': 'Kael',
+      'gender': 'male',
+      'nsfw_enabled': true,
+      'age_confirmed': true,
+    },
+  });
+
+  @override
+  StreamSubscription<List<int>> listen(
+    void Function(List<int> event)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) {
+    return Stream.value(utf8.encode(_body)).listen(
+      onData,
+      onError: onError,
+      onDone: onDone,
+      cancelOnError: cancelOnError,
+    );
+  }
+}
+
+class _MockHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) => _MockHttpClient();
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
+    dotenv.loadFromString(envString: 'API_BASE_URL=http://localhost:3000');
   });
 
   group('OnboardingScreen UI flow', () {
@@ -253,39 +356,125 @@ void main() {
     });
 
     testWidgets(
-      'No overflow at 360x640 with keyboard inset of 300 px on the name step',
+      '1. The figure is built with crop: 1.0, and no widget sits between her and the panel that paints a gradient over her',
       (tester) async {
-        _setPhoneSize(tester, size: const Size(360, 640));
-
+        _setPhoneSize(tester);
         await tester.pumpWidget(_app());
         await _settle(tester);
 
-        // Advance to Name step
-        await tester.tap(find.text("Let's begin"));
-        await _settle(tester);
+        // Figure is built with crop: 1.0
+        final figure = tester.widget<GuideFigure>(find.byType(GuideFigure));
+        expect(figure.crop, 1.0);
 
-        expect(find.byType(TextField), findsOneWidget);
+        // Find Stack containing the figure and the panel
+        final stackFinder = find.ancestor(
+          of: find.byType(GuideFigure),
+          matching: find.byType(Stack),
+        ).first;
+        final stack = tester.widget<Stack>(stackFinder);
+        final children = stack.children;
 
-        // Apply soft keyboard inset of 300 px
-        tester.view.viewInsets = const FakeViewPadding(bottom: 300);
-        await _settle(tester);
+        final figureIndex = children.indexWhere(
+          (w) =>
+              w is Positioned &&
+              w.child is SizedBox &&
+              (w.child as SizedBox).child is GuideFigure,
+        );
+        expect(figureIndex, isNot(-1));
 
-        // Zero overflow
-        expect(tester.takeException(), isNull);
+        final panelIndex = children.indexWhere(
+          (w) => w.key == const ValueKey('onboarding.panel'),
+        );
+        expect(panelIndex, isNot(-1));
+        expect(figureIndex, lessThan(panelIndex));
 
-        // Guide header remains at top and is not covered by keyboard (y < 340)
-        final figureFinder = find.byType(GuideFigure);
-        expect(figureFinder, findsOneWidget);
-        final figureBottom = tester.getBottomLeft(figureFinder).dy;
-        expect(figureBottom, lessThan(340));
+        // Check widgets between figure and panel: none paints a gradient over her
+        for (var i = figureIndex + 1; i < panelIndex; i++) {
+          final child = children[i];
+          if (child is Positioned) {
+            final inner = child.child;
+            if (inner is DecoratedBox) {
+              final decoration = inner.decoration;
+              if (decoration is BoxDecoration) {
+                expect(decoration.gradient, isNull);
+              }
+            }
+          }
+        }
       },
     );
 
     testWidgets(
-      'No overflow at 412x915 with keyboard inset of 300 px on the name step',
+      '2. The mature step shows no ForgeMark and no "Mature themes" text, and both choices still save',
       (tester) async {
-        _setPhoneSize(tester, size: const Size(412, 915));
+        _setPhoneSize(tester);
+        FlutterSecureStorage.setMockInitialValues({
+          'onboarding_gender_done': 'true',
+          'user_data': jsonEncode({
+            'id': 'u1',
+            'email': 'a@b.c',
+            'username': 'u',
+            'tier': 'free',
+            'preferences': {'player_name': 'Kael', 'gender': 'male'},
+          }),
+        });
 
+        final origOverrides = HttpOverrides.current;
+        HttpOverrides.global = _MockHttpOverrides();
+        addTearDown(() => HttpOverrides.global = origOverrides);
+
+        // Test choice 1: "Keep it gentle"
+        await tester.pumpWidget(_app());
+        await _settle(tester);
+
+        expect(find.byType(ForgeMark), findsNothing);
+        expect(find.text('Mature themes'), findsNothing);
+        expect(find.text('Keep it gentle'), findsOneWidget);
+        expect(find.text('Allow mature themes'), findsOneWidget);
+        expect(
+          find.text('You can change this any time in your profile.'),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('Keep it gentle'));
+        await _settle(tester);
+
+        // Moves to pick step
+        expect(find.bySemanticsLabel(guideLinePick), findsOneWidget);
+        expect(await InterestsStore.isMatureStepDone(), isTrue);
+
+        // Test choice 2: "Allow mature themes"
+        FlutterSecureStorage.setMockInitialValues({
+          'onboarding_gender_done': 'true',
+          'user_data': jsonEncode({
+            'id': 'u1',
+            'email': 'a@b.c',
+            'username': 'u',
+            'tier': 'free',
+            'preferences': {'player_name': 'Kael', 'gender': 'male'},
+          }),
+        });
+
+        await tester.pumpWidget(_app());
+        await _settle(tester);
+
+        await tester.tap(find.text('Allow mature themes'));
+        await _settle(tester);
+
+        // Age confirm dialog pops up
+        expect(find.text("I'm 18 or older"), findsOneWidget);
+        await tester.tap(find.text("I'm 18 or older"));
+        await _settle(tester);
+
+        // Both choices still save and move forward
+        expect(find.bySemanticsLabel(guideLinePick), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      '3. Name step with a 300 px keyboard inset: the panel bottom edge sits at the keyboard top (+-1 px); with inset back to 0 it sits at the screen bottom',
+      (tester) async {
+        _setPhoneSize(tester, size: const Size(390, 844));
         await tester.pumpWidget(_app());
         await _settle(tester);
 
@@ -295,18 +484,118 @@ void main() {
 
         expect(find.byType(TextField), findsOneWidget);
 
-        // Apply soft keyboard inset of 300 px
+        // Apply keyboard inset of 300 px
         tester.view.viewInsets = const FakeViewPadding(bottom: 300);
         await _settle(tester);
 
-        // Zero overflow
-        expect(tester.takeException(), isNull);
+        final panelFinder = find.byKey(const ValueKey('onboarding.panel'));
+        final bottomWithKeyboard = tester.getBottomLeft(panelFinder).dy;
+        // Keyboard top is at 844 - 300 = 544
+        expect(bottomWithKeyboard, closeTo(844 - 300, 1.0));
 
-        // Guide figure remains visible above keyboard
-        final figureFinder = find.byType(GuideFigure);
-        expect(figureFinder, findsOneWidget);
-        final figureBottom = tester.getBottomLeft(figureFinder).dy;
-        expect(figureBottom, lessThan(615));
+        // Reset inset back to 0
+        tester.view.viewInsets = FakeViewPadding.zero;
+        await _settle(tester);
+
+        final bottomWithoutKeyboard = tester.getBottomLeft(panelFinder).dy;
+        // Screen bottom is at 844
+        expect(bottomWithoutKeyboard, closeTo(844, 1.0));
+      },
+    );
+
+    testWidgets(
+      '4. No overflow at 360x640 and 412x915 on every step, including the name step with a 300 px keyboard inset and the pick step with four cards',
+      (tester) async {
+        final sizes = [const Size(360, 640), const Size(412, 915)];
+
+        final fakeCards = [
+          _template(1, title: 'Card 1', genre: 'Epic'),
+          _template(2, title: 'Card 2', genre: 'Romance'),
+          _template(3, title: 'Card 3', genre: 'Modern'),
+          _template(4, title: 'Card 4', genre: 'Horror'),
+        ];
+
+        for (final size in sizes) {
+          _setPhoneSize(tester, size: size);
+
+          // Step 1: Hello
+          FlutterSecureStorage.setMockInitialValues({});
+          await tester.pumpWidget(_app());
+          await _settle(tester);
+          expect(find.text("Let's begin"), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // Step 2: Name (without and with keyboard)
+          await tester.tap(find.text("Let's begin"));
+          await _settle(tester);
+          expect(find.byType(TextField), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // Name with 300 px keyboard inset
+          tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+          await _settle(tester);
+          expect(tester.takeException(), isNull);
+          tester.view.viewInsets = FakeViewPadding.zero;
+          await _settle(tester);
+
+          // Step 3: Gender
+          FlutterSecureStorage.setMockInitialValues({
+            'user_data': jsonEncode({
+              'id': 'u1',
+              'email': 'a@b.c',
+              'username': 'u',
+              'tier': 'free',
+              'preferences': {'player_name': 'Kael'},
+            }),
+          });
+          await tester.pumpWidget(_app());
+          await _settle(tester);
+          expect(find.text('Male'), findsOneWidget);
+          expect(find.text('Female'), findsOneWidget);
+          expect(find.text('Non-binary'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // Step 4: Mature
+          FlutterSecureStorage.setMockInitialValues({
+            'onboarding_gender_done': 'true',
+            'user_data': jsonEncode({
+              'id': 'u1',
+              'email': 'a@b.c',
+              'username': 'u',
+              'tier': 'free',
+              'preferences': {'player_name': 'Kael', 'gender': 'male'},
+            }),
+          });
+          await tester.pumpWidget(_app());
+          await _settle(tester);
+          expect(find.text('Keep it gentle'), findsOneWidget);
+          expect(find.text('Allow mature themes'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          // Step 5: Pick (with four cards)
+          FlutterSecureStorage.setMockInitialValues({
+            'onboarding_gender_done': 'true',
+            'onboarding_mature_done': 'true',
+            'user_data': jsonEncode({
+              'id': 'u1',
+              'email': 'a@b.c',
+              'username': 'u',
+              'tier': 'free',
+              'preferences': {'player_name': 'Kael', 'gender': 'male'},
+            }),
+          });
+          await tester.pumpWidget(
+            _app(
+              loader: ({count = 4, exclude = const []}) async => fakeCards,
+            ),
+          );
+          await _settle(tester);
+          expect(find.text('Card 1'), findsOneWidget);
+          expect(find.text('Card 2'), findsOneWidget);
+          expect(find.text('Card 3'), findsOneWidget);
+          expect(find.text('Card 4'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        }
       },
     );
   });

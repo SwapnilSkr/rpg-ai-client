@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/theme/nexus_theme.dart';
 
-enum GuideBubbleTail { left, down }
+enum GuideBubbleTail { left, down, right }
 
 /// The guide's comic speech bubble: cream fill, heavy ink outline, a tail on
 /// one side, and text that types itself out one grapheme at a time.
@@ -131,7 +131,7 @@ class _GuideBubbleState extends State<GuideBubble> {
     final padding = EdgeInsets.fromLTRB(
       14 + (widget.tail == GuideBubbleTail.left ? t : 0),
       10,
-      14,
+      14 + (widget.tail == GuideBubbleTail.right ? t : 0),
       10 + (widget.tail == GuideBubbleTail.down ? t : 0),
     );
     return Semantics(
@@ -188,7 +188,9 @@ class _BubblePainter extends CustomPainter {
     const t = GuideBubble.tailSize;
     final body = tail == GuideBubbleTail.left
         ? Rect.fromLTWH(t, 0, size.width - t, size.height)
-        : Rect.fromLTWH(0, 0, size.width, size.height - t);
+        : tail == GuideBubbleTail.right
+            ? Rect.fromLTWH(0, 0, size.width - t, size.height)
+            : Rect.fromLTWH(0, 0, size.width, size.height - t);
     final path = Path()
       ..addRRect(
         RRect.fromRectAndRadius(
@@ -203,6 +205,13 @@ class _BubblePainter extends CustomPainter {
         ..moveTo(body.left + 2, y)
         ..lineTo(0, y + 6)
         ..lineTo(body.left + 2, y + 16)
+        ..close();
+    } else if (tail == GuideBubbleTail.right) {
+      final y = body.top + GuideBubble.radius + 6;
+      tailPath
+        ..moveTo(body.right - 2, y)
+        ..lineTo(size.width, y + 6)
+        ..lineTo(body.right - 2, y + 16)
         ..close();
     } else {
       final x = body.left + GuideBubble.radius + 10;
