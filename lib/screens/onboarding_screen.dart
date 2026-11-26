@@ -3,51 +3,74 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../app/theme/nexus_theme.dart';
 import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
+import '../core/guide/character/guide_figure.dart';
 import '../core/onboarding/interests_store.dart';
+import '../core/onboarding/onboarding_flow.dart';
 import '../core/telemetry/telemetry.dart';
 import '../features/home/presentation/realm_entry_flow.dart';
 import '../shared/models/user.dart';
+import '../shared/models/world_template.dart';
+import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/keyboard_aware_scroll.dart';
+import '../shared/widgets/neu.dart';
 import '../shared/widgets/player_avatar.dart';
 import '../shared/widgets/realm_backdrop.dart';
-import '../shared/widgets/everlore_ring.dart';
-import '../shared/widgets/neu.dart';
-import 'onboarding_interests_step.dart';
+import 'onboarding_guide_header.dart';
 import 'onboarding_mature_step.dart';
+import 'onboarding_pick_step.dart';
 
-/// Post-auth onboarding — name → gender → interests → mature themes, then Discover.
+/// Post-auth onboarding with the guide (Noa) at the top:
+/// hello → name → gender → mature → pick, then straight into the chosen story.
 ///
-/// One question per step (DESIGN_PHILOSOPHY §2.9). Smooth fade+slide between
-/// beats, shared [RealmBackdrop], neumorphic chrome throughout.
+/// One question per step. The header holds Noa and her comic bubble, fixed
+/// while the step body transitions underneath. Neumorphic chrome and shared
+/// [RealmBackdrop] with portraits turned off.
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+  final StarterChoicesLoader? starterChoicesLoader;
+  final GuideManifest? guideManifest;
+  final Future<String> Function(String id)? startStoryOverride;
+
+  const OnboardingScreen({
+    super.key,
+    this.starterChoicesLoader,
+    this.guideManifest,
+    this.startStoryOverride,
+  });
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const _stepCount = 4;
+  static const _stepCount = 5;
   static const _transitionMs = 320;
 
-  int _step = 0;
+  OnboardingStep _step = OnboardingStep.hello;
   int _slideDir = 1;
   bool _bootstrapping = true;
+
+  late final GuideFigureController _guideCtrl = GuideFigureController();
+  late final StarterChoices _starterChoices = StarterChoices(
+    loader: widget.starterChoicesLoader,
+  );
+
+  String _bubbleText = beatFor(OnboardingStep.hello).line;
+  String? _pickedCardId;
 
   final _nameCtrl = TextEditingController();
   final _nameFocus = FocusNode();
   PlayerGender? _gender;
   bool _saving = false;
 
-  /// True from the last step's "done" until the router leaves. Guards a second
-  /// tap from starting a second story.
+  /// True from the pick until the router leaves. Guards a second tap from
+  /// starting a second story.
   bool _starting = false;
 
-  /// Set when a step's save fails, so the player is told instead of being
-  /// advanced past work that was never persisted. Cleared on each attempt.
+  /// Why the last save failed, or null. Shown under the field.
   String? _error;
 
   @override
@@ -58,6 +81,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   void dispose() {
+    _guideCtrl.dispose();
+    _starterChoices.dispose();
     _nameCtrl.dispose();
     _nameFocus.dispose();
     super.dispose();
@@ -65,28 +90,63 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _bootstrap() async {
     final user = await AuthService.getCachedUser();
-    final start = await InterestsStore.resolveStartStep(user: user);
+    final start = await resolveStartStepV2(user: user);
     if (!mounted) return;
-    if (start > 0 && (user?.preferences.playerName.isNotEmpty ?? false)) {
-      _nameCtrl.text = user!.preferences.playerName;
+
+    if (start == null) {
+      final route = await resolveFirstStoryRoute();
+      if (!mounted) return;
+      context.go(route);
+      return;
+    }
+
+    if (user != null && user.preferences.playerName.isNotEmpty) {
+      _nameCtrl.text = user.preferences.playerName;
       _gender = user.preferences.gender;
     }
+
     setState(() {
       _step = start;
+      _bubbleText = beatFor(start).line;
       _bootstrapping = false;
     });
-    if (start == 0) {
+
+    _applyGuideBeat(start);
+
+    if (start == OnboardingStep.pick) {
+      _starterChoices.load();
+    } else if (start == OnboardingStep.name) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _nameFocus.requestFocus();
       });
     }
   }
 
-  void _goToStep(int next) {
+  void _applyGuideBeat(OnboardingStep step) {
+    final beat = beatFor(step);
+    _guideCtrl.pose(beat.pose);
+    _guideCtrl.mouth(beat.mouth);
+    if (beat.raiseBrow) {
+      _guideCtrl.raiseBrow();
+    }
+  }
+
+  void _goToStep(OnboardingStep next) {
     setState(() {
-      _slideDir = next > _step ? 1 : -1;
+      _slideDir = next.index > _step.index ? 1 : -1;
       _step = next;
+      _bubbleText = beatFor(next).line;
     });
+
+    _applyGuideBeat(next);
+
+    if (next == OnboardingStep.name) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _nameFocus.requestFocus();
+      });
+    } else if (next == OnboardingStep.pick) {
+      _starterChoices.load();
+    }
   }
 
   Future<void> _saveName() async {
@@ -114,7 +174,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     if (!mounted) return;
     setState(() => _saving = false);
-    _goToStep(1);
+    _goToStep(OnboardingStep.gender);
   }
 
   Future<void> _saveGender(PlayerGender? picked) async {
@@ -134,49 +194,44 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     if (!mounted) return;
     setState(() => _saving = false);
-    _goToStep(2);
-  }
-
-  Future<void> _onInterestsDone() async {
-    await InterestsStore.markInterestsStepDone();
-    if (!mounted) return;
-    _goToStep(3);
+    _goToStep(OnboardingStep.mature);
   }
 
   Future<void> _onMatureComplete() async {
-    if (_starting) return;
-    _starting = true;
     await InterestsStore.markMatureStepDone();
-    final picked = await InterestsStore.getInterests();
-    Telemetry.instance.track('onboarding_completed', {
-      'interests_count': picked.length,
-    });
     if (!mounted) return;
-    setState(() {});
-    final route = await resolveFirstStoryRoute();
+    _goToStep(OnboardingStep.pick);
+  }
+
+  Future<void> _onPickStory(WorldTemplate card) async {
+    if (_starting) return;
+    setState(() {
+      _starting = true;
+      _pickedCardId = card.id;
+      _bubbleText = guideLinePicked;
+    });
+
+    _guideCtrl.pose(GuidePose.folded);
+    _guideCtrl.mouth(GuideMouth.smile);
+
+    await InterestsStore.markFlowDone();
+    Telemetry.instance.track('onboarding_completed', {});
+
+    final route = await (widget.startStoryOverride != null
+        ? widget.startStoryOverride!(card.id)
+        : startChosenStory(card.id));
+
     if (!mounted) return;
     context.go(route);
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_bootstrapping || _starting) {
-      return Scaffold(
+    if (_bootstrapping) {
+      return const Scaffold(
         backgroundColor: EverloreTheme.void0,
         body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const EverloreRing(size: 28),
-              if (_starting) ...[
-                const SizedBox(height: 20),
-                Text(
-                  'Finding your first story…',
-                  style: EverloreTheme.aiText.copyWith(fontSize: 16),
-                ),
-              ],
-            ],
-          ),
+          child: EverloreRing(size: 28),
         ),
       );
     }
@@ -185,10 +240,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       backgroundColor: EverloreTheme.void0,
       resizeToAvoidBottomInset: false,
       body: RealmBackdrop(
+        showPortraits: false,
         child: SafeArea(
           child: Column(
             children: [
-              _OnboardingProgress(step: _step, total: _stepCount),
+              _OnboardingProgress(step: _step.index, total: _stepCount),
+              OnboardingGuideHeader(
+                controller: _guideCtrl,
+                line: _bubbleText,
+                manifest: widget.guideManifest,
+              ),
               Expanded(
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: _transitionMs),
@@ -205,7 +266,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     );
                   },
                   child: switch (_step) {
-                    0 => _NameStep(
+                    OnboardingStep.hello => _HelloStep(
+                      key: const ValueKey('hello'),
+                      onBegin: () => _goToStep(OnboardingStep.name),
+                    ),
+                    OnboardingStep.name => _NameStep(
                       key: const ValueKey('name'),
                       controller: _nameCtrl,
                       focusNode: _nameFocus,
@@ -213,7 +278,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       error: _error,
                       onContinue: _saveName,
                     ),
-                    1 => _GenderStep(
+                    OnboardingStep.gender => _GenderStep(
                       key: const ValueKey('gender'),
                       selected: _gender,
                       saving: _saving,
@@ -221,14 +286,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       onContinue: () => _saveGender(_gender),
                       onSkip: () => _saveGender(null),
                     ),
-                    2 => OnboardingInterestsStep(
-                      key: const ValueKey('interests'),
-                      onComplete: _onInterestsDone,
-                      onSkip: _onInterestsDone,
-                    ),
-                    _ => OnboardingMatureStep(
+                    OnboardingStep.mature => OnboardingMatureStep(
                       key: const ValueKey('mature'),
                       onComplete: _onMatureComplete,
+                    ),
+                    OnboardingStep.pick => OnboardingPickStep(
+                      key: const ValueKey('pick'),
+                      choices: _starterChoices,
+                      selectedCardId: _pickedCardId,
+                      onPick: _onPickStory,
                     ),
                   },
                 ),
@@ -244,33 +310,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 class _OnboardingProgress extends StatelessWidget {
   final int step;
   final int total;
-  const _OnboardingProgress({required this.step, required this.total});
+  const _OnboardingProgress({required this.step, this.total = 5});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 4),
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(total, (i) {
-          final active = i == step;
-          final done = i < step;
+          final on = i <= step;
           return AnimatedContainer(
             duration: const Duration(milliseconds: 260),
             curve: Curves.easeOut,
-            margin: const EdgeInsets.symmetric(horizontal: 5),
-            width: active ? 22 : 8,
-            height: 8,
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            width: 22,
+            height: 3,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              color: done || active
-                  ? EverloreTheme.gold.withValues(alpha: active ? 0.95 : 0.55)
-                  : EverloreTheme.void4,
-              boxShadow: active
+              borderRadius: BorderRadius.circular(2),
+              color: on ? EverloreTheme.gold : EverloreTheme.void4,
+              boxShadow: i == step
                   ? [
                       BoxShadow(
                         color: EverloreTheme.gold.withValues(alpha: 0.35),
-                        blurRadius: 8,
+                        blurRadius: 6,
                       ),
                     ]
                   : null,
@@ -282,12 +345,31 @@ class _OnboardingProgress extends StatelessWidget {
   }
 }
 
+class _HelloStep extends StatelessWidget {
+  final VoidCallback onBegin;
+  const _HelloStep({super.key, required this.onBegin});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
+      child: Column(
+        children: [
+          const Spacer(),
+          NeuButton(
+            label: "Let's begin",
+            onTap: onBegin,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _NameStep extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final bool saving;
-
-  /// Why the last save failed, or null. Shown under the field.
   final String? error;
   final VoidCallback onContinue;
 
@@ -354,49 +436,12 @@ class _NameStepState extends State<_NameStep> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const Spacer(flex: 2),
-                        const Center(child: ForgeMark(size: 68)),
-                        const SizedBox(height: 28),
-                        Text(
-                          'What shall we call you?',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.cinzel(
-                            color: EverloreTheme.gold,
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'Your name travels with you across every realm.',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.ebGaramond(
-                            color: EverloreTheme.ash,
-                            fontSize: 17,
-                            height: 1.5,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        // The name is editable from the profile tab, so say so — this
-                        // step reads as a permanent choice otherwise.
-                        Text(
-                          'You can change it later in your profile.',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.ebGaramond(
-                            color: EverloreTheme.ash.withValues(alpha: 0.75),
-                            fontSize: 15,
-                            height: 1.45,
-                          ),
-                        ),
-                        const SizedBox(height: 36),
                         KeyboardAwareInputGroup(
                           focusNode: widget.focusNode,
                           child: NeuField(
                             controller: widget.controller,
                             focusNode: widget.focusNode,
                             hintText: 'Your name',
-                            // Without this the platform guesses what the field wants
-                            // and has offered saved phone numbers here.
                             autofillHints: const [AutofillHints.name],
                             onChanged: (_) {},
                           ),
@@ -500,49 +545,31 @@ class _GenderStep extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const Spacer(flex: 2),
-                        const Center(child: ForgeMark(size: 60)),
-                        const SizedBox(height: 18),
-                        Text(
-                          'How do you see yourself?',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.cinzel(
-                            color: EverloreTheme.gold,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          'We\'ll forge your portrait. You can skip — we\'ll choose a '
-                          'timeless hero look for you.',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.ebGaramond(
-                            color: EverloreTheme.ash,
-                            fontSize: 16,
-                            height: 1.5,
-                          ),
-                        ),
-                        const SizedBox(height: 32),
                         _GenderOption(
                           label: 'Male',
                           gender: PlayerGender.male,
                           selected: selected == PlayerGender.male,
-                          onTap: saving ? null : () => onSelect(PlayerGender.male),
+                          onTap: saving
+                              ? null
+                              : () => onSelect(PlayerGender.male),
                         ),
                         const SizedBox(height: 12),
                         _GenderOption(
                           label: 'Female',
                           gender: PlayerGender.female,
                           selected: selected == PlayerGender.female,
-                          onTap: saving ? null : () => onSelect(PlayerGender.female),
+                          onTap: saving
+                              ? null
+                              : () => onSelect(PlayerGender.female),
                         ),
                         const SizedBox(height: 12),
                         _GenderOption(
                           label: 'Non-binary',
                           gender: PlayerGender.nonBinary,
                           selected: selected == PlayerGender.nonBinary,
-                          onTap: saving ? null : () => onSelect(PlayerGender.nonBinary),
+                          onTap: saving
+                              ? null
+                              : () => onSelect(PlayerGender.nonBinary),
                         ),
                         const Spacer(flex: 3),
                       ],
