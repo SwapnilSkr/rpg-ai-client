@@ -30,10 +30,11 @@ void main() {
       _host(GuideFigure(controller: ctrl, manifest: _manifest())),
     );
     expect(t.takeException(), isNull);
-    // width 280 -> frame 540x720 scaled 280/540, cropped to 0.67 of the height
+    // width 280 -> the frame scaled to 280 wide, cropped to 0.67 of the height
+    final m = _manifest();
     final size = t.getSize(find.byType(GuideFigure));
     expect(size.width, 280);
-    expect(size.height, closeTo(280 / 540 * 720 * 0.67, 0.01));
+    expect(size.height, closeTo(280 / m.width * m.height * 0.67, 0.01));
     await t.pumpWidget(const SizedBox());
     ctrl.dispose();
   });
@@ -42,7 +43,7 @@ void main() {
     await t.pumpWidget(_host(GuideFigure(crop: 1, manifest: _manifest())));
     expect(
       t.getSize(find.byType(GuideFigure)).height,
-      closeTo(280 / 540 * 720, 0.01),
+      closeTo(280 / _manifest().width * _manifest().height, 0.01),
     );
     await t.pumpWidget(const SizedBox());
   });

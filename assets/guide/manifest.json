@@ -1,7 +1,7 @@
 {
  "size": [
-  540,
-  720
+  677,
+  1400
  ],
  "bodies": {
   "folded": "body_folded.webp",
@@ -11,59 +11,59 @@
  "parts": {
   "eyes_open": {
    "file": "eyes_open.webp",
-   "x": 185,
-   "y": 153,
-   "w": 177,
-   "h": 35
+   "x": 350,
+   "y": 116,
+   "w": 125,
+   "h": 22
   },
   "eyes_half": {
    "file": "eyes_half.webp",
-   "x": 185,
-   "y": 153,
-   "w": 177,
-   "h": 35
+   "x": 350,
+   "y": 116,
+   "w": 125,
+   "h": 22
   },
   "eyes_closed": {
    "file": "eyes_closed.webp",
-   "x": 185,
-   "y": 153,
-   "w": 177,
-   "h": 35
+   "x": 350,
+   "y": 116,
+   "w": 125,
+   "h": 22
   },
   "brows_level": {
    "file": "brows_level.webp",
-   "x": 185,
-   "y": 128,
-   "w": 177,
-   "h": 26
+   "x": 350,
+   "y": 97,
+   "w": 125,
+   "h": 19
   },
   "brows_raised": {
    "file": "brows_raised.webp",
-   "x": 185,
-   "y": 128,
-   "w": 177,
-   "h": 26
+   "x": 350,
+   "y": 97,
+   "w": 125,
+   "h": 19
   },
   "mouth_smirk": {
    "file": "mouth_smirk.webp",
-   "x": 238,
-   "y": 219,
-   "w": 82,
-   "h": 33
+   "x": 384,
+   "y": 163,
+   "w": 64,
+   "h": 27
   },
   "mouth_neutral": {
    "file": "mouth_neutral.webp",
-   "x": 238,
-   "y": 219,
-   "w": 82,
-   "h": 33
+   "x": 384,
+   "y": 163,
+   "w": 64,
+   "h": 27
   },
   "mouth_smile": {
    "file": "mouth_smile.webp",
-   "x": 238,
-   "y": 219,
-   "w": 82,
-   "h": 33
+   "x": 384,
+   "y": 163,
+   "w": 64,
+   "h": 27
   }
  }
 }
