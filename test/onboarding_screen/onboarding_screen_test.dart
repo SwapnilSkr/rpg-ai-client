@@ -6,6 +6,7 @@ import 'package:everlore/core/guide/character/guide_figure.dart';
 import 'package:everlore/core/onboarding/interests_store.dart';
 import 'package:everlore/core/onboarding/onboarding_flow.dart';
 import 'package:everlore/screens/onboarding_screen.dart';
+import 'package:everlore/shared/media/cover_warmer.dart';
 import 'package:everlore/shared/models/world_template.dart';
 import 'package:everlore/shared/widgets/neu.dart';
 import 'package:flutter/material.dart';
@@ -27,8 +28,12 @@ WorldTemplate _template(int n, {String? genre, String? title, String? desc}) =>
       'description': desc ?? 'Description for world $n',
     });
 
+Future<List<WorldTemplate>> _oneCard({int count = 4, List<String> exclude = const []}) async =>
+    [_template(1)];
+
 Widget _app({
   StarterChoicesLoader? loader,
+  CoverWarmer? warmer,
   Future<String> Function(String id)? startStoryOverride,
   GuideManifest? manifest,
 }) {
@@ -38,7 +43,11 @@ Widget _app({
       GoRoute(
         path: '/onboarding',
         builder: (_, __) => OnboardingScreen(
-          starterChoicesLoader: loader,
+          // The starter list is fetched when onboarding opens, so a test that
+          // names no loader must not reach the (static, once-created) HTTP client.
+          starterChoicesLoader: loader ?? _oneCard,
+          starterCoverWarmer:
+              warmer ?? (urls, {timeout = coverWarmTimeout}) async {},
           startStoryOverride: startStoryOverride,
           guideManifest: manifest ?? _manifest(),
         ),
@@ -68,7 +77,7 @@ void _setPhoneSize(WidgetTester tester, {Size size = const Size(390, 844)}) {
   });
 }
 
-Future<void> _settle(WidgetTester tester, {int steps = 10}) async {
+Future<void> _settle(WidgetTester tester, {int steps = 40}) async {
   for (var i = 0; i < steps; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
@@ -437,10 +446,10 @@ void main() {
         );
 
         await tester.tap(find.text('Keep it gentle'));
-        await _settle(tester);
+        await _settle(tester, steps: 10);
 
-        // Moves to pick step
-        expect(find.bySemanticsLabel(guideLinePick), findsOneWidget);
+        // Moves to pick step (Noa starts on the finding line)
+        expect(find.bySemanticsLabel(guideLineFinding), findsOneWidget);
         expect(await InterestsStore.isMatureStepDone(), isTrue);
 
         // Test choice 2: "Allow mature themes"
@@ -455,19 +464,19 @@ void main() {
           }),
         });
 
-        await tester.pumpWidget(_app());
-        await _settle(tester);
+        await tester.pumpWidget(_app(loader: _oneCard));
+        await _settle(tester, steps: 10);
 
         await tester.tap(find.text('Allow mature themes'));
-        await _settle(tester);
+        await _settle(tester, steps: 10);
 
         // Age confirm dialog pops up
         expect(find.text("I'm 18 or older"), findsOneWidget);
         await tester.tap(find.text("I'm 18 or older"));
-        await _settle(tester);
+        await _settle(tester, steps: 10);
 
         // Both choices still save and move forward
-        expect(find.bySemanticsLabel(guideLinePick), findsOneWidget);
+        expect(find.bySemanticsLabel(guideLineFinding), findsOneWidget);
       },
     );
 

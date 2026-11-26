@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
 import 'package:everlore/core/onboarding/onboarding_flow.dart';
+import 'package:everlore/core/onboarding/pick_reveal.dart';
+import 'package:everlore/screens/onboarding_dealt_card.dart';
 import 'package:everlore/screens/onboarding_pick_step.dart';
 import 'package:everlore/shared/media/cover_warmer.dart';
 import 'package:everlore/shared/models/world_template.dart';
@@ -18,32 +20,27 @@ WorldTemplate _template(
   String? desc,
   String? imageUrl,
   String? imageThumbUrl,
-}) =>
-    WorldTemplate.fromJson({
-      '_id': _id(n),
-      'title': title ?? 'World $n',
-      'genre': genre ?? 'Epic',
-      'description': desc ?? 'Description for world $n',
-      'image_url': ?imageUrl,
-      'image_thumb_url': ?imageThumbUrl,
-    });
+}) => WorldTemplate.fromJson({
+  '_id': _id(n),
+  'title': title ?? 'World $n',
+  'genre': genre ?? 'Epic',
+  'description': desc ?? 'Description for world $n',
+  'image_url': ?imageUrl,
+  'image_thumb_url': ?imageThumbUrl,
+});
 
 Widget _wrap(Widget child, {Size size = const Size(390, 844)}) {
   return MaterialApp(
     theme: EverloreTheme.dark,
     home: Scaffold(
       body: Center(
-        child: SizedBox(
-          width: size.width,
-          height: size.height,
-          child: child,
-        ),
+        child: SizedBox(width: size.width, height: size.height, child: child),
       ),
     ),
   );
 }
 
-Future<void> _settle(WidgetTester tester, {int steps = 8}) async {
+Future<void> _settle(WidgetTester tester, {int steps = 40}) async {
   for (var i = 0; i < steps; i++) {
     await tester.pump(const Duration(milliseconds: 50));
   }
@@ -91,15 +88,19 @@ void main() {
         );
         await choices.load();
 
+        final reveal = PickReveal(choices)..start();
+
         await tester.pumpWidget(
           _wrap(
             OnboardingPickStep(
               choices: choices,
+              reveal: reveal,
               onPick: (_) {},
             ),
           ),
         );
-        await tester.pump();
+        // Settle past deal (1100 ms) and flip (680 ms)
+        await _settle(tester);
 
         final imageFinders = find.byType(EverloreNetworkImage);
         expect(imageFinders, findsNWidgets(4));
@@ -115,6 +116,7 @@ void main() {
           final errorBox = image.errorWidget as ColoredBox;
           expect(errorBox.color, EverloreTheme.void3);
         }
+        reveal.dispose();
       },
     );
 
@@ -134,15 +136,18 @@ void main() {
         );
         await choices.load();
 
+        final reveal = PickReveal(choices)..start();
+
         await tester.pumpWidget(
           _wrap(
             OnboardingPickStep(
               choices: choices,
+              reveal: reveal,
               onPick: (_) {},
             ),
           ),
         );
-        await tester.pump();
+        await _settle(tester);
 
         // No EverloreNetworkImage built
         expect(find.byType(EverloreNetworkImage), findsNothing);
@@ -152,6 +157,7 @@ void main() {
             .widgetList<ColoredBox>(find.byType(ColoredBox))
             .where((b) => b.color == EverloreTheme.void3);
         expect(void3Boxes.length, greaterThanOrEqualTo(4));
+        reveal.dispose();
       },
     );
 
@@ -173,19 +179,21 @@ void main() {
 
         // Kick off loading
         unawaited(choices.load());
+        final reveal = PickReveal(choices)..start();
 
         await tester.pumpWidget(
           _wrap(
             OnboardingPickStep(
               choices: choices,
+              reveal: reveal,
               onPick: (_) {},
             ),
           ),
         );
         await tester.pump();
 
-        // While loading: skeleton is shown, exactly 0 cards show
-        expect(find.byKey(const ValueKey('starter.cards.skeleton')), findsOneWidget);
+        // While loading: 4 card backs are shown, exactly 0 front cards show
+        expect(find.byType(OnboardingDealtCard), findsNWidgets(4));
         expect(find.byType(EverloreNetworkImage), findsNothing);
         expect(find.byKey(ValueKey('starter.card.${_id(1)}')), findsNothing);
         expect(find.byKey(ValueKey('starter.card.${_id(2)}')), findsNothing);
@@ -196,10 +204,10 @@ void main() {
         completer.complete(templates);
         await tester.idle();
 
-        // Pump the single frame when cards arrive
-        await tester.pump();
+        // Settle past reveal
+        await _settle(tester);
 
-        // In this exact frame, all four appear at once (never 1, 2, or 3)
+        // In this frame, all four appear at once (never 1, 2, or 3)
         final cardsCount = find.byType(EverloreNetworkImage).evaluate().length;
         expect(cardsCount, isNot(1));
         expect(cardsCount, isNot(2));
@@ -210,6 +218,7 @@ void main() {
         expect(find.byKey(ValueKey('starter.card.${_id(2)}')), findsOneWidget);
         expect(find.byKey(ValueKey('starter.card.${_id(3)}')), findsOneWidget);
         expect(find.byKey(ValueKey('starter.card.${_id(4)}')), findsOneWidget);
+        reveal.dispose();
       },
     );
 
@@ -243,33 +252,32 @@ void main() {
         );
 
         unawaited(choices.load());
+        final reveal = PickReveal(choices)..start();
 
         await tester.pumpWidget(
           _wrap(
             OnboardingPickStep(
               choices: choices,
+              reveal: reveal,
               onPick: (_) {},
             ),
           ),
         );
         await tester.pump();
 
-        // 1. AnimatedSwitcher config
-        final switcherFinder = find.byType(AnimatedSwitcher);
-        expect(switcherFinder, findsOneWidget);
-        final switcher = tester.widget<AnimatedSwitcher>(switcherFinder);
-        expect(switcher.duration, const Duration(milliseconds: 220));
-
-        // Initial state before cards arrive: skeleton
-        expect(
-          find.byKey(const ValueKey('starter.cards.skeleton')),
-          findsOneWidget,
-        );
+        // Initial state before cards arrive: 4 card backs
+        expect(find.byType(OnboardingDealtCard), findsNWidgets(4));
 
         // Let set1 arrive
         loadGate.complete(set1);
         await tester.idle();
         await _settle(tester);
+
+        // AnimatedSwitcher config for swap
+        final switcherFinder = find.byType(AnimatedSwitcher);
+        expect(switcherFinder, findsOneWidget);
+        final switcher = tester.widget<AnimatedSwitcher>(switcherFinder);
+        expect(switcher.duration, const Duration(milliseconds: 220));
 
         // Cards grid is keyed by set 1's ids
         final expectedKeySet1 = ValueKey(set1.map((c) => c.id).join(','));
@@ -289,48 +297,291 @@ void main() {
         expect(find.byKey(expectedKeySet2), findsOneWidget);
         expect(find.text('Set2 A'), findsOneWidget);
         expect(find.text('Set1 A'), findsNothing);
+        reveal.dispose();
       },
     );
 
     testWidgets(
-      'no overflow at 360x640 and 412x915 with four cards',
+      'before revealed: 4 card backs, no _StarterCard front visible, a tap on a card does not call onPick, Show me others is disabled',
       (tester) async {
         final templates = [
-          _template(1, title: 'Title 1', desc: 'A long description 1', imageUrl: 'https://cdn/1.png'),
-          _template(2, title: 'Title 2', desc: 'A long description 2', imageUrl: 'https://cdn/2.png'),
-          _template(3, title: 'Title 3', desc: 'A long description 3', imageUrl: 'https://cdn/3.png'),
-          _template(4, title: 'Title 4', desc: 'A long description 4', imageUrl: 'https://cdn/4.png'),
+          _template(1, title: 'Title 1'),
+          _template(2, title: 'Title 2'),
+          _template(3, title: 'Title 3'),
+          _template(4, title: 'Title 4'),
         ];
+        final choices = StarterChoices(
+          warmer: (urls, {timeout = coverWarmTimeout}) async {},
+          loader: ({count = 4, exclude = const []}) async => templates,
+        );
+        await choices.load();
 
-        final sizes = [const Size(360, 640), const Size(412, 915)];
+        var picked = false;
+        final reveal = PickReveal(choices)..start();
 
-        for (final size in sizes) {
-          tester.view.physicalSize = size;
-          tester.view.devicePixelRatio = 1.0;
-          addTearDown(tester.view.resetPhysicalSize);
-          addTearDown(tester.view.resetDevicePixelRatio);
-
-          final choices = StarterChoices(
-            warmer: (urls, {timeout = coverWarmTimeout}) async {},
-            loader: ({count = 4, exclude = const []}) async => templates,
-          );
-          await choices.load();
-
-          await tester.pumpWidget(
-            _wrap(
-              OnboardingPickStep(
-                choices: choices,
-                onPick: (_) {},
-              ),
-              size: size,
+        await tester.pumpWidget(
+          _wrap(
+            OnboardingPickStep(
+              choices: choices,
+              reveal: reveal,
+              onPick: (_) => picked = true,
             ),
-          );
-          await _settle(tester);
+          ),
+        );
+        // Step appeared: pump during deal (e.g. 500 ms)
+        await tester.pump(const Duration(milliseconds: 500));
 
-          expect(find.byType(EverloreNetworkImage), findsNWidgets(4));
-          expect(tester.takeException(), isNull);
-        }
+        // 4 card backs
+        expect(find.byType(OnboardingDealtCard), findsNWidgets(4));
+
+        // No _StarterCard front visible
+        expect(find.text('Title 1'), findsNothing);
+        expect(find.text('Title 2'), findsNothing);
+        expect(find.text('Title 3'), findsNothing);
+        expect(find.text('Title 4'), findsNothing);
+
+        // A tap on a card does not call onPick
+        await tester.tap(find.byType(OnboardingDealtCard).first);
+        await tester.pump();
+        expect(picked, isFalse);
+
+        // "Show me others" is disabled at 35% opacity
+        final showOthersFinder = find.widgetWithText(
+          TextButton,
+          'Show me others',
+        );
+        expect(showOthersFinder, findsOneWidget);
+        final button = tester.widget<TextButton>(showOthersFinder);
+        expect(button.onPressed, isNull);
+
+        final opacityFinder = find.ancestor(
+          of: showOthersFinder,
+          matching: find.byType(Opacity),
+        );
+        expect(opacityFinder, findsWidgets);
+        final opacity = tester.widget<Opacity>(opacityFinder.first);
+        expect(opacity.opacity, 0.35);
+        reveal.dispose();
       },
     );
+
+    testWidgets(
+      'at revealed: after the flip duration, 4 fronts with the templates titles, tap calls onPick',
+      (tester) async {
+        final templates = [
+          _template(1, title: 'Title 1'),
+          _template(2, title: 'Title 2'),
+          _template(3, title: 'Title 3'),
+          _template(4, title: 'Title 4'),
+        ];
+        final choices = StarterChoices(
+          warmer: (urls, {timeout = coverWarmTimeout}) async {},
+          loader: ({count = 4, exclude = const []}) async => templates,
+        );
+        await choices.load();
+
+        WorldTemplate? pickedCard;
+        final reveal = PickReveal(choices)..start();
+
+        await tester.pumpWidget(
+          _wrap(
+            OnboardingPickStep(
+              choices: choices,
+              reveal: reveal,
+              onPick: (card) => pickedCard = card,
+            ),
+          ),
+        );
+
+        // Settle past deal (1100 ms) and flip (680 ms)
+        await tester.pump(const Duration(milliseconds: 1100));
+        expect(reveal.phase, PickPhase.revealed);
+        await tester.pump(const Duration(milliseconds: 700));
+
+        // 4 fronts with the templates' titles
+        expect(find.text('Title 1'), findsOneWidget);
+        expect(find.text('Title 2'), findsOneWidget);
+        expect(find.text('Title 3'), findsOneWidget);
+        expect(find.text('Title 4'), findsOneWidget);
+
+        // Tap calls onPick
+        await tester.tap(find.text('Title 1'));
+        await tester.pump();
+        expect(pickedCard, isNotNull);
+        expect(pickedCard!.id, _id(1));
+        reveal.dispose();
+      },
+    );
+
+    testWidgets(
+      'reduced motion: no Transform with a rotation is ever built, fronts appear after 220 ms',
+      (tester) async {
+        final templates = [
+          _template(1, title: 'Title 1'),
+          _template(2, title: 'Title 2'),
+          _template(3, title: 'Title 3'),
+          _template(4, title: 'Title 4'),
+        ];
+        final choices = StarterChoices(
+          warmer: (urls, {timeout = coverWarmTimeout}) async {},
+          loader: ({count = 4, exclude = const []}) async => templates,
+        );
+        await choices.load();
+
+        final reveal = PickReveal(choices)..start();
+
+        Widget wrapReduced(Widget child) => MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: _wrap(child),
+        );
+
+        await tester.pumpWidget(
+          wrapReduced(
+            OnboardingPickStep(
+              choices: choices,
+              reveal: reveal,
+              onPick: (_) {},
+            ),
+          ),
+        );
+        await tester.pump();
+
+        // 4 backs in place
+        expect(find.byType(OnboardingDealtCard), findsNWidgets(4));
+
+        // Check all Transforms in OnboardingPickStep: no rotation is ever built
+        final stepTransforms = tester.widgetList<Transform>(
+          find.descendant(
+            of: find.byType(OnboardingPickStep),
+            matching: find.byType(Transform),
+          ),
+        );
+        for (final t in stepTransforms) {
+          final s = t.transform.storage;
+          expect(s[1], 0.0);
+          expect(s[2], 0.0);
+          expect(s[4], 0.0);
+          expect(s[6], 0.0);
+          expect(s[8], 0.0);
+          expect(s[9], 0.0);
+        }
+
+        // Advance to revealed
+        await tester.pump(const Duration(milliseconds: 1100));
+        expect(reveal.phase, PickPhase.revealed);
+
+        // Before 220 ms cross-fade finishes (e.g. at 50 ms)
+        await tester.pump(const Duration(milliseconds: 50));
+
+        // After 220 ms cross-fade
+        await tester.pump(const Duration(milliseconds: 180));
+        expect(find.text('Title 1'), findsOneWidget);
+        expect(find.text('Title 2'), findsOneWidget);
+        expect(find.text('Title 3'), findsOneWidget);
+        expect(find.text('Title 4'), findsOneWidget);
+
+        // Again: no rotation Transform is ever built in OnboardingPickStep
+        final stepTransformsAfter = tester.widgetList<Transform>(
+          find.descendant(
+            of: find.byType(OnboardingPickStep),
+            matching: find.byType(Transform),
+          ),
+        );
+        for (final t in stepTransformsAfter) {
+          final s = t.transform.storage;
+          expect(s[1], 0.0);
+          expect(s[2], 0.0);
+          expect(s[4], 0.0);
+          expect(s[6], 0.0);
+          expect(s[8], 0.0);
+          expect(s[9], 0.0);
+        }
+        reveal.dispose();
+      },
+    );
+
+    testWidgets('no overflow at 360x640 and 412x915 at every phase', (
+      tester,
+    ) async {
+      final templates = [
+        _template(
+          1,
+          title: 'Title 1',
+          desc: 'A long description 1',
+          imageUrl: 'https://cdn/1.png',
+        ),
+        _template(
+          2,
+          title: 'Title 2',
+          desc: 'A long description 2',
+          imageUrl: 'https://cdn/2.png',
+        ),
+        _template(
+          3,
+          title: 'Title 3',
+          desc: 'A long description 3',
+          imageUrl: 'https://cdn/3.png',
+        ),
+        _template(
+          4,
+          title: 'Title 4',
+          desc: 'A long description 4',
+          imageUrl: 'https://cdn/4.png',
+        ),
+      ];
+
+      final sizes = [
+        const Size(320, 568),
+        const Size(360, 640),
+        const Size(360, 780),
+        const Size(393, 852),
+        const Size(412, 915),
+        const Size(480, 1040),
+      ];
+
+      for (final size in sizes) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final choices = StarterChoices(
+          warmer: (urls, {timeout = coverWarmTimeout}) async {},
+          loader: ({count = 4, exclude = const []}) async => templates,
+        );
+        await choices.load();
+
+        final reveal = PickReveal(choices)..start();
+
+        await tester.pumpWidget(
+          _wrap(
+            OnboardingPickStep(
+              choices: choices,
+              reveal: reveal,
+              onPick: (_) {},
+            ),
+            size: size,
+          ),
+        );
+
+        // Phase: dealing (0 - 1100 ms)
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(tester.takeException(), isNull);
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(tester.takeException(), isNull);
+
+        // Phase: revealed & flip (1100 ms + 340 ms)
+        await tester.pump(const Duration(milliseconds: 450));
+        expect(reveal.phase, PickPhase.revealed);
+        await tester.pump(const Duration(milliseconds: 340));
+        expect(tester.takeException(), isNull);
+
+        // Phase: after flip completed
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(tester.takeException(), isNull);
+        expect(find.byType(EverloreNetworkImage), findsNWidgets(4));
+        reveal.dispose();
+      }
+    });
   });
 }

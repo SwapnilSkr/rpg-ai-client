@@ -18,6 +18,11 @@ const guideLineGender = 'And how should the story see you?';
 const guideLineMature = 'Some stories get… warm. Are you over 18?';
 const guideLinePick = "Pick one. I'll know if you're stalling.";
 
+/// Said on the pick step while the cards are dealt and their covers arrive;
+/// `guideLinePick` takes over once they turn over.
+const guideLineFinding = 'Let me find stories that suit you…';
+const guideLineAlmost = 'Almost… these are good ones.';
+
 /// Said once a card is chosen; not a step.
 const guideLinePicked = 'Good choice.';
 
@@ -131,12 +136,19 @@ String _defaultStarterCoverUrl(WorldTemplate t) => coverUrlForCard(
       PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1,
 );
 
+/// How long the first set's covers may take to warm. It must outlast the pick
+/// reveal's 6 s cap, or the warm would give up before the reveal does.
+const Duration firstSetWarmTimeout = Duration(seconds: 8);
+
 /// The four cards on the pick step and "Show me others".
 ///
-/// A set only shows once its covers are warmed (or the warmer's timeout), so
-/// the four appear together instead of one by one as each download ends. The
-/// next set is fetched and warmed in the background as soon as one shows, so
-/// "Show me others" swaps without a wait.
+/// The first set is fetched when onboarding opens and its cards are published
+/// as soon as the list arrives; [coversReady] turns true once its covers are
+/// on the phone (or [firstSetWarmTimeout]), and the pick step turns the cards
+/// over then. A later set only shows once its covers are warmed (or the
+/// warmer's timeout), so the four appear together. The next set is fetched and
+/// warmed in the background as soon as one shows, so "Show me others" swaps
+/// without a wait.
 class StarterChoices extends ChangeNotifier {
   StarterChoices({
     StarterChoicesLoader? loader,
@@ -158,6 +170,10 @@ class StarterChoices extends ChangeNotifier {
   bool _exhausted = false;
   bool _failed = false;
   bool _disposed = false;
+  bool _coversReady = false;
+
+  /// The player is on the pick step, so a failure now is final.
+  bool _onPick = false;
 
   /// The set after the current one, fetched and warmed ahead. Null when none
   /// is in flight; resolves to null when the fetch failed, so "show others"
@@ -175,6 +191,11 @@ class StarterChoices extends ChangeNotifier {
 
   /// The first load returned nothing, so the screen falls back to Explore.
   bool get failed => _failed;
+
+  /// The current cards' covers are on the phone. False from a (re)load until
+  /// the first set's warm completes; later sets are warmed before they show,
+  /// so it stays true for them.
+  bool get coversReady => _coversReady;
 
   Future<List<WorldTemplate>> _fetchWarmed(List<String> exclude) async {
     final got = await _loader(count: count, exclude: exclude);
@@ -210,18 +231,36 @@ class StarterChoices extends ChangeNotifier {
     super.dispose();
   }
 
+  /// Called on entering the pick step. Starts a load when there is none to
+  /// wait for: nothing loaded yet, or the early one came back empty. A no-op
+  /// while loading or once cards are present. From here on a failure is final.
+  Future<void> ensureLoaded() async {
+    _onPick = true;
+    if (_loading || _cards.isNotEmpty) return;
+    await load();
+  }
+
   Future<void> load() async {
     if (_loading) return;
     _loading = true;
     _failed = false;
+    _coversReady = false;
     final run = ++_run;
     _next = null;
     notifyListeners();
+    var got = const <WorldTemplate>[];
     try {
-      final got = await _fetchWarmed(const []);
+      final early = !_onPick;
+      got = await _loader(count: count, exclude: const []);
+      // The pick step opened while this fetch ran; it empty-handed means one
+      // retry before the player is sent away.
+      if (got.isEmpty && early && _onPick && run == _run) {
+        got = await _loader(count: count, exclude: const []);
+      }
       if (run != _run) return;
       if (got.isEmpty) {
-        _failed = true;
+        // Before the pick step this is not final: ensureLoaded retries it.
+        if (_onPick) _failed = true;
       } else {
         _cards = got;
         _seen
@@ -232,7 +271,17 @@ class StarterChoices extends ChangeNotifier {
       if (run == _run) _loading = false;
     }
     notifyListeners();
-    if (!_failed) _prefetch();
+    if (got.isEmpty) return;
+    // Cards are out; now the covers, with a timeout that outlasts the reveal.
+    try {
+      await _warmer(got.map(_coverUrl), timeout: firstSetWarmTimeout);
+    } catch (_) {
+      // Warming is an optimisation; the cards load their own covers.
+    }
+    if (run != _run) return;
+    _coversReady = true;
+    notifyListeners();
+    _prefetch();
   }
 
   /// Everything shown so far is excluded, so a card never comes back. A second

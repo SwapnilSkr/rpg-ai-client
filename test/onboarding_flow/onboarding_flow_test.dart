@@ -213,7 +213,7 @@ void main() {
       final c = StarterChoices(
         loader: ({count = 4, exclude = const []}) async => [],
       );
-      await c.load();
+      await c.ensureLoaded(); // on the pick step a failure is final
       expect(c.failed, isTrue);
       expect(c.cards, isEmpty);
     });
@@ -274,7 +274,7 @@ void main() {
 
     Future<void> settle() => Future<void>.delayed(Duration.zero);
 
-    test('stays loading until the covers are warmed, then shows all four', () async {
+    test('cards are published at once; coversReady waits for the warm', () async {
       final w = fakeWarmer();
       final c = StarterChoices(
         warmer: w.warmer,
@@ -284,13 +284,115 @@ void main() {
       );
       final done = c.load();
       await settle();
-      expect(c.loading, isTrue);
-      expect(c.cards, isEmpty);
+      expect(c.loading, isFalse);
+      expect(c.cards, hasLength(4));
+      expect(c.coversReady, isFalse);
       expect(w.calls.single, ['thumb1', 'thumb2', 'thumb3', 'thumb4']);
       w.gates.first.complete();
       await done;
-      expect(c.loading, isFalse);
-      expect(c.cards, hasLength(4));
+      expect(c.coversReady, isTrue);
+    });
+
+    test('the first set warms with a timeout that outlasts the 6 s cap', () async {
+      Duration? seen;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async => seen = timeout,
+        loader: ({count = 4, exclude = const []}) async => [withCover(1)],
+      );
+      await c.load();
+      expect(seen, firstSetWarmTimeout);
+      expect(firstSetWarmTimeout, const Duration(seconds: 8));
+    });
+
+    test('later sets keep coversReady true while they swap in', () async {
+      final w = fakeWarmer();
+      var n = 0;
+      final c = StarterChoices(
+        warmer: w.warmer,
+        loader: ({count = 4, exclude = const []}) async => [withCover(++n)],
+      );
+      final first = c.load();
+      await settle();
+      w.gates[0].complete();
+      await first;
+      await settle();
+      w.gates[1].complete();
+      await settle();
+      final others = c.showOthers();
+      await settle();
+      expect(c.coversReady, isTrue);
+      await others;
+      expect(c.coversReady, isTrue);
+    });
+
+    test('ensureLoaded: loads once, no-op while loading or with cards', () async {
+      var n = 0;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async {
+          n++;
+          return n == 1 ? [withCover(1)] : [withCover(n)];
+        },
+      );
+      final a = c.ensureLoaded();
+      final b = c.ensureLoaded(); // while loading
+      await Future.wait([a, b]);
+      await c.ensureLoaded(); // cards present
+      expect(n, 1 + 1, reason: 'one load and one prefetch');
+      expect(c.cards.single.id, _id(1));
+    });
+
+    test('an early empty load is not a failure until the pick step retries it', () async {
+      var n = 0;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async =>
+            ++n == 1 ? [] : [withCover(n)],
+      );
+      await c.load();
+      expect(c.failed, isFalse);
+      expect(c.cards, isEmpty);
+      await c.ensureLoaded();
+      expect(c.failed, isFalse);
+      expect(c.cards.single.id, _id(2));
+    });
+
+    test('empty on the retry too is final', () async {
+      var n = 0;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async {
+          n++;
+          return [];
+        },
+      );
+      await c.load();
+      await c.ensureLoaded();
+      expect(n, 2);
+      expect(c.failed, isTrue);
+    });
+
+    test('an early load still running when the pick opens is retried once', () async {
+      var n = 0;
+      final gate = Completer<void>();
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async {
+          n++;
+          if (n == 1) {
+            await gate.future;
+            return [];
+          }
+          return [withCover(n)];
+        },
+      );
+      final early = c.load();
+      await settle();
+      await c.ensureLoaded(); // pick opens mid-load: no-op
+      gate.complete();
+      await early;
+      expect(c.failed, isFalse);
+      expect(c.cards.single.id, _id(2));
     });
 
     test('the warmer timing out is enough: a hung warmer cannot be waited on past it', () async {

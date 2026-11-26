@@ -11,7 +11,9 @@ import '../core/guide/character/guide_bubble.dart';
 import '../core/guide/character/guide_figure.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
+import '../core/onboarding/pick_reveal.dart';
 import '../core/telemetry/telemetry.dart';
+import '../shared/media/cover_warmer.dart';
 import '../features/home/presentation/realm_entry_flow.dart';
 import '../shared/models/user.dart';
 import '../shared/models/world_template.dart';
@@ -31,12 +33,16 @@ import 'onboarding_pick_step.dart';
 /// right-pointing tail aimed at her face.
 class OnboardingScreen extends StatefulWidget {
   final StarterChoicesLoader? starterChoicesLoader;
+
+  /// Test hook: warms the starter covers; the default fills the disk cache.
+  final CoverWarmer? starterCoverWarmer;
   final GuideManifest? guideManifest;
   final Future<String> Function(String id)? startStoryOverride;
 
   const OnboardingScreen({
     super.key,
     this.starterChoicesLoader,
+    this.starterCoverWarmer,
     this.guideManifest,
     this.startStoryOverride,
   });
@@ -56,7 +62,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   late final GuideFigureController _guideCtrl = GuideFigureController();
   late final StarterChoices _starterChoices = StarterChoices(
     loader: widget.starterChoicesLoader,
+    warmer: widget.starterCoverWarmer,
   );
+
+  late final PickReveal _reveal = PickReveal(_starterChoices);
 
   String _bubbleText = beatFor(OnboardingStep.hello).line;
   String? _pickedCardId;
@@ -76,12 +85,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void initState() {
     super.initState();
+    _reveal.addListener(_onRevealPhase);
     _bootstrap();
   }
 
   @override
   void dispose() {
     _guideCtrl.dispose();
+    // The reveal listens to the choices, so it goes first.
+    _reveal.dispose();
     _starterChoices.dispose();
     _nameCtrl.dispose();
     _nameFocus.dispose();
@@ -107,19 +119,46 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     setState(() {
       _step = start;
-      _bubbleText = beatFor(start).line;
+      _bubbleText = _lineFor(start);
       _bootstrapping = false;
     });
 
     _applyGuideBeat(start);
 
+    // The starter list reads no answer from the earlier steps, so it is
+    // fetched now and is usually on the phone by the time the pick opens.
     if (start == OnboardingStep.pick) {
+      _enterPick();
+    } else {
       _starterChoices.load();
-    } else if (start == OnboardingStep.name) {
+    }
+    if (start == OnboardingStep.name) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _nameFocus.requestFocus();
       });
     }
+  }
+
+  /// Noa's line on a step. On the pick step it follows the reveal phase.
+  String _lineFor(OnboardingStep step) => step == OnboardingStep.pick
+      ? _pickLine(_reveal.phase)
+      : beatFor(step).line;
+
+  String _pickLine(PickPhase phase) => switch (phase) {
+    PickPhase.dealing || PickPhase.finding => guideLineFinding,
+    PickPhase.almost => guideLineAlmost,
+    PickPhase.revealed => guideLinePick,
+  };
+
+  void _enterPick() {
+    _starterChoices.ensureLoaded();
+    _reveal.start();
+  }
+
+  void _onRevealPhase() {
+    // A pick, once made, keeps its own line.
+    if (!mounted || _step != OnboardingStep.pick || _starting) return;
+    setState(() => _bubbleText = _pickLine(_reveal.phase));
   }
 
   void _applyGuideBeat(OnboardingStep step) {
@@ -132,10 +171,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _goToStep(OnboardingStep next) {
+    // The reveal restarts first so the bubble opens on "finding".
+    if (next == OnboardingStep.pick) _enterPick();
     setState(() {
       _slideDir = next.index > _step.index ? 1 : -1;
       _step = next;
-      _bubbleText = beatFor(next).line;
+      _bubbleText = _lineFor(next);
     });
 
     _applyGuideBeat(next);
@@ -144,8 +185,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _nameFocus.requestFocus();
       });
-    } else if (next == OnboardingStep.pick) {
-      _starterChoices.load();
     }
   }
 
@@ -448,6 +487,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 OnboardingStep.pick => OnboardingPickStep(
                                   key: const ValueKey('pick'),
                                   choices: _starterChoices,
+                                  reveal: _reveal,
                                   selectedCardId: _pickedCardId,
                                   onPick: _onPickStory,
                                 ),
