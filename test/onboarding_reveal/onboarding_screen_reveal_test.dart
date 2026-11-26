@@ -75,6 +75,8 @@ void _store({required bool upToMature}) {
   FlutterSecureStorage.setMockInitialValues({
     if (upToMature) ...{
       'onboarding_gender_done': 'true',
+      'onboarding_interests_done': 'true',
+      'onboarding_interests_step_passed': 'true',
       'user_data': jsonEncode({
         'id': 'u1',
         'email': 'a@b.c',

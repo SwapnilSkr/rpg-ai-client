@@ -4,7 +4,7 @@ import '../../shared/models/user.dart';
 
 /// Local cache for post-auth onboarding progress and genre interests.
 ///
-/// Flow: name (required) → gender (skippable) → interests (skippable) → mature (gentle/allow).
+/// Flow: name (required) → interests (skippable) → gender (skippable) → mature (gentle/allow) → pick.
 /// Genre keys drive discovery ranking and mirror to the server via
 /// `AuthService.updatePreferences`. Logout clears this store; returning users
 /// re-hydrate from `user.preferences` on sign-in (see `syncFromUser`).
@@ -14,6 +14,7 @@ class InterestsStore {
   static const _onboardedKey = 'onboarding_done';
   static const _genderStepKey = 'onboarding_gender_done';
   static const _interestsStepKey = 'onboarding_interests_done';
+  static const _interestsPassedKey = 'onboarding_interests_step_passed';
   static const _matureStepKey = 'onboarding_mature_done';
   static const _flowDoneKey = 'onboarding_flow_done';
 
@@ -61,6 +62,19 @@ class InterestsStore {
     await _storage.write(key: _onboardedKey, value: 'true');
   }
 
+  /// The player went through the interests step of the current order (picked
+  /// or chose "Surprise me"). Unlike [isInterestsStepDone], which an account
+  /// sync and the old order also set, only that step writes it, so it tells
+  /// "done mid-way" from "finished under the old order".
+  static Future<bool> isInterestsStepPassed() async {
+    return (await _storage.read(key: _interestsPassedKey)) == 'true';
+  }
+
+  static Future<void> markInterestsStepPassed() async {
+    await markInterestsStepDone();
+    await _storage.write(key: _interestsPassedKey, value: 'true');
+  }
+
   static Future<bool> isMatureStepDone() async {
     return (await _storage.read(key: _matureStepKey)) == 'true';
   }
@@ -69,9 +83,8 @@ class InterestsStore {
     await _storage.write(key: _matureStepKey, value: 'true');
   }
 
-  /// The new order (hello, name, gender, mature, pick) has no interests step,
-  /// so its finish is its own mark; the old order's finish stays
-  /// `isInterestsStepDone`.
+  /// The pick is the last step, so its finish is its own mark; the old order's
+  /// finish stays `isInterestsStepDone`.
   static Future<bool> isFlowDone() async {
     return (await _storage.read(key: _flowDoneKey)) == 'true';
   }

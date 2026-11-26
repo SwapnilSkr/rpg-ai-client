@@ -234,6 +234,8 @@ void main() {
       _setPhoneSize(tester);
       FlutterSecureStorage.setMockInitialValues({
         'onboarding_gender_done': 'true',
+        'onboarding_interests_done': 'true',
+        'onboarding_interests_step_passed': 'true',
         'onboarding_mature_done': 'true',
         'user_data': jsonEncode({
           'id': 'u1',
@@ -294,6 +296,8 @@ void main() {
       _setPhoneSize(tester);
       FlutterSecureStorage.setMockInitialValues({
         'onboarding_gender_done': 'true',
+        'onboarding_interests_done': 'true',
+        'onboarding_interests_step_passed': 'true',
         'onboarding_mature_done': 'true',
         'user_data': jsonEncode({
           'id': 'u1',
@@ -342,6 +346,8 @@ void main() {
       _setPhoneSize(tester);
       FlutterSecureStorage.setMockInitialValues({
         'onboarding_gender_done': 'true',
+        'onboarding_interests_done': 'true',
+        'onboarding_interests_step_passed': 'true',
         'onboarding_mature_done': 'true',
         'user_data': jsonEncode({
           'id': 'u1',
@@ -419,6 +425,8 @@ void main() {
         _setPhoneSize(tester);
         FlutterSecureStorage.setMockInitialValues({
           'onboarding_gender_done': 'true',
+          'onboarding_interests_done': 'true',
+          'onboarding_interests_step_passed': 'true',
           'user_data': jsonEncode({
             'id': 'u1',
             'email': 'a@b.c',
@@ -455,6 +463,8 @@ void main() {
         // Test choice 2: "Allow mature themes"
         FlutterSecureStorage.setMockInitialValues({
           'onboarding_gender_done': 'true',
+          'onboarding_interests_done': 'true',
+          'onboarding_interests_step_passed': 'true',
           'user_data': jsonEncode({
             'id': 'u1',
             'email': 'a@b.c',
@@ -547,8 +557,25 @@ void main() {
           tester.view.viewInsets = FakeViewPadding.zero;
           await _settle(tester);
 
+          // Step 2b: Interests (name saved, nothing else)
+          FlutterSecureStorage.setMockInitialValues({
+            'user_data': jsonEncode({
+              'id': 'u1',
+              'email': 'a@b.c',
+              'username': 'u',
+              'tier': 'free',
+              'preferences': {'player_name': 'Kael'},
+            }),
+          });
+          await tester.pumpWidget(_app());
+          await _settle(tester);
+          expect(find.text('Surprise me'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
           // Step 3: Gender
           FlutterSecureStorage.setMockInitialValues({
+            'onboarding_interests_done': 'true',
+            'onboarding_interests_step_passed': 'true',
             'user_data': jsonEncode({
               'id': 'u1',
               'email': 'a@b.c',
@@ -567,6 +594,8 @@ void main() {
           // Step 4: Mature
           FlutterSecureStorage.setMockInitialValues({
             'onboarding_gender_done': 'true',
+            'onboarding_interests_done': 'true',
+            'onboarding_interests_step_passed': 'true',
             'user_data': jsonEncode({
               'id': 'u1',
               'email': 'a@b.c',
@@ -584,6 +613,8 @@ void main() {
           // Step 5: Pick (with four cards)
           FlutterSecureStorage.setMockInitialValues({
             'onboarding_gender_done': 'true',
+            'onboarding_interests_done': 'true',
+            'onboarding_interests_step_passed': 'true',
             'onboarding_mature_done': 'true',
             'user_data': jsonEncode({
               'id': 'u1',

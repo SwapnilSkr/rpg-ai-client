@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
 import '../core/guide/character/guide_bubble.dart';
 import '../core/guide/character/guide_figure.dart';
+import '../core/onboarding/interest_tiles.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
 import '../core/onboarding/pick_reveal.dart';
@@ -21,6 +23,7 @@ import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/neu.dart';
 import '../shared/widgets/player_avatar.dart';
 import '../shared/widgets/realm_backdrop.dart';
+import 'onboarding_interests_step.dart';
 import 'onboarding_mature_step.dart';
 import 'onboarding_pick_step.dart';
 
@@ -39,12 +42,16 @@ class OnboardingScreen extends StatefulWidget {
   final GuideManifest? guideManifest;
   final Future<String> Function(String id)? startStoryOverride;
 
+  /// Test hook: the account save of the picked style keys.
+  final Future<void> Function(List<String> styleKeys)? saveInterestsOverride;
+
   const OnboardingScreen({
     super.key,
     this.starterChoicesLoader,
     this.starterCoverWarmer,
     this.guideManifest,
     this.startStoryOverride,
+    this.saveInterestsOverride,
   });
 
   @override
@@ -52,7 +59,7 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const _stepCount = 5;
+  static const _stepCount = 6;
   static const _transitionMs = 320;
 
   OnboardingStep _step = OnboardingStep.hello;
@@ -66,6 +73,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   );
 
   late final PickReveal _reveal = PickReveal(_starterChoices);
+
+  final InterestPicks _picks = InterestPicks();
+
+  /// How many tiles the player picked this session; null when the step did not
+  /// run here (resumed past it), then the stored interests stand in.
+  int? _interestsPicked;
 
   String _bubbleText = beatFor(OnboardingStep.hello).line;
   String? _pickedCardId;
@@ -95,6 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // The reveal listens to the choices, so it goes first.
     _reveal.dispose();
     _starterChoices.dispose();
+    _picks.dispose();
     _nameCtrl.dispose();
     _nameFocus.dispose();
     super.dispose();
@@ -125,11 +139,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     _applyGuideBeat(start);
 
-    // The starter list reads no answer from the earlier steps, so it is
-    // fetched now and is usually on the phone by the time the pick opens.
+    // The starter list leans on the interests, so before that step is left
+    // there is nothing to fetch. From gender on the answer is already saved:
+    // fetch now, so the cards are usually on the phone when the pick opens.
     if (start == OnboardingStep.pick) {
       _enterPick();
-    } else {
+    } else if (start == OnboardingStep.gender ||
+        start == OnboardingStep.mature) {
       _starterChoices.load();
     }
     if (start == OnboardingStep.name) {
@@ -159,6 +175,35 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // A pick, once made, keeps its own line.
     if (!mounted || _step != OnboardingStep.pick || _starting) return;
     setState(() => _bubbleText = _pickLine(_reveal.phase));
+  }
+
+  /// The tallest Noa's bubble gets on the interests step, from her longest
+  /// line at this width and text scale. Fixed per screen, so the grid under it
+  /// never changes layout when a longer line comes up. The bubble's own
+  /// geometry: 14 + 14 side padding, the 14 tail, 10 + 10 top and bottom.
+  double _interestsBubbleHeight(BuildContext context, double bubbleWidth) {
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    final style = EverloreTheme.aiText.copyWith(
+      fontSize: 16,
+      height: 1.3,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0,
+    );
+    var tallest = 0.0;
+    for (final line in const [
+      guideLineInterests,
+      guideLineInterestsPicked,
+      guideLineInterestsFive,
+      guideLineInterestsLimit,
+    ]) {
+      final painter = TextPainter(
+        text: TextSpan(text: line, style: style),
+        textDirection: TextDirection.ltr,
+        textScaler: scaler,
+      )..layout(maxWidth: bubbleWidth - 28 - GuideBubble.tailSize);
+      tallest = math.max(tallest, painter.height);
+    }
+    return tallest + 20 + 2;
   }
 
   void _applyGuideBeat(OnboardingStep step) {
@@ -213,7 +258,42 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
     if (!mounted) return;
     setState(() => _saving = false);
-    _goToStep(OnboardingStep.gender);
+    _goToStep(OnboardingStep.interests);
+  }
+
+  void _onInterestTap(String id) {
+    final result = _picks.toggle(id);
+    setState(() => _bubbleText = interestsLineFor(result, _picks.count));
+  }
+
+  /// Leaves the interests step. The picks are saved (device, then account)
+  /// before anything else, because the starter list reads the saved interests
+  /// and is only asked for afterwards.
+  Future<void> _finishInterests({required bool skipped}) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    final keys = skipped ? const <String>[] : _picks.styleKeys;
+    if (!skipped) {
+      await InterestsStore.saveInterests(keys);
+      try {
+        await (widget.saveInterestsOverride?.call(keys) ??
+            AuthService.updatePreferences({'interests': keys}));
+      } catch (e) {
+        // Not fatal: the cards fall back to a spread of everything.
+        debugPrint('interests not saved to the account: $e');
+      }
+    }
+    await InterestsStore.markInterestsStepPassed();
+    if (!mounted) return;
+    _interestsPicked = skipped ? 0 : _picks.count;
+    _starterChoices.load();
+    setState(() => _saving = false);
+    _goToStep(
+      stepAfterInterests(
+        genderDone: await InterestsStore.isGenderStepDone(),
+        matureDone: await InterestsStore.isMatureStepDone(),
+      ),
+    );
   }
 
   Future<void> _saveGender(PlayerGender? picked) async {
@@ -254,7 +334,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _guideCtrl.mouth(GuideMouth.smile);
 
     await InterestsStore.markFlowDone();
-    Telemetry.instance.track('onboarding_completed', {});
+    final interestsCount =
+        _interestsPicked ??
+        interestTilesFor(await InterestsStore.getInterests());
+    Telemetry.instance.track('onboarding_completed', {
+      'interests_count': interestsCount,
+    });
 
     final route = await (widget.startStoryOverride != null
         ? widget.startStoryOverride!(card.id)
@@ -269,9 +354,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_bootstrapping) {
       return const Scaffold(
         backgroundColor: EverloreTheme.void0,
-        body: Center(
-          child: EverloreRing(size: 28),
-        ),
+        body: Center(child: EverloreRing(size: 28)),
       );
     }
 
@@ -294,7 +377,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
             // Her height is the screen's safe-area height minus the dots row.
             // She bleeds slightly off the right edge (-14 at 390 wide, scaled).
-            final safeAreaHeight = height - safePadding.top - safePadding.bottom;
+            final safeAreaHeight =
+                height - safePadding.top - safePadding.bottom;
             final figureHeight = safeAreaHeight - (dotsTop + dotsHeight);
             final figureTop = dotsBottom;
 
@@ -302,6 +386,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             final bubbleTop = figureTop + 18.0 * scale;
             final bubbleLeft = 18.0 * scale;
             final bubbleWidth = width * 0.50;
+
+            // On the interests step the panel is bounded: it may rise only up
+            // to the bubble's measured bottom (plus a gap), so the twelve
+            // tiles, Continue and Surprise me always fit under her words.
+            final onInterests = _step == OnboardingStep.interests;
+            final shortScreen = height < 700;
+            final panelTopPad = onInterests && shortScreen ? 14.0 : 22.0;
+            final panelBottomPad = keyboard > 0
+                ? 16.0
+                : (onInterests && shortScreen ? 12.0 : 26.0) +
+                      safePadding.bottom;
+            final panelMaxContent = onInterests
+                ? math.max(
+                    0.0,
+                    height -
+                        keyboard -
+                        (bubbleTop +
+                            _interestsBubbleHeight(context, bubbleWidth) +
+                            12.0) -
+                        panelTopPad -
+                        panelBottomPad,
+                  )
+                : double.infinity;
 
             return Stack(
               clipBehavior: Clip.hardEdge,
@@ -379,9 +486,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   top: bubbleTop,
                   left: bubbleLeft,
                   width: bubbleWidth,
-                  child: GuideBubble(
-                    text: _bubbleText,
-                    tail: GuideBubbleTail.right,
+                  // Decorative typing text: its full line is in the semantics
+                  // label, so on the tight interests step it stops growing at
+                  // 1.3x and leaves the panel room.
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: onInterests ? 1.3 : double.infinity,
+                    child: GuideBubble(
+                      text: _bubbleText,
+                      tail: GuideBubbleTail.right,
+                    ),
                   ),
                 ),
 
@@ -436,62 +549,80 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           child: Padding(
                             padding: EdgeInsets.fromLTRB(
                               20,
-                              22,
+                              panelTopPad,
                               20,
-                              keyboard > 0 ? 16 : 26 + safePadding.bottom,
+                              panelBottomPad,
                             ),
-                            child: AnimatedSwitcher(
-                              duration: const Duration(
-                                milliseconds: _transitionMs,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: panelMaxContent,
                               ),
-                              switchInCurve: Curves.easeOutCubic,
-                              switchOutCurve: Curves.easeInCubic,
-                              transitionBuilder: (child, anim) {
-                                final slide = Tween<Offset>(
-                                  begin: Offset(0.06 * _slideDir, 0),
-                                  end: Offset.zero,
-                                ).animate(anim);
-                                return FadeTransition(
-                                  opacity: anim,
-                                  child: SlideTransition(
-                                    position: slide,
-                                    child: child,
+                              child: AnimatedSwitcher(
+                                duration: const Duration(
+                                  milliseconds: _transitionMs,
+                                ),
+                                switchInCurve: Curves.easeOutCubic,
+                                switchOutCurve: Curves.easeInCubic,
+                                transitionBuilder: (child, anim) {
+                                  final slide = Tween<Offset>(
+                                    begin: Offset(0.06 * _slideDir, 0),
+                                    end: Offset.zero,
+                                  ).animate(anim);
+                                  return FadeTransition(
+                                    opacity: anim,
+                                    child: SlideTransition(
+                                      position: slide,
+                                      child: child,
+                                    ),
+                                  );
+                                },
+                                child: switch (_step) {
+                                  OnboardingStep.hello => _HelloStep(
+                                    key: const ValueKey('hello'),
+                                    onBegin: () =>
+                                        _goToStep(OnboardingStep.name),
                                   ),
-                                );
-                              },
-                              child: switch (_step) {
-                                OnboardingStep.hello => _HelloStep(
-                                  key: const ValueKey('hello'),
-                                  onBegin: () => _goToStep(OnboardingStep.name),
-                                ),
-                                OnboardingStep.name => _NameStep(
-                                  key: const ValueKey('name'),
-                                  controller: _nameCtrl,
-                                  focusNode: _nameFocus,
-                                  saving: _saving,
-                                  error: _error,
-                                  onContinue: _saveName,
-                                ),
-                                OnboardingStep.gender => _GenderStep(
-                                  key: const ValueKey('gender'),
-                                  selected: _gender,
-                                  saving: _saving,
-                                  onSelect: (g) => setState(() => _gender = g),
-                                  onContinue: () => _saveGender(_gender),
-                                  onSkip: () => _saveGender(null),
-                                ),
-                                OnboardingStep.mature => OnboardingMatureStep(
-                                  key: const ValueKey('mature'),
-                                  onComplete: _onMatureComplete,
-                                ),
-                                OnboardingStep.pick => OnboardingPickStep(
-                                  key: const ValueKey('pick'),
-                                  choices: _starterChoices,
-                                  reveal: _reveal,
-                                  selectedCardId: _pickedCardId,
-                                  onPick: _onPickStory,
-                                ),
-                              },
+                                  OnboardingStep.name => _NameStep(
+                                    key: const ValueKey('name'),
+                                    controller: _nameCtrl,
+                                    focusNode: _nameFocus,
+                                    saving: _saving,
+                                    error: _error,
+                                    onContinue: _saveName,
+                                  ),
+                                  OnboardingStep.interests =>
+                                    OnboardingInterestsStep(
+                                      key: const ValueKey('interests'),
+                                      picks: _picks,
+                                      saving: _saving,
+                                      onToggle: _onInterestTap,
+                                      onContinue: () =>
+                                          _finishInterests(skipped: false),
+                                      onSurprise: () =>
+                                          _finishInterests(skipped: true),
+                                    ),
+                                  OnboardingStep.gender => _GenderStep(
+                                    key: const ValueKey('gender'),
+                                    selected: _gender,
+                                    saving: _saving,
+                                    onSelect: (g) =>
+                                        setState(() => _gender = g),
+                                    onContinue: () => _saveGender(_gender),
+                                    onSkip: () => _saveGender(null),
+                                  ),
+                                  OnboardingStep.mature => OnboardingMatureStep(
+                                    key: const ValueKey('mature'),
+                                    onComplete: _onMatureComplete,
+                                  ),
+                                  OnboardingStep.pick => OnboardingPickStep(
+                                    key: const ValueKey('pick'),
+                                    choices: _starterChoices,
+                                    reveal: _reveal,
+                                    selectedCardId: _pickedCardId,
+                                    onPick: _onPickStory,
+                                  ),
+                                },
+                              ),
                             ),
                           ),
                         ),
@@ -552,10 +683,7 @@ class _HelloStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NeuButton(
-      label: "Let's begin",
-      onTap: onBegin,
-    );
+    return NeuButton(label: "Let's begin", onTap: onBegin);
   }
 }
 
@@ -680,10 +808,7 @@ class _GenderStep extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               onTap: saving ? null : onSkip,
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 2,
-                  horizontal: 4,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
                 child: Text(
                   'Skip',
                   style: TextStyle(
@@ -756,9 +881,7 @@ class _GenderOption extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           color: EverloreTheme.void2,
           border: Border.all(
-            color: selected
-                ? EverloreTheme.gold
-                : EverloreTheme.void4,
+            color: selected ? EverloreTheme.gold : EverloreTheme.void4,
             width: 1,
           ),
           boxShadow: selected

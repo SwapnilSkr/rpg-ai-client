@@ -5,6 +5,7 @@ import '../../shared/media/cover_warmer.dart';
 import '../../shared/models/user.dart';
 import '../../shared/models/world_template.dart';
 import '../guide/character/guide_figure_controller.dart';
+import 'interest_tiles.dart';
 import 'interests_store.dart';
 
 /// The guide's name, in one place.
@@ -14,6 +15,10 @@ const guideName = 'Noa';
 const guideLineHello =
     "So. You found your way to Everlore. I'm $guideName. I'll have you in a story in under a minute.";
 const guideLineName = 'First, what should I call you?';
+const guideLineInterests = 'What pulls you in? Pick up to five.';
+const guideLineInterestsPicked = 'Good taste. Keep going, or carry on.';
+const guideLineInterestsFive = 'Five. Decisive. I like that.';
+const guideLineInterestsLimit = 'Five is plenty. Drop one if you must.';
 const guideLineGender = 'And how should the story see you?';
 const guideLineMature = 'Some stories get… warm. Are you over 18?';
 const guideLinePick = "Pick one. I'll know if you're stalling.";
@@ -26,8 +31,8 @@ const guideLineAlmost = 'Almost… these are good ones.';
 /// Said once a card is chosen; not a step.
 const guideLinePicked = 'Good choice.';
 
-/// The new order. Interests is not in it: stored interests stay, nothing asks.
-enum OnboardingStep { hello, name, gender, mature, pick }
+/// The order: hello, name, what pulls you in, gender, mature, pick.
+enum OnboardingStep { hello, name, interests, gender, mature, pick }
 
 /// What the guide does on a step: the line, her pose and mouth, and whether
 /// the brow lifts when the step opens.
@@ -62,6 +67,12 @@ const onboardingBeats = <OnboardingBeat>[
     raiseBrow: true,
   ),
   OnboardingBeat(
+    step: OnboardingStep.interests,
+    line: guideLineInterests,
+    pose: GuidePose.folded,
+    mouth: GuideMouth.smirk,
+  ),
+  OnboardingBeat(
     step: OnboardingStep.gender,
     line: guideLineGender,
     pose: GuidePose.folded,
@@ -85,12 +96,34 @@ const onboardingBeats = <OnboardingBeat>[
 OnboardingBeat beatFor(OnboardingStep step) =>
     onboardingBeats.firstWhere((b) => b.step == step);
 
+/// Noa's line on the interests step after a tap, from what the tap did and how
+/// many tiles are picked now.
+String interestsLineFor(InterestToggle result, int count) {
+  if (result == InterestToggle.atLimit) return guideLineInterestsLimit;
+  if (count == 0) return guideLineInterests;
+  if (count == InterestPicks.max) return guideLineInterestsFive;
+  return guideLineInterestsPicked;
+}
+
+/// The step after interests: the first of gender, mature, pick that is not
+/// answered yet. A player who passed gender under the old order, before this
+/// step existed, goes on to where they were instead of repeating it.
+OnboardingStep stepAfterInterests({
+  required bool genderDone,
+  required bool matureDone,
+}) {
+  if (!genderDone) return OnboardingStep.gender;
+  if (!matureDone) return OnboardingStep.mature;
+  return OnboardingStep.pick;
+}
+
 /// Where to resume, from what is already answered. Returns null when the
 /// player has finished onboarding (old order: interests done; new order:
 /// the flow mark), so nobody is sent through it twice. The hello step is
 /// only for a player with nothing answered.
 OnboardingStep? resolveOnboardingStep({
   required String playerName,
+  required bool interestsDone,
   required bool genderDone,
   required bool matureDone,
   required bool finished,
@@ -99,6 +132,7 @@ OnboardingStep? resolveOnboardingStep({
     return null;
   }
   if (playerName.trim().length < 2) return OnboardingStep.hello;
+  if (!interestsDone) return OnboardingStep.interests;
   if (!genderDone) return OnboardingStep.gender;
   if (!matureDone) return OnboardingStep.mature;
   return OnboardingStep.pick;
@@ -107,11 +141,16 @@ OnboardingStep? resolveOnboardingStep({
 /// Reads the stored progress (syncing from [user] first) and resolves it.
 Future<OnboardingStep?> resolveStartStepV2({User? user}) async {
   if (user != null) await InterestsStore.syncFromUser(user);
+  // The old order ended with its interests mark. Once a player has been
+  // through the interests step of this order that mark no longer means done
+  // (it is set mid-way), so only the flow mark does.
   final finished =
-      await InterestsStore.isInterestsStepDone() ||
-      await InterestsStore.isFlowDone();
+      await InterestsStore.isFlowDone() ||
+      (await InterestsStore.isInterestsStepDone() &&
+          !await InterestsStore.isInterestsStepPassed());
   return resolveOnboardingStep(
     playerName: user?.preferences.playerName ?? '',
+    interestsDone: await InterestsStore.isInterestsStepDone(),
     genderDone: await InterestsStore.isGenderStepDone(),
     matureDone: await InterestsStore.isMatureStepDone(),
     finished: finished,

@@ -18,18 +18,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('steps', () {
-    test('order is hello, name, gender, mature, pick', () {
-      expect(onboardingBeats.map((b) => b.step).toList(), [
+    test('order is hello, name, interests, gender, mature, pick', () {
+      final order = [
         OnboardingStep.hello,
         OnboardingStep.name,
+        OnboardingStep.interests,
         OnboardingStep.gender,
         OnboardingStep.mature,
         OnboardingStep.pick,
-      ]);
-      expect(
-        OnboardingStep.values.map((s) => s.name),
-        isNot(contains('interests')),
-      );
+      ];
+      expect(onboardingBeats.map((b) => b.step).toList(), order);
+      expect(OnboardingStep.values, order);
+      expect(OnboardingStep.interests.index, 2);
     });
 
     test('each step carries the mock line, pose, mouth and brow', () {
@@ -47,6 +47,14 @@ void main() {
       expect(b(OnboardingStep.name).pose, GuidePose.folded);
       expect(b(OnboardingStep.name).mouth, GuideMouth.smirk);
       expect(b(OnboardingStep.name).raiseBrow, isTrue);
+
+      expect(
+        b(OnboardingStep.interests).line,
+        'What pulls you in? Pick up to five.',
+      );
+      expect(b(OnboardingStep.interests).pose, GuidePose.folded);
+      expect(b(OnboardingStep.interests).mouth, GuideMouth.smirk);
+      expect(b(OnboardingStep.interests).raiseBrow, isFalse);
 
       expect(
         b(OnboardingStep.gender).line,
@@ -77,11 +85,13 @@ void main() {
   group('resume', () {
     OnboardingStep? r({
       String name = '',
+      bool interests = false,
       bool gender = false,
       bool mature = false,
       bool finished = false,
     }) => resolveOnboardingStep(
       playerName: name,
+      interestsDone: interests,
       genderDone: gender,
       matureDone: mature,
       finished: finished,
@@ -90,20 +100,65 @@ void main() {
     test('nothing answered starts at hello', () {
       expect(r(), OnboardingStep.hello);
     });
-    test('name done goes to gender', () {
-      expect(r(name: 'Kael'), OnboardingStep.gender);
+    test('name done goes to interests', () {
+      expect(r(name: 'Kael'), OnboardingStep.interests);
+    });
+    test('interests done goes to gender', () {
+      expect(r(name: 'Kael', interests: true), OnboardingStep.gender);
     });
     test('gender done goes to mature', () {
-      expect(r(name: 'Kael', gender: true), OnboardingStep.mature);
+      expect(
+        r(name: 'Kael', interests: true, gender: true),
+        OnboardingStep.mature,
+      );
     });
     test('mature done goes to pick', () {
-      expect(r(name: 'Kael', gender: true, mature: true), OnboardingStep.pick);
+      expect(
+        r(name: 'Kael', interests: true, gender: true, mature: true),
+        OnboardingStep.pick,
+      );
+    });
+    test('a missing name always means hello, whatever else is done', () {
+      expect(
+        r(interests: true, gender: true, mature: true),
+        OnboardingStep.hello,
+      );
+    });
+    test('gender passed under the old order but no interests: interests first', () {
+      expect(r(name: 'Kael', gender: true), OnboardingStep.interests);
     });
     test('a player who finished the old order is never sent through it', () {
       expect(
-        r(name: 'Kael', gender: true, mature: true, finished: true),
+        r(
+          name: 'Kael',
+          interests: true,
+          gender: true,
+          mature: true,
+          finished: true,
+        ),
         isNull,
       );
+    });
+
+    group('stepAfterInterests', () {
+      test('new player: gender', () {
+        expect(
+          stepAfterInterests(genderDone: false, matureDone: false),
+          OnboardingStep.gender,
+        );
+      });
+      test('gender already answered: mature', () {
+        expect(
+          stepAfterInterests(genderDone: true, matureDone: false),
+          OnboardingStep.mature,
+        );
+      });
+      test('everything else answered: pick', () {
+        expect(
+          stepAfterInterests(genderDone: true, matureDone: true),
+          OnboardingStep.pick,
+        );
+      });
     });
 
     group('from storage', () {
@@ -134,6 +189,32 @@ void main() {
           );
         },
       );
+
+      test(
+        'this order, interests done mid-way and no flow mark: on to the pick, not finished',
+        () async {
+          FlutterSecureStorage.setMockInitialValues({});
+          await InterestsStore.markInterestsStepPassed();
+          await InterestsStore.markGenderStepDone();
+          await InterestsStore.markMatureStepDone();
+          expect(
+            await resolveStartStepV2(user: _user('Kael')),
+            OnboardingStep.pick,
+          );
+          await InterestsStore.markFlowDone();
+          expect(await resolveStartStepV2(user: _user('Kael')), isNull);
+        },
+      );
+
+      test('old order, passed gender, no interests flag: goes to interests', () async {
+        FlutterSecureStorage.setMockInitialValues({
+          'onboarding_gender_done': 'true',
+        });
+        expect(
+          await resolveStartStepV2(user: _user('Kael')),
+          OnboardingStep.interests,
+        );
+      });
 
       test('the old resolver still answers for the current screen', () async {
         FlutterSecureStorage.setMockInitialValues({});
