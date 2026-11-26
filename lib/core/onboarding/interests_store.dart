@@ -15,6 +15,7 @@ class InterestsStore {
   static const _genderStepKey = 'onboarding_gender_done';
   static const _interestsStepKey = 'onboarding_interests_done';
   static const _matureStepKey = 'onboarding_mature_done';
+  static const _flowDoneKey = 'onboarding_flow_done';
 
   /// Saved interest style keys (e.g. `['noir', 'kdrama']`). Empty if unset.
   static Future<List<String>> getInterests() async {
@@ -68,6 +69,17 @@ class InterestsStore {
     await _storage.write(key: _matureStepKey, value: 'true');
   }
 
+  /// The new order (hello, name, gender, mature, pick) has no interests step,
+  /// so its finish is its own mark; the old order's finish stays
+  /// `isInterestsStepDone`.
+  static Future<bool> isFlowDone() async {
+    return (await _storage.read(key: _flowDoneKey)) == 'true';
+  }
+
+  static Future<void> markFlowDone() async {
+    await _storage.write(key: _flowDoneKey, value: 'true');
+  }
+
   /// Restore local state from the account after logout wiped device storage.
   static Future<void> syncFromUser(User user) async {
     final interests = user.preferences.interests;
@@ -90,7 +102,7 @@ class InterestsStore {
     final name = user?.preferences.playerName ?? '';
     if (name.trim().length < 2) return false;
     if (!await isGenderStepDone()) return false;
-    if (!await isInterestsStepDone()) return false;
+    if (!await isInterestsStepDone() && !await isFlowDone()) return false;
     return await isMatureStepDone();
   }
 

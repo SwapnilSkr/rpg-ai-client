@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/auth/auth_service.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/telemetry/telemetry_vocabulary.dart';
 import '../../../shared/models/world_template.dart';
 
 class TemplateRepository {
@@ -68,7 +69,8 @@ class TemplateRepository {
     Iterable<String>? styles,
     String? sort,
     bool forceRefresh,
-  })? listPublishedOverride;
+  })?
+  listPublishedOverride;
 
   @visibleForTesting
   static bool isPathCached(String path) => _listCache.containsKey(path);
@@ -142,15 +144,54 @@ class TemplateRepository {
     Duration timeout = const Duration(seconds: 6),
   }) async {
     try {
-      final response = await ApiClient.get('/templates/starter').timeout(
-        timeout,
-      );
+      final response = await ApiClient.get(
+        '/templates/starter',
+      ).timeout(timeout);
       final raw = response is Map ? response['template'] : null;
       if (raw is! Map) return null;
       final template = WorldTemplate.fromJson(Map<String, dynamic>.from(raw));
       return template.id.isEmpty ? null : template;
     } catch (_) {
       return null;
+    }
+  }
+
+  @visibleForTesting
+  static Future<dynamic> Function(String path)? starterChoicesFetch;
+
+  /// Up to [count] starter worlds for the pick step, skipping [exclude] (the
+  /// ones already shown). Never throws: any failure or bad payload is `[]`,
+  /// and an item without a valid id is dropped.
+  static Future<List<WorldTemplate>> starterChoices({
+    int count = 4,
+    List<String> exclude = const [],
+    Duration timeout = const Duration(seconds: 6),
+  }) async {
+    try {
+      final query = <String, String>{'count': '$count'};
+      if (exclude.isNotEmpty) query['exclude'] = exclude.join(',');
+      final path = Uri(
+        path: '/templates/starter-choices',
+        queryParameters: query,
+      ).toString();
+      final response = await (starterChoicesFetch ?? ApiClient.get)(
+        path,
+      ).timeout(timeout);
+      final raw = response is Map ? response['templates'] : null;
+      if (raw is! List) return const [];
+      final out = <WorldTemplate>[];
+      for (final item in raw) {
+        if (item is! Map) continue;
+        try {
+          final t = WorldTemplate.fromJson(Map<String, dynamic>.from(item));
+          if (isWorldId(t.id)) out.add(t);
+        } catch (_) {
+          // One malformed card must not cost the player the rest.
+        }
+      }
+      return out;
+    } catch (_) {
+      return const [];
     }
   }
 

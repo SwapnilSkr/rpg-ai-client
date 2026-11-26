@@ -325,6 +325,51 @@ Future<String> resolveFirstStoryRoute({
 
 const _exploreRoute = '/discover';
 
+Future<String>? _chosenStoryInFlight;
+
+/// Starts the story the player picked on the last onboarding step. Same rules
+/// as [resolveFirstStoryRoute]: a player with saves keeps Explore, a second
+/// call while one runs joins it (a double tap makes one story), and any
+/// failure lands on Explore with `starter_fallback`.
+Future<String> startChosenStory(
+  String templateId, {
+  Future<List<WorldInstance>> Function()? loadInstances,
+  Future<WorldInstance> Function(String templateId)? createStory,
+}) {
+  return _chosenStoryInFlight ??= _startChosenStory(
+    templateId,
+    loadInstances ??
+        () => HomeRepository.getInstances(forceRefresh: true),
+    createStory ?? (id) => HomeRepository.createInstance(id),
+  ).whenComplete(() => _chosenStoryInFlight = null);
+}
+
+Future<String> _startChosenStory(
+  String templateId,
+  Future<List<WorldInstance>> Function() loadInstances,
+  Future<WorldInstance> Function(String templateId) createStory,
+) async {
+  String fallback(String reason) {
+    Telemetry.instance.track('starter_fallback', {'reason': reason});
+    return _exploreRoute;
+  }
+
+  try {
+    if (!isWorldId(templateId)) return fallback('error');
+    final saves = await loadInstances().timeout(const Duration(seconds: 6));
+    if (saves.isNotEmpty) return fallback('has_saves');
+
+    Telemetry.instance.track('starter_started', {'world_id': templateId});
+    final instance = await createStory(
+      templateId,
+    ).timeout(const Duration(seconds: 20));
+    if (instance.id.isEmpty) return fallback('error');
+    return '/play/${instance.id}?starter=1';
+  } catch (_) {
+    return fallback('error');
+  }
+}
+
 Future<String> _resolveFirstStoryRoute(
   Future<List<WorldInstance>> Function() loadInstances,
   Future<WorldTemplate?> Function() loadStarter,
