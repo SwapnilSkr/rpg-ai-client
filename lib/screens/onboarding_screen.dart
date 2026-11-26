@@ -22,7 +22,7 @@ import '../shared/models/world_template.dart';
 import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/neu.dart';
 import '../shared/widgets/player_avatar.dart';
-import '../shared/widgets/realm_backdrop.dart';
+import 'onboarding_backdrop.dart';
 import 'onboarding_interests_step.dart';
 import 'onboarding_mature_step.dart';
 import 'onboarding_pick_step.dart';
@@ -361,8 +361,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
       resizeToAvoidBottomInset: false,
-      body: RealmBackdrop(
-        showPortraits: false,
+      body: OnboardingBackdrop(
+        step: _step,
         child: LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
