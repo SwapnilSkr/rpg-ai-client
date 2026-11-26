@@ -27,6 +27,7 @@ class RealmGroupCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final template = group.template ?? group.latest.template;
     final imageUrl = template?['image_url'] as String? ?? '';
+    final thumbUrl = template?['image_thumb_url'] as String?;
     final description = template?['description'] as String? ?? '';
     final isSentient = template?['is_sentient'] as bool? ?? false;
     final accent = isSentient ? EverloreTheme.aetherBright : EverloreTheme.gold;
@@ -65,6 +66,7 @@ class RealmGroupCard extends StatelessWidget {
                         ),
                         child: EverloreNetworkImage(
                           imageUrl: imageUrl,
+                          thumbUrl: thumbUrl,
                           memCacheWidth: 1080,
                           errorWidget: const SizedBox.shrink(),
                           semanticLabel: group.title,

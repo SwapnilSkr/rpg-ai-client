@@ -44,6 +44,7 @@ class WorldCard extends StatelessWidget {
     final description = instance.template?['description'] as String? ?? '';
     final isSentient = instance.template?['is_sentient'] as bool? ?? false;
     final imageUrl = instance.template?['image_url'] as String? ?? '';
+    final thumbUrl = instance.template?['image_thumb_url'] as String?;
     final sceneTag = instance.currentScene.tag;
 
     final colorIdx = instance.id.hashCode.abs() % _realmGradients.length;
@@ -93,6 +94,7 @@ class WorldCard extends StatelessWidget {
                     ),
                     child: EverloreNetworkImage(
                       imageUrl: imageUrl,
+                      thumbUrl: thumbUrl,
                       memCacheWidth: 1080,
                       errorWidget: const SizedBox.shrink(),
                       semanticLabel: title,

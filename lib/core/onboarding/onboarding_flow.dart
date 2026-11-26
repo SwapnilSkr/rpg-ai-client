@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../features/templates/data/template_repository.dart';
+import '../../shared/media/cover_warmer.dart';
 import '../../shared/models/user.dart';
 import '../../shared/models/world_template.dart';
 import '../guide/character/guide_figure_controller.dart';
@@ -115,12 +116,40 @@ Future<OnboardingStep?> resolveStartStepV2({User? user}) async {
 typedef StarterChoicesLoader =
     Future<List<WorldTemplate>> Function({int count, List<String> exclude});
 
+/// The url a starter card loads, so its cover can be warmed before the card
+/// shows. The screen passes its own if its card is a different width.
+typedef StarterCoverUrl = String Function(WorldTemplate template);
+
+/// About the width of a pick card on a phone (dp); the default warm url uses
+/// the same width rule as the card ([coverUrlForCard]).
+const double _starterCardWidth = 178;
+
+String _defaultStarterCoverUrl(WorldTemplate t) => coverUrlForCard(
+  t,
+  width: _starterCardWidth,
+  devicePixelRatio:
+      PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1,
+);
+
 /// The four cards on the pick step and "Show me others".
+///
+/// A set only shows once its covers are warmed (or the warmer's timeout), so
+/// the four appear together instead of one by one as each download ends. The
+/// next set is fetched and warmed in the background as soon as one shows, so
+/// "Show me others" swaps without a wait.
 class StarterChoices extends ChangeNotifier {
-  StarterChoices({StarterChoicesLoader? loader, this.count = 4})
-    : _loader = loader ?? TemplateRepository.starterChoices;
+  StarterChoices({
+    StarterChoicesLoader? loader,
+    CoverWarmer? warmer,
+    StarterCoverUrl? coverUrl,
+    this.count = 4,
+  }) : _loader = loader ?? TemplateRepository.starterChoices,
+       _warmer = warmer ?? defaultCoverWarmer,
+       _coverUrl = coverUrl ?? _defaultStarterCoverUrl;
 
   final StarterChoicesLoader _loader;
+  final CoverWarmer _warmer;
+  final StarterCoverUrl _coverUrl;
   final int count;
 
   List<WorldTemplate> _cards = const [];
@@ -128,6 +157,15 @@ class StarterChoices extends ChangeNotifier {
   bool _loading = false;
   bool _exhausted = false;
   bool _failed = false;
+  bool _disposed = false;
+
+  /// The set after the current one, fetched and warmed ahead. Null when none
+  /// is in flight; resolves to null when the fetch failed, so "show others"
+  /// retries it as a plain call. Not counted as seen until it is shown.
+  Future<List<WorldTemplate>?>? _next;
+
+  /// Bumped by [load] so a prefetch from an earlier run is never used.
+  int _run = 0;
 
   List<WorldTemplate> get cards => _cards;
   bool get loading => _loading;
@@ -138,38 +176,90 @@ class StarterChoices extends ChangeNotifier {
   /// The first load returned nothing, so the screen falls back to Explore.
   bool get failed => _failed;
 
+  Future<List<WorldTemplate>> _fetchWarmed(List<String> exclude) async {
+    final got = await _loader(count: count, exclude: exclude);
+    if (got.isNotEmpty) {
+      try {
+        await _warmer(got.map(_coverUrl));
+      } catch (_) {
+        // Warming is an optimisation; the cards load their own covers.
+      }
+    }
+    return got;
+  }
+
+  void _prefetch() {
+    final exclude = List<String>.of(_seen);
+    _next = () async {
+      try {
+        return await _fetchWarmed(exclude);
+      } catch (_) {
+        return null;
+      }
+    }();
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
   Future<void> load() async {
     if (_loading) return;
     _loading = true;
     _failed = false;
+    final run = ++_run;
+    _next = null;
     notifyListeners();
-    final got = await _loader(count: count, exclude: const []);
-    _loading = false;
-    if (got.isEmpty) {
-      _failed = true;
-    } else {
-      _cards = got;
-      _seen
-        ..clear()
-        ..addAll(got.map((t) => t.id));
+    try {
+      final got = await _fetchWarmed(const []);
+      if (run != _run) return;
+      if (got.isEmpty) {
+        _failed = true;
+      } else {
+        _cards = got;
+        _seen
+          ..clear()
+          ..addAll(got.map((t) => t.id));
+      }
+    } finally {
+      if (run == _run) _loading = false;
     }
     notifyListeners();
+    if (!_failed) _prefetch();
   }
 
-  /// Everything shown so far is excluded, so a card never comes back.
+  /// Everything shown so far is excluded, so a card never comes back. A second
+  /// call while one is running is ignored, so a double tap cannot skip a set.
   Future<void> showOthers() async {
     if (_loading || _cards.isEmpty) return;
     _loading = true;
     notifyListeners();
-    final got = await _loader(count: count, exclude: List.of(_seen));
-    _loading = false;
-    if (got.isEmpty) {
-      _exhausted = true;
-    } else {
-      _exhausted = false;
-      _cards = got;
-      _seen.addAll(got.map((t) => t.id));
+    final run = _run;
+    try {
+      final pending = _next;
+      _next = null;
+      final prefetched = pending == null ? null : await pending;
+      final got = prefetched ?? await _fetchWarmed(List.of(_seen));
+      if (run != _run) return;
+      if (got.isEmpty) {
+        _exhausted = true;
+      } else {
+        _exhausted = false;
+        _cards = got;
+        _seen.addAll(got.map((t) => t.id));
+      }
+      _loading = false;
+      notifyListeners();
+      if (got.isNotEmpty) _prefetch();
+    } finally {
+      if (run == _run) _loading = false;
     }
-    notifyListeners();
   }
 }

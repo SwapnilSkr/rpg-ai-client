@@ -150,6 +150,7 @@ class ContinueStoryCardState extends State<ContinueStoryCard>
         ? rawTitle.trim()
         : 'Untitled Story';
     final imageUrl = template?['image_url'] as String? ?? '';
+    final thumbUrl = template?['image_thumb_url'] as String?;
     final isSentient = template?['is_sentient'] as bool? ?? false;
     final accent = isSentient ? EverloreTheme.aetherBright : EverloreTheme.gold;
 
@@ -188,6 +189,7 @@ class ContinueStoryCardState extends State<ContinueStoryCard>
                     ),
                     child: EverloreNetworkImage(
                       imageUrl: imageUrl,
+                      thumbUrl: thumbUrl,
                       memCacheWidth: 720,
                       fit: BoxFit.cover,
                       errorWidget: const SizedBox.shrink(),
@@ -242,6 +244,7 @@ class ContinueStoryCardState extends State<ContinueStoryCard>
                           child: imageUrl.isNotEmpty
                               ? EverloreNetworkImage(
                                   imageUrl: imageUrl,
+                                  thumbUrl: thumbUrl,
                                   fit: BoxFit.cover,
                                   memCacheWidth: 160,
                                   errorWidget: _fallbackCover(

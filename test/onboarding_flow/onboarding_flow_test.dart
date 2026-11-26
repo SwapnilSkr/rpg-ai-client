@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:everlore/core/guide/character/guide_figure_controller.dart';
 import 'package:everlore/core/onboarding/interests_store.dart';
 import 'package:everlore/core/onboarding/onboarding_flow.dart';
 import 'package:everlore/features/templates/data/template_repository.dart';
+import 'package:everlore/shared/media/cover_warmer.dart';
 import 'package:everlore/shared/models/user.dart';
 import 'package:everlore/shared/models/world_template.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -243,6 +246,191 @@ void main() {
       expect(c.exhausted, isTrue);
       expect(c.failed, isFalse);
       expect(c.cards.map((t) => t.id), [_id(1), _id(2)]);
+    });
+  });
+
+  group('StarterChoices covers', () {
+    WorldTemplate withCover(int n, {String? thumb}) => WorldTemplate.fromJson({
+      '_id': _id(n),
+      'title': 'World $n',
+      'image_url': 'full$n',
+      'image_thumb_url': ?thumb,
+    });
+
+    /// A warmer that records each call and holds it until released.
+    ({CoverWarmer warmer, List<List<String>> calls, List<Completer<void>> gates})
+    fakeWarmer() {
+      final calls = <List<String>>[];
+      final gates = <Completer<void>>[];
+      Future<void> warmer(Iterable<String> urls, {Duration? timeout}) {
+        calls.add(urls.toList());
+        final g = Completer<void>();
+        gates.add(g);
+        return g.future;
+      }
+
+      return (warmer: warmer, calls: calls, gates: gates);
+    }
+
+    Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+    test('stays loading until the covers are warmed, then shows all four', () async {
+      final w = fakeWarmer();
+      final c = StarterChoices(
+        warmer: w.warmer,
+        loader: ({count = 4, exclude = const []}) async => [
+          for (var i = 1; i <= 4; i++) withCover(i, thumb: 'thumb$i'),
+        ],
+      );
+      final done = c.load();
+      await settle();
+      expect(c.loading, isTrue);
+      expect(c.cards, isEmpty);
+      expect(w.calls.single, ['thumb1', 'thumb2', 'thumb3', 'thumb4']);
+      w.gates.first.complete();
+      await done;
+      expect(c.loading, isFalse);
+      expect(c.cards, hasLength(4));
+    });
+
+    test('the warmer timing out is enough: a hung warmer cannot be waited on past it', () async {
+      // The real warmer enforces its own timeout; this is its behaviour seen
+      // from here: it returns while a download is still running.
+      final hang = Completer<void>();
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) =>
+            warmCovers(
+              urls,
+              timeout: const Duration(milliseconds: 50),
+              fetch: (_) => hang.future,
+            ),
+        loader: ({count = 4, exclude = const []}) async => [withCover(1)],
+      );
+      await c.load();
+      expect(c.cards, hasLength(1));
+      expect(c.loading, isFalse);
+    });
+
+    test('showOthers swaps to the prefetched set without calling the loader', () async {
+      final calls = <List<String>>[];
+      final w = fakeWarmer();
+      final c = StarterChoices(
+        warmer: w.warmer,
+        loader: ({count = 4, exclude = const []}) async {
+          calls.add(List.of(exclude));
+          return calls.length == 1
+              ? [withCover(1), withCover(2)]
+              : [withCover(3), withCover(4)];
+        },
+      );
+      final first = c.load();
+      await settle();
+      w.gates[0].complete();
+      await first;
+      await settle();
+      // The next set is fetched and warmed while the first is on screen.
+      expect(calls, hasLength(2));
+      expect(calls[1], [_id(1), _id(2)]);
+      expect(w.calls[1], ['full3', 'full4']);
+      expect(c.cards.map((t) => t.id), [_id(1), _id(2)]);
+      w.gates[1].complete();
+      await settle();
+
+      await c.showOthers();
+      expect(c.cards.map((t) => t.id), [_id(3), _id(4)]);
+      await settle();
+      // Only the set after is asked for (excluding what has shown); set two
+      // came from the prefetch, so there is no fourth call.
+      expect(calls, hasLength(3), reason: 'swapped from the prefetch');
+      expect(calls[2], [_id(1), _id(2), _id(3), _id(4)]);
+    });
+
+    test('showOthers waits for the prefetch when it is not ready yet', () async {
+      final w = fakeWarmer();
+      var n = 0;
+      final c = StarterChoices(
+        warmer: w.warmer,
+        loader: ({count = 4, exclude = const []}) async =>
+            n++ == 0 ? [withCover(1)] : [withCover(2)],
+      );
+      final first = c.load();
+      await settle();
+      w.gates[0].complete();
+      await first;
+      await settle();
+      final others = c.showOthers();
+      await settle();
+      expect(c.loading, isTrue);
+      expect(c.cards.single.id, _id(1), reason: 'old set stays until warmed');
+      w.gates[1].complete();
+      await others;
+      expect(c.cards.single.id, _id(2));
+      expect(c.loading, isFalse);
+    });
+
+    test('a prefetched empty set means exhausted and keeps the cards', () async {
+      var n = 0;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async =>
+            n++ == 0 ? [withCover(1), withCover(2)] : [],
+      );
+      await c.load();
+      await settle();
+      expect(c.exhausted, isFalse, reason: 'prefetch alone says nothing');
+      await c.showOthers();
+      expect(c.exhausted, isTrue);
+      expect(c.cards.map((t) => t.id), [_id(1), _id(2)]);
+    });
+
+    test('a failed prefetch is retried by showOthers as a plain call', () async {
+      var n = 0;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async {
+          n++;
+          if (n == 2) throw StateError('prefetch failed');
+          return n == 1 ? [withCover(1)] : [withCover(2)];
+        },
+      );
+      await c.load();
+      await settle();
+      await c.showOthers();
+      // load, the failed prefetch, the retry, then the next prefetch.
+      expect(n, 4);
+      expect(c.cards.single.id, _id(2));
+    });
+
+    test('a prefetched set counts as seen only once shown', () async {
+      final excludes = <List<String>>[];
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async {
+          excludes.add(List.of(exclude));
+          return [withCover(excludes.length)];
+        },
+      );
+      await c.load();
+      await settle();
+      // The prefetch of set 2 was asked excluding only set 1.
+      expect(excludes[1], [_id(1)]);
+      await c.showOthers();
+      await settle();
+      expect(excludes[2], [_id(1), _id(2)]);
+    });
+
+    test('a double tap on show others never skips a set', () async {
+      var n = 0;
+      final c = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async => [withCover(++n)],
+      );
+      await c.load();
+      await settle();
+      final a = c.showOthers();
+      final b = c.showOthers();
+      await Future.wait([a, b]);
+      expect(c.cards.single.id, _id(2), reason: 'one swap, not two');
     });
   });
 }

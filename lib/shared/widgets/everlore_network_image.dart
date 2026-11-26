@@ -8,6 +8,37 @@ import 'loading_shimmer.dart';
 /// animating box does not re-decode the picture on every frame.
 const List<int> _decodeTiers = [96, 160, 240, 360, 540, 720, 1080, 1440];
 
+/// Width of the small cover copy the server stores (`COVER_THUMB_WIDTH` in
+/// everlore-server). A box that decodes at or under this shows the small copy;
+/// a larger one would soften it, so it keeps the full cover.
+const int coverThumbWidth = 540;
+
+/// How far past [coverThumbWidth] a box may be and still take the small copy.
+/// A upscale of up to 15 % of a painting is not visible on a phone, and a 3x
+/// phone with a ~184 dp card would otherwise miss the thumb by about 2 %.
+const double coverThumbTolerance = 1.15;
+
+/// The url a list box [boxWidth] dp wide should load: [thumbUrl] when the box,
+/// in device pixels, is within [coverThumbWidth] x [coverThumbTolerance], else
+/// [imageUrl]. Only the width counts: covers are portrait paintings, so in
+/// every list card the picture is width-bound, and the box height (or the
+/// memory decode cap) says nothing about how sharp the file must be. Shared
+/// with the cover warmer so warming fetches the very file the card will show.
+String coverUrlForBox({
+  required String imageUrl,
+  String? thumbUrl,
+  required double? boxWidth,
+  required double devicePixelRatio,
+}) {
+  final thumb = thumbUrl;
+  if (thumb == null || thumb.isEmpty || thumb == imageUrl) return imageUrl;
+  if (boxWidth == null || !boxWidth.isFinite || boxWidth <= 0) return imageUrl;
+  if (boxWidth * devicePixelRatio > coverThumbWidth * coverThumbTolerance) {
+    return imageUrl;
+  }
+  return thumb;
+}
+
 /// The width to decode a picture at, or null when the caller sized only the
 /// height (that value is then kept as is and no width is set).
 ///
@@ -15,7 +46,6 @@ const List<int> _decodeTiers = [96, 160, 240, 360, 540, 720, 1080, 1440];
 /// wide box (or the reverse) must still fill without going soft. Only a width
 /// is ever returned: giving [ResizeImage] both dimensions stretches the
 /// picture and loses its aspect ratio.
-@visibleForTesting
 int? decodeWidthFor({
   required double maxWidth,
   required double maxHeight,
@@ -45,6 +75,11 @@ int? decodeWidthFor({
 class EverloreNetworkImage extends StatelessWidget {
   final String imageUrl;
 
+  /// The small copy of [imageUrl]. Loaded instead when the box decodes at
+  /// [coverThumbWidth] (see [coverUrlForBox]); [imageUrl] is then its failure fallback, and
+  /// [fallbackUrl] still applies after that. Never used with [fullResolution].
+  final String? thumbUrl;
+
   /// Shown instead when [imageUrl] fails to load, typically the full picture
   /// behind a small one. The [placeholder] stays up while either loads; if
   /// this one fails too, [errorWidget] shows. Ignored when null, empty or the
@@ -69,6 +104,7 @@ class EverloreNetworkImage extends StatelessWidget {
   const EverloreNetworkImage({
     super.key,
     required this.imageUrl,
+    this.thumbUrl,
     this.fallbackUrl,
     this.fit = BoxFit.cover,
     this.alignment = Alignment.center,
@@ -82,7 +118,7 @@ class EverloreNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (fullResolution) return _image(null, null);
+    if (fullResolution) return _image(null, null, null, 1);
     final dpr = MediaQuery.devicePixelRatioOf(context);
     return LayoutBuilder(
       builder: (context, constraints) => _image(
@@ -94,15 +130,33 @@ class EverloreNetworkImage extends StatelessWidget {
           explicitHeight: memCacheHeight,
         ),
         memCacheHeight,
+        constraints.maxWidth,
+        dpr,
       ),
     );
   }
 
   /// What shows when [imageUrl] fails: the fallback picture if there is one,
   /// else the error widget. The fallback is a plain image (its own failure is
-  /// the final one), so there is exactly one retry.
+  /// the final one), so there is exactly one retry. When the small copy was
+  /// what failed ([usedThumb]), the retry is [imageUrl], which keeps the
+  /// caller's [fallbackUrl] for its own failure.
   @visibleForTesting
-  Widget buildFailure() {
+  Widget buildFailure({bool usedThumb = false}) {
+    if (usedThumb) {
+      return EverloreNetworkImage(
+        imageUrl: imageUrl,
+        fallbackUrl: fallbackUrl,
+        fit: fit,
+        alignment: alignment,
+        placeholder: placeholder,
+        errorWidget: errorWidget,
+        semanticLabel: semanticLabel,
+        memCacheWidth: memCacheWidth,
+        memCacheHeight: memCacheHeight,
+        fullResolution: fullResolution,
+      );
+    }
     final fallback = fallbackUrl;
     if (fallback != null && fallback.isNotEmpty && fallback != imageUrl) {
       return EverloreNetworkImage(
@@ -120,11 +174,24 @@ class EverloreNetworkImage extends StatelessWidget {
     return errorWidget ?? const _ArtworkFallback();
   }
 
-  Widget _image(int? decodeWidth, int? decodeHeight) {
+  Widget _image(
+    int? decodeWidth,
+    int? decodeHeight,
+    double? boxWidth,
+    double devicePixelRatio,
+  ) {
     // Only one dimension may reach the provider, or ResizeImage stretches.
     final width = decodeHeight != null && decodeWidth == null ? null : decodeWidth;
-    return CachedNetworkImage(
+    // fullResolution arrives with no box width, which always means full.
+    final url = coverUrlForBox(
       imageUrl: imageUrl,
+      thumbUrl: thumbUrl,
+      boxWidth: boxWidth,
+      devicePixelRatio: devicePixelRatio,
+    );
+    final usedThumb = url != imageUrl;
+    return CachedNetworkImage(
+      imageUrl: url,
       fit: fit,
       alignment: alignment,
       memCacheWidth: width,
@@ -133,7 +200,7 @@ class EverloreNetworkImage extends StatelessWidget {
       fadeOutDuration: const Duration(milliseconds: 120),
       placeholderFadeInDuration: const Duration(milliseconds: 120),
       placeholder: (_, __) => placeholder ?? const ArtworkLoadingPlaceholder(),
-      errorWidget: (_, __, ___) => buildFailure(),
+      errorWidget: (_, __, ___) => buildFailure(usedThumb: usedThumb),
       // An Image fills loose constraints; the childless DecoratedBox it
       // replaces collapsed to 0x0 there and painted a black screen. An
       // unbounded side keeps the picture's own size: infinity would throw.

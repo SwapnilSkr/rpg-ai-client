@@ -27,6 +27,7 @@ import '../shared/models/world_template.dart';
 import '../shared/narrative_styles.dart';
 import '../shared/widgets/everlore_empty_state.dart';
 import '../shared/widgets/everlore_network_image.dart';
+import '../shared/media/cover_warmer.dart';
 import '../shared/widgets/page_skeletons.dart';
 import '../shared/widgets/everlore_top_bar.dart';
 import '../shared/widgets/mature_content_chip.dart';
@@ -38,7 +39,10 @@ import '../shared/widgets/realm_backdrop.dart';
 /// Two-column masonry of forged cards, champagne pill tabs, and the primary
 /// bottom nav. Realms / creator / profile are reachable from the nav, not here.
 class DiscoverScreen extends StatefulWidget {
-  const DiscoverScreen({super.key});
+  /// Warms covers before they show; a test passes a fake.
+  final CoverWarmer? coverWarmer;
+
+  const DiscoverScreen({super.key, this.coverWarmer});
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -48,6 +52,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   int _tab = 0;
   List<ExploreGenre> _genres = [];
   final Map<int, ExploreFilterState> _filtersByTab = {};
+
+  /// How many cards the first screenful holds; the first load waits for these
+  /// covers so they appear together.
+  static const _firstScreenCards = 6;
+
+  CoverWarmer get _warmer => widget.coverWarmer ?? defaultCoverWarmer;
 
   List<WorldTemplate> _templates = [];
   bool _isLoading = true;
@@ -230,6 +240,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         List<WorldTemplate>.from(result['templates']),
       );
       if (!mounted || token != _loadToken) return;
+      // Only the very first load holds the skeleton for the covers; a tab or
+      // search swap keeps the old cards on screen, so it is not gated.
+      if (_templates.isEmpty) {
+        await _warmer(_coverUrls(ranked.take(_firstScreenCards)));
+        if (!mounted || token != _loadToken) return;
+      } else {
+        unawaited(_warmer(_coverUrls(ranked.take(_firstScreenCards))));
+      }
       setState(() {
         _templates = ranked;
         _page = 1;
@@ -245,6 +263,27 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     } finally {
       if (token == _loadToken) _loadInFlight = false;
     }
+  }
+
+  /// The cover file each card will load at its real size, so warming fetches
+  /// what is shown: columns come from the layout; the card's cover fills the column.
+  List<String> _coverUrls(Iterable<WorldTemplate> templates) {
+    final columns = switch (EvLayout.of(context).widthClass) {
+      EvWidthClass.compact => 2,
+      EvWidthClass.regular => 2,
+      EvWidthClass.expanded => 3,
+    };
+    final width =
+        (MediaQuery.sizeOf(context).width - 32 - 12 * (columns - 1)) / columns;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    return [
+      for (final t in templates)
+        coverUrlForCard(
+          t,
+          width: width,
+          devicePixelRatio: dpr,
+        ),
+    ];
   }
 
   void _maybeLoadMore() {
@@ -278,6 +317,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
       if (!mounted || _loadToken != loadTokenAtStart || moreToken != _loadMoreToken) return;
       final known = _templates.map((t) => t.id).toSet();
+      unawaited(_warmer(_coverUrls(next.where((t) => !known.contains(t.id)))));
       setState(() {
         _templates = [..._templates, ...next.where((t) => known.add(t.id))];
         _page += 1;
@@ -1107,6 +1147,7 @@ class _DiscoverCard extends StatelessWidget {
     if (template.imageUrl.isNotEmpty) {
       return EverloreNetworkImage(
         imageUrl: template.imageUrl,
+        thumbUrl: template.imageThumbUrl,
         fit: BoxFit.cover,
         memCacheWidth: 720,
         errorWidget: _coverFallback(),

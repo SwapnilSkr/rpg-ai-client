@@ -494,6 +494,7 @@ class _WorldCard extends StatelessWidget {
                               ? ClipOval(
                                   child: EverloreNetworkImage(
                                     imageUrl: template.imageUrl,
+                                    thumbUrl: template.imageThumbUrl,
                                     memCacheWidth: 160,
                                     semanticLabel: template.title,
                                   ),
