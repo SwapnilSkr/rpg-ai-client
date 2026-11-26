@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app/theme/nexus_theme.dart';
 import '../core/onboarding/interest_tiles.dart';
-import '../shared/widgets/neu.dart';
+import '../shared/widgets/everlore_ring.dart';
 
 /// Which grid the step gets in the room it has, decided in this order.
 enum InterestGridMode {
@@ -74,13 +74,12 @@ InterestGridPlan planInterestGrid({
   );
 }
 
-/// "What pulls you in": up to five of twelve tiles. Plain and working; the
-/// look is a later pass.
+/// "What pulls you in": up to five of twelve tiles.
 ///
 /// It is built to sit in the answer panel with a bounded height: the panel
 /// hands it what is left under Noa's bubble, and the grid picks the layout
 /// that fits ([planInterestGrid]).
-class OnboardingInterestsStep extends StatelessWidget {
+class OnboardingInterestsStep extends StatefulWidget {
   final InterestPicks picks;
   final ValueChanged<String> onToggle;
   final VoidCallback onContinue;
@@ -97,54 +96,135 @@ class OnboardingInterestsStep extends StatelessWidget {
   });
 
   @override
+  State<OnboardingInterestsStep> createState() =>
+      _OnboardingInterestsStepState();
+}
+
+class _OnboardingInterestsStepState extends State<OnboardingInterestsStep>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shakeController;
+
+  @override
+  void initState() {
+    super.initState();
+    _shakeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    );
+  }
+
+  @override
+  void dispose() {
+    _shakeController.dispose();
+    super.dispose();
+  }
+
+  void _handleTileTap(String id) {
+    if (widget.saving) return;
+    final atLimit =
+        !widget.picks.isPicked(id) && widget.picks.count >= InterestPicks.max;
+    widget.onToggle(id);
+    if (atLimit) {
+      final disableAnimations =
+          MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (!disableAnimations) {
+        _shakeController.forward(from: 0.0);
+      }
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: picks,
+      listenable: widget.picks,
       builder: (context, _) => LayoutBuilder(
         builder: (context, constraints) {
-          final grid = _Grid(
-            picks: picks,
-            onToggle: saving ? (_) {} : onToggle,
+          final shakingGrid = AnimatedBuilder(
+            animation: _shakeController,
+            builder: (context, child) {
+              final offset = _shakeController.isAnimating
+                  ? math.sin(_shakeController.value * 4 * math.pi) * 4.0
+                  : 0.0;
+              return Transform.translate(
+                key: const ValueKey('interests.grid.shake'),
+                offset: Offset(offset, 0),
+                child: child,
+              );
+            },
+            child: _Grid(
+              picks: widget.picks,
+              onToggle: _handleTileTap,
+            ),
           );
+
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Semantics(
-                liveRegion: true,
-                label: '${picks.count} of ${InterestPicks.max} picked',
-                child: ExcludeSemantics(
-                  child: Text(
-                    '${picks.count} of ${InterestPicks.max}',
-                    textAlign: TextAlign.center,
-                    style: EverloreTheme.ui(
-                      size: 13,
-                      weight: FontWeight.w500,
-                      color: EverloreTheme.ash,
-                      spacing: 0.6,
+              MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.3,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'WHAT YOU LIKE',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: EverloreTheme.ui(
+                          size: 12,
+                          weight: FontWeight.w600,
+                          spacing: 1.4,
+                          color: EverloreTheme.goldDim,
+                        ),
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    Semantics(
+                      liveRegion: true,
+                      label:
+                          '${widget.picks.count} of ${InterestPicks.max} picked',
+                      child: ExcludeSemantics(
+                        child: Text(
+                          '${widget.picks.count} of ${InterestPicks.max}',
+                          style: EverloreTheme.ui(
+                            size: 13,
+                            weight: FontWeight.w600,
+                            color: widget.picks.count >= InterestPicks.max
+                                ? EverloreTheme.goldGlow
+                                : EverloreTheme.ash,
+                          ).copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 8),
-              if (constraints.hasBoundedHeight) Flexible(child: grid) else grid,
+              if (constraints.hasBoundedHeight)
+                Flexible(child: shakingGrid)
+              else
+                shakingGrid,
               const SizedBox(height: 10),
-              NeuButton(
-                label: 'Continue',
-                loading: saving,
-                onTap: picks.count >= 1 && !saving ? onContinue : null,
+              _ContinueButton(
+                enabled: widget.picks.count >= 1,
+                saving: widget.saving,
+                onTap: widget.onContinue,
               ),
               const SizedBox(height: 2),
               TextButton(
-                onPressed: saving ? null : onSurprise,
+                onPressed: widget.saving ? null : widget.onSurprise,
                 style: TextButton.styleFrom(
                   foregroundColor: EverloreTheme.ash,
-                  minimumSize: const Size.fromHeight(44),
-                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  minimumSize: const Size.fromHeight(40),
+                  padding: const EdgeInsets.symmetric(vertical: 4),
                 ),
                 child: Text(
                   'Surprise me',
-                  style: EverloreTheme.ui(size: 14, color: EverloreTheme.ash),
+                  style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
                 ),
               ),
             ],
@@ -158,6 +238,7 @@ class OnboardingInterestsStep extends StatelessWidget {
 class _Grid extends StatelessWidget {
   final InterestPicks picks;
   final ValueChanged<String> onToggle;
+
   const _Grid({required this.picks, required this.onToggle});
 
   @override
@@ -168,6 +249,8 @@ class _Grid extends StatelessWidget {
           width: box.maxWidth,
           height: box.hasBoundedHeight ? box.maxHeight : double.infinity,
         );
+        final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
+        final cacheWidth = (plan.tileWidth * dpr).round();
         final scrolls = plan.mode == InterestGridMode.scrolling;
         final view = GridView.builder(
           key: ValueKey('interests.grid.${plan.mode.name}'),
@@ -188,6 +271,8 @@ class _Grid extends StatelessWidget {
             return _Tile(
               tile: tile,
               selected: picks.isPicked(tile.id),
+              atFive: picks.count >= InterestPicks.max,
+              cacheWidth: cacheWidth,
               onTap: () => onToggle(tile.id),
             );
           },
@@ -206,15 +291,46 @@ class _Grid extends StatelessWidget {
 class _Tile extends StatelessWidget {
   final InterestTile tile;
   final bool selected;
+  final bool atFive;
+  final int cacheWidth;
   final VoidCallback onTap;
+
   const _Tile({
     required this.tile,
     required this.selected,
+    required this.atFive,
+    required this.cacheWidth,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final disableAnimations =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final duration =
+        disableAnimations ? Duration.zero : const Duration(milliseconds: 180);
+
+    final border = Border.all(
+      color: selected
+          ? EverloreTheme.gold
+          : EverloreTheme.gold.withValues(alpha: 0.16),
+      width: selected ? 2.0 : 1.0,
+    );
+
+    final boxShadow = selected
+        ? [
+            BoxShadow(
+              color: EverloreTheme.gold.withValues(alpha: 0.16),
+              blurRadius: 3,
+              spreadRadius: 3,
+            ),
+          ]
+        : const <BoxShadow>[];
+
+    final tileOpacity = selected ? 1.0 : (atFive ? 0.38 : 1.0);
+    final imageOpacity = selected ? 1.0 : 0.78;
+    final imageScale = (disableAnimations || !selected) ? 1.0 : 1.06;
+
     return Semantics(
       button: true,
       selected: selected,
@@ -224,55 +340,171 @@ class _Tile extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(
-                tile.asset,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) =>
-                    const ColoredBox(color: EverloreTheme.void3),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 3,
+        child: AnimatedOpacity(
+          key: ValueKey('interest.tile.opacity.${tile.id}'),
+          opacity: tileOpacity,
+          duration: duration,
+          curve: Curves.easeOut,
+          child: AnimatedContainer(
+            key: ValueKey('interest.tile.container.${tile.id}'),
+            duration: duration,
+            curve: Curves.easeOut,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: border,
+              boxShadow: boxShadow,
+            ),
+            foregroundDecoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: border,
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  AnimatedScale(
+                    scale: imageScale,
+                    duration: duration,
+                    curve: Curves.easeOut,
+                    child: AnimatedOpacity(
+                      opacity: imageOpacity,
+                      duration: duration,
+                      curve: Curves.easeOut,
+                      child: Image.asset(
+                        tile.asset,
+                        fit: BoxFit.cover,
+                        alignment: const Alignment(0, -0.4),
+                        cacheWidth: cacheWidth > 0 ? cacheWidth : null,
+                        errorBuilder: (_, __, ___) =>
+                            const ColoredBox(color: EverloreTheme.void3),
+                      ),
+                    ),
                   ),
-                  color: Colors.black.withValues(alpha: 0.62),
-                  child: Text(
-                    tile.label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: EverloreTheme.ui(
-                      size: 12,
-                      weight: FontWeight.w600,
-                      color: EverloreTheme.parchment,
-                    ).copyWith(height: 1.15),
-                  ),
-                ),
-              ),
-              if (selected)
-                Positioned.fill(
-                  child: IgnorePointer(
+                  Positioned.fill(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: EverloreTheme.gold,
-                          width: 2.5,
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0.3, 1.0],
+                          colors: [
+                            Colors.transparent,
+                            EverloreTheme.void0.withValues(alpha: 0.90),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                ),
-            ],
+                  Positioned(
+                    left: 8,
+                    right: 8,
+                    bottom: 7,
+                    child: Text(
+                      tile.label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.left,
+                      style: EverloreTheme.ui(
+                        size: 12,
+                        weight: FontWeight.w700,
+                        color: EverloreTheme.parchment,
+                      ).copyWith(height: 1.15),
+                    ),
+                  ),
+                  if (selected)
+                    Positioned(
+                      top: 6,
+                      right: 6,
+                      child: Container(
+                        key: ValueKey('interest.tile.check.${tile.id}'),
+                        width: 20,
+                        height: 20,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: EverloreTheme.gold,
+                        ),
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.check_rounded,
+                          size: 14,
+                          color: EverloreTheme.void3,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ContinueButton extends StatelessWidget {
+  final bool enabled;
+  final bool saving;
+  final VoidCallback? onTap;
+
+  const _ContinueButton({
+    required this.enabled,
+    required this.saving,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isEnabled = enabled && !saving;
+    final isSaving = saving;
+    final isLit = isEnabled || isSaving;
+
+    final decoration = BoxDecoration(
+      color: isLit ? EverloreTheme.void4 : EverloreTheme.void3,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(
+        color: isLit
+            ? EverloreTheme.goldDim
+            : EverloreTheme.gold.withValues(alpha: 0.15),
+        width: 1,
+      ),
+    );
+
+    final textStyle = EverloreTheme.ui(
+      size: 15,
+      weight: FontWeight.w600,
+      color: isLit
+          ? EverloreTheme.goldGlow
+          : EverloreTheme.ash.withValues(alpha: 0.60),
+    );
+
+    return Semantics(
+      button: true,
+      enabled: isEnabled,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: isEnabled ? onTap : null,
+        child: Container(
+          key: const ValueKey('interests.continue'),
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 48),
+          decoration: decoration,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: isSaving
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const EverloreRing(
+                      size: 16,
+                      color: EverloreTheme.goldGlow,
+                    ),
+                    const SizedBox(width: 10),
+                    Text('Saving…', style: textStyle),
+                  ],
+                )
+              : Text('Continue', style: textStyle),
         ),
       ),
     );
