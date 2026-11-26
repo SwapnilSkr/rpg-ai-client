@@ -5,6 +5,7 @@ import '../app/theme/nexus_theme.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
 import '../shared/models/world_template.dart';
+import '../shared/widgets/everlore_network_image.dart';
 import '../shared/widgets/loading_shimmer.dart';
 
 /// The final onboarding step: 4 starter story cards to choose from.
@@ -89,10 +90,12 @@ class _OnboardingPickStepState extends State<OnboardingPickStep> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (isLoading)
-          _buildSkeletonGrid()
-        else
-          _buildCardsGrid(choices.cards),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          child: isLoading
+              ? _buildSkeletonGrid()
+              : _buildCardsGrid(choices.cards),
+        ),
         if (!choices.exhausted && !isLoading && choices.cards.isNotEmpty) ...[
           const SizedBox(height: 8),
           Center(
@@ -157,7 +160,7 @@ class _OnboardingPickStepState extends State<OnboardingPickStep> {
       // A grid adds the screen's safe-area insets as padding by default; it sits
       // inside the answer panel, not at a screen edge.
       padding: EdgeInsets.zero,
-      key: const ValueKey('starter.cards.grid'),
+      key: ValueKey(cards.map((c) => c.id).join(',')),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -195,9 +198,7 @@ class _StarterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cover = card.imageThumbUrl.isNotEmpty
-        ? card.imageThumbUrl
-        : card.imageUrl;
+    final hasCover = card.imageUrl.isNotEmpty || card.imageThumbUrl.isNotEmpty;
     final shelf = card.genre?.trim() ?? '';
 
     return GestureDetector(
@@ -226,12 +227,13 @@ class _StarterCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              if (cover.isNotEmpty)
-                Image.network(
-                  cover,
+              if (hasCover)
+                EverloreNetworkImage(
+                  imageUrl: card.imageUrl,
+                  thumbUrl: card.imageThumbUrl,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const ColoredBox(color: EverloreTheme.void3),
+                  errorWidget: const ColoredBox(color: EverloreTheme.void3),
+                  semanticLabel: card.title,
                 )
               else
                 const ColoredBox(color: EverloreTheme.void3),
