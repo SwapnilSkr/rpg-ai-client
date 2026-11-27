@@ -583,5 +583,68 @@ void main() {
         reveal.dispose();
       }
     });
+
+    testWidgets(
+      'with fake choices of three cards, pumping the pick step calls precache for each card\'s cover url once',
+      (tester) async {
+        final templates = [
+          _template(
+            1,
+            title: 'Card 1',
+            imageUrl: 'https://cdn/full1.png',
+            imageThumbUrl: 'https://cdn/thumb1.png',
+          ),
+          _template(
+            2,
+            title: 'Card 2',
+            imageUrl: 'https://cdn/full2.png',
+          ),
+          _template(
+            3,
+            title: 'Card 3',
+            imageUrl: 'https://cdn/full3.png',
+            imageThumbUrl: 'https://cdn/thumb3.png',
+          ),
+        ];
+
+        final choices = StarterChoices(
+          warmer: (urls, {timeout = coverWarmTimeout}) async {},
+          loader: ({count = 4, exclude = const []}) async => templates,
+        );
+        await choices.load();
+
+        final reveal = PickReveal(choices)..start();
+
+        await tester.pumpWidget(
+          _wrap(
+            OnboardingPickStep(
+              choices: choices,
+              reveal: reveal,
+              onPick: (_) {},
+            ),
+          ),
+        );
+        await tester.pump();
+
+        final dynamic state = tester.state(find.byType(OnboardingPickStep));
+        expect(state.precachedUrls, {
+          'https://cdn/thumb1.png',
+          'https://cdn/full2.png',
+          'https://cdn/thumb3.png',
+        });
+
+        // Calling choices changed again does not duplicate or re-add
+        choices.notifyListeners();
+        await tester.pump();
+
+        expect(state.precachedUrls, {
+          'https://cdn/thumb1.png',
+          'https://cdn/full2.png',
+          'https://cdn/thumb3.png',
+        });
+        expect(state.precachedUrls.length, 3);
+        reveal.dispose();
+      },
+    );
   });
 }

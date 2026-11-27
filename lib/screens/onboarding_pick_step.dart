@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:cached_network_image/cached_network_image.dart'
+    show CachedNetworkImageProvider;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,6 +43,10 @@ class OnboardingPickStep extends StatefulWidget {
 class _OnboardingPickStepState extends State<OnboardingPickStep>
     with TickerProviderStateMixin {
   bool _handledFailed = false;
+  final Set<String> _precachedUrls = {};
+
+  @visibleForTesting
+  Set<String> get precachedUrls => _precachedUrls;
 
   late final AnimationController _dealController;
   late final List<Animation<double>> _dealAnimations;
@@ -96,6 +102,14 @@ class _OnboardingPickStepState extends State<OnboardingPickStep>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.choices.failed) {
+      _precacheFaces();
+    }
+  }
+
+  @override
   void didUpdateWidget(OnboardingPickStep oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.choices != widget.choices) {
@@ -103,6 +117,8 @@ class _OnboardingPickStepState extends State<OnboardingPickStep>
       widget.choices.addListener(_onChoicesChanged);
       if (widget.choices.failed && !_handledFailed) {
         WidgetsBinding.instance.addPostFrameCallback((_) => _handleFailed());
+      } else if (!widget.choices.failed) {
+        _precacheFaces();
       }
     }
     if (oldWidget.reveal != widget.reveal) {
@@ -129,7 +145,25 @@ class _OnboardingPickStepState extends State<OnboardingPickStep>
       _handledFailed = true;
       _handleFailed();
     } else {
+      if (!widget.choices.failed) {
+        _precacheFaces();
+      }
       setState(() {});
+    }
+  }
+
+  void _precacheFaces() {
+    if (!mounted) return;
+    for (final card in widget.choices.cards) {
+      final url = card.imageThumbUrl.isNotEmpty
+          ? card.imageThumbUrl
+          : card.imageUrl;
+      if (url.isNotEmpty && _precachedUrls.add(url)) {
+        precacheImage(
+          CachedNetworkImageProvider(url),
+          context,
+        ).catchError((Object _) {});
+      }
     }
   }
 
