@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../../core/guide/guide_anchor.dart';
@@ -24,6 +26,10 @@ class PlayerInput extends StatefulWidget {
   /// not say "Reconnecting…": the first connection is not a drop.
   final bool connecting;
   final ValueChanged<String> onSend;
+
+  /// The trimmed text, after the player pauses typing. Fires once per distinct
+  /// text; the host decides what to do with it.
+  final ValueChanged<String>? onDraft;
 
   /// Explicit world controls shown while the composer is empty.
   final VoidCallback? onContinue;
@@ -78,6 +84,7 @@ class PlayerInput extends StatefulWidget {
     required this.isConnected,
     this.connecting = false,
     required this.onSend,
+    this.onDraft,
     this.onContinue,
     this.onAdvance,
     this.onTravel,
@@ -102,6 +109,8 @@ class _PlayerInputState extends State<PlayerInput> {
   final _focusNode = FocusNode();
   final _focusedNotifier = ValueNotifier(false);
   bool _hasText = false;
+  Timer? _draftTimer;
+  String? _lastDraft;
 
   @override
   void initState() {
@@ -126,6 +135,7 @@ class _PlayerInputState extends State<PlayerInput> {
 
   @override
   void dispose() {
+    _draftTimer?.cancel();
     widget.draft?.removeListener(_consumeDraft);
     _controller.removeListener(_onTextChanged);
     _focusNode.removeListener(_onFocusChanged);
@@ -149,6 +159,16 @@ class _PlayerInputState extends State<PlayerInput> {
   void _onTextChanged() {
     final has = _controller.text.trim().isNotEmpty;
     if (has != _hasText) setState(() => _hasText = has);
+    _draftTimer?.cancel();
+    if (widget.onDraft == null) return;
+    _draftTimer = Timer(const Duration(milliseconds: 700), _fireDraft);
+  }
+
+  void _fireDraft() {
+    final text = _controller.text.trim();
+    if (text.length < 3 || text.length > 600 || text == _lastDraft) return;
+    _lastDraft = text;
+    widget.onDraft?.call(text);
   }
 
   void _onFocusChanged() {
@@ -163,6 +183,9 @@ class _PlayerInputState extends State<PlayerInput> {
     if (text.isEmpty || widget.composerLocked) return;
     widget.onSend(text);
     _controller.clear();
+    // After clear(): the listener re-arms the timer on that change.
+    _draftTimer?.cancel();
+    _lastDraft = null;
     _focusNode.unfocus();
   }
 

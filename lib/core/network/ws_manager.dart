@@ -546,7 +546,7 @@ class WsManager {
     // server, replaying it on reconnect double-posts the turn. Drop it and
     // surface, so the player resends once reconnected (the optimistic turn is
     // torn down by the error handler). `load_instance` is an idempotent
-    // reconcile, safe to queue; `ping` is pointless offline, dropped silently.
+    // reconcile, safe to queue; `ping` and `draft` are pointless offline, dropped silently.
     // A send after the retries gave up starts the cycle again.
     if (_channel == null &&
         !(_reconnectTimer?.isActive ?? false) &&
@@ -556,7 +556,7 @@ class WsManager {
     final action = message['action']?.toString() ?? '';
     if (action == 'load_instance') {
       _offlineQueue.add(message);
-    } else if (action != 'ping') {
+    } else if (action != 'ping' && action != 'draft') {
       _errorController.add({
         'message':
             "You're offline — that didn't send. Reconnect and try again.",
@@ -580,6 +580,16 @@ class WsManager {
       'action': 'chat',
       'instance_id': instanceId,
       'payload': {'message': message},
+    });
+  }
+
+  /// The player's unsent text, sent while they pause so the server can check
+  /// it ahead of time. Never answered, never queued, never an error offline.
+  void sendDraft(String instanceId, String text) {
+    send({
+      'action': 'draft',
+      'instance_id': instanceId,
+      'payload': {'text': text},
     });
   }
 

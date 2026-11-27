@@ -7,6 +7,7 @@ import '../../../core/guest/keep_story_host.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/network/ws_manager.dart';
 import '../state/play_cubit.dart';
 import '../../../shared/widgets/world_opening_loader.dart';
 import 'widgets/narrative_bubble.dart';
@@ -2351,6 +2352,12 @@ class _PlayViewState extends State<_PlayView> {
                     connecting: firstConnect,
                     notice: state.notice,
                     onSend: (msg) => context.read<PlayCubit>().sendMessage(msg),
+                    // Same string `sendMessage` hands to `sendChatMessage`
+                    // (the composer trims once; the cubit adds nothing).
+                    onDraft: (text) => WsManager().sendDraft(
+                      context.read<PlayCubit>().instanceId,
+                      text,
+                    ),
                     onContinue: () => context.read<PlayCubit>().continueStory(),
                     onAdvance: (span) =>
                         context.read<PlayCubit>().continueStory(advance: span),
