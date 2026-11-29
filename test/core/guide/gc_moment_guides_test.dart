@@ -76,7 +76,9 @@ Future<void> _cleanGuide(WidgetTester tester) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  FlutterSecureStorage.setMockInitialValues({});
+  FlutterSecureStorage.setMockInitialValues({
+    'group_intro_seen': '["$instanceId", "inst_1"]',
+  });
 
   setUp(() async {
     await guide.onSignedOut();

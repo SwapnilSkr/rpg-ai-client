@@ -23,6 +23,7 @@ import '../widgets/actions_tab.dart';
 import '../widgets/bond_sheet.dart';
 import '../widgets/character_sheet.dart';
 import '../widgets/group_chat_backdrop.dart';
+import '../widgets/group_intro_sheet.dart';
 import '../widgets/group_composer.dart';
 import '../widgets/group_message_list.dart';
 import '../widgets/group_rewind.dart';
@@ -57,9 +58,29 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
   late final TabController _tabController;
   late final ChatsCubit _chats;
   bool _openedDirectThreadOnce = false;
+  bool _introShowing = false;
   StreamSubscription<void>? _pushAskSub;
 
   double? get _composerTop => globalRectOf(_composerKey.currentContext)?.top;
+
+  void _maybeShowIntro(GroupChatState state) {
+    if (_introShowing || !mounted) return;
+    if (state.intro == GroupIntro.none) return;
+    _introShowing = true;
+    GroupIntroSheet.show(
+      context,
+      cubit: _cubit,
+      state: state,
+    ).whenComplete(() {
+      if (mounted) {
+        setState(() {
+          _introShowing = false;
+        });
+      } else {
+        _introShowing = false;
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -90,12 +111,14 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
       // A cubit that already holds the cast raises no state change to listen to.
       if (mounted) {
         _openInitialThread(_cubit.state);
+        _maybeShowIntro(_cubit.state);
         _maybeGuide(_cubit.state);
       }
     });
   }
 
   void _maybeGuide(GroupChatState state) {
+    if (state.intro != GroupIntro.none) return;
     if (state.load == GroupChatLoad.loading || state.rewinding) return;
     if (guide.activeFlow != null) return;
     if (_tabController.index != 0) return;
@@ -155,6 +178,12 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
 
   @override
   void dispose() {
+    // After this frame: the navigator may be mid-update while the room goes.
+    if (_introShowing) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => GroupIntroSheet.closeIfOpen(),
+      );
+    }
     OnScreen.instance.leave(this);
     unawaited(_pushAskSub?.cancel());
     _tabController.dispose();
@@ -353,7 +382,8 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                 prev.rewindError != curr.rewindError) ||
             (!_openedDirectThreadOnce &&
                 widget.initialMemberId != null &&
-                curr.members.isNotEmpty),
+                curr.members.isNotEmpty) ||
+            (prev.intro != curr.intro && curr.intro != GroupIntro.none),
         listener: (context, state) {
           if (state.error != null) {
             _onStateError(context, state.error!);
@@ -365,6 +395,9 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (mounted) _openInitialThread(state);
             });
+          }
+          if (state.intro != GroupIntro.none) {
+            _maybeShowIntro(state);
           }
         },
         builder: (context, state) {
@@ -512,6 +545,15 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                     ],
                   ),
                   actions: [
+                    IconButton(
+                      icon: const Icon(
+                        Icons.info_outline,
+                        color: EverloreTheme.ash,
+                        size: 20,
+                      ),
+                      tooltip: 'About this group',
+                      onPressed: _cubit.openIntro,
+                    ),
                     GestureDetector(
                       onTap: () => MembersSheet.show(
                         context,

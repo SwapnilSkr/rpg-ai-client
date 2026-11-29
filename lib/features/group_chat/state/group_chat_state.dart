@@ -18,6 +18,10 @@ enum GroupChatError {
 
 enum GroupChatLoad { loading, ready, failed }
 
+/// Whether the group's context card is showing, and why. `first` opened on its
+/// own on the player's first visit; `reopened` was asked for.
+enum GroupIntro { none, first, reopened }
+
 /// What is on screen for one thread.
 class GroupThreadView extends Equatable {
   /// Lines already revealed, oldest first.
@@ -97,6 +101,12 @@ class GroupChatState extends Equatable {
   /// The group's cover, from the same frames.
   final String imageUrl;
 
+  /// The group's premise, from the same frames; empty when none was sent.
+  final String description;
+
+  /// The context card: [GroupIntro.none] when it is closed.
+  final GroupIntro intro;
+
   /// Members with a message waiting for the player.
   final List<String> pendingFrom;
 
@@ -149,6 +159,8 @@ class GroupChatState extends Equatable {
     this.matureCapable = false,
     this.title = '',
     this.imageUrl = '',
+    this.description = '',
+    this.intro = GroupIntro.none,
     this.pendingFrom = const [],
     this.threads = const {},
     this.threadSummaries = const [],
@@ -206,6 +218,8 @@ class GroupChatState extends Equatable {
     bool? matureCapable,
     String? title,
     String? imageUrl,
+    String? description,
+    GroupIntro? intro,
     List<String>? pendingFrom,
     Map<String, GroupThreadView>? threads,
     List<GroupThreadSummary>? threadSummaries,
@@ -233,6 +247,8 @@ class GroupChatState extends Equatable {
     matureCapable: matureCapable ?? this.matureCapable,
     title: title ?? this.title,
     imageUrl: imageUrl ?? this.imageUrl,
+    description: description ?? this.description,
+    intro: intro ?? this.intro,
     pendingFrom: pendingFrom ?? this.pendingFrom,
     threads: threads ?? this.threads,
     threadSummaries: threadSummaries ?? this.threadSummaries,
@@ -271,6 +287,8 @@ class GroupChatState extends Equatable {
     matureCapable,
     title,
     imageUrl,
+    description,
+    intro,
     pendingFrom,
     threads,
     threadSummaries,

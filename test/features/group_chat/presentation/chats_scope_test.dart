@@ -36,7 +36,7 @@ GroupChatRow _row() => GroupChatRow.parse({
 void main() {
   // The guide's first-visit arcs are not what these tests are about.
   setUp(() async {
-    FlutterSecureStorage.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({'group_intro_seen': '["$instanceId"]', });
     await guide.onSignedOut();
     await guide.setOptOut(true);
   });
@@ -45,7 +45,7 @@ void main() {
     await guide.onSignedOut();
   });
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => FlutterSecureStorage.setMockInitialValues({'auth_token': 't'}));
+  setUp(() => FlutterSecureStorage.setMockInitialValues({'group_intro_seen': '["$instanceId"]', 'auth_token': 't'}));
 
   testWidgets('a route pushed above the shell reads ChatsCubit and marks', (
     tester,

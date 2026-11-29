@@ -10,6 +10,7 @@ import '../data/group_chat_repository.dart';
 import '../models/group_chat_models.dart';
 import 'group_chat_clock.dart';
 import 'group_chat_state.dart';
+import 'group_intro_seen.dart';
 
 /// Drives one group chat: the group thread and every direct thread, sends,
 /// reveals, bonds and actions. A screen reads [GroupChatState] and calls the
@@ -29,12 +30,17 @@ class GroupChatCubit extends Cubit<GroupChatState> {
   final GroupChatRepository _repo;
   final GroupChatClock _clock;
   final PushAsk _pushAsk;
+  final GroupIntroSeen _introSeen;
 
   /// Raised once, after the player's first reply in this chat, when the ask
   /// for messages is due. A screen shows the sheet; the cubit only says when.
   final StreamController<void> _pushAskDue = StreamController<void>.broadcast();
   Stream<void> get pushAskDue => _pushAskDue.stream;
   bool _pushAskChecked = false;
+
+  /// The first-visit check runs once per cubit, whatever storage says, so a
+  /// reload or reconnect can never open the card again on its own.
+  bool _introChecked = false;
 
   /// A line stamped far ahead (a phone clock running behind the server's) is
   /// shown after at most this long.
@@ -99,6 +105,7 @@ class GroupChatCubit extends Cubit<GroupChatState> {
     GroupChatRepository repository = const HttpGroupChatRepository(),
     GroupChatClock clock = const SystemGroupChatClock(),
     PushAsk? pushAsk,
+    GroupIntroSeen introSeen = const GroupIntroSeen(),
     this.maxRevealDelay = const Duration(seconds: 20),
     this.turnWatchdog = const Duration(seconds: 90),
     this.openTypingTimeout = const Duration(seconds: 25),
@@ -109,6 +116,7 @@ class GroupChatCubit extends Cubit<GroupChatState> {
        _repo = repository,
        _clock = clock,
        _pushAsk = pushAsk ?? PushAsk.instance,
+       _introSeen = introSeen,
        super(GroupChatState(instanceId: instanceId)) {
     _subs
       ..add(_gateway.connectionState.listen(_setConnected))
@@ -336,6 +344,8 @@ class GroupChatCubit extends Cubit<GroupChatState> {
         matureCapable: snapshot.matureCapable,
         title: snapshot.title.isEmpty ? null : snapshot.title,
         imageUrl: snapshot.imageUrl.isEmpty ? null : snapshot.imageUrl,
+        description:
+            snapshot.description.isEmpty ? null : snapshot.description,
         pendingFrom: snapshot.pendingFrom,
         threads: {
           ...state.threads,
@@ -356,7 +366,39 @@ class GroupChatCubit extends Cubit<GroupChatState> {
       }
     }
     _maybeOpenPending();
+    _maybeOpenIntro();
   }
+
+  // ------------------------------------------------------------------ intro
+
+  /// After the first successful load, opens the context card if this device
+  /// has not seen it for this group and there is something to show.
+  void _maybeOpenIntro() {
+    if (_introChecked) return;
+    _introChecked = true;
+    unawaited(_openIntroIfNew());
+  }
+
+  Future<void> _openIntroIfNew() async {
+    final seen = await _introSeen.read();
+    if (_closed || seen.contains(instanceId)) return;
+    // The player may have reopened or dismissed it while storage was read.
+    if (state.intro != GroupIntro.none) return;
+    if (state.description.isEmpty && state.members.isEmpty) return;
+    _emit(state.copyWith(intro: GroupIntro.first));
+  }
+
+  /// Closes the card. A first-visit card is then remembered as seen; one the
+  /// player reopened changes nothing stored.
+  Future<void> dismissIntro() async {
+    final was = state.intro;
+    if (was == GroupIntro.none) return;
+    _emit(state.copyWith(intro: GroupIntro.none));
+    if (was == GroupIntro.first) await _introSeen.add(instanceId);
+  }
+
+  /// The player asked for the card from the header.
+  void openIntro() => _emit(state.copyWith(intro: GroupIntro.reopened));
 
   // ----------------------------------------------------------------- reveal
 
