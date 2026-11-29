@@ -424,7 +424,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Explicit talk allowed',
+                                'Mature conversations',
                                 style: EverloreTheme.ui(
                                   size: 14,
                                   color: EverloreTheme.parchment,

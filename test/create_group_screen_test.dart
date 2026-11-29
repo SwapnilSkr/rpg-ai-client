@@ -106,11 +106,11 @@ void main() {
       expect(find.text('Write my group'), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.text('Explicit talk allowed'),
+        find.text('Mature conversations'),
         150,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('Explicit talk allowed'), findsOneWidget);
+      expect(find.text('Mature conversations'), findsOneWidget);
       expect(find.text('Everyone in the group is an adult.'), findsOneWidget);
 
       // Tapping the first card opens Person 1's sheet

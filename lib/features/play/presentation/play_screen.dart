@@ -272,6 +272,19 @@ class _PlayViewState extends State<_PlayView> {
   // good once it has gone, or after [_openingPatience] so a world that never
   // produces a line cannot hold the player behind it.
   bool _openingReleased = false;
+
+  // Opening a saved story. The cached turns are on screen before the snapshot
+  // that carries the title, choices and cast, so drawing them at once meant a
+  // bare list that jumped when the real screen landed. The story waits for the
+  // snapshot ([playStoryHeld]) and, once built, stays invisible for the frames
+  // it takes to reach its resting place ([_storyPlaced]) so it appears there.
+  bool _storyGaveUp = false;
+  bool _storyPlaced = false;
+  bool _storyPlaceScheduled = false;
+  // The newest turn has choices that are not in the list yet.
+  bool _choicesPending = false;
+  Timer? _storyTimer;
+  static const _storyPatience = Duration(seconds: 4);
   bool _openingGaveUp = false;
   Timer? _openingTimer;
   static const _openingPatience = Duration(seconds: 20);
@@ -354,6 +367,9 @@ class _PlayViewState extends State<_PlayView> {
         if (mounted) setState(() => _connectGraceOver = true);
       });
     }
+    _storyTimer = Timer(_storyPatience, () {
+      if (mounted) setState(() => _storyGaveUp = true);
+    });
     if (widget.hasOpening) {
       _openingTimer = Timer(_openingPatience, () {
         if (mounted) setState(() => _openingGaveUp = true);
@@ -583,6 +599,7 @@ class _PlayViewState extends State<_PlayView> {
   void dispose() {
     _connectGraceTimer?.cancel();
     _openingTimer?.cancel();
+    _storyTimer?.cancel();
     OnScreen.instance.leave(this);
     ReminderService.instance.askNow.removeListener(_onReminderAskNowChanged);
     _reminderRecheck?.cancel();
@@ -1705,6 +1722,14 @@ class _PlayViewState extends State<_PlayView> {
     );
   }
 
+  /// The story column while it waits for its snapshot. Forgets the placement,
+  /// so a story that comes back (a reset) is placed again before it is shown.
+  Widget _holdStory() {
+    _storyPlaced = false;
+    _storyPlaceScheduled = false;
+    return const _LoadingNarrative();
+  }
+
   void _scrollToBottom({bool force = false, bool animated = false}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scrollController.hasClients) return;
@@ -1736,15 +1761,72 @@ class _PlayViewState extends State<_PlayView> {
   /// opening a long story landed a couple of turns above the newest and left
   /// the reader to drag down for the passage they came back for. Each pass
   /// builds another screenful, so the count is bounded and small.
-  void _settleAtBottom({int remaining = 8}) {
-    if (remaining <= 0) return;
+  void _settleAtBottom({int remaining = 8, VoidCallback? onDone}) {
+    if (remaining <= 0) {
+      onDone?.call();
+      return;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scrollController.hasClients || !_followLatest) return;
+      if (!mounted || !_scrollController.hasClients || !_followLatest) {
+        onDone?.call();
+        return;
+      }
       final position = _scrollController.position;
-      if (position.maxScrollExtent - position.pixels <= 1) return;
+      if (position.maxScrollExtent - position.pixels <= 1) {
+        onDone?.call();
+        return;
+      }
       _scrollController.jumpTo(position.maxScrollExtent);
-      _settleAtBottom(remaining: remaining - 1);
+      _settleAtBottom(remaining: remaining - 1, onDone: onDone);
     });
+  }
+
+  /// First placement of a freshly built story list: go to the bottom (unless a
+  /// moment is being focused) and only then let it be seen.
+  void _placeStory() {
+    if (_storyPlaceScheduled) return;
+    _storyPlaceScheduled = true;
+    void reveal() {
+      if (mounted && !_storyPlaced) setState(() => _storyPlaced = true);
+    }
+
+    // `maxScrollExtent` is an estimate until the tail (the choices row) has been
+    // built, and it only is once the list reaches it. So a frame that finds us
+    // at the bottom proves nothing: wait until the extent has held still for
+    // [playRevealStableFrames] frames and the newest turn's choices are in.
+    var stable = 0;
+    var frames = 0;
+    double? lastExtent;
+    void step() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (!_followLatest || !_scrollController.hasClients) {
+          reveal();
+          return;
+        }
+        frames++;
+        final pos = _scrollController.position;
+        final atBottom = (pos.maxScrollExtent - pos.pixels).abs() <= 1;
+        if (atBottom && lastExtent == pos.maxScrollExtent) {
+          stable++;
+        } else {
+          stable = 0;
+          if (!atBottom) _scrollController.jumpTo(pos.maxScrollExtent);
+        }
+        lastExtent = pos.maxScrollExtent;
+        if (playRevealReady(
+          stableFrames: stable,
+          choicesPending: _choicesPending,
+          framesWaited: frames,
+        )) {
+          reveal();
+        } else {
+          step();
+        }
+      });
+    }
+
+    step();
   }
 
   @override
@@ -2050,8 +2132,12 @@ class _PlayViewState extends State<_PlayView> {
                     // the column it scrolls in always exists.
                     child: GuideAnchor(
                       id: GuideIds.playNarrativeArea,
-                      child: state.isLoading && state.events.isEmpty
-                          ? const _LoadingNarrative()
+                      child: playStoryHeld(
+                                isLoading: state.isLoading,
+                                hasEvents: state.events.isNotEmpty,
+                                gaveUp: _storyGaveUp,
+                              )
+                          ? _holdStory()
                           : state.events.isEmpty
                           ? const _EmptyNarrative()
                           : Builder(
@@ -2106,7 +2192,16 @@ class _PlayViewState extends State<_PlayView> {
                                 // World entities (places/things) harvested from
                                 // memory atoms — computed once for all bubbles.
                                 final loreEntities = _loreEntities(state);
-                                return ListView.builder(
+                                _choicesPending =
+                                    latest != null &&
+                                    latest.choices.isNotEmpty &&
+                                    !latest.isOptimistic &&
+                                    !showTrailingSlot &&
+                                    !state.isGenerating;
+                                if (!_storyPlaced) _placeStory();
+                                return Opacity(
+                                  opacity: _storyPlaced ? 1 : 0,
+                                  child: ListView.builder(
                                   controller: _scrollController,
                                   padding: const EdgeInsets.fromLTRB(
                                     2,
@@ -2328,6 +2423,7 @@ class _PlayViewState extends State<_PlayView> {
                                       ),
                                     );
                                   },
+                                  ),
                                 );
                               },
                             ),
@@ -2653,9 +2749,10 @@ class _PlayHeader extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (title.isNotEmpty)
-                            Text(
-                              title,
+                          // The title line keeps its height before the story's
+                          // snapshot names it, so the header never grows.
+                          Text(
+                              playHeaderTitleText(title),
                               style: EverloreTheme.serifDisplay(
                                 size: 18,
                                 color: EverloreTheme.parchment,
@@ -3033,6 +3130,41 @@ class _RuneButton extends StatelessWidget {
     return btn;
   }
 }
+
+/// Whether the story column waits for the snapshot that names the story
+/// (title, cast, choices) instead of drawing cached turns bare. The cached
+/// turns show early only once [gaveUp] says the snapshot is not coming.
+@visibleForTesting
+bool playStoryHeld({
+  required bool isLoading,
+  required bool hasEvents,
+  required bool gaveUp,
+}) {
+  if (!isLoading) return false;
+  return !(hasEvents && gaveUp);
+}
+
+/// Frames the extent must hold still before a freshly placed story is shown.
+const playRevealStableFrames = 3;
+const playRevealMaxFrames = 40;
+
+/// Whether the story list may be revealed: its extent has held still at the
+/// bottom, and the newest turn's choices are in the list. [framesWaited] caps
+/// the wait so a story whose choices never come is still shown.
+@visibleForTesting
+bool playRevealReady({
+  required int stableFrames,
+  required bool choicesPending,
+  required int framesWaited,
+}) {
+  if (framesWaited >= playRevealMaxFrames) return true;
+  return stableFrames >= playRevealStableFrames && !choicesPending;
+}
+
+/// The header's title text: a blank line of the same height until the title
+/// is known (a non-breaking space keeps the line's metrics).
+@visibleForTesting
+String playHeaderTitleText(String title) => title.isEmpty ? '\u00A0' : title;
 
 /// Whether the opening screen must still be up: until the first story content
 /// exists, loaded or not. A new world's
@@ -3606,7 +3738,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                   const SizedBox(height: 8),
                                   Text(
                                     _mode == 'ardent'
-                                        ? 'Ardent escalates intensity — explicit content only in mature worlds with NSFW enabled in your preferences.'
+                                        ? "Ardent turns up the passion. Mature scenes appear only in mature worlds, and only if you've allowed mature content in your settings."
                                         : kChatModes
                                               .firstWhere(
                                                 (m) => m.key == _mode,
