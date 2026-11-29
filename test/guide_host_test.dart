@@ -125,6 +125,12 @@ void main() {
     // The reveal is a 300ms scroll; let it land.
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
+    // The opening now blooms open once the scroll has landed, not during it.
+    await _arrive(tester);
+    // `replay` ran in the real zone, so the reveal's continuation needs a
+    // real turn of the event loop to notice the scroll has finished.
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await _arrive(tester);
 
     final hole = _openingOf(tester);
     expect(hole, isNotNull);

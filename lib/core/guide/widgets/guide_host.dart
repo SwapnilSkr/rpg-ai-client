@@ -80,6 +80,17 @@ class _GuideHostState extends State<GuideHost>
   Duration _anchorAt = Duration.zero;
   bool _settling = false;
 
+  /// A reveal scroll has run and no rect has been read from the settled page
+  /// yet; the card stays hidden until one has.
+  bool _awaitingSettle = false;
+  bool _held = false;
+
+  /// Ticker time the reveal scroll ended with no rect read since, if any.
+  Duration? _revealEndedAt;
+
+  /// How long to wait for a rect after the scroll before giving up on one.
+  static const _settleCap = Duration(milliseconds: 500);
+
   @override
   void initState() {
     super.initState();
@@ -203,20 +214,35 @@ class _GuideHostState extends State<GuideHost>
         );
       }
     }
-    // A target the guide is *bringing* into view is not an absent one. Between
-    // two Chronicle tabs the next tab is mounted but still scrolling in, so it
-    // resolves to nothing for a few frames — and dropping the opening there
-    // collapses the card into the floating band at the foot of the screen and
-    // throws it back up when the tab lands. That drop and rebound is the flash
-    // between beats. Holding the last opening keeps the card still until the
-    // new target arrives.
+    // A target the guide is *bringing* into view is not yet a place to point
+    // at. While the scroll runs, the rect the ticker reads is part-way there:
+    // the opening wraps only the tomes that have arrived, and the card is
+    // placed against that and then jumps once the page lands. So nothing of the
+    // beat is drawn but the dim, and the opening and card appear once, against
+    // the rect the target will keep. `_awaitingSettle` carries that past the
+    // scroll's last frame until a rect has been read from the settled page.
     //
-    // Only while the guide is doing the scrolling. Holding whenever the anchor
-    // merely remains mounted would also hold it while the *reader* scrolls the
-    // target away, which leaves the opening pinned over whatever content has
-    // slid under it — the older bug, and the one the "scrolled most of the way
-    // out" test exists to catch.
-    if (next == null && _target != null && guide.isRevealing) next = _target;
+    // Only while the guide is doing the scrolling. Reader-driven scrolling
+    // still drops the opening the moment the target slides away (the "scrolled
+    // most of the way out" test).
+    if (guide.isRevealing) {
+      next = null;
+      _awaitingSettle = true;
+      _revealEndedAt = null;
+    } else if (next != null || beat == null) {
+      _awaitingSettle = false;
+      _revealEndedAt = null;
+    } else if (_awaitingSettle) {
+      // The scroll is over and still no rect: the target went away (closed
+      // tab, unmounted, collapsed). Holding the card for it would leave an
+      // invisible card under the dim with no Skip or Next, so after a short
+      // wait it is released and shows in the floating band.
+      _revealEndedAt ??= elapsed;
+      if (elapsed - _revealEndedAt! >= _settleCap) {
+        _awaitingSettle = false;
+        _revealEndedAt = null;
+      }
+    }
     if (anchor != _anchor) {
       _anchor = anchor;
       _anchorAt = elapsed;
@@ -226,9 +252,15 @@ class _GuideHostState extends State<GuideHost>
     final has = next != null;
     if (has && !_hadTarget) _iris.forward(from: 0);
     _hadTarget = has;
+    final held = guide.isRevealing || _awaitingSettle;
+    // Nothing was on screen to travel from, so the card is placed outright
+    // where it will stay rather than gliding in from the floating band it was
+    // parked in while held.
+    if (held) _anchorAt = elapsed - GuideMotion.settle;
     final settling = elapsed - _anchorAt < GuideMotion.settle;
 
-    if (next != _target || settling != _settling) {
+    if (next != _target || settling != _settling || held != _held) {
+      _held = held;
       setState(() {
         _target = next;
         _settling = settling;
@@ -270,6 +302,7 @@ class _GuideHostState extends State<GuideHost>
               beat: beat,
               target: _target,
               settling: _settling,
+              held: guide.isRevealing || _awaitingSettle,
               progress: progress,
               opening: opening,
               reduce: reduce,
@@ -293,6 +326,10 @@ class _GuideLayer extends StatelessWidget {
   /// one time interpolating it helps.
   final bool settling;
 
+  /// The target is being scrolled into view, or has only just stopped. Only
+  /// the dim is drawn; the card fades in once it can sit where it will stay.
+  final bool held;
+
   /// How far the overlay has arrived, 0 to 1. See `_GuideHostState._stage`.
   final double progress;
 
@@ -309,6 +346,7 @@ class _GuideLayer extends StatelessWidget {
     required this.beat,
     required this.target,
     required this.settling,
+    required this.held,
     required this.progress,
     required this.opening,
     required this.reduce,
@@ -350,7 +388,8 @@ class _GuideLayer extends StatelessWidget {
     // it changes target. Easing towards a rect that is itself still moving is
     // what made the Chronicle's tab strip lurch, and what left the spotlight
     // trailing behind the cards on Explore for as long as the list was moving.
-    final still = reducedMotion(context) || guide.isRevealing || !settling;
+    final still =
+        reducedMotion(context) || guide.isRevealing || held || !settling;
 
     final card = GuideSpeechCard(
       reduce: reduce,
@@ -436,11 +475,20 @@ class _GuideLayer extends StatelessWidget {
             still: still,
             // The card arrives with the scrim rather than after it, lifted a
             // few points so it settles into place instead of blinking on.
-            child: Opacity(
-              opacity: Curves.easeOut.transform(progress.clamp(0.0, 1.0)),
-              child: Transform.translate(
-                offset: Offset(0, (1 - progress) * GuideMotion.rise),
-                child: card,
+            child: AnimatedOpacity(
+              // Gone at once while held, so a card from the last beat never
+              // rides the scroll; eased in once the target has landed.
+              opacity: held ? 0 : 1,
+              duration: held || reduce ? Duration.zero : GuideMotion.swapIn,
+              child: IgnorePointer(
+                ignoring: held,
+                child: Opacity(
+                  opacity: Curves.easeOut.transform(progress.clamp(0.0, 1.0)),
+                  child: Transform.translate(
+                    offset: Offset(0, (1 - progress) * GuideMotion.rise),
+                    child: card,
+                  ),
+                ),
               ),
             ),
           ),
