@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
@@ -23,6 +25,11 @@ class GroupComposer extends StatefulWidget {
   final bool enableMentions;
   final bool enableActionToggle;
 
+  /// The unsent line, offered once the player stops typing (700 ms, 3-600
+  /// chars, never the same text twice). It is exactly the text [onSend] would
+  /// get now (trimmed), as solo's composer does. Null: no drafts.
+  final ValueChanged<String>? onDraft;
+
   const GroupComposer({
     super.key,
     this.members = const [],
@@ -35,6 +42,7 @@ class GroupComposer extends StatefulWidget {
     required this.onDiscardFailed,
     this.enableMentions = true,
     this.enableActionToggle = true,
+    this.onDraft,
   });
 
   @override
@@ -48,6 +56,8 @@ class _GroupComposerState extends State<GroupComposer> {
   bool _hadText = false;
   List<GroupMember> _mentionSuggestions = [];
   int _mentionStartIndex = -1;
+  Timer? _draftTimer;
+  String? _lastDraft;
 
   @override
   void initState() {
@@ -57,13 +67,25 @@ class _GroupComposerState extends State<GroupComposer> {
 
   @override
   void dispose() {
+    _draftTimer?.cancel();
     _controller.removeListener(_onTextChanged);
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
   }
 
+  void _fireDraft() {
+    final text = _controller.text.trim();
+    if (text.length < 3 || text.length > 600 || text == _lastDraft) return;
+    _lastDraft = text;
+    widget.onDraft?.call(text);
+  }
+
   void _onTextChanged() {
+    _draftTimer?.cancel();
+    if (widget.onDraft != null) {
+      _draftTimer = Timer(const Duration(milliseconds: 700), _fireDraft);
+    }
     final text = _controller.text;
     final hasText = text.trim().isNotEmpty;
     if (hasText != _hadText) {
@@ -138,9 +160,12 @@ class _GroupComposerState extends State<GroupComposer> {
   void _handleSend() {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
+    _draftTimer?.cancel();
     final wasAction = _isAction;
     widget.onSend(text, wasAction);
     _controller.clear();
+    // The clear fires the listener, which would arm a timer; nothing to draft.
+    _draftTimer?.cancel();
     // Keep or reset action toggle? Resetting allows smooth alternating typing.
     setState(() {
       _isAction = false;

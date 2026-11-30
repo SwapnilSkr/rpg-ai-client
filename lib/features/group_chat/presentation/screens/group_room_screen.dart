@@ -633,6 +633,13 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                           onSendIdea: (idea) => _cubit.sendIdea(idea),
                           enableMentions: true,
                           enableActionToggle: true,
+                          // The text `_cubit.send` puts in the message: the
+                          // composer trims once, the cubit adds nothing (the
+                          // action flag travels as `kind`, not in the text).
+                          onDraft: (text) => WsManager().sendDraft(
+                            widget.instanceId,
+                            text,
+                          ),
                           onSend: (text, isAction) {
                             _cubit.send(text, action: isAction);
                           },
