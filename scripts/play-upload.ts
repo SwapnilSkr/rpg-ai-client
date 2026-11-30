@@ -113,6 +113,10 @@ const main = async () => {
   const track = arg('track', 'alpha')
   const notes = arg('notes', '')
   const status = arg('status', 'completed')
+  // Play refuses to auto-send an edit for review while other changes (a new
+  // content rating, say) wait in Publishing overview; --no-review commits it
+  // so it can be sent from the console together with them.
+  const noReview = process.argv.includes('--no-review')
 
   const aab = await Bun.file(aabPath).arrayBuffer()
   console.log(`bundle  ${aabPath} (${(aab.byteLength / 1e6).toFixed(1)} MB)`)
@@ -157,7 +161,7 @@ const main = async () => {
 
   const done = await call(
     token,
-    `${API}/applications/${PKG}/edits/${edit.id}:commit`,
+    `${API}/applications/${PKG}/edits/${edit.id}:commit${noReview ? '?changesNotSentForReview=true' : ''}`,
     { method: 'POST' },
   )
   console.log(`commit  ${done.id} committed`)
