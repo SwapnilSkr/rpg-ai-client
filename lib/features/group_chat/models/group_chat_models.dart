@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../shared/story_language.dart';
+
 /// Key of the group thread in every per-thread map. A direct thread is keyed by
 /// the member's id, which is never empty.
 const String kGroupThreadKey = '';
@@ -348,11 +350,19 @@ class GroupSnapshot extends Equatable {
   /// The group's premise; empty when the frame's template carries none.
   final String description;
 
+  /// The chat's writing language and the ones on offer. The server sends both
+  /// only while the group switch is on: absent is `en` and an empty list, which
+  /// is "no row, no offer".
+  final String replyLanguage;
+  final List<StoryLanguage> replyLanguages;
+
   const GroupSnapshot({
     required this.instanceId,
     this.title = '',
     this.imageUrl = '',
     this.description = '',
+    this.replyLanguage = 'en',
+    this.replyLanguages = const [],
     this.members = const [],
     this.events = const [],
     this.pendingFrom = const [],
@@ -414,6 +424,11 @@ class GroupSnapshot extends Equatable {
 
     final window = _map(data['eventWindow']);
     final operation = _map(data['operation'])['kind'];
+    final language = data['reply_language'];
+    // Both keys or neither: a list with no code to match would show a row that
+    // cannot say what the chat is in.
+    final languages = StoryLanguage.parseList(data['reply_languages']);
+    final code = language is String ? language.trim().toLowerCase() : '';
     return GroupSnapshot(
       instanceId: instanceId,
       members: members,
@@ -426,6 +441,8 @@ class GroupSnapshot extends Equatable {
       title: _str(_map(data['template'])['title']),
       imageUrl: _str(_map(data['template'])['image_url']),
       description: _str(_map(data['template'])['description']),
+      replyLanguage: code.isEmpty || languages.isEmpty ? 'en' : code,
+      replyLanguages: code.isEmpty ? const [] : languages,
       operation: operation == null ? null : _str(operation),
       hasOlder: window['hasOlder'] == true,
     );
@@ -440,6 +457,8 @@ class GroupSnapshot extends Equatable {
     matureCapable,
     operation,
     hasOlder,
+    replyLanguage,
+    replyLanguages,
   ];
 }
 

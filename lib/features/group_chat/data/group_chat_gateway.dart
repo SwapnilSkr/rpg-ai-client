@@ -36,6 +36,9 @@ abstract class GroupChatGateway {
     String text, {
     String? directWith,
     bool action = false,
+
+    /// The text is an idea the player tapped, not something they typed.
+    bool fromIdea = false,
   });
 }
 
@@ -121,13 +124,14 @@ class WsGroupChatGateway implements GroupChatGateway {
     String text, {
     String? directWith,
     bool action = false,
+    bool fromIdea = false,
   }) {
     _ws.send({
       'action': 'chat',
       'instance_id': instanceId,
       if (directWith != null) 'direct_with': directWith,
       if (action) 'kind': 'action',
-      'payload': {'message': text},
+      'payload': {'message': text, if (fromIdea) 'from_idea': true},
     });
   }
 }

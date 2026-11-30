@@ -96,6 +96,7 @@ class FakeGateway implements GroupChatGateway {
     String text, {
     String? directWith,
     bool action = false,
+    bool fromIdea = false,
   }) {
     sent.add({
       'action': 'chat',
@@ -103,6 +104,7 @@ class FakeGateway implements GroupChatGateway {
       'text': text,
       if (directWith != null) 'direct_with': directWith,
       if (action) 'kind': 'action',
+      if (fromIdea) 'from_idea': true,
     });
   }
 

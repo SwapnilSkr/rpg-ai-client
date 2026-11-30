@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../shared/story_language.dart';
 import '../models/group_chat_models.dart';
+import '../models/group_language_offer.dart';
 
 /// Why something failed, in terms a screen can phrase for itself. No wording
 /// lives here: the screen owns every word a player reads.
@@ -62,6 +64,9 @@ class FailedSend extends Equatable {
   final String text;
   final String? directWith;
   final bool isAction;
+
+  /// The line was an idea the player tapped, so a retry says so again.
+  final bool fromIdea;
   final GroupChatError error;
 
   const FailedSend({
@@ -69,11 +74,12 @@ class FailedSend extends Equatable {
     required this.text,
     this.directWith,
     this.isAction = false,
+    this.fromIdea = false,
     required this.error,
   });
 
   @override
-  List<Object?> get props => [id, text, directWith, isAction, error];
+  List<Object?> get props => [id, text, directWith, isAction, fromIdea, error];
 }
 
 /// What the player could say next in one thread, and the event it belongs to.
@@ -151,6 +157,27 @@ class GroupChatState extends Equatable {
   final bool actionsLoading;
   final GroupChatError? actionsError;
 
+  /// The language the chat is written in (a code), `en` when the server named
+  /// none.
+  final String replyLanguage;
+
+  /// The languages on offer for this chat. Empty means the switch is off for
+  /// groups: no "Chat language" row and no offer.
+  final List<StoryLanguage> replyLanguages;
+
+  /// A language change is on its way to the server. [replyLanguage] already
+  /// shows the new choice and goes back if the save fails.
+  final bool changingLanguage;
+
+  /// Why the last language change did not go through; null when it did or none
+  /// ran. Cleared when the next change starts.
+  final GroupChatError? languageError;
+
+  /// The quiet line to show above the composer: the phone's language, offered
+  /// in a new chat that is in another one. Null when nothing is offered. It
+  /// stays set while the accepted choice is being saved.
+  final StoryLanguage? languageOffer;
+
   const GroupChatState({
     required this.instanceId,
     this.load = GroupChatLoad.loading,
@@ -180,7 +207,19 @@ class GroupChatState extends Equatable {
     this.actionsNext,
     this.actionsLoading = false,
     this.actionsError,
+    this.replyLanguage = 'en',
+    this.replyLanguages = const [],
+    this.changingLanguage = false,
+    this.languageError,
+    this.languageOffer,
   });
+
+  /// What the offer line says and its two answers, in the offered language;
+  /// null when nothing is offered.
+  StoryLanguageOfferText? get languageOfferText {
+    final offer = languageOffer;
+    return offer == null ? null : groupLanguageOfferText(offer.code);
+  }
 
   /// The thread for [directWith], or the group thread when null.
   GroupThreadView thread([String? directWith]) =>
@@ -239,6 +278,11 @@ class GroupChatState extends Equatable {
     Object? actionsNext = _keep,
     bool? actionsLoading,
     Object? actionsError = _keep,
+    String? replyLanguage,
+    List<StoryLanguage>? replyLanguages,
+    bool? changingLanguage,
+    Object? languageError = _keep,
+    Object? languageOffer = _keep,
   }) => GroupChatState(
     instanceId: instanceId,
     load: load ?? this.load,
@@ -276,6 +320,15 @@ class GroupChatState extends Equatable {
     actionsError: identical(actionsError, _keep)
         ? this.actionsError
         : actionsError as GroupChatError?,
+    replyLanguage: replyLanguage ?? this.replyLanguage,
+    replyLanguages: replyLanguages ?? this.replyLanguages,
+    changingLanguage: changingLanguage ?? this.changingLanguage,
+    languageError: identical(languageError, _keep)
+        ? this.languageError
+        : languageError as GroupChatError?,
+    languageOffer: identical(languageOffer, _keep)
+        ? this.languageOffer
+        : languageOffer as StoryLanguage?,
   );
 
   @override
@@ -308,5 +361,10 @@ class GroupChatState extends Equatable {
     actionsNext,
     actionsLoading,
     actionsError,
+    replyLanguage,
+    replyLanguages,
+    changingLanguage,
+    languageError,
+    languageOffer,
   ];
 }

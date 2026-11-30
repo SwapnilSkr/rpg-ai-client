@@ -1,16 +1,45 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/reminders/push_ask.dart';
+import '../../../core/telemetry/telemetry.dart';
+import '../../../shared/story_language.dart';
+import '../../chronicle/data/chronicle_repository.dart';
 import '../data/group_chat_gateway.dart';
 import '../data/group_chat_repository.dart';
 import '../models/group_chat_models.dart';
+import '../models/group_language_offer.dart';
 import 'group_chat_clock.dart';
 import 'group_chat_state.dart';
 import 'group_intro_seen.dart';
+
+/// The same device flag the solo story's offer keeps, on purpose: "not now"
+/// there hides this offer too, and the other way round.
+const _offerDoneKey = 'story_language_offer_done';
+
+String _devicePrimaryLanguage() {
+  final locales = ui.PlatformDispatcher.instance.locales;
+  return locales.isEmpty ? '' : locales.first.languageCode.toLowerCase();
+}
+
+Future<bool> _readStoredOfferDone() async =>
+    (await const FlutterSecureStorage().read(key: _offerDoneKey)) == 'true';
+
+Future<void> _writeStoredOfferDone() =>
+    const FlutterSecureStorage().write(key: _offerDoneKey, value: 'true');
+
+Future<SettingsUpdateResult> _saveLanguage(
+  String instanceId, {
+  required String replyLanguage,
+}) => ChronicleRepository.updateSettings(
+  instanceId,
+  replyLanguage: replyLanguage,
+);
 
 /// Drives one group chat: the group thread and every direct thread, sends,
 /// reveals, bonds and actions. A screen reads [GroupChatState] and calls the
@@ -31,6 +60,22 @@ class GroupChatCubit extends Cubit<GroupChatState> {
   final GroupChatClock _clock;
   final PushAsk _pushAsk;
   final GroupIntroSeen _introSeen;
+  final Future<SettingsUpdateResult> Function(
+    String instanceId, {
+    required String replyLanguage,
+  })
+  _saveLanguageSetting;
+  final String Function() _phoneLanguage;
+  final Future<bool> Function() _readOfferDone;
+  final Future<void> Function() _writeOfferDone;
+
+  /// Whether this device has already answered, or chosen a language itself.
+  /// Unknown until read, and an unknown flag offers nothing.
+  bool _offerDone = true;
+  bool _offerShownTracked = false;
+
+  /// The accepted offer while its save is in flight.
+  StoryLanguage? _switchingOffer;
 
   /// Raised once, after the player's first reply in this chat, when the ask
   /// for messages is due. A screen shows the sheet; the cubit only says when.
@@ -106,6 +151,14 @@ class GroupChatCubit extends Cubit<GroupChatState> {
     GroupChatClock clock = const SystemGroupChatClock(),
     PushAsk? pushAsk,
     GroupIntroSeen introSeen = const GroupIntroSeen(),
+    Future<SettingsUpdateResult> Function(
+      String instanceId, {
+      required String replyLanguage,
+    })?
+    saveLanguage,
+    String Function()? phoneLanguage,
+    Future<bool> Function()? readLanguageOfferDone,
+    Future<void> Function()? writeLanguageOfferDone,
     this.maxRevealDelay = const Duration(seconds: 20),
     this.turnWatchdog = const Duration(seconds: 90),
     this.openTypingTimeout = const Duration(seconds: 25),
@@ -117,6 +170,10 @@ class GroupChatCubit extends Cubit<GroupChatState> {
        _clock = clock,
        _pushAsk = pushAsk ?? PushAsk.instance,
        _introSeen = introSeen,
+       _saveLanguageSetting = saveLanguage ?? _saveLanguage,
+       _phoneLanguage = phoneLanguage ?? _devicePrimaryLanguage,
+       _readOfferDone = readLanguageOfferDone ?? _readStoredOfferDone,
+       _writeOfferDone = writeLanguageOfferDone ?? _writeStoredOfferDone,
        super(GroupChatState(instanceId: instanceId)) {
     _subs
       ..add(_gateway.connectionState.listen(_setConnected))
@@ -145,6 +202,7 @@ class GroupChatCubit extends Cubit<GroupChatState> {
       );
     });
     unawaited(refreshThreads());
+    unawaited(_loadOfferFlag());
     try {
       await _gateway.connect();
     } catch (_) {
@@ -347,6 +405,8 @@ class GroupChatCubit extends Cubit<GroupChatState> {
         description:
             snapshot.description.isEmpty ? null : snapshot.description,
         pendingFrom: snapshot.pendingFrom,
+        replyLanguage: snapshot.replyLanguage,
+        replyLanguages: snapshot.replyLanguages,
         threads: {
           ...state.threads,
           key: view.copyWith(lines: visible, loaded: true),
@@ -880,7 +940,12 @@ class GroupChatCubit extends Cubit<GroupChatState> {
   /// Sends the player's line, as a message or, for the group thread, an action.
   /// The line shows at once. A send while a reply is being written waits its
   /// turn. Returns false when the line cannot be sent at all.
-  bool send(String text, {String? directWith, bool action = false}) {
+  bool send(
+    String text, {
+    String? directWith,
+    bool action = false,
+    bool fromIdea = false,
+  }) {
     final trimmed = text.trim();
     if (state.rewinding) return false;
     if (trimmed.isEmpty || trimmed.length > 4000) return false;
@@ -891,6 +956,7 @@ class GroupChatCubit extends Cubit<GroupChatState> {
       text: trimmed,
       directWith: directWith,
       action: action,
+      fromIdea: fromIdea,
     );
     final key = directWith ?? kGroupThreadKey;
     _flushHidden(key);
@@ -921,9 +987,11 @@ class GroupChatCubit extends Cubit<GroupChatState> {
     return true;
   }
 
-  /// Sends one of the offered ideas: the same as typing it and sending.
+  /// Sends one of the offered ideas: the same as typing it and sending, except
+  /// that the message says it was a tap, so the server does not read its words
+  /// as the player's own language.
   bool sendIdea(String text, {String? directWith}) =>
-      send(text, directWith: directWith);
+      send(text, directWith: directWith, fromIdea: true);
 
   void _pump() {
     if (_closed) return;
@@ -943,6 +1011,7 @@ class GroupChatCubit extends Cubit<GroupChatState> {
         out.text,
         directWith: out.directWith,
         action: out.action,
+        fromIdea: out.fromIdea,
       );
     }
     _syncFlags();
@@ -997,6 +1066,7 @@ class GroupChatCubit extends Cubit<GroupChatState> {
     text: out.text,
     directWith: out.directWith,
     isAction: out.action,
+    fromIdea: out.fromIdea,
     error: error,
   );
 
@@ -1006,7 +1076,12 @@ class GroupChatCubit extends Cubit<GroupChatState> {
     final failed = state.failedSends.where((f) => f.id == id).firstOrNull;
     if (failed == null || state.rewinding) return false;
     discardFailed(id);
-    return send(failed.text, directWith: failed.directWith, action: failed.isAction);
+    return send(
+      failed.text,
+      directWith: failed.directWith,
+      action: failed.isAction,
+      fromIdea: failed.fromIdea,
+    );
   }
 
   void discardFailed(String id) {
@@ -1383,8 +1458,134 @@ class GroupChatCubit extends Cubit<GroupChatState> {
     return GroupChatError.failed;
   }
 
+  /// Every state passes through here, so the offer is always judged against
+  /// the state it will sit beside and needs no bookkeeping of its own.
   void _emit(GroupChatState next) {
-    if (!_closed) emit(next);
+    if (_closed) return;
+    emit(next.copyWith(languageOffer: _offerFor(next)));
+  }
+
+  // --------------------------------------------------------------- language
+
+  /// Changes the chat's language. The new choice shows at once and goes back
+  /// if the save fails, with [GroupChatState.languageError] saying why. When
+  /// the server rewrote the opening (the chat had no player message), the room
+  /// is read again so the translated opening replaces the old one. Returns
+  /// whether the save went through.
+  Future<bool> setReplyLanguage(String code) async {
+    final next = code.trim().toLowerCase();
+    if (_closed || state.changingLanguage || next == state.replyLanguage) {
+      return false;
+    }
+    if (!state.replyLanguages.any((l) => l.code == next)) return false;
+    final before = state.replyLanguage;
+    _emit(
+      state.copyWith(
+        replyLanguage: next,
+        changingLanguage: true,
+        languageError: null,
+      ),
+    );
+    final SettingsUpdateResult result;
+    try {
+      result = await _saveLanguageSetting(instanceId, replyLanguage: next);
+    } catch (e) {
+      _emit(
+        state.copyWith(
+          replyLanguage: before,
+          changingLanguage: false,
+          languageError: _errorOf(e),
+        ),
+      );
+      return false;
+    }
+    _emit(
+      state.copyWith(
+        replyLanguage: result.replyLanguage ?? next,
+        replyLanguages: result.replyLanguages,
+        changingLanguage: false,
+      ),
+    );
+    if (result.openingChanged) {
+      // The old opening is wrong now: the read replaces it, never merges.
+      _replacing.add(kGroupThreadKey);
+      _requestLoad(kGroupThreadKey);
+    }
+    return true;
+  }
+
+  /// The phone said yes. A failed save leaves the offer standing.
+  Future<bool> acceptLanguageOffer() async {
+    final offer = state.languageOffer;
+    if (offer == null || _switchingOffer != null) return false;
+    _switchingOffer = offer;
+    final bool saved;
+    try {
+      saved = await setReplyLanguage(offer.code);
+    } finally {
+      _switchingOffer = null;
+    }
+    _emit(state);
+    if (saved) {
+      Telemetry.instance.track('language_offer_answered', {
+        'answer': 'yes',
+        'code': offer.code,
+      });
+    }
+    return saved;
+  }
+
+  /// Not now: hidden for good on this device.
+  Future<void> dismissLanguageOffer() async {
+    final offer = state.languageOffer;
+    if (offer == null || _switchingOffer != null) return;
+    Telemetry.instance.track('language_offer_answered', {
+      'answer': 'no',
+      'code': offer.code,
+    });
+    _offerDone = true;
+    _emit(state);
+    try {
+      await _writeOfferDone();
+    } catch (_) {}
+  }
+
+  StoryLanguage? _offerFor(GroupChatState s) {
+    if (_switchingOffer != null) return _switchingOffer;
+    if (_offerDone || s.load != GroupChatLoad.ready || s.turnInFlight) {
+      return null;
+    }
+    // A player's line anywhere in the chat, saved or still waiting to send,
+    // ends the offer for this chat.
+    if (_queue.isNotEmpty ||
+        s.threads.values.any((t) => t.lines.any((l) => l.isPlayer))) {
+      return null;
+    }
+    final code = _phoneLanguage();
+    // As solo: only a chat in English is offered another language.
+    if (s.replyLanguage != 'en' ||
+        code == 'en' ||
+        groupLanguageOfferText(code) == null) {
+      return null;
+    }
+    for (final language in s.replyLanguages) {
+      if (language.code != code) continue;
+      if (!_offerShownTracked) {
+        _offerShownTracked = true;
+        Telemetry.instance.track('language_offer_shown');
+      }
+      return language;
+    }
+    return null;
+  }
+
+  Future<void> _loadOfferFlag() async {
+    try {
+      _offerDone = await _readOfferDone();
+    } catch (_) {
+      return; // unreadable: stay quiet rather than ask every visit
+    }
+    _emit(state);
   }
 
   @override
@@ -1414,12 +1615,14 @@ class _Outgoing {
   final String text;
   final String? directWith;
   final bool action;
+  final bool fromIdea;
 
   _Outgoing({
     required this.clientId,
     required this.text,
     this.directWith,
     this.action = false,
+    this.fromIdea = false,
   });
 }
 
