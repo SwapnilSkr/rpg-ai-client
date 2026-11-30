@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/layout/responsive.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../shared/app_icons.dart';
+import '../../../../shared/story_language.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
+import '../../../../shared/widgets/everlore_sheet.dart';
 import '../../models/group_chat_models.dart';
 import '../../state/group_chat_cubit.dart';
 import '../../state/group_chat_state.dart';
@@ -124,6 +129,22 @@ class GroupIntroSheet extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                     ],
+                    BlocBuilder<GroupChatCubit, GroupChatState>(
+                      bloc: cubit,
+                      builder: (context, liveState) {
+                        if (liveState.replyLanguages.isEmpty) {
+                          return const SizedBox.shrink();
+                        }
+
+                        return _buildChatLanguageRow(
+                          context,
+                          replyLanguages: liveState.replyLanguages,
+                          replyLanguage: liveState.replyLanguage,
+                          changingLanguage: liveState.changingLanguage,
+                          languageError: liveState.languageError,
+                        );
+                      },
+                    ),
                     if (state.members.isNotEmpty) ...[
                       Text(
                         "Who's here",
@@ -214,6 +235,266 @@ class GroupIntroSheet extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildChatLanguageRow(
+    BuildContext context, {
+    required List<StoryLanguage> replyLanguages,
+    required String replyLanguage,
+    required bool changingLanguage,
+    required GroupChatError? languageError,
+  }) {
+    final currentLang = replyLanguages.firstWhere(
+      (l) => l.code == replyLanguage,
+      orElse: () => StoryLanguage(
+        code: replyLanguage,
+        label: replyLanguage.toUpperCase(),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: changingLanguage
+                  ? null
+                  : () => _openLanguagePicker(context),
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Chat language',
+                        style: EverloreTheme.caption.copyWith(
+                          color: EverloreTheme.gold,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                    ),
+                    if (changingLanguage) ...[
+                      const EverloreRing(
+                        size: 14,
+                        color: EverloreTheme.gold,
+                        delay: Duration.zero,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    Text(
+                      currentLang.label,
+                      style: EverloreTheme.ui(
+                        size: 14,
+                        color: EverloreTheme.parchment,
+                        weight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 18,
+                      color: EverloreTheme.ash,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (languageError != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              _languageErrorMessage(languageError),
+              style: EverloreTheme.ui(
+                size: 12,
+                color: EverloreTheme.crimson,
+                height: 1.4,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  void _openLanguagePicker(BuildContext context) {
+    showEverloreSheet<void>(
+      context: context,
+      builder: (sheetContext) => BlocBuilder<GroupChatCubit, GroupChatState>(
+        bloc: cubit,
+        builder: (context, liveState) {
+          final activeLanguages = liveState.replyLanguages;
+          final activeCode = liveState.replyLanguage;
+          final isChanging = liveState.changingLanguage;
+          final error = liveState.languageError;
+
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SheetGrabHandle(),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      const EvIcon(AppIcons.voice, size: 18),
+                      const SizedBox(width: 7),
+                      Text(
+                        'CHAT LANGUAGE',
+                        style: EverloreTheme.ui(
+                          size: 11,
+                          weight: FontWeight.w700,
+                          spacing: 1.5,
+                          color: EverloreTheme.gold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      for (var i = 0; i < activeLanguages.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        _LanguageSegOption(
+                          label: activeLanguages[i].label,
+                          selected: activeCode == activeLanguages[i].code,
+                          isSwitching:
+                              isChanging &&
+                              activeCode == activeLanguages[i].code,
+                          onTap: isChanging
+                              ? () {}
+                              : () {
+                                  Navigator.of(sheetContext).pop();
+                                  cubit.setReplyLanguage(
+                                    activeLanguages[i].code,
+                                  );
+                                },
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Replies from your next message are in this language.',
+                    style: EverloreTheme.ui(
+                      size: 11,
+                      color: EverloreTheme.ash,
+                      height: 1.4,
+                    ),
+                  ),
+                  if (error != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      _languageErrorMessage(error),
+                      style: EverloreTheme.ui(
+                        size: 12,
+                        color: EverloreTheme.crimson,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+String _languageErrorMessage(GroupChatError error) {
+  return switch (error) {
+    GroupChatError.offline => 'You are offline. Reconnecting…',
+    GroupChatError.rateLimited => 'Slow down a moment before sending again.',
+    GroupChatError.signInRequired => 'Sign in to send messages.',
+    GroupChatError.busy => 'Someone is already replying. One moment…',
+    _ => 'Could not complete that request.',
+  };
+}
+
+class _LanguageSegOption extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final bool isSwitching;
+  final VoidCallback onTap;
+
+  const _LanguageSegOption({
+    required this.label,
+    required this.selected,
+    this.isSwitching = false,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        onTap: onTap,
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            constraints: const BoxConstraints(minHeight: 44.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: selected
+                  ? EverloreTheme.violet.withValues(alpha: 0.15)
+                  : EverloreTheme.void3,
+              border: Border.all(
+                color: selected
+                    ? EverloreTheme.violet.withValues(alpha: 0.5)
+                    : EverloreTheme.goldDim.withValues(alpha: 0.2),
+              ),
+            ),
+            child: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (selected && isSwitching) ...[
+                    const EverloreRing(
+                      size: 14,
+                      color: EverloreTheme.gold,
+                      delay: Duration.zero,
+                    ),
+                    const SizedBox(width: 6),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: EverloreTheme.ui(
+                        size: 13,
+                        color: selected
+                            ? EverloreTheme.parchment
+                            : EverloreTheme.ash,
+                        weight: selected ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

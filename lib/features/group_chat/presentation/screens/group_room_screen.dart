@@ -14,6 +14,7 @@ import '../../../../core/network/ws_manager.dart';
 import '../../../../shared/widgets/everlore_notice.dart';
 import '../../../../shared/widgets/everlore_session_loader.dart';
 import '../../../play/presentation/widgets/anchored_menu_popup.dart';
+import '../../../play/presentation/widgets/language_offer_line.dart';
 import '../../data/group_chat_gateway.dart';
 import '../../models/group_chat_models.dart';
 import '../../state/chats_cubit.dart';
@@ -615,6 +616,13 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                                 ? _requestSelfie
                                 : null,
                           ),
+                        ),
+                        LanguageOfferLine(
+                          offer: state.languageOffer,
+                          offerText: state.languageOfferText,
+                          isSwitching: state.changingLanguage,
+                          onAccept: _cubit.acceptLanguageOffer,
+                          onDecline: _cubit.dismissLanguageOffer,
                         ),
                         GroupComposer(
                           key: _composerKey,
