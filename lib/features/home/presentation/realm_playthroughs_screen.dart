@@ -14,8 +14,9 @@ import '../../../shared/widgets/realm_backdrop.dart';
 import '../data/home_repository.dart';
 import 'realm_entry_flow.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/relative_time.dart';
 import '../../../shared/widgets/everlore_notice.dart';
-import '../../../shared/text_format.dart';
 
 class RealmPlaythroughsScreen extends StatefulWidget {
   final String templateId;
@@ -109,13 +110,15 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
         _isLoading = false;
         _error = userFacingError(
           e,
-          fallback: 'Could not load these playthroughs.',
+          fallback: context.l10n.realmPlaythroughsLoadError,
         );
       });
     }
   }
 
-  String get _title => _data?.template?['title'] as String? ?? 'Your stories';
+  String _title(AppLocalizations l10n) =>
+      _data?.template?['title'] as String? ??
+      l10n.realmPlaythroughsDefaultTitle;
 
   Future<void> _beginNewStory() async {
     await beginNewRealmStory(
@@ -130,6 +133,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       extendBodyBehindAppBar: true,
@@ -146,7 +150,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
           onPressed: () => context.pop(),
         ),
         title: Text(
-          _title,
+          _title(l10n),
           style: const TextStyle(
             color: EverloreTheme.parchment,
             fontSize: 17,
@@ -177,7 +181,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
               ),
             ),
           ),
-          _buildBody(context),
+          _buildBody(context, l10n),
         ],
       ),
       bottomNavigationBar: _isLoading || _error != null
@@ -186,7 +190,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 child: NeuButton(
-                  label: 'Begin a new story',
+                  label: l10n.realmBeginNewStory,
                   icon: Icons.auto_stories,
                   onTap: _beginNewStory,
                 ),
@@ -195,7 +199,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
     );
   }
 
-  Widget _buildBody(BuildContext context) {
+  Widget _buildBody(BuildContext context, AppLocalizations l10n) {
     if (_isLoading) {
       return Padding(
         padding: EdgeInsets.fromLTRB(
@@ -219,9 +223,9 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
             children: [
               const EvIcon(AppIcons.errorRune, size: 100),
               const SizedBox(height: 16),
-              const Text(
-                'Could not reach your stories',
-                style: TextStyle(
+              Text(
+                l10n.realmPlaythroughsErrorTitle,
+                style: const TextStyle(
                   color: EverloreTheme.parchment,
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -234,7 +238,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
                 style: const TextStyle(color: EverloreTheme.ash, fontSize: 13),
               ),
               const SizedBox(height: 24),
-              NeuButton(label: 'Try Again', onTap: _load),
+              NeuButton(label: l10n.homeTryAgain, onTap: _load),
             ],
           ),
         ),
@@ -245,11 +249,10 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
     if (stories.isEmpty) {
       return EverloreEmptyState(
         icon: Icons.menu_book_rounded,
-        eyebrow: 'UNWRITTEN CHAPTER',
-        title: 'No stories in this realm yet',
-        message:
-            'Begin a fresh playthrough and this realm will keep every chapter here.',
-        actionLabel: 'Begin a story',
+        eyebrow: l10n.realmPlaythroughsEmptyEyebrow,
+        title: l10n.realmPlaythroughsEmptyTitle,
+        message: l10n.realmPlaythroughsEmptyMessage,
+        actionLabel: l10n.realmBeginAStory,
         actionIcon: Icons.auto_stories_rounded,
         accent: EverloreTheme.gold,
         onAction: _beginNewStory,
@@ -275,12 +278,12 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
             sliver: SliverList.list(
               children: [
                 Text(
-                  'Pick up where you left off',
+                  l10n.realmPickUpWhereLeftOff,
                   style: EverloreTheme.sectionHeader,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '$totalLabel ${totalLabel == 1 ? 'story' : 'stories'} in progress',
+                  l10n.realmStoriesInProgress(totalLabel),
                   style: const TextStyle(
                     color: EverloreTheme.ash,
                     fontSize: 13,
@@ -300,6 +303,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: _StoryCard(
                     story: story,
+                    l10n: l10n,
                     onTap: () async {
                       if (_data?.template?['kind'] == 'group') {
                         await context.push('/group/${story.summary.id}');
@@ -339,7 +343,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
       if (!mounted) return;
       showEverloreNotice(
         context,
-        userFacingError(e, fallback: 'Could not archive that playthrough.'),
+        userFacingError(e, fallback: context.l10n.realmArchiveError),
         tone: NoticeTone.error,
       );
     }
@@ -357,7 +361,7 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
       if (!mounted) return;
       showEverloreNotice(
         context,
-        userFacingError(e, fallback: 'Could not delete that playthrough.'),
+        userFacingError(e, fallback: context.l10n.realmDeleteError),
         tone: NoticeTone.error,
       );
     }
@@ -366,12 +370,14 @@ class _RealmPlaythroughsScreenState extends State<RealmPlaythroughsScreen> {
 
 class _StoryCard extends StatelessWidget {
   final RealmStoryDetail story;
+  final AppLocalizations l10n;
   final VoidCallback onTap;
   final VoidCallback onArchive;
   final VoidCallback onDelete;
 
   const _StoryCard({
     required this.story,
+    required this.l10n,
     required this.onTap,
     required this.onArchive,
     required this.onDelete,
@@ -414,7 +420,7 @@ class _StoryCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Story ${story.storyIndex}',
+                          l10n.realmStoryNumber(story.storyIndex),
                           style: const TextStyle(
                             color: EverloreTheme.parchment,
                             fontSize: 16,
@@ -460,7 +466,7 @@ class _StoryCard extends StatelessWidget {
                       EvIcon(AppIcons.event, size: 14),
                       const SizedBox(width: 4),
                       Text(
-                        countLabel(story.summary.totalEvents, 'turn'),
+                        l10n.realmTurnCount(story.summary.totalEvents),
                         style: const TextStyle(
                           color: EverloreTheme.ash,
                           fontSize: 12,
@@ -468,7 +474,7 @@ class _StoryCard extends StatelessWidget {
                       ),
                       const Spacer(),
                       Text(
-                        _formatAgo(story.summary.lastActiveAt),
+                        formatRelativeTime(l10n, story.summary.lastActiveAt),
                         style: TextStyle(
                           color: EverloreTheme.ash.withValues(alpha: 0.65),
                           fontSize: 11,
@@ -508,13 +514,13 @@ class _StoryCard extends StatelessWidget {
             children: [
               ListTile(
                 leading: const EvIcon(AppIcons.seal, size: 22),
-                title: const Text(
-                  'Seal this story',
-                  style: TextStyle(color: EverloreTheme.parchment),
+                title: Text(
+                  l10n.realmSealStoryTitle,
+                  style: const TextStyle(color: EverloreTheme.parchment),
                 ),
-                subtitle: const Text(
-                  'Hide it from your active realms',
-                  style: TextStyle(color: EverloreTheme.ash, fontSize: 12),
+                subtitle: Text(
+                  l10n.realmSealStorySubtitle,
+                  style: const TextStyle(color: EverloreTheme.ash, fontSize: 12),
                 ),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -523,13 +529,13 @@ class _StoryCard extends StatelessWidget {
               ),
               ListTile(
                 leading: const EvIcon(AppIcons.destroy, size: 22),
-                title: const Text(
-                  'Destroy this story',
-                  style: TextStyle(color: EverloreTheme.crimson),
+                title: Text(
+                  l10n.realmDestroyStoryTitle,
+                  style: const TextStyle(color: EverloreTheme.crimson),
                 ),
-                subtitle: const Text(
-                  'Erase it and all its echoes forever',
-                  style: TextStyle(color: EverloreTheme.ash, fontSize: 12),
+                subtitle: Text(
+                  l10n.realmDestroyStorySubtitle,
+                  style: const TextStyle(color: EverloreTheme.ash, fontSize: 12),
                 ),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -548,20 +554,24 @@ class _StoryCard extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EverloreTheme.void2,
-        title: const Text(
-          'Destroy this story?',
-          style: TextStyle(color: EverloreTheme.parchment, fontSize: 18),
+        title: Text(
+          l10n.realmDestroyStoryDialogTitle,
+          style: const TextStyle(color: EverloreTheme.parchment, fontSize: 18),
         ),
-        content: const Text(
-          'This will permanently erase this story and everything that happened in it.',
-          style: TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
+        content: Text(
+          l10n.realmDestroyStoryDialogBody,
+          style: const TextStyle(
+            color: EverloreTheme.ash,
+            fontSize: 14,
+            height: 1.5,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text(
-              'Keep it',
-              style: TextStyle(color: EverloreTheme.ash),
+            child: Text(
+              l10n.realmKeepIt,
+              style: const TextStyle(color: EverloreTheme.ash),
             ),
           ),
           TextButton(
@@ -569,23 +579,13 @@ class _StoryCard extends StatelessWidget {
               Navigator.pop(ctx);
               onDelete();
             },
-            child: const Text(
-              'Destroy forever',
-              style: TextStyle(color: EverloreTheme.crimson),
+            child: Text(
+              l10n.realmDestroyForever,
+              style: const TextStyle(color: EverloreTheme.crimson),
             ),
           ),
         ],
       ),
     );
-  }
-
-  String _formatAgo(DateTime? dt) {
-    if (dt == null) return '';
-    final diff = DateTime.now().difference(dt);
-    if (diff.inDays > 7) return '${(diff.inDays / 7).floor()}w ago';
-    if (diff.inDays > 0) return '${diff.inDays}d ago';
-    if (diff.inHours > 0) return '${diff.inHours}h ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes}m ago';
-    return 'just now';
   }
 }

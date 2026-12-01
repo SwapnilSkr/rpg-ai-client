@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../core/auth/auth_service.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/models/world_instance.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../data/home_repository.dart';
@@ -143,12 +144,13 @@ class ContinueStoryCardState extends State<ContinueStoryCard>
     if (instance == null) {
       return const SizedBox.shrink();
     }
+    final l10n = context.l10n;
 
     final template = instance.template;
     final rawTitle = template?['title'] as String?;
     final title = (rawTitle != null && rawTitle.trim().isNotEmpty)
         ? rawTitle.trim()
-        : 'Untitled Story';
+        : l10n.homeUntitledStory;
     final imageUrl = template?['image_url'] as String? ?? '';
     final thumbUrl = template?['image_thumb_url'] as String?;
     final isSentient = template?['is_sentient'] as bool? ?? false;
@@ -274,7 +276,7 @@ class ContinueStoryCardState extends State<ContinueStoryCard>
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Continue your story',
+                              l10n.homeContinueYourStory,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: EverloreTheme.aiText.copyWith(
@@ -304,7 +306,7 @@ class ContinueStoryCardState extends State<ContinueStoryCard>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'Continue',
+                              l10n.homeContinue,
                               style: EverloreTheme.ui(
                                 size: 12,
                                 color: accent,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/l10n/relative_time.dart';
 import '../../../../shared/app_icons.dart';
 import '../../../../shared/models/world_instance.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
@@ -25,6 +27,7 @@ class RealmGroupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final template = group.template ?? group.latest.template;
     final imageUrl = template?['image_url'] as String? ?? '';
     final thumbUrl = template?['image_thumb_url'] as String?;
@@ -32,7 +35,7 @@ class RealmGroupCard extends StatelessWidget {
     final isSentient = template?['is_sentient'] as bool? ?? false;
     final accent = isSentient ? EverloreTheme.aetherBright : EverloreTheme.gold;
     final latest = group.latest;
-    final scene = _sceneLabel(latest.currentScene.tag);
+    final scene = _sceneLabel(latest.currentScene.tag, l10n);
     final last = latest.meta.lastActiveAt;
 
     return Padding(
@@ -116,8 +119,8 @@ class RealmGroupCard extends StatelessWidget {
                                 const SizedBox(height: 3),
                                 Text(
                                   isSentient
-                                      ? 'Sentient World'
-                                      : 'Game Master World',
+                                      ? l10n.realmKindSentient
+                                      : l10n.realmKindGameMaster,
                                   style: EverloreTheme.ui(
                                     size: 11,
                                     color: accent,
@@ -171,9 +174,15 @@ class RealmGroupCard extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               [
-                                countLabel(latest.meta.totalEvents, 'event'),
-                                countLabel(latest.meta.totalMemories, 'echo', plural: 'echoes'),
-                                if (last != null) _relative(last),
+                                l10n.realmEventCount(latest.meta.totalEvents),
+                                l10n.realmEchoCount(latest.meta.totalMemories),
+                                if (last != null)
+                                  formatRelativeTime(
+                                    l10n,
+                                    last,
+                                    includeWeeks: false,
+                                    shortNow: true,
+                                  ),
                               ].join(' • '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -191,7 +200,7 @@ class RealmGroupCard extends StatelessWidget {
                       // width on the story instead.
                       if (!EvLayout.of(context).isCompact)
                         Text(
-                          'Continue',
+                          l10n.homeContinue,
                           style: EverloreTheme.ui(
                             size: 12,
                             color: accent,
@@ -239,7 +248,7 @@ class RealmGroupCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                countLabel(group.storyCount, 'story', plural: 'stories'),
+                                l10n.realmStoryCount(group.storyCount),
                                 style: EverloreTheme.ui(
                                   size: 11,
                                   color: accent,
@@ -262,14 +271,8 @@ class RealmGroupCard extends StatelessWidget {
 
   /// The scene tag is an internal word, so this card headed a playthrough
   /// with "Dialogue". Same fix as the Chronicle's almanac.
-  String _sceneLabel(String tag) =>
-      tag.trim().isEmpty ? 'Continue the story' : sceneMomentLabel(tag, '');
-
-  String _relative(DateTime date) {
-    final diff = DateTime.now().difference(date);
-    if (diff.inDays >= 1) return '${diff.inDays}d ago';
-    if (diff.inHours >= 1) return '${diff.inHours}h ago';
-    if (diff.inMinutes >= 1) return '${diff.inMinutes}m ago';
-    return 'now';
-  }
+  String _sceneLabel(String tag, AppLocalizations l10n) =>
+      tag.trim().isEmpty
+          ? l10n.realmContinueTheStory
+          : sceneMomentLabel(tag, '');
 }

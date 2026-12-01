@@ -6,6 +6,7 @@ import '../../../core/guide/guide_flows.dart';
 import '../../../core/guide/guide_ids.dart';
 import '../../../core/guide/guide_progress.dart';
 import '../../../core/guide/guide_trigger.dart';
+import '../../../core/l10n/l10n.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -110,6 +111,7 @@ class _HomeViewState extends State<_HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: Stack(
@@ -159,12 +161,12 @@ class _HomeViewState extends State<_HomeView> {
                           previous.total != current.total,
                       builder: (context, state) {
                         return EverloreTopBar(
-                          title: 'Your Realms',
+                          title: l10n.homeTitle,
                           subtitle: state.realms.isEmpty
                               ? (_searchController.text.isNotEmpty
-                                    ? 'No matching realms'
-                                    : 'No realms yet')
-                              : '${state.total} ${state.total == 1 ? 'realm' : 'realms'}',
+                                    ? l10n.homeNoMatchingRealms
+                                    : l10n.homeNoRealmsYet)
+                              : l10n.homeRealmCount(state.total),
                           backgroundOpacity: 0.68,
                           showNotifications: true,
                           actions: [
@@ -173,8 +175,8 @@ class _HomeViewState extends State<_HomeView> {
                                   ? Icons.close_rounded
                                   : Icons.search_rounded,
                               tooltip: _searchOpen
-                                  ? 'Close search'
-                                  : 'Search realms',
+                                  ? l10n.homeCloseSearchTooltip
+                                  : l10n.homeSearchRealmsTooltip,
                               onTap: _toggleSearch,
                             ),
                           ],
@@ -196,7 +198,7 @@ class _HomeViewState extends State<_HomeView> {
                                   size: 14,
                                   color: EverloreTheme.parchment,
                                 ),
-                                decoration: _realmSearchDecoration(),
+                                decoration: _realmSearchDecoration(l10n),
                               ),
                             )
                           : const SizedBox.shrink(),
@@ -320,6 +322,7 @@ class _UnauthView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -339,20 +342,20 @@ class _UnauthView extends StatelessWidget {
               child: const EvIcon(AppIcons.lockedGate, size: 68),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Your realms await',
+            Text(
+              l10n.homeUnauthTitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 color: EverloreTheme.parchment,
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Sign in to access your adventures and continue your story.',
+            Text(
+              l10n.homeUnauthMessage,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 color: EverloreTheme.ash,
                 fontSize: 14,
                 height: 1.5,
@@ -360,16 +363,16 @@ class _UnauthView extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             NeuButton(
-              label: 'Sign In',
+              label: l10n.homeSignIn,
               icon: Icons.login,
               onTap: () => context.push('/auth'),
             ),
             const SizedBox(height: 12),
             TextButton(
               onPressed: () => context.go('/discover'),
-              child: const Text(
-                'Browse Worlds First',
-                style: TextStyle(color: EverloreTheme.ash),
+              child: Text(
+                l10n.homeBrowseWorldsFirst,
+                style: const TextStyle(color: EverloreTheme.ash),
               ),
             ),
           ],
@@ -385,16 +388,19 @@ class _EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return EverloreEmptyState(
       icon: isSearchEmpty
           ? Icons.search_off_rounded
           : Icons.auto_stories_rounded,
-      eyebrow: isSearchEmpty ? 'NO MATCHES' : 'YOUR REALMS',
-      title: isSearchEmpty ? 'No realms found' : 'Your first realm awaits',
+      eyebrow: isSearchEmpty
+          ? l10n.homeEmptySearchEyebrow
+          : l10n.homeEmptyEyebrow,
+      title: isSearchEmpty ? l10n.homeEmptySearchTitle : l10n.homeEmptyTitle,
       message: isSearchEmpty
-          ? 'Try another title or clear the search to see all your realms.'
-          : 'Choose a world, step through its threshold, and let your story take its first breath.',
-      actionLabel: isSearchEmpty ? 'Clear search' : 'Explore worlds',
+          ? l10n.homeEmptySearchMessage
+          : l10n.homeEmptyMessage,
+      actionLabel: isSearchEmpty ? l10n.homeClearSearch : l10n.homeExploreWorlds,
       actionIcon: isSearchEmpty ? Icons.close_rounded : Icons.explore_rounded,
       accent: EverloreTheme.gold,
       // Only the genuinely-empty shelf is a first-run moment. A search that
@@ -408,8 +414,8 @@ class _EmptyView extends StatelessWidget {
   }
 }
 
-InputDecoration _realmSearchDecoration() => InputDecoration(
-  hintText: 'Search your realms',
+InputDecoration _realmSearchDecoration(AppLocalizations l10n) => InputDecoration(
+  hintText: l10n.homeSearchHint,
   hintStyle: EverloreTheme.ui(size: 14, color: EverloreTheme.ash),
   prefixIcon: const Icon(Icons.search_rounded, color: EverloreTheme.goldDim),
   filled: true,
@@ -439,6 +445,7 @@ class _ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -447,10 +454,10 @@ class _ErrorView extends StatelessWidget {
           children: [
             const EvIcon(AppIcons.errorRune, size: 110),
             const SizedBox(height: 20),
-            const Text(
-              'Could not summon realms',
+            Text(
+              l10n.homeErrorTitle,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 color: EverloreTheme.parchment,
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -468,7 +475,7 @@ class _ErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             NeuButton(
-              label: 'Try Again',
+              label: l10n.homeTryAgain,
               onTap: () => context.read<HomeCubit>().loadInstances(),
             ),
           ],

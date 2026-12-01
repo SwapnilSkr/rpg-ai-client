@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/telemetry/telemetry.dart';
 import '../../../../../shared/models/world_instance.dart';
 import '../../../../../app/theme/nexus_theme.dart';
@@ -40,7 +42,8 @@ class WorldCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = instance.template?['title'] as String? ?? 'Untitled Realm';
+    final l10n = context.l10n;
+    final title = instance.template?['title'] as String? ?? l10n.realmUntitled;
     final description = instance.template?['description'] as String? ?? '';
     final isSentient = instance.template?['is_sentient'] as bool? ?? false;
     final imageUrl = instance.template?['image_url'] as String? ?? '';
@@ -152,8 +155,8 @@ class WorldCard extends StatelessWidget {
                                   const SizedBox(height: 2),
                                   Text(
                                     isSentient
-                                        ? 'Sentient World'
-                                        : 'Game Master World',
+                                        ? l10n.realmKindSentient
+                                        : l10n.realmKindGameMaster,
                                     style: TextStyle(
                                       color: accentColor.withValues(alpha: 0.8),
                                       fontSize: 11,
@@ -214,14 +217,14 @@ class WorldCard extends StatelessWidget {
                             _Stat(
                               icon: AppIcons.event,
                               label: '${instance.meta.totalEvents}',
-                              tooltip: 'Events',
+                              tooltip: l10n.realmEventsTooltip,
                               color: accentColor,
                             ),
                             const SizedBox(width: 16),
                             _Stat(
                               icon: AppIcons.echo,
                               label: '${instance.meta.totalMemories}',
-                              tooltip: 'Echoes',
+                              tooltip: l10n.realmEchoesTooltip,
                               color: accentColor,
                             ),
                             const SizedBox(width: 12),
@@ -230,6 +233,7 @@ class WorldCard extends StatelessWidget {
                             _TimeAgo(
                               dateTime: instance.meta.lastActiveAt,
                               color: accentColor,
+                              l10n: l10n,
                             ),
                           ],
                         ),
@@ -246,6 +250,7 @@ class WorldCard extends StatelessWidget {
   }
 
   void _showOptions(BuildContext context) {
+    final l10n = context.l10n;
     Telemetry.instance.sheet('world_options');
     showModalBottomSheet(
       useRootNavigator: true,
@@ -265,9 +270,8 @@ class WorldCard extends StatelessWidget {
               if (onArchive != null)
                 _OptionTile(
                   icon: AppIcons.seal,
-                  label: 'Seal Realm (Archive)',
-                  subtitle:
-                      'Preserve your story but hide it from active realms',
+                  label: l10n.realmSealOptionTitle,
+                  subtitle: l10n.realmSealOptionSubtitle,
                   onTap: () {
                     Navigator.pop(ctx);
                     onArchive!();
@@ -276,8 +280,8 @@ class WorldCard extends StatelessWidget {
               if (onDelete != null)
                 _OptionTile(
                   icon: AppIcons.destroy,
-                  label: 'Destroy Realm (Delete)',
-                  subtitle: 'Permanently erase this realm and all its echoes',
+                  label: l10n.realmDestroyOptionTitle,
+                  subtitle: l10n.realmDestroyOptionSubtitle,
                   isDestructive: true,
                   onTap: () {
                     Navigator.pop(ctx);
@@ -292,6 +296,7 @@ class WorldCard extends StatelessWidget {
   }
 
   void _confirmDelete(BuildContext context) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -300,26 +305,39 @@ class WorldCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: EverloreTheme.crimson.withValues(alpha: 0.3)),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.warning_amber, color: EverloreTheme.crimson, size: 24),
-            SizedBox(width: 10),
-            Text(
-              'Destroy This Realm?',
-              style: TextStyle(color: EverloreTheme.parchment, fontSize: 18),
+            const Icon(
+              Icons.warning_amber,
+              color: EverloreTheme.crimson,
+              size: 24,
+            ),
+            const SizedBox(width: 10),
+            Flexible(
+              child: Text(
+                l10n.realmDestroyDialogTitle,
+                style: const TextStyle(
+                  color: EverloreTheme.parchment,
+                  fontSize: 18,
+                ),
+              ),
             ),
           ],
         ),
-        content: const Text(
-          'This will permanently delete your realm and all its history, memories, and echoes. This action cannot be undone.',
-          style: TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
+        content: Text(
+          l10n.realmDestroyDialogBody,
+          style: const TextStyle(
+            color: EverloreTheme.ash,
+            fontSize: 14,
+            height: 1.5,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text(
-              'Keep Realm',
-              style: TextStyle(color: EverloreTheme.ash),
+            child: Text(
+              l10n.realmDestroyDialogKeep,
+              style: const TextStyle(color: EverloreTheme.ash),
             ),
           ),
           TextButton(
@@ -327,9 +345,9 @@ class WorldCard extends StatelessWidget {
               Navigator.pop(ctx);
               onDelete?.call();
             },
-            child: const Text(
-              'Destroy Forever',
-              style: TextStyle(color: EverloreTheme.crimson),
+            child: Text(
+              l10n.realmDestroyDialogConfirm,
+              style: const TextStyle(color: EverloreTheme.crimson),
             ),
           ),
         ],
@@ -450,27 +468,22 @@ class _SceneTag extends StatelessWidget {
 class _TimeAgo extends StatelessWidget {
   final DateTime? dateTime;
   final Color color;
+  final AppLocalizations l10n;
 
-  const _TimeAgo({this.dateTime, required this.color});
+  const _TimeAgo({
+    this.dateTime,
+    required this.color,
+    required this.l10n,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      _format(dateTime),
+      formatRelativeTime(l10n, dateTime),
       style: TextStyle(
         color: EverloreTheme.ash.withValues(alpha: 0.6),
         fontSize: 11,
       ),
     );
-  }
-
-  String _format(DateTime? dt) {
-    if (dt == null) return '';
-    final diff = DateTime.now().difference(dt);
-    if (diff.inDays > 7) return '${(diff.inDays / 7).floor()}w ago';
-    if (diff.inDays > 0) return '${diff.inDays}d ago';
-    if (diff.inHours > 0) return '${diff.inHours}h ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes}m ago';
-    return 'just now';
   }
 }

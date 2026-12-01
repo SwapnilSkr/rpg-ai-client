@@ -339,5 +339,715 @@
   "welcomeExistingAccount": "I already have an account",
   "@welcomeExistingAccount": {
     "description": "Secondary sign-in link on the welcome screen."
+  },
+  "relativeTimeWeeksAgo": "{count}w ago",
+  "@relativeTimeWeeksAgo": {
+    "description": "Short relative time in weeks.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeTimeDaysAgo": "{count}d ago",
+  "@relativeTimeDaysAgo": {
+    "description": "Short relative time in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeTimeHoursAgo": "{count}h ago",
+  "@relativeTimeHoursAgo": {
+    "description": "Short relative time in hours.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeTimeMinutesAgo": "{count}m ago",
+  "@relativeTimeMinutesAgo": {
+    "description": "Short relative time in minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeTimeJustNow": "just now",
+  "@relativeTimeJustNow": {
+    "description": "Short relative time under one minute (standard form)."
+  },
+  "relativeTimeNow": "now",
+  "@relativeTimeNow": {
+    "description": "Short relative time under one minute (compact card form)."
+  },
+  "homeTitle": "Your Realms",
+  "@homeTitle": {
+    "description": "Top bar title on the Realms home tab."
+  },
+  "homeNoMatchingRealms": "No matching realms",
+  "@homeNoMatchingRealms": {
+    "description": "Top bar subtitle on Home when a search returns no realms."
+  },
+  "homeNoRealmsYet": "No realms yet",
+  "@homeNoRealmsYet": {
+    "description": "Top bar subtitle on Home when the player has no realms."
+  },
+  "homeRealmCount": "{count, plural, =1{{count} realm} other{{count} realms}}",
+  "@homeRealmCount": {
+    "description": "Top bar subtitle showing how many realms the player has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCloseSearchTooltip": "Close search",
+  "@homeCloseSearchTooltip": {
+    "description": "Tooltip for closing the search bar on Home and Explore."
+  },
+  "homeSearchRealmsTooltip": "Search realms",
+  "@homeSearchRealmsTooltip": {
+    "description": "Tooltip for opening the search bar on Home."
+  },
+  "homeSearchHint": "Search your realms",
+  "@homeSearchHint": {
+    "description": "Hint text inside the Home search field."
+  },
+  "homeUnauthTitle": "Your realms await",
+  "@homeUnauthTitle": {
+    "description": "Heading on Home when signed out."
+  },
+  "homeUnauthMessage": "Sign in to access your adventures and continue your story.",
+  "@homeUnauthMessage": {
+    "description": "Body copy on Home when signed out."
+  },
+  "homeSignIn": "Sign In",
+  "@homeSignIn": {
+    "description": "Primary sign-in button on Home when signed out."
+  },
+  "homeBrowseWorldsFirst": "Browse Worlds First",
+  "@homeBrowseWorldsFirst": {
+    "description": "Secondary button on Home when signed out."
+  },
+  "homeEmptySearchEyebrow": "NO MATCHES",
+  "@homeEmptySearchEyebrow": {
+    "description": "Uppercase eyebrow when Home search finds no realms."
+  },
+  "homeEmptyEyebrow": "YOUR REALMS",
+  "@homeEmptyEyebrow": {
+    "description": "Uppercase eyebrow when Home has no realms yet."
+  },
+  "homeEmptySearchTitle": "No realms found",
+  "@homeEmptySearchTitle": {
+    "description": "Title when Home search finds no realms."
+  },
+  "homeEmptyTitle": "Your first realm awaits",
+  "@homeEmptyTitle": {
+    "description": "Title when Home has no realms yet."
+  },
+  "homeEmptySearchMessage": "Try another title or clear the search to see all your realms.",
+  "@homeEmptySearchMessage": {
+    "description": "Message when Home search finds no realms."
+  },
+  "homeEmptyMessage": "Choose a world, step through its threshold, and let your story take its first breath.",
+  "@homeEmptyMessage": {
+    "description": "Message when Home has no realms yet."
+  },
+  "homeClearSearch": "Clear search",
+  "@homeClearSearch": {
+    "description": "Action button to clear an active search."
+  },
+  "homeExploreWorlds": "Explore worlds",
+  "@homeExploreWorlds": {
+    "description": "Action button to go to Explore."
+  },
+  "homeErrorTitle": "Could not summon realms",
+  "@homeErrorTitle": {
+    "description": "Heading on Home when loading realms fails."
+  },
+  "homeTryAgain": "Try Again",
+  "@homeTryAgain": {
+    "description": "Retry button label on error states."
+  },
+  "homeUntitledStory": "Untitled Story",
+  "@homeUntitledStory": {
+    "description": "Fallback title on the Continue Story card."
+  },
+  "homeContinueYourStory": "Continue your story",
+  "@homeContinueYourStory": {
+    "description": "Subtitle on Continue Story card and primary button on single-story continue sheet."
+  },
+  "homeContinue": "Continue",
+  "@homeContinue": {
+    "description": "Short Continue CTA label on realm and continue cards."
+  },
+  "homeSignUpToUseApp": "Sign up to use the app",
+  "@homeSignUpToUseApp": {
+    "description": "Button label on the legacy MyHomePage placeholder screen."
+  },
+  "realmUntitled": "Untitled Realm",
+  "@realmUntitled": {
+    "description": "Fallback title for a realm card."
+  },
+  "realmKindSentient": "Sentient World",
+  "@realmKindSentient": {
+    "description": "Kind subtitle for a sentient world."
+  },
+  "realmKindGameMaster": "Game Master World",
+  "@realmKindGameMaster": {
+    "description": "Kind subtitle for a game master world."
+  },
+  "realmEventCount": "{count, plural, =1{{count} event} other{{count} events}}",
+  "@realmEventCount": {
+    "description": "Event count on a realm card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmEchoCount": "{count, plural, =1{{count} echo} other{{count} echoes}}",
+  "@realmEchoCount": {
+    "description": "Echo count on a realm card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmStoryCount": "{count, plural, =1{{count} story} other{{count} stories}}",
+  "@realmStoryCount": {
+    "description": "Story count chip on a realm group card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmContinueTheStory": "Continue the story",
+  "@realmContinueTheStory": {
+    "description": "Fallback scene label on a realm group card when scene tag is empty."
+  },
+  "realmEventsTooltip": "Events",
+  "@realmEventsTooltip": {
+    "description": "Tooltip for events stat on a world card."
+  },
+  "realmEchoesTooltip": "Echoes",
+  "@realmEchoesTooltip": {
+    "description": "Tooltip for echoes stat on a world card."
+  },
+  "realmSealOptionTitle": "Seal Realm (Archive)",
+  "@realmSealOptionTitle": {
+    "description": "Action sheet title to archive a realm."
+  },
+  "realmSealOptionSubtitle": "Preserve your story but hide it from active realms",
+  "@realmSealOptionSubtitle": {
+    "description": "Action sheet subtitle to archive a realm."
+  },
+  "realmDestroyOptionTitle": "Destroy Realm (Delete)",
+  "@realmDestroyOptionTitle": {
+    "description": "Action sheet title to delete a realm."
+  },
+  "realmDestroyOptionSubtitle": "Permanently erase this realm and all its echoes",
+  "@realmDestroyOptionSubtitle": {
+    "description": "Action sheet subtitle to delete a realm."
+  },
+  "realmDestroyDialogTitle": "Destroy This Realm?",
+  "@realmDestroyDialogTitle": {
+    "description": "Confirmation dialog title when deleting a realm."
+  },
+  "realmDestroyDialogBody": "This will permanently delete your realm and all its history, memories, and echoes. This action cannot be undone.",
+  "@realmDestroyDialogBody": {
+    "description": "Confirmation dialog body when deleting a realm."
+  },
+  "realmDestroyDialogKeep": "Keep Realm",
+  "@realmDestroyDialogKeep": {
+    "description": "Cancel button in the destroy realm dialog."
+  },
+  "realmDestroyDialogConfirm": "Destroy Forever",
+  "@realmDestroyDialogConfirm": {
+    "description": "Destructive confirm button in the destroy realm dialog."
+  },
+  "realmPlaythroughsLoadError": "Could not load these playthroughs.",
+  "@realmPlaythroughsLoadError": {
+    "description": "Fallback error when loading playthroughs for a realm fails."
+  },
+  "realmPlaythroughsDefaultTitle": "Your stories",
+  "@realmPlaythroughsDefaultTitle": {
+    "description": "Fallback app bar title on the realm playthroughs screen."
+  },
+  "realmBeginNewStory": "Begin a new story",
+  "@realmBeginNewStory": {
+    "description": "Button to start a fresh story in a realm."
+  },
+  "realmPlaythroughsErrorTitle": "Could not reach your stories",
+  "@realmPlaythroughsErrorTitle": {
+    "description": "Error heading on the realm playthroughs screen."
+  },
+  "realmPlaythroughsEmptyEyebrow": "UNWRITTEN CHAPTER",
+  "@realmPlaythroughsEmptyEyebrow": {
+    "description": "Uppercase eyebrow when a realm has no stories yet."
+  },
+  "realmPlaythroughsEmptyTitle": "No stories in this realm yet",
+  "@realmPlaythroughsEmptyTitle": {
+    "description": "Empty state title on the realm playthroughs screen."
+  },
+  "realmPlaythroughsEmptyMessage": "Begin a fresh playthrough and this realm will keep every chapter here.",
+  "@realmPlaythroughsEmptyMessage": {
+    "description": "Empty state message on the realm playthroughs screen."
+  },
+  "realmBeginAStory": "Begin a story",
+  "@realmBeginAStory": {
+    "description": "Empty state CTA on the realm playthroughs screen."
+  },
+  "realmPickUpWhereLeftOff": "Pick up where you left off",
+  "@realmPickUpWhereLeftOff": {
+    "description": "Section header on the realm playthroughs screen."
+  },
+  "realmStoriesInProgress": "{count, plural, =1{{count} story in progress} other{{count} stories in progress}}",
+  "@realmStoriesInProgress": {
+    "description": "Subtitle count of stories in progress on the realm playthroughs screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmArchiveError": "Could not archive that playthrough.",
+  "@realmArchiveError": {
+    "description": "Fallback error notice when archiving a playthrough fails."
+  },
+  "realmDeleteError": "Could not delete that playthrough.",
+  "@realmDeleteError": {
+    "description": "Fallback error notice when deleting a playthrough fails."
+  },
+  "realmStoryNumber": "Story {index}",
+  "@realmStoryNumber": {
+    "description": "Numbered title for a playthrough in a realm.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "realmTurnCount": "{count, plural, =1{{count} turn} other{{count} turns}}",
+  "@realmTurnCount": {
+    "description": "Turn count on a story card or picker tile.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmSealStoryTitle": "Seal this story",
+  "@realmSealStoryTitle": {
+    "description": "Action sheet title to archive a single story."
+  },
+  "realmSealStorySubtitle": "Hide it from your active realms",
+  "@realmSealStorySubtitle": {
+    "description": "Action sheet subtitle to archive a single story."
+  },
+  "realmDestroyStoryTitle": "Destroy this story",
+  "@realmDestroyStoryTitle": {
+    "description": "Action sheet title to delete a single story."
+  },
+  "realmDestroyStorySubtitle": "Erase it and all its echoes forever",
+  "@realmDestroyStorySubtitle": {
+    "description": "Action sheet subtitle to delete a single story."
+  },
+  "realmDestroyStoryDialogTitle": "Destroy this story?",
+  "@realmDestroyStoryDialogTitle": {
+    "description": "Confirmation dialog title when deleting a story."
+  },
+  "realmDestroyStoryDialogBody": "This will permanently erase this story and everything that happened in it.",
+  "@realmDestroyStoryDialogBody": {
+    "description": "Confirmation dialog body when deleting a story."
+  },
+  "realmKeepIt": "Keep it",
+  "@realmKeepIt": {
+    "description": "Cancel button in the destroy story dialog."
+  },
+  "realmDestroyForever": "Destroy forever",
+  "@realmDestroyForever": {
+    "description": "Destructive confirm button in the destroy story dialog."
+  },
+  "realmEnterError": "Could not enter that realm.",
+  "@realmEnterError": {
+    "description": "Fallback error notice when entering a realm fails."
+  },
+  "realmPersonaSheetTitle": "Who enters this story?",
+  "@realmPersonaSheetTitle": {
+    "description": "Title of the persona picker sheet when starting a sentient story."
+  },
+  "realmPersonaSheetSubtitle": "A persona is who you are when you cross over — a name, a history, a way of being.",
+  "@realmPersonaSheetSubtitle": {
+    "description": "Explanation on the persona picker sheet."
+  },
+  "realmPersonaSheetHeading": "YOUR PERSONAS",
+  "@realmPersonaSheetHeading": {
+    "description": "Uppercase label above the list of saved personas."
+  },
+  "realmContinueWithoutPersona": "Continue without one",
+  "@realmContinueWithoutPersona": {
+    "description": "Button to skip choosing a persona when starting a story."
+  },
+  "realmCreatePersona": "Create one",
+  "@realmCreatePersona": {
+    "description": "Button to create a new persona from the story entry sheet."
+  },
+  "realmContinueSheetTitle": "You've wandered here before",
+  "@realmContinueSheetTitle": {
+    "description": "Heading on the sheet shown when entering a world with existing stories."
+  },
+  "realmContinueSheetMultiple": "Your stories in {worldTitle} are waiting. Pick one up or begin anew.",
+  "@realmContinueSheetMultiple": {
+    "description": "Subtitle on the continue sheet when multiple stories exist.",
+    "placeholders": {
+      "worldTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "realmContinueSheetSingle": "Your story in {worldTitle} awaits. Continue where you left off, or begin a fresh journey.",
+  "@realmContinueSheetSingle": {
+    "description": "Subtitle on the continue sheet when one story exists.",
+    "placeholders": {
+      "worldTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "realmBeginAnew": "Begin anew",
+  "@realmBeginAnew": {
+    "description": "Secondary button on the single-story continue sheet."
+  },
+  "realmLastVisited": "Last visited {time}",
+  "@realmLastVisited": {
+    "description": "Subtitle on a story pick tile when turn count is zero and a last visited time exists.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "realmReadyToContinue": "Ready to continue",
+  "@realmReadyToContinue": {
+    "description": "Fallback subtitle on a story pick tile."
+  },
+  "exploreTitle": "Explore",
+  "@exploreTitle": {
+    "description": "Top bar title on the Explore tab."
+  },
+  "exploreSubtitle": "Find worlds and characters",
+  "@exploreSubtitle": {
+    "description": "Top bar subtitle on the Explore tab."
+  },
+  "exploreSearchTooltip": "Search Explore",
+  "@exploreSearchTooltip": {
+    "description": "Tooltip for opening the search bar on Explore."
+  },
+  "exploreSearchHint": "Search worlds and characters",
+  "@exploreSearchHint": {
+    "description": "Hint text inside the Explore search field."
+  },
+  "exploreLoadError": "Could not load worlds.",
+  "@exploreLoadError": {
+    "description": "Fallback error when loading published worlds fails."
+  },
+  "exploreClear": "Clear",
+  "@exploreClear": {
+    "description": "Short clear button on the filter summary line and filter sheet."
+  },
+  "exploreTabForYou": "For You",
+  "@exploreTabForYou": {
+    "description": "First tab pill and default sort option on Explore."
+  },
+  "exploreTabGroupChats": "Group chats",
+  "@exploreTabGroupChats": {
+    "description": "Second tab pill on Explore."
+  },
+  "exploreFilterTooltip": "Filter Explore",
+  "@exploreFilterTooltip": {
+    "description": "Tooltip for the Explore filter button."
+  },
+  "exploreGroupEmptyEyebrow": "GATHERING",
+  "@exploreGroupEmptyEyebrow": {
+    "description": "Uppercase eyebrow on the empty Group chats tab."
+  },
+  "exploreNoMatchesTitle": "No matches found",
+  "@exploreNoMatchesTitle": {
+    "description": "Empty state title when Explore search or filters find nothing."
+  },
+  "exploreNoGroupsTitle": "No group chats in view",
+  "@exploreNoGroupsTitle": {
+    "description": "Empty state title on the Group chats tab when none exist."
+  },
+  "exploreNoGroupsSearchMessage": "Try adjusting your search terms to uncover more group chats.",
+  "@exploreNoGroupsSearchMessage": {
+    "description": "Empty state message on Group chats tab when searching."
+  },
+  "exploreNoGroupsMessage": "New group chats are always being forged. Check back soon.",
+  "@exploreNoGroupsMessage": {
+    "description": "Empty state message on Group chats tab when none exist."
+  },
+  "exploreErrorTitle": "Could not reach the realm",
+  "@exploreErrorTitle": {
+    "description": "Error heading on Explore."
+  },
+  "exploreEmptyEyebrow": "ARCHIVE",
+  "@exploreEmptyEyebrow": {
+    "description": "Uppercase eyebrow on the empty Explore grid."
+  },
+  "exploreNoWorldsTitle": "No worlds in view",
+  "@exploreNoWorldsTitle": {
+    "description": "Empty state title on Explore when a shelf has no worlds."
+  },
+  "exploreNoWorldsSearchMessage": "Try adjusting your filters or search terms to uncover more realms.",
+  "@exploreNoWorldsSearchMessage": {
+    "description": "Empty state message on Explore when filters or search return nothing."
+  },
+  "exploreNoWorldsMessage": "Try another shelf or return soon—new realms are always being forged.",
+  "@exploreNoWorldsMessage": {
+    "description": "Empty state message on Explore when a shelf is empty."
+  },
+  "exploreClearFilters": "Clear filters",
+  "@exploreClearFilters": {
+    "description": "Action button to clear filters and search on Explore."
+  },
+  "exploreShowEverything": "Show everything",
+  "@exploreShowEverything": {
+    "description": "Action button to return to the For You tab from an empty genre tab."
+  },
+  "exploreKindCharacter": "Character",
+  "@exploreKindCharacter": {
+    "description": "Fallback genre chip label for a character template."
+  },
+  "exploreKindSentient": "Led by a soul",
+  "@exploreKindSentient": {
+    "description": "Fallback genre chip label for a sentient world card on Explore."
+  },
+  "exploreKindWorld": "World",
+  "@exploreKindWorld": {
+    "description": "Fallback genre chip label for a standard world card on Explore."
+  },
+  "exploreFiltersTitle": "Filters",
+  "@exploreFiltersTitle": {
+    "description": "Title of the Explore filter bottom sheet."
+  },
+  "exploreFilterCloseTooltip": "Close",
+  "@exploreFilterCloseTooltip": {
+    "description": "Tooltip on the close icon of the Explore filter sheet."
+  },
+  "exploreFilterShowHeading": "SHOW",
+  "@exploreFilterShowHeading": {
+    "description": "Uppercase section label for the kind filter in the Explore filter sheet."
+  },
+  "exploreFilterAll": "All",
+  "@exploreFilterAll": {
+    "description": "All option in kind filter chips."
+  },
+  "exploreFilterWorlds": "Worlds",
+  "@exploreFilterWorlds": {
+    "description": "Worlds option in kind filter chips and filter summary."
+  },
+  "exploreFilterCharacters": "Characters",
+  "@exploreFilterCharacters": {
+    "description": "Characters option in kind filter chips and filter summary."
+  },
+  "exploreFilterInterestsHeading": "INTERESTS",
+  "@exploreFilterInterestsHeading": {
+    "description": "Uppercase section label for the style filter in the Explore filter sheet."
+  },
+  "exploreFilterInterestsCount": "{count, plural, =1{{count} interest} other{{count} interests}}",
+  "@exploreFilterInterestsCount": {
+    "description": "Count of selected interests shown in the Explore filter summary line.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreFilterSortHeading": "SORT",
+  "@exploreFilterSortHeading": {
+    "description": "Uppercase section label for the sort options in the Explore filter sheet."
+  },
+  "exploreFilterNewest": "Newest",
+  "@exploreFilterNewest": {
+    "description": "Newest sort option in the Explore filter sheet and filter summary."
+  },
+  "exploreFilterApply": "Apply",
+  "@exploreFilterApply": {
+    "description": "Primary Apply button on the Explore filter sheet."
+  },
+  "exploreBrowseTitle": "Explore Worlds",
+  "@exploreBrowseTitle": {
+    "description": "App bar title on the browse templates screen."
+  },
+  "exploreBrowseSubtitle": "Choose your next adventure",
+  "@exploreBrowseSubtitle": {
+    "description": "App bar subtitle on the browse templates screen."
+  },
+  "exploreBrowseSearchHint": "Search for a world...",
+  "@exploreBrowseSearchHint": {
+    "description": "Search input hint on the browse templates screen."
+  },
+  "exploreBrowseErrorTitle": "Could not reach Everlore",
+  "@exploreBrowseErrorTitle": {
+    "description": "Error heading on the browse templates screen."
+  },
+  "exploreBrowseEmptyCharEyebrow": "CHARACTER FORGE",
+  "@exploreBrowseEmptyCharEyebrow": {
+    "description": "Uppercase eyebrow when browse templates has no characters."
+  },
+  "exploreBrowseEmptyEyebrow": "EXPLORE",
+  "@exploreBrowseEmptyEyebrow": {
+    "description": "Uppercase eyebrow when browse templates search has no results."
+  },
+  "exploreBrowseEmptyCharTitle": "No characters here yet",
+  "@exploreBrowseEmptyCharTitle": {
+    "description": "Empty state title when browse templates has no characters."
+  },
+  "exploreBrowseEmptySearchTitle": "Nothing answered that search",
+  "@exploreBrowseEmptySearchTitle": {
+    "description": "Empty state title when browse templates search has no results."
+  },
+  "exploreBrowseEmptyCharMessage": "Create a character to give this shelf its first voice.",
+  "@exploreBrowseEmptyCharMessage": {
+    "description": "Empty state message when browse templates has no characters."
+  },
+  "exploreBrowseEmptySearchMessage": "Try a different phrase, or clear the search to see every realm.",
+  "@exploreBrowseEmptySearchMessage": {
+    "description": "Empty state message when browse templates search has no results."
+  },
+  "exploreBrowseCreateCharacter": "Create character",
+  "@exploreBrowseCreateCharacter": {
+    "description": "Action button to create a character from the empty browse screen."
+  },
+  "exploreBrowseCharacterCount": "{count, plural, =1{{count} CHARACTER} other{{count} CHARACTERS}}",
+  "@exploreBrowseCharacterCount": {
+    "description": "Uppercase section header count of characters on the browse screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exploreBrowseWorldsFoundCount": "{count, plural, =1{{count} WORLD FOUND} other{{count} WORLDS FOUND}}",
+  "@exploreBrowseWorldsFoundCount": {
+    "description": "Uppercase section header count of worlds found on the browse screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldFallbackTitle": "this world",
+  "@worldFallbackTitle": {
+    "description": "Fallback title passed to the entry flow if a world title is missing."
+  },
+  "worldNotFoundAppBar": "World Not Found",
+  "@worldNotFoundAppBar": {
+    "description": "App bar title when a world cannot be found."
+  },
+  "worldNotFoundEyebrow": "LOST REALM",
+  "@worldNotFoundEyebrow": {
+    "description": "Uppercase eyebrow on the world not found screen."
+  },
+  "worldNotFoundTitle": "This world is beyond the veil",
+  "@worldNotFoundTitle": {
+    "description": "Heading on the world not found screen."
+  },
+  "worldNotFoundMessage": "It may have been moved or withdrawn. Return to the shelves to find another story.",
+  "@worldNotFoundMessage": {
+    "description": "Body copy on the world not found screen."
+  },
+  "worldReportOrHideTooltip": "Report or hide this world",
+  "@worldReportOrHideTooltip": {
+    "description": "Tooltip on the safety menu button on the World page."
+  },
+  "worldBadgeCharacterStory": "Character Story",
+  "@worldBadgeCharacterStory": {
+    "description": "Hero badge for a character story on the World page."
+  },
+  "worldBadgeLedByOneSoul": "Led by one soul",
+  "@worldBadgeLedByOneSoul": {
+    "description": "Hero badge for a sentient world on the World page."
+  },
+  "worldBadgeToldByNarrator": "Told by a narrator",
+  "@worldBadgeToldByNarrator": {
+    "description": "Hero badge for a game master world on the World page."
+  },
+  "worldWhatAwaits": "WHAT AWAITS",
+  "@worldWhatAwaits": {
+    "description": "Uppercase panel label for the world's opening invitation."
+  },
+  "worldAtAGlance": "WORLD AT A GLANCE",
+  "@worldAtAGlance": {
+    "description": "Uppercase section header on the World page."
+  },
+  "worldFactCharacterFirst": "Character-first story",
+  "@worldFactCharacterFirst": {
+    "description": "Fact pill for a character story on the World page."
+  },
+  "worldFactFullWorldLead": "Full world · lead character",
+  "@worldFactFullWorldLead": {
+    "description": "Fact pill for a sentient world on the World page."
+  },
+  "worldFactFullWorldNarrator": "Full world · neutral narrator",
+  "@worldFactFullWorldNarrator": {
+    "description": "Fact pill for a game master world on the World page."
+  },
+  "worldFactOpenEnded": "Open-ended story",
+  "@worldFactOpenEnded": {
+    "description": "Fallback style fact pill on the World page when no style is set."
+  },
+  "worldFactChoicesShapePath": "Choices shape the path",
+  "@worldFactChoicesShapePath": {
+    "description": "Fallback threads fact pill on the World page when no scene tags exist."
+  },
+  "worldStoryThreadCount": "{count, plural, =1{{count} story thread} other{{count} story threads}}",
+  "@worldStoryThreadCount": {
+    "description": "Fact pill showing the number of story threads on the World page.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldFromGuide": "FROM THE WORLD GUIDE",
+  "@worldFromGuide": {
+    "description": "Uppercase panel label for the world's lore section."
+  },
+  "worldWhereYouBegin": "WHERE YOU BEGIN",
+  "@worldWhereYouBegin": {
+    "description": "Uppercase section header above starting stats on the World page."
+  },
+  "worldKindsOfScenes": "KINDS OF SCENES",
+  "@worldKindsOfScenes": {
+    "description": "Uppercase section header above scene tags on the World page."
+  },
+  "worldEnterCta": "ENTER THIS WORLD",
+  "@worldEnterCta": {
+    "description": "Primary uppercase button at the bottom of the World page."
+  },
+  "worldDefaultInvitation": "Begin a realm and let your choices reveal what this world has in store.",
+  "@worldDefaultInvitation": {
+    "description": "Fallback text in the What Awaits panel when a world has no opening line."
+  },
+  "worldScopeCharacter": "A focused character-first story. Their backstory can naturally bring supporting characters and scenes into play.",
+  "@worldScopeCharacter": {
+    "description": "Scope description under World at a Glance for a character story."
+  },
+  "worldScopeSentient": "A whole world, guided by one character, with room for lore, company, and the scenes you walk.",
+  "@worldScopeSentient": {
+    "description": "Scope description under World at a Glance for a sentient world."
+  },
+  "worldScopeGameMaster": "A whole world, told by a narrator who is not one of its people.",
+  "@worldScopeGameMaster": {
+    "description": "Scope description under World at a Glance for a game master world."
   }
 }

@@ -14,6 +14,7 @@ import '../../../../shared/widgets/realm_backdrop.dart';
 import '../../../../shared/widgets/mature_content_chip.dart';
 import '../../moderation/data/moderation_repository.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/text_format.dart';
 
 class BrowseTemplatesScreen extends StatefulWidget {
@@ -99,9 +100,10 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
         _isLoading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _error = userFacingError(e, fallback: 'Could not load worlds.');
+        _error = userFacingError(e, fallback: context.l10n.exploreLoadError);
       });
     }
   }
@@ -142,6 +144,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       floatingActionButton: FloatingActionButton.extended(
@@ -153,7 +156,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
           size: 18,
         ),
         label: Text(
-          'Character',
+          l10n.exploreKindCharacter,
           style: EverloreTheme.ui(
             size: 13,
             color: EverloreTheme.parchment,
@@ -187,10 +190,10 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
           CustomScrollView(
             controller: _scrollController,
             slivers: [
-              _buildHeader(context),
-              _buildSearchBar(),
-              _buildSegments(),
-              _buildContent(context),
+              _buildHeader(context, l10n),
+              _buildSearchBar(l10n),
+              _buildSegments(l10n),
+              _buildContent(context, l10n),
               if (_isLoadingMore)
                 const SliverToBoxAdapter(
                   child: Padding(
@@ -207,17 +210,17 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
     );
   }
 
-  SliverToBoxAdapter _buildSegments() {
+  SliverToBoxAdapter _buildSegments(AppLocalizations l10n) {
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
         child: Row(
           children: [
-            _segChip('all', 'All'),
+            _segChip('all', l10n.exploreFilterAll),
             const SizedBox(width: 8),
-            _segChip('world', 'Worlds'),
+            _segChip('world', l10n.exploreFilterWorlds),
             const SizedBox(width: 8),
-            _segChip('character', 'Characters'),
+            _segChip('character', l10n.exploreFilterCharacters),
           ],
         ),
       ),
@@ -254,7 +257,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
     );
   }
 
-  SliverAppBar _buildHeader(BuildContext context) {
+  SliverAppBar _buildHeader(BuildContext context, AppLocalizations l10n) {
     return SliverAppBar(
       backgroundColor: Colors.transparent,
       pinned: true,
@@ -268,27 +271,27 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
         ),
         onPressed: () => context.canPop() ? context.pop() : context.go('/'),
       ),
-      title: const Column(
+      title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Explore Worlds',
-            style: TextStyle(
+            l10n.exploreBrowseTitle,
+            style: const TextStyle(
               color: EverloreTheme.parchment,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
           ),
           Text(
-            'Choose your next adventure',
-            style: TextStyle(color: EverloreTheme.ash, fontSize: 11),
+            l10n.exploreBrowseSubtitle,
+            style: const TextStyle(color: EverloreTheme.ash, fontSize: 11),
           ),
         ],
       ),
     );
   }
 
-  SliverToBoxAdapter _buildSearchBar() {
+  SliverToBoxAdapter _buildSearchBar(AppLocalizations l10n) {
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
@@ -307,7 +310,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
               fontSize: 14,
             ),
             decoration: InputDecoration(
-              hintText: 'Search for a world...',
+              hintText: l10n.exploreBrowseSearchHint,
               hintStyle: const TextStyle(
                 color: EverloreTheme.ash,
                 fontStyle: FontStyle.italic,
@@ -342,7 +345,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
     );
   }
 
-  Widget _buildContent(BuildContext context) {
+  Widget _buildContent(BuildContext context, AppLocalizations l10n) {
     if (_isLoading) {
       return const CoverGridSkeleton.sliver(
         count: 6,
@@ -360,9 +363,9 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
               children: [
                 const EvIcon(AppIcons.errorRune, size: 110),
                 const SizedBox(height: 16),
-                const Text(
-                  'Could not reach Everlore',
-                  style: TextStyle(
+                Text(
+                  l10n.exploreBrowseErrorTitle,
+                  style: const TextStyle(
                     color: EverloreTheme.parchment,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -381,7 +384,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: _loadTemplates,
-                  child: const Text('Try Again'),
+                  child: Text(l10n.homeTryAgain),
                 ),
               ],
             ),
@@ -398,14 +401,18 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
           icon: isChar
               ? Icons.person_add_alt_1_rounded
               : Icons.search_off_rounded,
-          eyebrow: isChar ? 'CHARACTER FORGE' : 'EXPLORE',
+          eyebrow: isChar
+              ? l10n.exploreBrowseEmptyCharEyebrow
+              : l10n.exploreBrowseEmptyEyebrow,
           title: isChar
-              ? 'No characters here yet'
-              : 'Nothing answered that search',
+              ? l10n.exploreBrowseEmptyCharTitle
+              : l10n.exploreBrowseEmptySearchTitle,
           message: isChar
-              ? 'Create a character to give this shelf its first voice.'
-              : 'Try a different phrase, or clear the search to see every realm.',
-          actionLabel: isChar ? 'Create character' : 'Clear search',
+              ? l10n.exploreBrowseEmptyCharMessage
+              : l10n.exploreBrowseEmptySearchMessage,
+          actionLabel: isChar
+              ? l10n.exploreBrowseCreateCharacter
+              : l10n.homeClearSearch,
           actionIcon: isChar ? Icons.add_rounded : Icons.restart_alt_rounded,
           accent: isChar ? EverloreTheme.violetBright : EverloreTheme.gold,
           onAction: isChar
@@ -419,8 +426,8 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
     }
 
     final label = _kindFilter == 'character'
-        ? '${visible.length} CHARACTER${visible.length == 1 ? '' : 'S'}'
-        : '${visible.length} WORLD${visible.length == 1 ? '' : 'S'} FOUND';
+        ? l10n.exploreBrowseCharacterCount(visible.length)
+        : l10n.exploreBrowseWorldsFoundCount(visible.length);
 
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 90),
@@ -435,6 +442,7 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
           final t = visible[index - 1];
           return _WorldCard(
             template: t,
+            l10n: l10n,
             onTap: () => context.push('/templates/${t.id}'),
           );
         }, childCount: visible.length + 1),
@@ -445,9 +453,14 @@ class _BrowseTemplatesScreenState extends State<BrowseTemplatesScreen> {
 
 class _WorldCard extends StatelessWidget {
   final WorldTemplate template;
+  final AppLocalizations l10n;
   final VoidCallback onTap;
 
-  const _WorldCard({required this.template, required this.onTap});
+  const _WorldCard({
+    required this.template,
+    required this.l10n,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -538,10 +551,10 @@ class _WorldCard extends StatelessWidget {
                                               template.narrativeStyle,
                                             )
                                           : template.isCharacter
-                                          ? 'Character'
+                                          ? l10n.exploreKindCharacter
                                           : template.isSentient
-                                          ? 'Sentient World'
-                                          : 'Game Master World',
+                                          ? l10n.realmKindSentient
+                                          : l10n.realmKindGameMaster,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: accentColor.withValues(

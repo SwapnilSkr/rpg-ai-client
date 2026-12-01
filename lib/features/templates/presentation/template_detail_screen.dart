@@ -17,6 +17,7 @@ import '../../../core/guide/guide_flows.dart';
 import '../../../core/guide/guide_ids.dart';
 import '../../../core/guide/guide_trigger.dart';
 import '../../../core/auth/auth_service.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../moderation/presentation/content_actions_sheet.dart';
 import '../../../shared/narrative_styles.dart';
 import '../../../shared/text_format.dart';
@@ -101,7 +102,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
   }
 
   Future<void> _enterWorld() async {
-    final title = _template?.title ?? 'this world';
+    final title = _template?.title ?? context.l10n.worldFallbackTitle;
     await enterRealmFromTemplate(
       context,
       templateId: widget.templateId,
@@ -113,6 +114,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: _isLoading
@@ -121,18 +123,18 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                   context.canPop() ? context.pop() : context.go('/templates'),
             )
           : _template == null
-          ? _buildNotFound(context)
+          ? _buildNotFound(context, l10n)
           // The threshold arc waits for the world itself. Firing it against a
           // loading spinner would spend the one visit it gets on an empty
           // screen.
           : GuideOnEnter(
               flow: GuideFlows.worldDetail,
-              child: _buildContent(context, _template!),
+              child: _buildContent(context, l10n, _template!),
             ),
     );
   }
 
-  Widget _buildNotFound(BuildContext context) {
+  Widget _buildNotFound(BuildContext context, AppLocalizations l10n) {
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       appBar: AppBar(
@@ -145,15 +147,14 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
           ),
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
-        title: const Text('World Not Found'),
+        title: Text(l10n.worldNotFoundAppBar),
       ),
       body: EverloreEmptyState(
         icon: Icons.auto_stories_outlined,
-        eyebrow: 'LOST REALM',
-        title: 'This world is beyond the veil',
-        message:
-            'It may have been moved or withdrawn. Return to the shelves to find another story.',
-        actionLabel: 'Explore worlds',
+        eyebrow: l10n.worldNotFoundEyebrow,
+        title: l10n.worldNotFoundTitle,
+        message: l10n.worldNotFoundMessage,
+        actionLabel: l10n.homeExploreWorlds,
         actionIcon: Icons.explore_rounded,
         onAction: () => context.go('/discover'),
         accent: EverloreTheme.gold,
@@ -163,7 +164,11 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
     );
   }
 
-  Widget _buildContent(BuildContext context, WorldTemplate t) {
+  Widget _buildContent(
+    BuildContext context,
+    AppLocalizations l10n,
+    WorldTemplate t,
+  ) {
     final accentColor = t.isSentient
         ? EverloreTheme.violetBright
         : EverloreTheme.cyanBright;
@@ -229,7 +234,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                 if (_canModerate)
                   IconButton(
                     onPressed: _openSafetyMenu,
-                    tooltip: 'Report or hide this world',
+                    tooltip: l10n.worldReportOrHideTooltip,
                     icon: const Icon(
                       Icons.more_vert_rounded,
                       color: EverloreTheme.parchment,
@@ -296,10 +301,10 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                                 ),
                                 child: Text(
                                   t.isCharacter
-                                      ? 'Character Story'
+                                      ? l10n.worldBadgeCharacterStory
                                       : t.isSentient
-                                      ? 'Led by one soul'
-                                      : 'Told by a narrator',
+                                      ? l10n.worldBadgeLedByOneSoul
+                                      : l10n.worldBadgeToldByNarrator,
                                   style: TextStyle(
                                     color: accentColor,
                                     fontSize: 10,
@@ -347,8 +352,8 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                     id: GuideIds.worldInvitation,
                     child: _WorldDetailPanel(
                       icon: Icons.auto_stories_outlined,
-                      label: 'WHAT AWAITS',
-                      text: _invitationFor(t),
+                      label: l10n.worldWhatAwaits,
+                      text: _invitationFor(t, l10n),
                       accent: accentColor,
                       // The world's opening line, written the way the narrator
                       // writes. It is the hook, so it gets more room before it
@@ -359,7 +364,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                   ),
 
                   const SizedBox(height: 28),
-                  _SectionHeader(label: 'WORLD AT A GLANCE'),
+                  _SectionHeader(label: l10n.worldAtAGlance),
                   const SizedBox(height: 14),
                   Wrap(
                     spacing: 10,
@@ -370,31 +375,31 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                             ? Icons.psychology_alt_outlined
                             : Icons.menu_book_outlined,
                         label: t.isCharacter
-                            ? 'Character-first story'
+                            ? l10n.worldFactCharacterFirst
                             : t.isSentient
-                            ? 'Full world · lead character'
-                            : 'Full world · neutral narrator',
+                            ? l10n.worldFactFullWorldLead
+                            : l10n.worldFactFullWorldNarrator,
                         accent: accentColor,
                       ),
                       _WorldFact(
                         icon: Icons.auto_awesome_outlined,
                         label: t.narrativeStyle.trim().isEmpty
-                            ? 'Open-ended story'
+                            ? l10n.worldFactOpenEnded
                             : narrativeStyleLabel(t.narrativeStyle),
                         accent: accentColor,
                       ),
                       _WorldFact(
                         icon: Icons.account_tree_outlined,
                         label: t.sceneTags.isEmpty
-                            ? 'Choices shape the path'
-                            : '${t.sceneTags.length} story thread${t.sceneTags.length == 1 ? '' : 's'}',
+                            ? l10n.worldFactChoicesShapePath
+                            : l10n.worldStoryThreadCount(t.sceneTags.length),
                         accent: accentColor,
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    _scopeDescriptionFor(t),
+                    _scopeDescriptionFor(t, l10n),
                     style: const TextStyle(
                       color: EverloreTheme.ash,
                       fontSize: 12,
@@ -406,7 +411,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                     const SizedBox(height: 24),
                     _WorldDetailPanel(
                       icon: Icons.menu_book_outlined,
-                      label: 'FROM THE WORLD GUIDE',
+                      label: l10n.worldFromGuide,
                       text: t.globalLore.trim(),
                       accent: accentColor,
                       // Background an author may write at any length. Six lines
@@ -419,7 +424,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                   // Stats section
                   if (t.baseStatsTemplate.isNotEmpty) ...[
                     const SizedBox(height: 28),
-                    _SectionHeader(label: 'WHERE YOU BEGIN'),
+                    _SectionHeader(label: l10n.worldWhereYouBegin),
                     const SizedBox(height: 14),
                     ...t.baseStatsTemplate.entries.map((e) {
                       final max = e.value.max;
@@ -442,7 +447,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                   // Scene types
                   if (t.sceneTags.isNotEmpty) ...[
                     const SizedBox(height: 28),
-                    _SectionHeader(label: 'KINDS OF SCENES'),
+                    _SectionHeader(label: l10n.worldKindsOfScenes),
                     const SizedBox(height: 14),
                     Wrap(
                       spacing: 8,
@@ -514,17 +519,20 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                       ),
                       elevation: 0,
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.explore, size: 18),
-                        SizedBox(width: 10),
-                        Text(
-                          'ENTER THIS WORLD',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.5,
+                        const Icon(Icons.explore, size: 18),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Text(
+                            l10n.worldEnterCta,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1.5,
+                            ),
                           ),
                         ),
                       ],
@@ -549,21 +557,21 @@ double _ctaClearance(BuildContext context) {
   return media.padding.bottom + 16 + 20 + 36 + label + 16;
 }
 
-String _invitationFor(WorldTemplate template) {
+String _invitationFor(WorldTemplate template, AppLocalizations l10n) {
   if (template.openingLine.trim().isNotEmpty) {
     return template.openingLine.trim();
   }
-  return 'Begin a realm and let your choices reveal what this world has in store.';
+  return l10n.worldDefaultInvitation;
 }
 
-String _scopeDescriptionFor(WorldTemplate template) {
+String _scopeDescriptionFor(WorldTemplate template, AppLocalizations l10n) {
   if (template.isCharacter) {
-    return 'A focused character-first story. Their backstory can naturally bring supporting characters and scenes into play.';
+    return l10n.worldScopeCharacter;
   }
   if (template.isSentient) {
-    return 'A whole world, guided by one character, with room for lore, company, and the scenes you walk.';
+    return l10n.worldScopeSentient;
   }
-  return 'A whole world, told by a narrator who is not one of its people.';
+  return l10n.worldScopeGameMaster;
 }
 
 class _SectionHeader extends StatelessWidget {
@@ -629,13 +637,15 @@ class _WorldDetailPanel extends StatelessWidget {
             children: [
               Icon(icon, size: 16, color: accent),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  color: accent,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.4,
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    color: accent,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.4,
+                  ),
                 ),
               ),
             ],

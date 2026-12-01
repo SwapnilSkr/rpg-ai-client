@@ -7,6 +7,7 @@ import '../app/layout/responsive.dart';
 import '../app/theme/nexus_theme.dart';
 import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
+import '../core/l10n/l10n.dart';
 import '../core/guide/guide_anchor.dart';
 import '../core/telemetry/telemetry.dart';
 import '../core/telemetry/telemetry_vocabulary.dart';
@@ -258,7 +259,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       if (!mounted || token != _loadToken) return;
       setState(() {
         _isLoading = false;
-        _error = userFacingError(e, fallback: 'Could not load worlds.');
+        _error = userFacingError(e, fallback: context.l10n.exploreLoadError);
       });
     } finally {
       if (token == _loadToken) _loadInFlight = false;
@@ -468,6 +469,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
       body: Stack(
@@ -504,8 +506,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               child: Column(
                 children: [
                   EverloreTopBar(
-                    title: 'Explore',
-                    subtitle: 'Find worlds and characters',
+                    title: l10n.exploreTitle,
+                    subtitle: l10n.exploreSubtitle,
                     backgroundOpacity: 0.68,
                     showNotifications: true,
                     actions: [
@@ -516,8 +518,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                               ? Icons.close_rounded
                               : Icons.search_rounded,
                           tooltip: _searchOpen
-                              ? 'Close search'
-                              : 'Search Explore',
+                              ? l10n.homeCloseSearchTooltip
+                              : l10n.exploreSearchTooltip,
                           onTap: _toggleSearch,
                         ),
                       ),
@@ -538,20 +540,20 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                                 size: 14,
                                 color: EverloreTheme.parchment,
                               ),
-                              decoration: _exploreSearchDecoration(),
+                              decoration: _exploreSearchDecoration(l10n),
                             ),
                           )
                         : const SizedBox.shrink(),
                   ),
                   ContinueStoryCard(key: _continueCardKey),
                   const SizedBox(height: 14),
-                  _buildTabs(),
+                  _buildTabs(l10n),
                   if (_currentFilter.hasActiveFilter) ...[
                     const SizedBox(height: 8),
-                    _buildFilterSummaryLine(),
+                    _buildFilterSummaryLine(l10n),
                   ],
                   const SizedBox(height: 4),
-                  Expanded(child: _buildBody()),
+                  Expanded(child: _buildBody(l10n)),
                 ],
               ),
             ),
@@ -561,14 +563,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildFilterSummaryLine() {
+  Widget _buildFilterSummaryLine(AppLocalizations l10n) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         children: [
           Expanded(
             child: Text(
-              _currentFilter.buildSummary(),
+              _currentFilter.buildSummary(l10n),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: EverloreTheme.ui(
@@ -583,7 +585,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             onTap: _clearCurrentTabFilters,
             behavior: HitTestBehavior.opaque,
             child: Text(
-              'Clear',
+              l10n.exploreClear,
               style: EverloreTheme.ui(
                 size: 12,
                 color: EverloreTheme.gold,
@@ -596,7 +598,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildTabs() {
+  Widget _buildTabs(AppLocalizations l10n) {
     // The pill row is a fixed strip, so it has to grow with the player's text
     // size or the labels are trimmed top and bottom.
     final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
@@ -635,8 +637,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   separatorBuilder: (_, __) => const SizedBox(width: 10),
                   itemBuilder: (context, i) {
                     final label = i == 0
-                        ? 'For You'
-                        : (i == 1 ? 'Group chats' : _genres[i - 2].label);
+                        ? l10n.exploreTabForYou
+                        : (i == 1
+                              ? l10n.exploreTabGroupChats
+                              : _genres[i - 2].label);
                     final key = _tabKeys.putIfAbsent(i, GlobalKey.new);
                     return _tabPill(i, label, key);
                   },
@@ -649,7 +653,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             padding: const EdgeInsets.only(right: 20),
             child: GuideAnchor(
               id: GuideIds.discoverFilter,
-              child: _buildFilterButton(pillHeight),
+              child: _buildFilterButton(l10n, pillHeight),
             ),
           ),
         ],
@@ -657,9 +661,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildFilterButton(double size) {
+  Widget _buildFilterButton(AppLocalizations l10n, double size) {
     return Tooltip(
-      message: 'Filter Explore',
+      message: l10n.exploreFilterTooltip,
       child: GestureDetector(
         onTap: _openFilterSheet,
         behavior: HitTestBehavior.opaque,
@@ -770,7 +774,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(AppLocalizations l10n) {
     if (_tab == 1) {
       if (_isLoading && _groupTemplates.isEmpty) {
         return const CoverGridSkeleton(
@@ -790,12 +794,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         final hasSearch = _searchController.text.trim().isNotEmpty;
         return EverloreEmptyState(
           icon: hasSearch ? Icons.filter_alt_off_rounded : Icons.forum_outlined,
-          eyebrow: 'GATHERING',
-          title: hasSearch ? 'No matches found' : 'No group chats in view',
+          eyebrow: l10n.exploreGroupEmptyEyebrow,
+          title: hasSearch
+              ? l10n.exploreNoMatchesTitle
+              : l10n.exploreNoGroupsTitle,
           message: hasSearch
-              ? 'Try adjusting your search terms to uncover more group chats.'
-              : 'New group chats are always being forged. Check back soon.',
-          actionLabel: hasSearch ? 'Clear search' : null,
+              ? l10n.exploreNoGroupsSearchMessage
+              : l10n.exploreNoGroupsMessage,
+          actionLabel: hasSearch ? l10n.homeClearSearch : null,
           actionIcon: hasSearch ? Icons.tune_rounded : null,
           accent: EverloreTheme.gold,
           onAction: hasSearch
@@ -852,7 +858,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               const EvIcon(AppIcons.errorRune, size: 110),
               const SizedBox(height: 14),
               Text(
-                'Could not reach the realm',
+                l10n.exploreErrorTitle,
                 style: EverloreTheme.ui(
                   size: 15,
                   color: EverloreTheme.parchment,
@@ -866,7 +872,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 style: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
               ),
               const SizedBox(height: 18),
-              NeuButton(label: 'Try Again', onTap: _load),
+              NeuButton(label: l10n.homeTryAgain, onTap: _load),
             ],
           ),
         ),
@@ -881,14 +887,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         icon: hasFiltersOrSearch
             ? Icons.filter_alt_off_rounded
             : Icons.explore_outlined,
-        eyebrow: 'ARCHIVE',
-        title: hasFiltersOrSearch ? 'No matches found' : 'No worlds in view',
+        eyebrow: l10n.exploreEmptyEyebrow,
+        title: hasFiltersOrSearch
+            ? l10n.exploreNoMatchesTitle
+            : l10n.exploreNoWorldsTitle,
         message: hasFiltersOrSearch
-            ? 'Try adjusting your filters or search terms to uncover more realms.'
-            : 'Try another shelf or return soon—new realms are always being forged.',
+            ? l10n.exploreNoWorldsSearchMessage
+            : l10n.exploreNoWorldsMessage,
         actionLabel: hasFiltersOrSearch
-            ? 'Clear filters'
-            : (_tab != 0 ? 'Show everything' : null),
+            ? l10n.exploreClearFilters
+            : (_tab != 0 ? l10n.exploreShowEverything : null),
         actionIcon: hasFiltersOrSearch
             ? Icons.tune_rounded
             : (_tab != 0 ? Icons.auto_awesome_rounded : null),
@@ -940,6 +948,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             GuideIds.discoverCard,
             _DiscoverCard(
               template: t,
+              l10n: l10n,
               onTap: () => context.push('/templates/${t.id}'),
             ),
           ),
@@ -994,8 +1003,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   }
 }
 
-InputDecoration _exploreSearchDecoration() => InputDecoration(
-  hintText: 'Search worlds and characters',
+InputDecoration _exploreSearchDecoration(AppLocalizations l10n) =>
+    InputDecoration(
+      hintText: l10n.exploreSearchHint,
   hintStyle: EverloreTheme.ui(size: 14, color: EverloreTheme.ash),
   prefixIcon: const Icon(Icons.search_rounded, color: EverloreTheme.goldDim),
   filled: true,
@@ -1023,18 +1033,23 @@ InputDecoration _exploreSearchDecoration() => InputDecoration(
 /// title + blurb + a genre chip. Dark neumorphism — raised off the void.
 class _DiscoverCard extends StatelessWidget {
   final WorldTemplate template;
+  final AppLocalizations l10n;
   final VoidCallback onTap;
-  const _DiscoverCard({required this.template, required this.onTap});
+  const _DiscoverCard({
+    required this.template,
+    required this.l10n,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final genre = template.narrativeStyle.isNotEmpty
         ? narrativeStyleLabel(template.narrativeStyle)
         : (template.isCharacter
-              ? 'Character'
+              ? l10n.exploreKindCharacter
               : template.isSentient
-              ? 'Led by a soul'
-              : 'World');
+              ? l10n.exploreKindSentient
+              : l10n.exploreKindWorld);
 
     return GestureDetector(
       onTap: onTap,

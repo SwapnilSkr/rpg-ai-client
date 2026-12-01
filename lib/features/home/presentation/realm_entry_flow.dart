@@ -18,10 +18,11 @@ import '../../../shared/widgets/neu.dart';
 import '../data/home_repository.dart';
 import '../../personas/data/persona_repository.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/l10n/relative_time.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
 import '../../../shared/widgets/world_opening_loader.dart';
 import '../../../shared/widgets/everlore_notice.dart';
-import '../../../shared/text_format.dart';
 
 enum RealmEntryChoice { continueStory, beginAnew }
 
@@ -139,7 +140,7 @@ Future<void> enterRealmFromTemplate(
     }
     showEverloreNotice(
       context,
-      userFacingError(e, fallback: 'Could not enter that realm.'),
+      userFacingError(e, fallback: context.l10n.realmEnterError),
       tone: NoticeTone.error,
     );
     return;
@@ -290,7 +291,7 @@ Future<void> beginNewRealmStory(
       }
       return;
     }
-    final msg = userFacingError(e, fallback: 'Could not enter that realm.');
+    final msg = userFacingError(e, fallback: context.l10n.realmEnterError);
     showEverloreNotice(
       context,
       msg,
@@ -458,6 +459,7 @@ class _SentientPersonaStartSheetState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GuideOnEnter(
       flow: GuideFlows.personas,
       child: SafeArea(
@@ -475,7 +477,7 @@ class _SentientPersonaStartSheetState
               const SheetGrabHandle(),
               const SizedBox(height: 16),
               Text(
-                'Who enters this story?',
+                l10n.realmPersonaSheetTitle,
                 style: EverloreTheme.serifDisplay(
                   size: 19,
                   color: EverloreTheme.parchment,
@@ -483,7 +485,7 @@ class _SentientPersonaStartSheetState
               ),
               const SizedBox(height: 6),
               Text(
-                'A persona is who you are when you cross over — a name, a history, a way of being.',
+                l10n.realmPersonaSheetSubtitle,
                 style: EverloreTheme.ui(
                   size: 12.5,
                   color: EverloreTheme.ash,
@@ -493,7 +495,7 @@ class _SentientPersonaStartSheetState
               if (_personas.isNotEmpty) ...[
                 const SizedBox(height: 18),
                 Text(
-                  'YOUR PERSONAS',
+                  l10n.realmPersonaSheetHeading,
                   style: EverloreTheme.ui(
                     size: 11,
                     color: EverloreTheme.gold,
@@ -547,7 +549,7 @@ class _SentientPersonaStartSheetState
                     onPressed: () =>
                         Navigator.pop(context, const _PersonaStartChoice()),
                     child: Text(
-                      'Continue without one',
+                      l10n.realmContinueWithoutPersona,
                       style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
                     ),
                   ),
@@ -589,7 +591,7 @@ class _SentientPersonaStartSheetState
                       },
                       icon: const Icon(Icons.add_rounded, size: 18),
                       label: Text(
-                        'Create one',
+                        l10n.realmCreatePersona,
                         style: EverloreTheme.ui(
                           size: 13,
                           weight: FontWeight.w600,
@@ -663,6 +665,7 @@ class _RealmContinueSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final multiple = status.count > 1;
     final maxSheetHeight = MediaQuery.sizeOf(context).height * 0.72;
 
@@ -683,7 +686,7 @@ class _RealmContinueSheet extends StatelessWidget {
               const SheetGrabHandle(),
               const SizedBox(height: 18),
               Text(
-                "You've wandered here before",
+                l10n.realmContinueSheetTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: EverloreTheme.uiFamily,
@@ -695,8 +698,8 @@ class _RealmContinueSheet extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 multiple
-                    ? 'Your stories in $worldTitle are waiting. Pick one up or begin anew.'
-                    : 'Your story in $worldTitle awaits. Continue where you left off, or begin a fresh journey.',
+                    ? l10n.realmContinueSheetMultiple(worldTitle)
+                    : l10n.realmContinueSheetSingle(worldTitle),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: EverloreTheme.ash,
@@ -714,7 +717,8 @@ class _RealmContinueSheet extends StatelessWidget {
                     itemBuilder: (context, i) {
                       final story = status.stories[i];
                       return _StoryPickTile(
-                        label: 'Story ${status.stories.length - i}',
+                        l10n: l10n,
+                        label: l10n.realmStoryNumber(status.stories.length - i),
                         lastActiveAt: story.lastActiveAt,
                         turnCount: story.totalEvents,
                         onTap: () => onPickStory(story.id),
@@ -724,21 +728,21 @@ class _RealmContinueSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 NeuButton(
-                  label: 'Begin a new story',
+                  label: l10n.realmBeginNewStory,
                   icon: Icons.auto_stories,
                   primary: false,
                   onTap: onBeginAnew,
                 ),
               ] else ...[
                 NeuButton(
-                  label: 'Continue your story',
+                  label: l10n.homeContinueYourStory,
                   icon: Icons.play_arrow_rounded,
                   accent: EverloreTheme.aether,
                   onTap: onContinueLatest,
                 ),
                 const SizedBox(height: 12),
                 NeuButton(
-                  label: 'Begin anew',
+                  label: l10n.realmBeginAnew,
                   icon: Icons.refresh_rounded,
                   primary: false,
                   onTap: onBeginAnew,
@@ -753,12 +757,14 @@ class _RealmContinueSheet extends StatelessWidget {
 }
 
 class _StoryPickTile extends StatelessWidget {
+  final AppLocalizations l10n;
   final String label;
   final DateTime? lastActiveAt;
   final int turnCount;
   final VoidCallback onTap;
 
   const _StoryPickTile({
+    required this.l10n,
     required this.label,
     required this.lastActiveAt,
     required this.turnCount,
@@ -820,20 +826,12 @@ class _StoryPickTile extends StatelessWidget {
   }
 
   String _subtitle() {
-    final ago = _formatAgo(lastActiveAt);
-    if (turnCount > 0 && ago.isNotEmpty) return '${countLabel(turnCount, 'turn')} · $ago';
-    if (turnCount > 0) return countLabel(turnCount, 'turn');
-    if (ago.isNotEmpty) return 'Last visited $ago';
-    return 'Ready to continue';
-  }
-
-  String _formatAgo(DateTime? dt) {
-    if (dt == null) return '';
-    final diff = DateTime.now().difference(dt);
-    if (diff.inDays > 7) return '${(diff.inDays / 7).floor()}w ago';
-    if (diff.inDays > 0) return '${diff.inDays}d ago';
-    if (diff.inHours > 0) return '${diff.inHours}h ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes}m ago';
-    return 'just now';
+    final ago = formatRelativeTime(l10n, lastActiveAt);
+    if (turnCount > 0 && ago.isNotEmpty) {
+      return '${l10n.realmTurnCount(turnCount)} · $ago';
+    }
+    if (turnCount > 0) return l10n.realmTurnCount(turnCount);
+    if (ago.isNotEmpty) return l10n.realmLastVisited(ago);
+    return l10n.realmReadyToContinue;
   }
 }

@@ -2,9 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../l10n/gen/app_localizations_en.dart';
 import '../../../shared/models/explore_genre.dart';
 import '../../../shared/narrative_styles.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
+
+final AppLocalizations _en = AppLocalizationsEn();
 
 /// State of Explore filters for one tab.
 @immutable
@@ -66,24 +70,27 @@ class ExploreFilterState {
 
   /// Descriptive label for the thin summary line under Explore tabs,
   /// e.g. "Characters · 2 interests", "Worlds · Tsundere", "Worlds · Newest".
-  String buildSummary() {
+  String buildSummary([AppLocalizations? l10n]) {
+    final t = l10n ?? _en;
     final parts = <String>[];
     if (kind == 'world') {
-      parts.add('Worlds');
+      parts.add(t.exploreFilterWorlds);
     } else if (kind == 'character') {
-      parts.add('Characters');
+      parts.add(t.exploreFilterCharacters);
     }
     if (styles.isNotEmpty) {
       if (styles.length == 1) {
         final key = styles.first;
-        final label = narrativeStyleLabel(key);
-        parts.add(label != 'Default' ? label : key);
+        final isKnown = kNarrativeStyles.any(
+          (s) => s.key == key && s.key.isNotEmpty,
+        );
+        parts.add(isKnown ? narrativeStyleLabel(key) : key);
       } else {
-        parts.add('${styles.length} interests');
+        parts.add(t.exploreFilterInterestsCount(styles.length));
       }
     }
     if (sort == 'new') {
-      parts.add('Newest');
+      parts.add(t.exploreFilterNewest);
     }
     return parts.join(' · ');
   }
@@ -181,36 +188,37 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final displayableStyles = _displayableStylesForKind(_state.kind);
 
     return SheetFrame(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-      footer: _buildFooter(),
+      footer: _buildFooter(l10n),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildHeader(),
+          _buildHeader(l10n),
           const SizedBox(height: 18),
-          _buildShowSection(),
+          _buildShowSection(l10n),
           if (displayableStyles.isNotEmpty) ...[
             const SizedBox(height: 22),
-            _buildInterestsSection(displayableStyles),
+            _buildInterestsSection(l10n, displayableStyles),
           ],
           const SizedBox(height: 22),
-          _buildSortSection(),
+          _buildSortSection(l10n),
           const SizedBox(height: 12),
         ],
       ),
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(AppLocalizations l10n) {
     return Row(
       children: [
         Expanded(
           child: Text(
-            'Filters',
+            l10n.exploreFiltersTitle,
             style: EverloreTheme.screenTitle,
           ),
         ),
@@ -221,23 +229,23 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
             color: EverloreTheme.ash,
             size: 20,
           ),
-          tooltip: 'Close',
+          tooltip: l10n.exploreFilterCloseTooltip,
         ),
       ],
     );
   }
 
-  Widget _buildShowSection() {
+  Widget _buildShowSection(AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('SHOW', style: EverloreTheme.sectionHeader),
+        Text(l10n.exploreFilterShowHeading, style: EverloreTheme.sectionHeader),
         const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
               child: _choicePill(
-                label: 'All',
+                label: l10n.exploreFilterAll,
                 selected: _state.kind == null || _state.kind == 'all',
                 onTap: () => _onKindChanged(null),
               ),
@@ -245,7 +253,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
             const SizedBox(width: 8),
             Expanded(
               child: _choicePill(
-                label: 'Worlds',
+                label: l10n.exploreFilterWorlds,
                 selected: _state.kind == 'world',
                 onTap: () => _onKindChanged('world'),
               ),
@@ -253,7 +261,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
             const SizedBox(width: 8),
             Expanded(
               child: _choicePill(
-                label: 'Characters',
+                label: l10n.exploreFilterCharacters,
                 selected: _state.kind == 'character',
                 onTap: () => _onKindChanged('character'),
               ),
@@ -264,11 +272,17 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
     );
   }
 
-  Widget _buildInterestsSection(List<NarrativeStyle> styles) {
+  Widget _buildInterestsSection(
+    AppLocalizations l10n,
+    List<NarrativeStyle> styles,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('INTERESTS', style: EverloreTheme.sectionHeader),
+        Text(
+          l10n.exploreFilterInterestsHeading,
+          style: EverloreTheme.sectionHeader,
+        ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
@@ -294,17 +308,17 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
     );
   }
 
-  Widget _buildSortSection() {
+  Widget _buildSortSection(AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('SORT', style: EverloreTheme.sectionHeader),
+        Text(l10n.exploreFilterSortHeading, style: EverloreTheme.sectionHeader),
         const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
               child: _choicePill(
-                label: 'For You',
+                label: l10n.exploreTabForYou,
                 selected: _state.sort == 'foryou' || _state.sort.isEmpty,
                 onTap: () => setState(() => _state = _state.copyWith(sort: 'foryou')),
               ),
@@ -312,7 +326,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
             const SizedBox(width: 8),
             Expanded(
               child: _choicePill(
-                label: 'Newest',
+                label: l10n.exploreFilterNewest,
                 selected: _state.sort == 'new',
                 onTap: () => setState(() => _state = _state.copyWith(sort: 'new')),
               ),
@@ -394,7 +408,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
     );
   }
 
-  Widget _buildFooter() {
+  Widget _buildFooter(AppLocalizations l10n) {
     return Row(
       children: [
         Expanded(
@@ -409,7 +423,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
               ),
             ),
             child: Text(
-              'Clear',
+              l10n.exploreClear,
               style: EverloreTheme.ui(
                 size: 14,
                 color: _state.isDefault ? EverloreTheme.ash : EverloreTheme.parchment,
@@ -433,7 +447,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
               elevation: 0,
             ),
             child: Text(
-              'Apply',
+              l10n.exploreFilterApply,
               style: EverloreTheme.ui(
                 size: 14,
                 color: EverloreTheme.void0,
