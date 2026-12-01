@@ -5781,4 +5781,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get timeAdvanceSeason => 'una estación';
+
+  @override
+  String get genreRomance => 'Romance';
+
+  @override
+  String get genreEpic => 'Épico';
+
+  @override
+  String get genreDark => 'Oscuro';
+
+  @override
+  String get genreHorror => 'Terror';
+
+  @override
+  String get genreModern => 'Moderno';
+
+  @override
+  String get genreCozy => 'Acogedor';
 }

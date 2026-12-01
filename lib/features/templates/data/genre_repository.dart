@@ -1,20 +1,25 @@
 import '../../../core/auth/auth_service.dart';
+import '../../../core/l10n/app_language.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/models/explore_genre.dart';
 
 class GenreRepository {
   static List<ExploreGenre>? _cachedGenres;
   static int _cacheEpoch = AuthService.sessionEpoch.value;
+  static String _cacheLanguage = appLanguage.locale.languageCode;
 
   static void invalidate() {
     _cacheEpoch = AuthService.sessionEpoch.value;
+    _cacheLanguage = appLanguage.locale.languageCode;
     _cachedGenres = null;
   }
 
   static void _syncSessionCache() {
     final epoch = AuthService.sessionEpoch.value;
-    if (_cacheEpoch == epoch) return;
+    final language = appLanguage.locale.languageCode;
+    if (_cacheEpoch == epoch && _cacheLanguage == language) return;
     _cacheEpoch = epoch;
+    _cacheLanguage = language;
     _cachedGenres = null;
   }
 

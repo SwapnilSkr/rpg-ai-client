@@ -6862,5 +6862,29 @@
   "timeAdvanceSeason": "a season",
   "@timeAdvanceSeason": {
     "description": "Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words."
+  },
+  "genreRomance": "Romance",
+  "@genreRomance": {
+    "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
+  },
+  "genreEpic": "Epic",
+  "@genreEpic": {
+    "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
+  },
+  "genreDark": "Dark",
+  "@genreDark": {
+    "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
+  },
+  "genreHorror": "Horror",
+  "@genreHorror": {
+    "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
+  },
+  "genreModern": "Modern",
+  "@genreModern": {
+    "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
+  },
+  "genreCozy": "Cozy",
+  "@genreCozy": {
+    "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
   }
 }

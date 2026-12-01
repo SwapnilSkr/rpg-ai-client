@@ -103,6 +103,13 @@ class WorldTemplate {
   final String? reviewNote;
   final String? genre;
 
+  /// The server's stat names in the player's language, by stat key; empty
+  /// when it sent none. Keys stay keys everywhere but on screen.
+  final Map<String, String> statLabels;
+
+  /// The language the server wrote this world's text in; null when absent.
+  final String? displayLanguage;
+
   /// Who is in a group template; empty for every other kind.
   final List<TemplateMember> members;
 
@@ -136,8 +143,13 @@ class WorldTemplate {
     this.reviewStatus,
     this.reviewNote,
     this.genre,
+    this.statLabels = const {},
+    this.displayLanguage,
     this.members = const [],
   });
+
+  /// The stat's name for display: the server's translation, else the key.
+  String statLabel(String key) => statLabels[key] ?? key;
 
   bool get isCharacter => kind == 'character';
 
@@ -192,6 +204,8 @@ class WorldTemplate {
     String? reviewStatus,
     String? reviewNote,
     String? genre,
+    Map<String, String>? statLabels,
+    String? displayLanguage,
     List<TemplateMember>? members,
   }) {
     return WorldTemplate(
@@ -224,8 +238,21 @@ class WorldTemplate {
       reviewStatus: reviewStatus ?? this.reviewStatus,
       reviewNote: reviewNote ?? this.reviewNote,
       genre: genre ?? this.genre,
+      statLabels: statLabels ?? this.statLabels,
+      displayLanguage: displayLanguage ?? this.displayLanguage,
       members: members ?? this.members,
     );
+  }
+
+  static Map<String, String> _parseStatLabels(dynamic raw) {
+    if (raw is! Map) return const {};
+    return {
+      for (final e in raw.entries)
+        if (e.key is String &&
+            e.value is String &&
+            (e.value as String).trim().isNotEmpty)
+          e.key as String: e.value as String,
+    };
   }
 
   factory WorldTemplate.fromJson(Map<String, dynamic> json) {
@@ -275,6 +302,10 @@ class WorldTemplate {
       reviewStatus: json['review_status'] as String?,
       reviewNote: json['review_note'] as String?,
       genre: json['genre'] as String?,
+      statLabels: _parseStatLabels(json['stat_labels']),
+      displayLanguage: json['display_language'] is String
+          ? json['display_language'] as String
+          : null,
       members: [
         if (json['members'] is List)
           for (final m in json['members'] as List) ?TemplateMember.parse(m),

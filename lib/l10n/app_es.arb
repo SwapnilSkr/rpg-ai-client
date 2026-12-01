@@ -1627,5 +1627,11 @@
   "timeAdvanceHours": "varias horas",
   "timeAdvanceDay": "un día",
   "timeAdvanceDays": "varios días",
-  "timeAdvanceSeason": "una estación"
+  "timeAdvanceSeason": "una estación",
+  "genreRomance": "Romance",
+  "genreEpic": "Épico",
+  "genreDark": "Oscuro",
+  "genreHorror": "Terror",
+  "genreModern": "Moderno",
+  "genreCozy": "Acogedor"
 }

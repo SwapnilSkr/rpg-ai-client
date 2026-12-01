@@ -640,7 +640,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                         ? l10n.exploreTabForYou
                         : (i == 1
                               ? l10n.exploreTabGroupChats
-                              : _genres[i - 2].label);
+                              : _genres[i - 2].labelIn(l10n));
                     final key = _tabKeys.putIfAbsent(i, GlobalKey.new);
                     return _tabPill(i, label, key);
                   },

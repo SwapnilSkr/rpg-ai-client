@@ -434,7 +434,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 14),
                         child: _StatPreview(
-                          name: e.key.replaceAll('_', ' '),
+                          name: t.statLabel(e.key).replaceAll('_', ' '),
                           description: e.value.description,
                           pct: pct,
                           value: e.value.defaultValue,

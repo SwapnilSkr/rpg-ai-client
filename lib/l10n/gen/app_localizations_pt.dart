@@ -5812,4 +5812,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get timeAdvanceSeason => 'uma estação';
+
+  @override
+  String get genreRomance => 'Romance';
+
+  @override
+  String get genreEpic => 'Épico';
+
+  @override
+  String get genreDark => 'Sombrio';
+
+  @override
+  String get genreHorror => 'Terror';
+
+  @override
+  String get genreModern => 'Moderno';
+
+  @override
+  String get genreCozy => 'Aconchegante';
 }

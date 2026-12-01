@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../core/auth/auth_service.dart';
+import '../../../core/l10n/app_language.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/telemetry/telemetry_vocabulary.dart';
 import '../../../shared/models/world_template.dart';
@@ -11,9 +12,12 @@ class TemplateRepository {
   static final Map<String, Map<String, dynamic>> _listCache = {};
   static final Map<String, WorldTemplate> _templateCache = {};
   static int _cacheEpoch = AuthService.sessionEpoch.value;
+  // The server writes world text in the App language, so a change drops both caches.
+  static String _cacheLanguage = appLanguage.locale.languageCode;
 
   static void invalidate() {
     _cacheEpoch = AuthService.sessionEpoch.value;
+    _cacheLanguage = appLanguage.locale.languageCode;
     _listCache.clear();
     _templateCache.clear();
     listPublishedOverride = null;
@@ -21,8 +25,10 @@ class TemplateRepository {
 
   static void _syncSessionCache() {
     final epoch = AuthService.sessionEpoch.value;
-    if (_cacheEpoch == epoch) return;
+    final language = appLanguage.locale.languageCode;
+    if (_cacheEpoch == epoch && _cacheLanguage == language) return;
     _cacheEpoch = epoch;
+    _cacheLanguage = language;
     _listCache.clear();
     _templateCache.clear();
   }

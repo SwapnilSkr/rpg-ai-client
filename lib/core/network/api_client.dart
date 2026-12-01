@@ -5,6 +5,16 @@ import '../config/env.dart';
 import '../guest/sign_in_required.dart';
 import '../storage/secure_storage.dart';
 import '../app_version_headers.dart';
+import '../l10n/app_language.dart';
+
+/// The App language header: only when the app runs in a language other than
+/// English, so English requests (and every request while the switch is off)
+/// carry nothing new. The server answers genre, stat and other world text in
+/// this language.
+@visibleForTesting
+Map<String, String> appLanguageHeader(String code) => {
+  if (code != 'en') 'X-App-Language': code,
+};
 
 class ApiClient {
   static final _client = http.Client();
@@ -15,6 +25,7 @@ class ApiClient {
       if (json) 'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
       ...AppVersionHeaders.current,
+      ...appLanguageHeader(appLanguage.locale.languageCode),
     };
   }
 

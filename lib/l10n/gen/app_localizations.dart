@@ -9872,6 +9872,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a season'**
   String get timeAdvanceSeason;
+
+  /// Explore genre tab name; the server sends this genre's key, the app shows its own word.
+  ///
+  /// In en, this message translates to:
+  /// **'Romance'**
+  String get genreRomance;
+
+  /// Explore genre tab name; the server sends this genre's key, the app shows its own word.
+  ///
+  /// In en, this message translates to:
+  /// **'Epic'**
+  String get genreEpic;
+
+  /// Explore genre tab name; the server sends this genre's key, the app shows its own word.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get genreDark;
+
+  /// Explore genre tab name; the server sends this genre's key, the app shows its own word.
+  ///
+  /// In en, this message translates to:
+  /// **'Horror'**
+  String get genreHorror;
+
+  /// Explore genre tab name; the server sends this genre's key, the app shows its own word.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern'**
+  String get genreModern;
+
+  /// Explore genre tab name; the server sends this genre's key, the app shows its own word.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy'**
+  String get genreCozy;
 }
 
 class _AppLocalizationsDelegate

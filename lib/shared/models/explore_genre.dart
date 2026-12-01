@@ -1,3 +1,5 @@
+import '../../l10n/gen/app_localizations.dart';
+
 class GenreStyleCount {
   final int worlds;
   final int characters;
@@ -62,6 +64,19 @@ class ExploreGenre {
   });
 
   int get total => worlds + characters;
+
+  /// The genre's name in the app's language. The six fixed genres come from
+  /// the app's own text; a key the app doesn't know shows the server's label.
+  String labelIn(AppLocalizations l10n) => switch (key) {
+    'romance' => l10n.genreRomance,
+    'epic' => l10n.genreEpic,
+    'dark' => l10n.genreDark,
+    'horror' => l10n.genreHorror,
+    'modern' => l10n.genreModern,
+    'cozy' => l10n.genreCozy,
+    _ => label,
+  };
+
   bool get hasContent => total > 0;
 
   Set<String> availableStylesForKind(String? kind) {
