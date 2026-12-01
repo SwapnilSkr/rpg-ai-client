@@ -4527,7 +4527,7 @@
   "@forgeAutofillWorldHint": {
     "description": "Example prompt hint in the autofill sheet for a world."
   },
-  "forgeAutofillSheetEyebrow": "GENERATE WITH AI",
+  "forgeAutofillSheetEyebrow": "CONJURE A DRAFT",
   "@forgeAutofillSheetEyebrow": {
     "description": "Eyebrow heading at the top of the autofill modal sheet."
   },

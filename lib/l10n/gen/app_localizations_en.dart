@@ -3540,7 +3540,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'e.g. a cozy magical coffee shop in a floating sky-city';
 
   @override
-  String get forgeAutofillSheetEyebrow => 'GENERATE WITH AI';
+  String get forgeAutofillSheetEyebrow => 'CONJURE A DRAFT';
 
   @override
   String forgeAutofillSheetPrompt(String kind) {

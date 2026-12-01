@@ -465,7 +465,7 @@ void main() {
         en.forgeAutofillWorldHint,
         'e.g. a cozy magical coffee shop in a floating sky-city',
       );
-      expect(en.forgeAutofillSheetEyebrow, 'GENERATE WITH AI');
+      expect(en.forgeAutofillSheetEyebrow, 'CONJURE A DRAFT');
       expect(en.forgeAutofillDraftButton, 'Draft it');
       expect(en.forgeAutofillSteersHeading, 'STEERS THIS DRAFT');
       expect(en.forgeAutofillWorldTypeLabel, 'World Type');

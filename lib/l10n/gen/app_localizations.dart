@@ -6096,7 +6096,7 @@ abstract class AppLocalizations {
   /// Eyebrow heading at the top of the autofill modal sheet.
   ///
   /// In en, this message translates to:
-  /// **'GENERATE WITH AI'**
+  /// **'CONJURE A DRAFT'**
   String get forgeAutofillSheetEyebrow;
 
   /// Prompt instruction inside the autofill modal sheet for a world or character.
