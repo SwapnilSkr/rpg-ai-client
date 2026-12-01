@@ -85,7 +85,7 @@ class VoicePicker extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    s.label,
+                    s.labelIn(l10n),
                     style: EverloreTheme.ui(
                       size: 13,
                       color: isSel ? EverloreTheme.gold : EverloreTheme.ash,
@@ -97,10 +97,10 @@ class VoicePicker extends StatelessWidget {
             }),
           ],
         ),
-        if (current.blurb.isNotEmpty) ...[
+        if (current.blurbIn(l10n).isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
-            current.blurb,
+            current.blurbIn(l10n),
             style: EverloreTheme.ui(
               size: 12,
               color: EverloreTheme.gold.withValues(alpha: 0.8),

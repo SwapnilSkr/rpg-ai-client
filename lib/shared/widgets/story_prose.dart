@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 
 /// How far narration is dimmed against spoken words. Shared with the play
 /// surface so a passage reads the same wherever it is shown.
@@ -121,8 +122,8 @@ class ExpandableProse extends StatefulWidget {
   /// Colour of the reveal control.
   final Color accent;
 
-  final String expandLabel;
-  final String collapseLabel;
+  final String? expandLabel;
+  final String? collapseLabel;
 
   const ExpandableProse({
     super.key,
@@ -131,8 +132,8 @@ class ExpandableProse extends StatefulWidget {
     required this.style,
     required this.accent,
     this.collapsedLines = 6,
-    this.expandLabel = 'Read more',
-    this.collapseLabel = 'Show less',
+    this.expandLabel,
+    this.collapseLabel,
   }) : assert(
          text != null || spans != null,
          'ExpandableProse needs text or spans',
@@ -151,6 +152,9 @@ class _ExpandableProseState extends State<ExpandableProse> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final expandText = widget.expandLabel ?? l10n.sharedReadMore;
+    final collapseText = widget.collapseLabel ?? l10n.sharedShowLess;
     final span = _span();
     final scaler = MediaQuery.textScalerOf(context);
 
@@ -218,7 +222,7 @@ class _ExpandableProseState extends State<ExpandableProse> {
                     child: Row(
                       children: [
                         Text(
-                          _expanded ? widget.collapseLabel : widget.expandLabel,
+                          _expanded ? collapseText : expandText,
                           style: EverloreTheme.ui(
                             size: 12.5,
                             color: widget.accent,

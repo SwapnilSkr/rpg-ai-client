@@ -84,7 +84,7 @@ class ExploreFilterState {
         final isKnown = kNarrativeStyles.any(
           (s) => s.key == key && s.key.isNotEmpty,
         );
-        parts.add(isKnown ? narrativeStyleLabel(key) : key);
+        parts.add(isKnown ? narrativeStyleLabelIn(key, t) : key);
       } else {
         parts.add(t.exploreFilterInterestsCount(styles.length));
       }
@@ -290,7 +290,7 @@ class _ExploreFilterSheetState extends State<ExploreFilterSheet> {
           children: [
             for (final style in styles)
               _interestChip(
-                label: style.label,
+                label: style.labelIn(l10n),
                 selected: _state.styles.contains(style.key),
                 onTap: () {
                   final next = Set<String>.from(_state.styles);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/nexus_theme.dart';
 import '../../app/layout/responsive.dart';
+import '../../core/l10n/l10n.dart';
 
 /// Presents a modal sheet the way every sheet in the app should behave.
 ///
@@ -74,7 +75,7 @@ class _SheetGrabHandleState extends State<SheetGrabHandle> {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Dismiss',
+      label: context.l10n.playMenuDismissLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onVerticalDragUpdate: (d) => _pulled += d.delta.dy,

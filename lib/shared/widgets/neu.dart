@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 import '../app_icons.dart';
 import 'everlore_ring.dart';
 import 'everlore_sheet.dart';
@@ -87,26 +88,30 @@ class _NeuButtonState extends State<NeuButton> {
 
     final content = widget.loading
         ? (widget.loadingLabel != null
-            ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  EverloreRing(
-                    size: 16,
-                    color: loadingFg,
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    widget.loadingLabel!,
-                    style: TextStyle(
-                      fontFamily: EverloreTheme.uiFamily,
+            ? FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    EverloreRing(
+                      size: 16,
                       color: loadingFg,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.8,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 10),
+                    Text(
+                      widget.loadingLabel!,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontFamily: EverloreTheme.uiFamily,
+                        color: loadingFg,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.8,
+                      ),
+                    ),
+                  ],
+                ),
               )
             : Center(
                 child: EverloreRing(
@@ -114,24 +119,29 @@ class _NeuButtonState extends State<NeuButton> {
                   color: loadingFg,
                 ),
               ))
-        : Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (widget.icon != null) ...[
-                Icon(widget.icon, size: 19, color: fg),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontFamily: EverloreTheme.uiFamily,
-                  color: fg,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
+        : FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.icon != null) ...[
+                  Icon(widget.icon, size: 19, color: fg),
+                  const SizedBox(width: 10),
+                ],
+                Text(
+                  widget.label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontFamily: EverloreTheme.uiFamily,
+                    color: fg,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.8,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           );
 
     return GestureDetector(
@@ -612,6 +622,7 @@ class _DialCodeSheetState extends State<_DialCodeSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final q = _query.trim().toLowerCase();
     final results = q.isEmpty
         ? kDialCodes
@@ -648,7 +659,7 @@ class _DialCodeSheetState extends State<_DialCodeSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
               child: Text(
-                'Choose your realm',
+                l10n.sharedDialCodeTitle,
                 style: GoogleFonts.cinzel(
                   color: EverloreTheme.parchment,
                   fontSize: 16,
@@ -661,7 +672,7 @@ class _DialCodeSheetState extends State<_DialCodeSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: NeuField(
                 controller: _searchCtrl,
-                hintText: 'Search country or code',
+                hintText: l10n.sharedDialCodeSearchHint,
                 prefixIcon: Icons.search,
                 onChanged: (v) => setState(() => _query = v),
               ),

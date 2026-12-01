@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme/nexus_theme.dart';
 import '../../core/auth/auth_service.dart';
+import '../../core/l10n/l10n.dart';
 import '../../features/billing/data/billing_repository.dart';
 import 'ink_mark.dart';
 import 'everlore_ring.dart';
@@ -33,6 +34,7 @@ class EverloreTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final topInset = MediaQuery.viewPaddingOf(context).top;
     final canPop = showBack && Navigator.canPop(context);
     return Container(
@@ -67,7 +69,7 @@ class EverloreTopBar extends StatelessWidget {
                 size: 18,
               ),
               onPressed: () => Navigator.of(context).pop(),
-              tooltip: 'Back',
+              tooltip: l10n.groupChatBackLabel,
             ),
             const SizedBox(width: 4),
           ],
@@ -125,7 +127,7 @@ class EverloreTopBar extends StatelessWidget {
           if (showProfile)
             EverloreTopBarIcon(
               icon: Icons.person_outline_rounded,
-              tooltip: 'Profile',
+              tooltip: l10n.sharedTopBarProfileTooltip,
               onTap: () => context.push('/profile'),
             ),
         ],
@@ -245,23 +247,24 @@ class _InkBalanceChipState extends State<EverloreInkBalanceChip>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final wallet = _wallet;
     final isUnlimited = wallet?.unlimitedInk == true;
     final balance = wallet?.balance;
     final String semanticsLabel;
     if (isUnlimited) {
-      semanticsLabel = 'Unlimited Story Ink';
+      semanticsLabel = l10n.sharedInkUnlimitedSemantic;
     } else if (balance == null) {
-      semanticsLabel = 'Story Ink balance';
+      semanticsLabel = l10n.sharedInkBalanceSemantic;
     } else {
-      semanticsLabel = '$balance Story Ink';
+      semanticsLabel = l10n.sharedInkCountSemantic(balance);
     }
     return Semantics(
       button: true,
       label: semanticsLabel,
       excludeSemantics: true,
       child: Tooltip(
-        message: 'Story Ink · open Membership',
+        message: l10n.sharedInkMembershipTooltip,
         child: GestureDetector(
           onTap: () => context.push('/membership?source=top_bar'),
           behavior: HitTestBehavior.opaque,

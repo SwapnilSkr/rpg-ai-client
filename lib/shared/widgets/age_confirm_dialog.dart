@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 import 'neu.dart';
 
 /// Confirmation dialog required before enabling mature themes.
@@ -23,6 +24,7 @@ class AgeConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Dialog(
       backgroundColor: EverloreTheme.void2,
       shape: RoundedRectangleBorder(
@@ -40,7 +42,7 @@ class AgeConfirmDialog extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Before you continue',
+              l10n.sharedAgeConfirmTitle,
               textAlign: TextAlign.center,
               style: EverloreTheme.cardTitle.copyWith(
                 fontSize: 19,
@@ -50,7 +52,7 @@ class AgeConfirmDialog extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Mature themes are for adults only.',
+              l10n.sharedAgeConfirmBody,
               textAlign: TextAlign.center,
               style: EverloreTheme.aiText.copyWith(
                 color: EverloreTheme.ash,
@@ -60,7 +62,7 @@ class AgeConfirmDialog extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             NeuButton(
-              label: "I'm 18 or older",
+              label: l10n.sharedAgeConfirmButton,
               primary: true,
               onTap: () => Navigator.of(context, rootNavigator: true).pop(true),
             ),
@@ -69,7 +71,7 @@ class AgeConfirmDialog extends StatelessWidget {
               onPressed: () =>
                   Navigator.of(context, rootNavigator: true).pop(false),
               child: Text(
-                'Cancel',
+                l10n.playCancel,
                 style: TextStyle(
                   fontFamily: EverloreTheme.uiFamily,
                   color: EverloreTheme.ash,

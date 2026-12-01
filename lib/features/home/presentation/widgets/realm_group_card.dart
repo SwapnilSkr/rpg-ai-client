@@ -274,5 +274,5 @@ class RealmGroupCard extends StatelessWidget {
   String _sceneLabel(String tag, AppLocalizations l10n) =>
       tag.trim().isEmpty
           ? l10n.realmContinueTheStory
-          : sceneMomentLabel(tag, '');
+          : sceneMomentLabel(tag, '', l10n: l10n);
 }

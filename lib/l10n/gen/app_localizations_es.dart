@@ -4537,4 +4537,361 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guideNotificationsBody =>
       'Cuando alguien escribe mientras no estás, el mensaje espera aquí.';
+
+  @override
+  String get styleFamilyModernEveryday => 'Moderno y cotidiano';
+
+  @override
+  String get styleFamilyEpicAdventure => 'Épico y aventura';
+
+  @override
+  String get styleFamilyAtmosphericDark => 'Atmosférico y oscuro';
+
+  @override
+  String get styleFamilyRomanceCharged => 'Romance y tensión';
+
+  @override
+  String get styleFamilyCozyPlayful => 'Acogedor y ligero';
+
+  @override
+  String get styleDefaultLabel => 'Predeterminado';
+
+  @override
+  String get styleDefaultBlurb =>
+      'Neutro — deja que el mundo marque su propia voz.';
+
+  @override
+  String get styleModernCasualLabel => 'Moderno casual';
+
+  @override
+  String get styleModernCasualBlurb =>
+      'Actual y conversacional — como habla la gente de verdad.';
+
+  @override
+  String get styleAnimeLabel => 'Anime / Expresivo';
+
+  @override
+  String get styleAnimeBlurb =>
+      'Vibrante, emotivo y centrado en los personajes.';
+
+  @override
+  String get styleTsundereLabel => 'Tsundere';
+
+  @override
+  String get styleTsundereBlurb =>
+      'De cal y arena: coraza fría por fuera, ternura en secreto.';
+
+  @override
+  String get styleRomcomLabel => 'Comedia romántica';
+
+  @override
+  String get styleRomcomBlurb =>
+      'Diálogos cálidos, ocurrentes y llenos de coqueteo.';
+
+  @override
+  String get styleFlirtyLabel => 'Coqueteo / Sensual';
+
+  @override
+  String get styleFlirtyBlurb => 'Tensión cargada, sensualidad y deseo.';
+
+  @override
+  String get styleNoirLabel => 'Noir';
+
+  @override
+  String get styleNoirBlurb => 'Sombrío, seco y cínico — sombras y aristas.';
+
+  @override
+  String get styleSliceOfLifeLabel => 'Vida cotidiana';
+
+  @override
+  String get styleSliceOfLifeBlurb =>
+      'Acogedor, cercano y lleno de momentos sencillos.';
+
+  @override
+  String get styleWhimsicalLabel => 'Fantasioso';
+
+  @override
+  String get styleWhimsicalBlurb =>
+      'Divertido, imaginativo y con un toque de magia.';
+
+  @override
+  String get styleEpicFantasyLabel => 'Fantasía épica';
+
+  @override
+  String get styleEpicFantasyBlurb => 'Grandioso, mítico y de alta fantasía.';
+
+  @override
+  String get styleGrimdarkLabel => 'Grimdark';
+
+  @override
+  String get styleGrimdarkBlurb =>
+      'Crudo, brutal, moralmente gris y sin concesiones.';
+
+  @override
+  String get styleYandereLabel => 'Yandere';
+
+  @override
+  String get styleYandereBlurb =>
+      'Dulcemente obsesivo — devoción tierna con un filo peligroso.';
+
+  @override
+  String get styleDarkRomanceLabel => 'Romance oscuro';
+
+  @override
+  String get styleDarkRomanceBlurb =>
+      'Peligroso, magnético y moralmente gris — el amor que no deberías desear.';
+
+  @override
+  String get styleShonenLabel => 'Shōnen / Batalla';
+
+  @override
+  String get styleShonenBlurb =>
+      'Energía explosiva de anime de batalla — coraje, rivalidad y nunca rendirse.';
+
+  @override
+  String get styleCyberpunkLabel => 'Cyberpunk';
+
+  @override
+  String get styleCyberpunkBlurb =>
+      'Bañado en neón, alta tecnología y bajos fondos — lluvia sobre cromo y megacorporaciones.';
+
+  @override
+  String get styleKdramaLabel => 'K-Drama';
+
+  @override
+  String get styleKdramaBlurb =>
+      'Fuego lento y tierno — anhelo profundo y sentimientos demasiado grandes para decirlos.';
+
+  @override
+  String get styleCozyComfortLabel => 'Calidez';
+
+  @override
+  String get styleCozyComfortBlurb =>
+      'Cálido, tierno y seguro — un refugio tranquilo donde descansar.';
+
+  @override
+  String get styleDarkAcademiaLabel => 'Dark academia';
+
+  @override
+  String get styleDarkAcademiaBlurb =>
+      'Gótico e intelectual — bibliotecas a la luz de las velas y viejos secretos.';
+
+  @override
+  String get styleRegencyLabel => 'Romance de época';
+
+  @override
+  String get styleRegencyBlurb =>
+      'Cortés y arrebatador — salones de baile, ingenio y anhelo tras los modales.';
+
+  @override
+  String get styleHorrorLabel => 'Terror / Pavor';
+
+  @override
+  String get styleHorrorBlurb =>
+      'Inquietante y sigiloso — algo fuera de lugar en lo cotidiano, pavor en la oscuridad.';
+
+  @override
+  String get styleLitrpgLabel => 'LitRPG / Sistema';
+
+  @override
+  String get styleLitrpgBlurb =>
+      'Progresión estilo juego — atributos, habilidades, niveles y misiones.';
+
+  @override
+  String get styleChaoticComedyLabel => 'Comedia caótica';
+
+  @override
+  String get styleChaoticComedyBlurb =>
+      'Desatada, veloz y absurda — energía traviesa que igual hace avanzar la trama.';
+
+  @override
+  String get toneModernLabel => 'Moderno natural';
+
+  @override
+  String get toneModernBlurb => 'Actual, claro y emocionalmente real.';
+
+  @override
+  String get toneCinematicLabel => 'Cinematográfico';
+
+  @override
+  String get toneCinematicBlurb =>
+      'Visual, vívido y medido — como una gran escena en pantalla.';
+
+  @override
+  String get toneLiteraryLabel => 'Literario';
+
+  @override
+  String get toneLiteraryBlurb => 'Evocador y cuidado, sin recargar la prosa.';
+
+  @override
+  String get toneTenseLabel => 'Tenso';
+
+  @override
+  String get toneTenseBlurb => 'Sobrio, afilado y lleno de suspenso.';
+
+  @override
+  String get toneWarmLabel => 'Cálido';
+
+  @override
+  String get toneWarmBlurb => 'Humano, íntimo y sutilmente tierno.';
+
+  @override
+  String get toneWryLabel => 'Irónico';
+
+  @override
+  String get toneWryBlurb => 'Ingenio seco y actual, con un toque mordaz.';
+
+  @override
+  String get toneFormalPeriodLabel => 'Formal y de época';
+
+  @override
+  String get toneFormalPeriodBlurb => 'Pausado, elegante y más ceremonioso.';
+
+  @override
+  String get chatModeFreePlayLabel => 'Juego libre';
+
+  @override
+  String get chatModeFreePlayBlurb => 'Versátil — sigue tu ritmo.';
+
+  @override
+  String get chatModeSagaLabel => 'Saga';
+
+  @override
+  String get chatModeSagaBlurb =>
+      'Impulso de trama — sucesos, riesgos y giros.';
+
+  @override
+  String get chatModeSlowBurnLabel => 'Fuego lento';
+
+  @override
+  String get chatModeSlowBurnBlurb => 'La cercanía crece poco a poco.';
+
+  @override
+  String get chatModeGroundedLabel => 'Realista';
+
+  @override
+  String get chatModeGroundedBlurb =>
+      'Natural y presente — sobrio y contenido.';
+
+  @override
+  String get chatModeComposedLabel => 'Sereno';
+
+  @override
+  String get chatModeComposedBlurb => 'Tranquilo, medido y contenido.';
+
+  @override
+  String get chatModeArdentLabel => 'Ardiente';
+
+  @override
+  String get chatModeArdentBlurb =>
+      'Apasionado y veloz — el calor sube rápido.';
+
+  @override
+  String get chatModeLengthShort => 'Corta';
+
+  @override
+  String get chatModeLengthMedium => 'Media';
+
+  @override
+  String get chatModeLengthLong => 'Larga';
+
+  @override
+  String get sceneMomentDialogue => 'Un intercambio de palabras';
+
+  @override
+  String get sceneMomentCombat => 'Un intercambio de golpes';
+
+  @override
+  String get sceneMomentRomantic => 'Un momento tierno';
+
+  @override
+  String get sceneMomentIntimate => 'Una hora a solas';
+
+  @override
+  String get sceneMomentExploration => 'Terreno recorrido';
+
+  @override
+  String get sceneMomentExistential => 'Un duro ajuste de cuentas';
+
+  @override
+  String get sceneMomentCosmic => 'Algo inmenso';
+
+  @override
+  String get sceneMomentMundane => 'Una hora común';
+
+  @override
+  String get sceneMomentFallback => 'Un momento';
+
+  @override
+  String get sharedNavRealms => 'Reinos';
+
+  @override
+  String get sharedCreateForgeWorldTitle => 'Forjar un mundo';
+
+  @override
+  String get sharedCreateForgeWorldSubtitle =>
+      'Un escenario completo de RPG — trasfondo, escenas, reparto y una narración o personaje principal.';
+
+  @override
+  String get sharedCreateCharacterTitle => 'Crear un personaje';
+
+  @override
+  String get sharedCreateCharacterSubtitle =>
+      'Una historia centrada en un personaje — una compañía principal; el resto del reparto puede surgir con el tiempo.';
+
+  @override
+  String get sharedCreatePersonaTitle => 'Crear una persona';
+
+  @override
+  String get sharedCreatePersonaSubtitle =>
+      'Una identidad guardada — quién eres cuando entras en una historia.';
+
+  @override
+  String get sharedAgeConfirmTitle => 'Antes de continuar';
+
+  @override
+  String get sharedAgeConfirmBody =>
+      'Los temas para adultos son solo para mayores de 18 años.';
+
+  @override
+  String get sharedAgeConfirmButton => 'Tengo 18 años o más';
+
+  @override
+  String get sharedTopBarProfileTooltip => 'Perfil';
+
+  @override
+  String get sharedInkUnlimitedSemantic => 'Tinta de historia ilimitada';
+
+  @override
+  String get sharedInkBalanceSemantic => 'Saldo de Tinta de historia';
+
+  @override
+  String sharedInkCountSemantic(int balance) {
+    return '$balance de Tinta de historia';
+  }
+
+  @override
+  String get sharedInkMembershipTooltip =>
+      'Tinta de historia · abrir membresía';
+
+  @override
+  String get sharedDialCodeTitle => 'Elige tu reino';
+
+  @override
+  String get sharedDialCodeSearchHint => 'Buscar país o código';
+
+  @override
+  String get sharedReadMore => 'Leer más';
+
+  @override
+  String get sharedShowLess => 'Mostrar menos';
+
+  @override
+  String get sharedOpeningStageGate => 'Abriendo el portal…';
+
+  @override
+  String get sharedOpeningStageStirs => 'El mundo despierta…';
+
+  @override
+  String get sharedOpeningStageWaiting => 'Tu historia está esperando…';
 }

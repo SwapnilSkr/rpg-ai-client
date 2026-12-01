@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 import 'everlore_network_image.dart';
 import 'everlore_session_loader.dart';
 import 'neu.dart';
@@ -79,15 +80,10 @@ class WorldOpeningViewState extends State<WorldOpeningView>
   late final AnimationController _pulseController;
 
   Timer? _stageTimer;
+  static const int _stageCount = 3;
   // Inline, the dialog's lines have already played; restarting at the first
   // would flash a line the player has read.
-  late int _stageIndex = widget.startVisible ? _stages.length - 1 : 0;
-
-  static const List<String> _stages = [
-    'Opening the gate…',
-    'The world stirs…',
-    'Your story is waiting…',
-  ];
+  late int _stageIndex = widget.startVisible ? _stageCount - 1 : 0;
 
   @override
   void initState() {
@@ -125,7 +121,7 @@ class WorldOpeningViewState extends State<WorldOpeningView>
     )..repeat(reverse: true);
 
     _stageTimer = Timer.periodic(const Duration(milliseconds: 1400), (timer) {
-      if (_stageIndex < _stages.length - 1) {
+      if (_stageIndex < _stageCount - 1) {
         if (mounted) {
           setState(() {
             _stageIndex++;
@@ -159,6 +155,12 @@ class WorldOpeningViewState extends State<WorldOpeningView>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final stageText = switch (_stageIndex) {
+      0 => l10n.sharedOpeningStageGate,
+      1 => l10n.sharedOpeningStageStirs,
+      _ => l10n.sharedOpeningStageWaiting,
+    };
     final hasCover = widget.coverUrl != null && widget.coverUrl!.trim().isNotEmpty;
 
     return Material(
@@ -312,7 +314,7 @@ class WorldOpeningViewState extends State<WorldOpeningView>
                                 );
                               },
                               child: Text(
-                                _stages[_stageIndex],
+                                stageText,
                                 key: ValueKey<int>(_stageIndex),
                                 textAlign: TextAlign.center,
                                 maxLines: 1,

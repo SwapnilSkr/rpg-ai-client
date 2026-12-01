@@ -1326,13 +1326,13 @@ class _PlayViewState extends State<_PlayView> {
     final povLabel = pov == 'first'
         ? l10n.playPovFirstPerson
         : l10n.playPovThirdPerson;
-    final modeLabel = chatModeLabel(mode);
-    final voiceLabel = narrativeStyleLabel(voiceOverride ?? worldVoice);
-    final lenLabel = length[0].toUpperCase() + length.substring(1);
+    final modeLabel = chatModeLabelIn(mode, l10n);
+    final voiceLabel = narrativeStyleLabelIn(voiceOverride ?? worldVoice, l10n);
+    final lenLabel = messageLengthLabelIn(length, l10n);
     _showSceneSnack(
       context,
       l10n.playSettingsAppliedNotice(
-        '$povLabel · $modeLabel · $voiceLabel · ${narrationToneLabel(tone)} · $lenLabel',
+        '$povLabel · $modeLabel · $voiceLabel · ${narrationToneLabelIn(tone, l10n)} · $lenLabel',
       ),
     );
   }
@@ -3755,7 +3755,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                             ),
                                           ),
                                           child: Text(
-                                            m.label,
+                                            m.labelIn(l10n),
                                             style: EverloreTheme.ui(
                                               size: 13,
                                               color: selected
@@ -3779,7 +3779,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                                 (m) => m.key == _mode,
                                                 orElse: () => kChatModes.first,
                                               )
-                                              .blurb,
+                                              .blurbIn(l10n),
                                     style: EverloreTheme.ui(
                                       size: 11,
                                       color: EverloreTheme.ash,
@@ -3827,8 +3827,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                         value: null,
                                         child: Text(
                                           l10n.playSettingsWorldDefaultVoice(
-                                            narrativeStyleLabel(
+                                            narrativeStyleLabelIn(
                                               widget.worldVoice,
+                                              l10n,
                                             ),
                                           ),
                                           overflow: TextOverflow.ellipsis,
@@ -3844,7 +3845,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                           child: Text(
                                             voice.key.isEmpty
                                                 ? l10n.playSettingsNeutralVoice
-                                                : voice.label,
+                                                : voice.labelIn(l10n),
                                             overflow: TextOverflow.ellipsis,
                                             style: EverloreTheme.ui(
                                               size: 13,
@@ -3867,7 +3868,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                                 orElse: () =>
                                                     kNarrativeStyles.first,
                                               )
-                                              .blurb,
+                                              .blurbIn(l10n),
                                     style: EverloreTheme.ui(
                                       size: 11,
                                       color: EverloreTheme.ash,
@@ -3930,7 +3931,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                             ),
                                           ),
                                           child: Text(
-                                            tone.label,
+                                            tone.labelIn(l10n),
                                             style: EverloreTheme.ui(
                                               size: 13,
                                               color: selected
@@ -3952,7 +3953,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                           (tone) => tone.key == _tone,
                                           orElse: () => kNarrationTones.first,
                                         )
-                                        .blurb,
+                                        .blurbIn(l10n),
                                     style: EverloreTheme.ui(
                                       size: 11,
                                       color: EverloreTheme.ash,
@@ -4078,7 +4079,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                 children: [
                                   for (final l in kMessageLengths) ...[
                                     _SegOption(
-                                      label: l.$2,
+                                      label: messageLengthLabelIn(l.$1, l10n),
                                       selected: _length == l.$1,
                                       onTap: () =>
                                           setState(() => _length = l.$1),

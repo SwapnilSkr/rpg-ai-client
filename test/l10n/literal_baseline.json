@@ -9,7 +9,7 @@
     "lib/features/notifications": 10,
     "lib/features/play": 1,
     "lib/screens": 39,
-    "lib/shared": 19
+    "lib/shared": 1
   },
   "files": {
     "lib/core/errors/user_message.dart": 2,
@@ -35,12 +35,6 @@
     "lib/screens/sharing_switch_row.dart": 2,
     "lib/screens/splash_screen.dart": 2,
     "lib/screens/welcome_screen.dart": 1,
-    "lib/shared/widgets/age_confirm_dialog.dart": 4,
-    "lib/shared/widgets/error_banner.dart": 1,
-    "lib/shared/widgets/everlore_nav_bar.dart": 6,
-    "lib/shared/widgets/everlore_notice.dart": 1,
-    "lib/shared/widgets/everlore_sheet.dart": 1,
-    "lib/shared/widgets/everlore_top_bar.dart": 3,
-    "lib/shared/widgets/neu.dart": 3
+    "lib/shared/widgets/neu.dart": 1
   }
 }

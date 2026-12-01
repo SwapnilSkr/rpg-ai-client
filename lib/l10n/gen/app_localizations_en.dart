@@ -4503,4 +4503,356 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideNotificationsBody =>
       'When someone writes while you are away, it waits here.';
+
+  @override
+  String get styleFamilyModernEveryday => 'Modern & Everyday';
+
+  @override
+  String get styleFamilyEpicAdventure => 'Epic & Adventure';
+
+  @override
+  String get styleFamilyAtmosphericDark => 'Atmospheric & Dark';
+
+  @override
+  String get styleFamilyRomanceCharged => 'Romance & Charged';
+
+  @override
+  String get styleFamilyCozyPlayful => 'Cozy & Playful';
+
+  @override
+  String get styleDefaultLabel => 'Default';
+
+  @override
+  String get styleDefaultBlurb => 'Neutral — let the world set its own voice.';
+
+  @override
+  String get styleModernCasualLabel => 'Modern Casual';
+
+  @override
+  String get styleModernCasualBlurb =>
+      'Contemporary, conversational — how people actually talk.';
+
+  @override
+  String get styleAnimeLabel => 'Anime / Expressive';
+
+  @override
+  String get styleAnimeBlurb =>
+      'Lively, emotionally heightened, character-driven.';
+
+  @override
+  String get styleTsundereLabel => 'Tsundere';
+
+  @override
+  String get styleTsundereBlurb =>
+      'Hot-and-cold: prickly outside, secretly soft.';
+
+  @override
+  String get styleRomcomLabel => 'Rom-Com';
+
+  @override
+  String get styleRomcomBlurb => 'Warm, witty, flirty banter.';
+
+  @override
+  String get styleFlirtyLabel => 'Flirty / Lustful';
+
+  @override
+  String get styleFlirtyBlurb => 'Charged, sensual tension and desire.';
+
+  @override
+  String get styleNoirLabel => 'Noir';
+
+  @override
+  String get styleNoirBlurb => 'Moody, terse, cynical — shadows and edges.';
+
+  @override
+  String get styleSliceOfLifeLabel => 'Slice of Life';
+
+  @override
+  String get styleSliceOfLifeBlurb =>
+      'Cozy, grounded, gentle everyday moments.';
+
+  @override
+  String get styleWhimsicalLabel => 'Whimsical';
+
+  @override
+  String get styleWhimsicalBlurb =>
+      'Playful, imaginative, lightly fantastical.';
+
+  @override
+  String get styleEpicFantasyLabel => 'Epic Fantasy';
+
+  @override
+  String get styleEpicFantasyBlurb => 'Grand, mythic, sweeping high-fantasy.';
+
+  @override
+  String get styleGrimdarkLabel => 'Grimdark';
+
+  @override
+  String get styleGrimdarkBlurb =>
+      'Bleak, brutal, morally grey and unflinching.';
+
+  @override
+  String get styleYandereLabel => 'Yandere';
+
+  @override
+  String get styleYandereBlurb =>
+      'Sweetly obsessive — tender devotion with a dangerous edge.';
+
+  @override
+  String get styleDarkRomanceLabel => 'Dark Romance';
+
+  @override
+  String get styleDarkRomanceBlurb =>
+      'Dangerous, magnetic, morally grey — the love you shouldn\'t want.';
+
+  @override
+  String get styleShonenLabel => 'Shōnen / Battle';
+
+  @override
+  String get styleShonenBlurb =>
+      'Explosive battle-anime energy — guts, rivalry, never giving up.';
+
+  @override
+  String get styleCyberpunkLabel => 'Cyberpunk';
+
+  @override
+  String get styleCyberpunkBlurb =>
+      'Neon-soaked, high-tech low-life — rain on chrome and megacorps.';
+
+  @override
+  String get styleKdramaLabel => 'K-Drama';
+
+  @override
+  String get styleKdramaBlurb =>
+      'Tender slow-burn — aching longing and feelings too big to say.';
+
+  @override
+  String get styleCozyComfortLabel => 'Cozy Comfort';
+
+  @override
+  String get styleCozyComfortBlurb =>
+      'Warm, gentle, safe — a soothing soft place to land.';
+
+  @override
+  String get styleDarkAcademiaLabel => 'Dark Academia';
+
+  @override
+  String get styleDarkAcademiaBlurb =>
+      'Gothic and intellectual — candlelit libraries and old secrets.';
+
+  @override
+  String get styleRegencyLabel => 'Regency Romance';
+
+  @override
+  String get styleRegencyBlurb =>
+      'Courtly and swoony — ballrooms, wit, and longing behind manners.';
+
+  @override
+  String get styleHorrorLabel => 'Horror / Dread';
+
+  @override
+  String get styleHorrorBlurb =>
+      'Eerie and creeping — wrongness in the ordinary, dread in the dark.';
+
+  @override
+  String get styleLitrpgLabel => 'LitRPG / System';
+
+  @override
+  String get styleLitrpgBlurb =>
+      'Gamified progression — stats, skills, levels, and quest prompts.';
+
+  @override
+  String get styleChaoticComedyLabel => 'Chaotic Comedy';
+
+  @override
+  String get styleChaoticComedyBlurb =>
+      'Unhinged, fast, absurd — gremlin energy that still moves the plot.';
+
+  @override
+  String get toneModernLabel => 'Modern natural';
+
+  @override
+  String get toneModernBlurb => 'Contemporary, clear, and emotionally real.';
+
+  @override
+  String get toneCinematicLabel => 'Cinematic';
+
+  @override
+  String get toneCinematicBlurb =>
+      'Visual, vivid, and controlled — like a great scene on screen.';
+
+  @override
+  String get toneLiteraryLabel => 'Literary';
+
+  @override
+  String get toneLiteraryBlurb =>
+      'Evocative and polished, without purple prose.';
+
+  @override
+  String get toneTenseLabel => 'Tense';
+
+  @override
+  String get toneTenseBlurb => 'Lean, sharp, and suspenseful.';
+
+  @override
+  String get toneWarmLabel => 'Warm';
+
+  @override
+  String get toneWarmBlurb => 'Human, intimate, and quietly tender.';
+
+  @override
+  String get toneWryLabel => 'Wry';
+
+  @override
+  String get toneWryBlurb => 'Dry, contemporary wit with a little bite.';
+
+  @override
+  String get toneFormalPeriodLabel => 'Formal & period';
+
+  @override
+  String get toneFormalPeriodBlurb =>
+      'Deliberate, elegant, and more ceremonious.';
+
+  @override
+  String get chatModeFreePlayLabel => 'Free Play';
+
+  @override
+  String get chatModeFreePlayBlurb => 'Versatile — follows your lead.';
+
+  @override
+  String get chatModeSagaLabel => 'Saga';
+
+  @override
+  String get chatModeSagaBlurb => 'Plot momentum — events, stakes, twists.';
+
+  @override
+  String get chatModeSlowBurnLabel => 'Slow Burn';
+
+  @override
+  String get chatModeSlowBurnBlurb => 'Closeness builds gradually.';
+
+  @override
+  String get chatModeGroundedLabel => 'Grounded';
+
+  @override
+  String get chatModeGroundedBlurb => 'Natural and present — understated.';
+
+  @override
+  String get chatModeComposedLabel => 'Composed';
+
+  @override
+  String get chatModeComposedBlurb => 'Calm, measured, restrained.';
+
+  @override
+  String get chatModeArdentLabel => 'Ardent';
+
+  @override
+  String get chatModeArdentBlurb => 'Passionate and fast — heat rises quickly.';
+
+  @override
+  String get chatModeLengthShort => 'Short';
+
+  @override
+  String get chatModeLengthMedium => 'Medium';
+
+  @override
+  String get chatModeLengthLong => 'Long';
+
+  @override
+  String get sceneMomentDialogue => 'Words exchanged';
+
+  @override
+  String get sceneMomentCombat => 'Blows exchanged';
+
+  @override
+  String get sceneMomentRomantic => 'A tender moment';
+
+  @override
+  String get sceneMomentIntimate => 'A private hour';
+
+  @override
+  String get sceneMomentExploration => 'Ground covered';
+
+  @override
+  String get sceneMomentExistential => 'A hard reckoning';
+
+  @override
+  String get sceneMomentCosmic => 'Something vast';
+
+  @override
+  String get sceneMomentMundane => 'An ordinary hour';
+
+  @override
+  String get sceneMomentFallback => 'A moment';
+
+  @override
+  String get sharedNavRealms => 'Realms';
+
+  @override
+  String get sharedCreateForgeWorldTitle => 'Forge a World';
+
+  @override
+  String get sharedCreateForgeWorldSubtitle =>
+      'A full RPG setting — lore, scenes, cast, and a narrator or lead character.';
+
+  @override
+  String get sharedCreateCharacterTitle => 'Create a Character';
+
+  @override
+  String get sharedCreateCharacterSubtitle =>
+      'A character-first story — one central companion; the wider cast can emerge over time.';
+
+  @override
+  String get sharedCreatePersonaTitle => 'Create a Persona';
+
+  @override
+  String get sharedCreatePersonaSubtitle =>
+      'A saved identity — who you are when you cross over into a story.';
+
+  @override
+  String get sharedAgeConfirmTitle => 'Before you continue';
+
+  @override
+  String get sharedAgeConfirmBody => 'Mature themes are for adults only.';
+
+  @override
+  String get sharedAgeConfirmButton => 'I\'m 18 or older';
+
+  @override
+  String get sharedTopBarProfileTooltip => 'Profile';
+
+  @override
+  String get sharedInkUnlimitedSemantic => 'Unlimited Story Ink';
+
+  @override
+  String get sharedInkBalanceSemantic => 'Story Ink balance';
+
+  @override
+  String sharedInkCountSemantic(int balance) {
+    return '$balance Story Ink';
+  }
+
+  @override
+  String get sharedInkMembershipTooltip => 'Story Ink · open Membership';
+
+  @override
+  String get sharedDialCodeTitle => 'Choose your realm';
+
+  @override
+  String get sharedDialCodeSearchHint => 'Search country or code';
+
+  @override
+  String get sharedReadMore => 'Read more';
+
+  @override
+  String get sharedShowLess => 'Show less';
+
+  @override
+  String get sharedOpeningStageGate => 'Opening the gate…';
+
+  @override
+  String get sharedOpeningStageStirs => 'The world stirs…';
+
+  @override
+  String get sharedOpeningStageWaiting => 'Your story is waiting…';
 }

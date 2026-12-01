@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 import '../app_icons.dart';
 import '../narrative_styles.dart';
 
@@ -24,6 +25,7 @@ class InterestPickerGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     // Measured once here rather than per chip: a LayoutBuilder inside the
     // IntrinsicHeight below cannot report intrinsic dimensions and asserts.
     return LayoutBuilder(
@@ -35,9 +37,9 @@ class InterestPickerGrid extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final family in kStyleFamilies) ...[
-              _FamilyHeader(label: family.label, familyKey: family.key),
+              _FamilyHeader(label: family.labelIn(l10n), familyKey: family.key),
               const SizedBox(height: 12),
-              _grid(stylesInFamily(family.key), compact),
+              _grid(stylesInFamily(family.key), compact, l10n),
               const SizedBox(height: 24),
             ],
           ],
@@ -46,7 +48,11 @@ class InterestPickerGrid extends StatelessWidget {
     );
   }
 
-  Widget _grid(List<NarrativeStyle> styles, bool compact) {
+  Widget _grid(
+    List<NarrativeStyle> styles,
+    bool compact,
+    AppLocalizations l10n,
+  ) {
     final rows = <Widget>[];
     for (var i = 0; i < styles.length; i += 2) {
       final a = styles[i];
@@ -60,10 +66,12 @@ class InterestPickerGrid extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: _chip(a, compact)),
+                Expanded(child: _chip(a, compact, l10n)),
                 const SizedBox(width: _gap),
                 Expanded(
-                  child: b == null ? const SizedBox() : _chip(b, compact),
+                  child: b == null
+                      ? const SizedBox()
+                      : _chip(b, compact, l10n),
                 ),
               ],
             ),
@@ -74,13 +82,15 @@ class InterestPickerGrid extends StatelessWidget {
     return Column(children: rows);
   }
 
-  Widget _chip(NarrativeStyle style, bool compact) => InterestChip(
-    style: style,
-    familyKey: style.familyKey ?? '',
-    selected: selected.contains(style.key),
-    compact: compact,
-    onTap: () => onToggle(style.key),
-  );
+  Widget _chip(NarrativeStyle style, bool compact, AppLocalizations l10n) =>
+      InterestChip(
+        style: style,
+        label: style.labelIn(l10n),
+        familyKey: style.familyKey ?? '',
+        selected: selected.contains(style.key),
+        compact: compact,
+        onTap: () => onToggle(style.key),
+      );
 }
 
 class _FamilyHeader extends StatelessWidget {
@@ -113,6 +123,7 @@ class _FamilyHeader extends StatelessWidget {
 
 class InterestChip extends StatelessWidget {
   final NarrativeStyle style;
+  final String? label;
   final String familyKey;
   final bool selected;
 
@@ -124,6 +135,7 @@ class InterestChip extends StatelessWidget {
   const InterestChip({
     super.key,
     required this.style,
+    this.label,
     required this.familyKey,
     required this.selected,
     required this.onTap,
@@ -132,6 +144,7 @@ class InterestChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final displayLabel = label ?? style.labelIn(context.l10n);
     final thumbSize = compact ? 30.0 : 34.0;
     final gap = compact ? 8.0 : 10.0;
     final rightPad = compact ? 10.0 : 12.0;
@@ -139,7 +152,7 @@ class InterestChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: style.label,
+      label: displayLabel,
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
@@ -189,7 +202,7 @@ class InterestChip extends StatelessWidget {
               SizedBox(width: gap),
               Expanded(
                 child: Text(
-                  style.label,
+                  displayLabel,
                   maxLines: 2,
                   softWrap: true,
                   overflow: TextOverflow.ellipsis,

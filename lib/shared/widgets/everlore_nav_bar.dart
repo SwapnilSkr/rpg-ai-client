@@ -6,6 +6,7 @@ import '../../core/guide/guide_ids.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 import '../../features/group_chat/state/chats_cubit.dart';
 import '../app_icons.dart';
 import 'everlore_sheet.dart';
@@ -46,9 +47,15 @@ class ScaffoldWithNavBar extends StatelessWidget {
 /// One nav slot (a branch tab). `null` in the layout list = the center Create.
 class _Slot {
   final String icon;
-  final String label;
   final int branch;
-  const _Slot(this.icon, this.label, this.branch);
+  const _Slot(this.icon, this.branch);
+
+  String labelIn(AppLocalizations l10n) => switch (branch) {
+    0 => l10n.exploreTitle,
+    1 => l10n.sharedNavRealms,
+    2 => l10n.groupChatTitle,
+    _ => l10n.keepsakesTitle,
+  };
 }
 
 /// Floating, glassy bottom nav (iOS-style): detached from the bottom edge,
@@ -69,15 +76,16 @@ class EverloreNavBar extends StatelessWidget {
 
   // Visual order: Explore, Realms, +, Chats, Keepsakes.
   static const List<_Slot?> _slots = [
-    _Slot(AppIcons.navExplore, 'Explore', 0),
-    _Slot(AppIcons.navRealms, 'Realms', 1),
+    _Slot(AppIcons.navExplore, 0),
+    _Slot(AppIcons.navRealms, 1),
     null,
-    _Slot(AppIcons.navChats, 'Chats', 2),
-    _Slot(AppIcons.navKeepsakes, 'Keepsakes', 3),
+    _Slot(AppIcons.navChats, 2),
+    _Slot(AppIcons.navKeepsakes, 3),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     // On a tablet the bar used to run the full 800pt of the screen, which
     // reads as a stretched phone layout. Cap and centre it instead.
@@ -131,6 +139,7 @@ class EverloreNavBar extends StatelessWidget {
                                 GuideIds.navChats,
                                 _NavTab(
                                   slot: slot,
+                                  label: slot.labelIn(l10n),
                                   active: currentIndex == slot.branch,
                                   showDot: slot.branch == 2 && hasUnreadChats,
                                   onTap: () => onSelect(slot.branch),
@@ -150,11 +159,13 @@ class EverloreNavBar extends StatelessWidget {
 
 class _NavTab extends StatelessWidget {
   final _Slot slot;
+  final String label;
   final bool active;
   final bool showDot;
   final VoidCallback onTap;
   const _NavTab({
     required this.slot,
+    required this.label,
     required this.active,
     this.showDot = false,
     required this.onTap,
@@ -209,7 +220,7 @@ class _NavTab extends StatelessWidget {
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                slot.label,
+                label,
                 maxLines: 1,
                 style: TextStyle(
                   fontFamily: EverloreTheme.uiFamily,
@@ -297,53 +308,53 @@ void showCreateChooser(BuildContext context) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (sheetCtx) => Container(
-      decoration: const BoxDecoration(
-        color: EverloreTheme.void2,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(top: BorderSide(color: Color(0x33D8B878))),
-      ),
-      child: SheetFrame(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _CreateChoice(
-              icon: AppIcons.navRealms,
-              title: 'Forge a World',
-              subtitle:
-                  'A full RPG setting — lore, scenes, cast, and a narrator or lead character.',
-              onTap: () {
-                Navigator.pop(sheetCtx);
-                context.push('/my-worlds/forge');
-              },
-            ),
-            const SizedBox(height: 12),
-            _CreateChoice(
-              icon: AppIcons.createCharacter,
-              title: 'Create a Character',
-              subtitle:
-                  'A character-first story — one central companion; the wider cast can emerge over time.',
-              onTap: () {
-                Navigator.pop(sheetCtx);
-                context.push('/characters/new');
-              },
-            ),
-            const SizedBox(height: 12),
-            _CreateChoice(
-              icon: AppIcons.createCharacter,
-              title: 'Create a Persona',
-              subtitle:
-                  'A saved identity — who you are when you cross over into a story.',
-              onTap: () {
-                Navigator.pop(sheetCtx);
-                context.push('/personas?from=create_menu');
-              },
-            ),
-          ],
+    builder: (sheetCtx) {
+      final l10n = sheetCtx.l10n;
+      return Container(
+        decoration: const BoxDecoration(
+          color: EverloreTheme.void2,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          border: Border(top: BorderSide(color: Color(0x33D8B878))),
         ),
-      ),
-    ),
+        child: SheetFrame(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _CreateChoice(
+                icon: AppIcons.navRealms,
+                title: l10n.sharedCreateForgeWorldTitle,
+                subtitle: l10n.sharedCreateForgeWorldSubtitle,
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  context.push('/my-worlds/forge');
+                },
+              ),
+              const SizedBox(height: 12),
+              _CreateChoice(
+                icon: AppIcons.createCharacter,
+                title: l10n.sharedCreateCharacterTitle,
+                subtitle: l10n.sharedCreateCharacterSubtitle,
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  context.push('/characters/new');
+                },
+              ),
+              const SizedBox(height: 12),
+              _CreateChoice(
+                icon: AppIcons.createCharacter,
+                title: l10n.sharedCreatePersonaTitle,
+                subtitle: l10n.sharedCreatePersonaSubtitle,
+                onTap: () {
+                  Navigator.pop(sheetCtx);
+                  context.push('/personas?from=create_menu');
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 

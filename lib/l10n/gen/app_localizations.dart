@@ -7754,6 +7754,660 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When someone writes while you are away, it waits here.'**
   String get guideNotificationsBody;
+
+  /// No description provided for @styleFamilyModernEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern & Everyday'**
+  String get styleFamilyModernEveryday;
+
+  /// No description provided for @styleFamilyEpicAdventure.
+  ///
+  /// In en, this message translates to:
+  /// **'Epic & Adventure'**
+  String get styleFamilyEpicAdventure;
+
+  /// No description provided for @styleFamilyAtmosphericDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Atmospheric & Dark'**
+  String get styleFamilyAtmosphericDark;
+
+  /// No description provided for @styleFamilyRomanceCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Romance & Charged'**
+  String get styleFamilyRomanceCharged;
+
+  /// No description provided for @styleFamilyCozyPlayful.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy & Playful'**
+  String get styleFamilyCozyPlayful;
+
+  /// No description provided for @styleDefaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get styleDefaultLabel;
+
+  /// No description provided for @styleDefaultBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral — let the world set its own voice.'**
+  String get styleDefaultBlurb;
+
+  /// No description provided for @styleModernCasualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern Casual'**
+  String get styleModernCasualLabel;
+
+  /// No description provided for @styleModernCasualBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Contemporary, conversational — how people actually talk.'**
+  String get styleModernCasualBlurb;
+
+  /// No description provided for @styleAnimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anime / Expressive'**
+  String get styleAnimeLabel;
+
+  /// No description provided for @styleAnimeBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Lively, emotionally heightened, character-driven.'**
+  String get styleAnimeBlurb;
+
+  /// No description provided for @styleTsundereLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tsundere'**
+  String get styleTsundereLabel;
+
+  /// No description provided for @styleTsundereBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot-and-cold: prickly outside, secretly soft.'**
+  String get styleTsundereBlurb;
+
+  /// No description provided for @styleRomcomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rom-Com'**
+  String get styleRomcomLabel;
+
+  /// No description provided for @styleRomcomBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm, witty, flirty banter.'**
+  String get styleRomcomBlurb;
+
+  /// No description provided for @styleFlirtyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Flirty / Lustful'**
+  String get styleFlirtyLabel;
+
+  /// No description provided for @styleFlirtyBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged, sensual tension and desire.'**
+  String get styleFlirtyBlurb;
+
+  /// No description provided for @styleNoirLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Noir'**
+  String get styleNoirLabel;
+
+  /// No description provided for @styleNoirBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Moody, terse, cynical — shadows and edges.'**
+  String get styleNoirBlurb;
+
+  /// No description provided for @styleSliceOfLifeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice of Life'**
+  String get styleSliceOfLifeLabel;
+
+  /// No description provided for @styleSliceOfLifeBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy, grounded, gentle everyday moments.'**
+  String get styleSliceOfLifeBlurb;
+
+  /// No description provided for @styleWhimsicalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Whimsical'**
+  String get styleWhimsicalLabel;
+
+  /// No description provided for @styleWhimsicalBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Playful, imaginative, lightly fantastical.'**
+  String get styleWhimsicalBlurb;
+
+  /// No description provided for @styleEpicFantasyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Epic Fantasy'**
+  String get styleEpicFantasyLabel;
+
+  /// No description provided for @styleEpicFantasyBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand, mythic, sweeping high-fantasy.'**
+  String get styleEpicFantasyBlurb;
+
+  /// No description provided for @styleGrimdarkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Grimdark'**
+  String get styleGrimdarkLabel;
+
+  /// No description provided for @styleGrimdarkBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleak, brutal, morally grey and unflinching.'**
+  String get styleGrimdarkBlurb;
+
+  /// No description provided for @styleYandereLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yandere'**
+  String get styleYandereLabel;
+
+  /// No description provided for @styleYandereBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweetly obsessive — tender devotion with a dangerous edge.'**
+  String get styleYandereBlurb;
+
+  /// No description provided for @styleDarkRomanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Romance'**
+  String get styleDarkRomanceLabel;
+
+  /// No description provided for @styleDarkRomanceBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Dangerous, magnetic, morally grey — the love you shouldn\'t want.'**
+  String get styleDarkRomanceBlurb;
+
+  /// No description provided for @styleShonenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shōnen / Battle'**
+  String get styleShonenLabel;
+
+  /// No description provided for @styleShonenBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Explosive battle-anime energy — guts, rivalry, never giving up.'**
+  String get styleShonenBlurb;
+
+  /// No description provided for @styleCyberpunkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyberpunk'**
+  String get styleCyberpunkLabel;
+
+  /// No description provided for @styleCyberpunkBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon-soaked, high-tech low-life — rain on chrome and megacorps.'**
+  String get styleCyberpunkBlurb;
+
+  /// No description provided for @styleKdramaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'K-Drama'**
+  String get styleKdramaLabel;
+
+  /// No description provided for @styleKdramaBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Tender slow-burn — aching longing and feelings too big to say.'**
+  String get styleKdramaBlurb;
+
+  /// No description provided for @styleCozyComfortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy Comfort'**
+  String get styleCozyComfortLabel;
+
+  /// No description provided for @styleCozyComfortBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm, gentle, safe — a soothing soft place to land.'**
+  String get styleCozyComfortBlurb;
+
+  /// No description provided for @styleDarkAcademiaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Academia'**
+  String get styleDarkAcademiaLabel;
+
+  /// No description provided for @styleDarkAcademiaBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Gothic and intellectual — candlelit libraries and old secrets.'**
+  String get styleDarkAcademiaBlurb;
+
+  /// No description provided for @styleRegencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Regency Romance'**
+  String get styleRegencyLabel;
+
+  /// No description provided for @styleRegencyBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Courtly and swoony — ballrooms, wit, and longing behind manners.'**
+  String get styleRegencyBlurb;
+
+  /// No description provided for @styleHorrorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Horror / Dread'**
+  String get styleHorrorLabel;
+
+  /// No description provided for @styleHorrorBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Eerie and creeping — wrongness in the ordinary, dread in the dark.'**
+  String get styleHorrorBlurb;
+
+  /// No description provided for @styleLitrpgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'LitRPG / System'**
+  String get styleLitrpgLabel;
+
+  /// No description provided for @styleLitrpgBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamified progression — stats, skills, levels, and quest prompts.'**
+  String get styleLitrpgBlurb;
+
+  /// No description provided for @styleChaoticComedyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaotic Comedy'**
+  String get styleChaoticComedyLabel;
+
+  /// No description provided for @styleChaoticComedyBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Unhinged, fast, absurd — gremlin energy that still moves the plot.'**
+  String get styleChaoticComedyBlurb;
+
+  /// No description provided for @toneModernLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern natural'**
+  String get toneModernLabel;
+
+  /// No description provided for @toneModernBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Contemporary, clear, and emotionally real.'**
+  String get toneModernBlurb;
+
+  /// No description provided for @toneCinematicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinematic'**
+  String get toneCinematicLabel;
+
+  /// No description provided for @toneCinematicBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Visual, vivid, and controlled — like a great scene on screen.'**
+  String get toneCinematicBlurb;
+
+  /// No description provided for @toneLiteraryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Literary'**
+  String get toneLiteraryLabel;
+
+  /// No description provided for @toneLiteraryBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Evocative and polished, without purple prose.'**
+  String get toneLiteraryBlurb;
+
+  /// No description provided for @toneTenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tense'**
+  String get toneTenseLabel;
+
+  /// No description provided for @toneTenseBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Lean, sharp, and suspenseful.'**
+  String get toneTenseBlurb;
+
+  /// No description provided for @toneWarmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get toneWarmLabel;
+
+  /// No description provided for @toneWarmBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Human, intimate, and quietly tender.'**
+  String get toneWarmBlurb;
+
+  /// No description provided for @toneWryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wry'**
+  String get toneWryLabel;
+
+  /// No description provided for @toneWryBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry, contemporary wit with a little bite.'**
+  String get toneWryBlurb;
+
+  /// No description provided for @toneFormalPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Formal & period'**
+  String get toneFormalPeriodLabel;
+
+  /// No description provided for @toneFormalPeriodBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliberate, elegant, and more ceremonious.'**
+  String get toneFormalPeriodBlurb;
+
+  /// No description provided for @chatModeFreePlayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Play'**
+  String get chatModeFreePlayLabel;
+
+  /// No description provided for @chatModeFreePlayBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Versatile — follows your lead.'**
+  String get chatModeFreePlayBlurb;
+
+  /// No description provided for @chatModeSagaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Saga'**
+  String get chatModeSagaLabel;
+
+  /// No description provided for @chatModeSagaBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Plot momentum — events, stakes, twists.'**
+  String get chatModeSagaBlurb;
+
+  /// No description provided for @chatModeSlowBurnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow Burn'**
+  String get chatModeSlowBurnLabel;
+
+  /// No description provided for @chatModeSlowBurnBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Closeness builds gradually.'**
+  String get chatModeSlowBurnBlurb;
+
+  /// No description provided for @chatModeGroundedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Grounded'**
+  String get chatModeGroundedLabel;
+
+  /// No description provided for @chatModeGroundedBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural and present — understated.'**
+  String get chatModeGroundedBlurb;
+
+  /// No description provided for @chatModeComposedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Composed'**
+  String get chatModeComposedLabel;
+
+  /// No description provided for @chatModeComposedBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm, measured, restrained.'**
+  String get chatModeComposedBlurb;
+
+  /// No description provided for @chatModeArdentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ardent'**
+  String get chatModeArdentLabel;
+
+  /// No description provided for @chatModeArdentBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Passionate and fast — heat rises quickly.'**
+  String get chatModeArdentBlurb;
+
+  /// No description provided for @chatModeLengthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get chatModeLengthShort;
+
+  /// No description provided for @chatModeLengthMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get chatModeLengthMedium;
+
+  /// No description provided for @chatModeLengthLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get chatModeLengthLong;
+
+  /// No description provided for @sceneMomentDialogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Words exchanged'**
+  String get sceneMomentDialogue;
+
+  /// No description provided for @sceneMomentCombat.
+  ///
+  /// In en, this message translates to:
+  /// **'Blows exchanged'**
+  String get sceneMomentCombat;
+
+  /// No description provided for @sceneMomentRomantic.
+  ///
+  /// In en, this message translates to:
+  /// **'A tender moment'**
+  String get sceneMomentRomantic;
+
+  /// No description provided for @sceneMomentIntimate.
+  ///
+  /// In en, this message translates to:
+  /// **'A private hour'**
+  String get sceneMomentIntimate;
+
+  /// No description provided for @sceneMomentExploration.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground covered'**
+  String get sceneMomentExploration;
+
+  /// No description provided for @sceneMomentExistential.
+  ///
+  /// In en, this message translates to:
+  /// **'A hard reckoning'**
+  String get sceneMomentExistential;
+
+  /// No description provided for @sceneMomentCosmic.
+  ///
+  /// In en, this message translates to:
+  /// **'Something vast'**
+  String get sceneMomentCosmic;
+
+  /// No description provided for @sceneMomentMundane.
+  ///
+  /// In en, this message translates to:
+  /// **'An ordinary hour'**
+  String get sceneMomentMundane;
+
+  /// No description provided for @sceneMomentFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'A moment'**
+  String get sceneMomentFallback;
+
+  /// No description provided for @sharedNavRealms.
+  ///
+  /// In en, this message translates to:
+  /// **'Realms'**
+  String get sharedNavRealms;
+
+  /// No description provided for @sharedCreateForgeWorldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forge a World'**
+  String get sharedCreateForgeWorldTitle;
+
+  /// No description provided for @sharedCreateForgeWorldSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A full RPG setting — lore, scenes, cast, and a narrator or lead character.'**
+  String get sharedCreateForgeWorldSubtitle;
+
+  /// No description provided for @sharedCreateCharacterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a Character'**
+  String get sharedCreateCharacterTitle;
+
+  /// No description provided for @sharedCreateCharacterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A character-first story — one central companion; the wider cast can emerge over time.'**
+  String get sharedCreateCharacterSubtitle;
+
+  /// No description provided for @sharedCreatePersonaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a Persona'**
+  String get sharedCreatePersonaTitle;
+
+  /// No description provided for @sharedCreatePersonaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A saved identity — who you are when you cross over into a story.'**
+  String get sharedCreatePersonaSubtitle;
+
+  /// No description provided for @sharedAgeConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you continue'**
+  String get sharedAgeConfirmTitle;
+
+  /// No description provided for @sharedAgeConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature themes are for adults only.'**
+  String get sharedAgeConfirmBody;
+
+  /// No description provided for @sharedAgeConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m 18 or older'**
+  String get sharedAgeConfirmButton;
+
+  /// No description provided for @sharedTopBarProfileTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get sharedTopBarProfileTooltip;
+
+  /// No description provided for @sharedInkUnlimitedSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited Story Ink'**
+  String get sharedInkUnlimitedSemantic;
+
+  /// No description provided for @sharedInkBalanceSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Ink balance'**
+  String get sharedInkBalanceSemantic;
+
+  /// No description provided for @sharedInkCountSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{balance} Story Ink'**
+  String sharedInkCountSemantic(int balance);
+
+  /// No description provided for @sharedInkMembershipTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Ink · open Membership'**
+  String get sharedInkMembershipTooltip;
+
+  /// No description provided for @sharedDialCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your realm'**
+  String get sharedDialCodeTitle;
+
+  /// No description provided for @sharedDialCodeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country or code'**
+  String get sharedDialCodeSearchHint;
+
+  /// No description provided for @sharedReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get sharedReadMore;
+
+  /// No description provided for @sharedShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get sharedShowLess;
+
+  /// No description provided for @sharedOpeningStageGate.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the gate…'**
+  String get sharedOpeningStageGate;
+
+  /// No description provided for @sharedOpeningStageStirs.
+  ///
+  /// In en, this message translates to:
+  /// **'The world stirs…'**
+  String get sharedOpeningStageStirs;
+
+  /// No description provided for @sharedOpeningStageWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is waiting…'**
+  String get sharedOpeningStageWaiting;
 }
 
 class _AppLocalizationsDelegate

@@ -400,7 +400,7 @@ class _EventRow extends StatelessWidget {
         ? event.milestone!
         : (travel?.label ??
               (event.anchor?.eventTimeLabel ??
-                  sceneMomentLabel(event.sceneTag, event.type)));
+                  sceneMomentLabel(event.sceneTag, event.type, l10n: l10n)));
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),

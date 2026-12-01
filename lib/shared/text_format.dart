@@ -5,6 +5,11 @@
 /// player the shape of the database instead of the shape of the world.
 library;
 
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/gen/app_localizations_en.dart';
+
+final AppLocalizations _en = AppLocalizationsEn();
+
 /// `royal_palace` → `Royal palace`. Leaves prose that is already written for
 /// a reader untouched.
 String humanizeTag(String raw) {
@@ -29,26 +34,32 @@ String countLabel(int n, String singular, {String? plural}) {
   return '$n $word';
 }
 
+/// Player-facing name for a turn that has nothing more specific to show.
+///
 /// The narrator tags every turn with a scene mode — one of a small internal
 /// set (`dialogue`, `combat`, `intimate`, …). The Chronicle's almanac and
 /// location journal fall back to that tag whenever a turn has no milestone,
 /// no travel and no clock reading, so a young story listed itself as
 /// "Dialogue / Dialogue / Dialogue": how each turn was filed, not what
 /// happened in it. Say it the way the world would instead.
-const _sceneMoments = {
-  'dialogue': 'Words exchanged',
-  'combat': 'Blows exchanged',
-  'romantic': 'A tender moment',
-  'intimate': 'A private hour',
-  'exploration': 'Ground covered',
-  'existential': 'A hard reckoning',
-  'cosmic': 'Something vast',
-  'mundane': 'An ordinary hour',
-};
-
-/// Player-facing name for a turn that has nothing more specific to show.
-String sceneMomentLabel(String? sceneTag, String type) {
+String sceneMomentLabel(
+  String? sceneTag,
+  String type, {
+  AppLocalizations? l10n,
+}) {
+  final t = l10n ?? _en;
   final raw = (sceneTag != null && sceneTag.isNotEmpty) ? sceneTag : type;
-  if (raw.trim().isEmpty) return 'A moment';
-  return _sceneMoments[raw.trim().toLowerCase()] ?? humanizeTag(raw);
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) return t.sceneMomentFallback;
+  return switch (trimmed.toLowerCase()) {
+    'dialogue' => t.sceneMomentDialogue,
+    'combat' => t.sceneMomentCombat,
+    'romantic' => t.sceneMomentRomantic,
+    'intimate' => t.sceneMomentIntimate,
+    'exploration' => t.sceneMomentExploration,
+    'existential' => t.sceneMomentExistential,
+    'cosmic' => t.sceneMomentCosmic,
+    'mundane' => t.sceneMomentMundane,
+    _ => humanizeTag(raw),
+  };
 }

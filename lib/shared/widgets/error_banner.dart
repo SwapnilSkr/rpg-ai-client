@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 
 class ErrorBanner extends StatelessWidget {
   final String message;
@@ -43,7 +44,10 @@ class ErrorBanner extends StatelessWidget {
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              child: const Text('Retry', style: TextStyle(fontSize: 12)),
+              child: Text(
+                context.l10n.playRetry,
+                style: const TextStyle(fontSize: 12),
+              ),
             ),
         ],
       ),

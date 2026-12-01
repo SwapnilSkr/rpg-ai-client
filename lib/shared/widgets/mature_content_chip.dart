@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
+import '../../l10n/gen/app_localizations_en.dart';
+
+final AppLocalizations _en = AppLocalizationsEn();
 
 /// Pill label for NSFW-capable worlds and characters — pairs with genre chips
 /// (champagne) using a rose–crimson mature palette, no separate asset icon.
@@ -13,10 +17,11 @@ class MatureContentChip extends StatelessWidget {
     this.density = MatureChipDensity.standard,
   });
 
-  static const String label = 'Mature';
+  static String get label => _en.forgeMatureLabel;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final compact = density == MatureChipDensity.compact;
     final fontSize = compact ? 9.5 : 10.5;
     final iconSize = compact ? 11.0 : 13.0;
@@ -59,7 +64,7 @@ class MatureContentChip extends StatelessWidget {
           SizedBox(width: compact ? 4 : 5),
           Flexible(
             child: Text(
-              label,
+              l10n.forgeMatureLabel,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import '../../app/theme/nexus_theme.dart';
+import '../../core/l10n/l10n.dart';
 
 /// What a notice is telling the player. Only the accent and default icon
 /// change — the shape is identical so they read as one system.
@@ -136,6 +137,7 @@ class _NoticeBannerState extends State<_NoticeBanner>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final curve = CurvedAnimation(
       parent: _anim,
       curve: Curves.easeOutCubic,
@@ -167,7 +169,7 @@ class _NoticeBannerState extends State<_NoticeBanner>
                     child: GestureDetector(
                       onTap: _retire,
                       behavior: HitTestBehavior.opaque,
-                      child: _card(),
+                      child: _card(l10n),
                     ),
                   ),
                 ),
@@ -179,7 +181,7 @@ class _NoticeBannerState extends State<_NoticeBanner>
     );
   }
 
-  Widget _card() {
+  Widget _card(AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
@@ -236,7 +238,7 @@ class _NoticeBannerState extends State<_NoticeBanner>
           // An explicit out, for players who do not think to swipe.
           Semantics(
             button: true,
-            label: 'Dismiss',
+            label: l10n.playMenuDismissLabel,
             child: GestureDetector(
               onTap: _retire,
               behavior: HitTestBehavior.opaque,

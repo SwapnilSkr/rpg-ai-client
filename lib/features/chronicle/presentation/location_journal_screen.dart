@@ -327,7 +327,7 @@ class _EventTile extends StatelessWidget {
         event.milestone != null && event.milestone!.trim().isNotEmpty;
     final hasPreview =
         event.preview != null && event.preview!.trim().isNotEmpty;
-    final kind = sceneMomentLabel(event.sceneTag, event.type);
+    final kind = sceneMomentLabel(event.sceneTag, event.type, l10n: context.l10n);
     final timeLabel = event.anchor?.eventTimeLabel;
 
     // Lead with what actually happened (player's beat → narration snippet →
