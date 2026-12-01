@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/story_language.dart';
 import '../../../../shared/widgets/everlore_ring.dart';
 
@@ -39,7 +40,7 @@ class LanguageOfferLine extends StatelessWidget {
         );
         return Semantics(
           container: true,
-          label: 'Story language suggestion',
+          label: context.l10n.playLanguageOfferSemantics,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Wrap(

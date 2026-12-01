@@ -1509,6 +1509,1835 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prefer to chat in English?'**
   String get groupLanguageOfferQuestion;
+
+  /// Tooltip on the hourglass time-advance button.
+  ///
+  /// In en, this message translates to:
+  /// **'Let time pass'**
+  String get playAdvanceTimeTooltip;
+
+  /// Uppercase title of the advance-time bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'LET TIME PASS'**
+  String get playAdvanceTimeTitle;
+
+  /// Subtitle under LET TIME PASS in the advance-time sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The world lives on while you are silent.'**
+  String get playAdvanceTimeSubtitle;
+
+  /// Option to continue the story without a calendar skip.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet moment passes'**
+  String get playAdvanceTimeQuietMoment;
+
+  /// Option to advance story time by hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours slip by'**
+  String get playAdvanceTimeHours;
+
+  /// Option to advance story time by a day.
+  ///
+  /// In en, this message translates to:
+  /// **'A day passes'**
+  String get playAdvanceTimeDay;
+
+  /// Option to advance story time by days.
+  ///
+  /// In en, this message translates to:
+  /// **'Days drift past'**
+  String get playAdvanceTimeDays;
+
+  /// Option to advance story time by a season.
+  ///
+  /// In en, this message translates to:
+  /// **'A season turns'**
+  String get playAdvanceTimeSeason;
+
+  /// Turn media menu action to generate an image.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture this'**
+  String get playMediaMenuPictureThis;
+
+  /// Turn media menu action to generate a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Film this'**
+  String get playMediaMenuFilmThis;
+
+  /// Accessibility barrier label for anchored popup menus.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get playMenuDismissLabel;
+
+  /// Label for the trust relationship meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust'**
+  String get playBondTrust;
+
+  /// Label for the affection relationship meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Affection'**
+  String get playBondAffection;
+
+  /// Label for the fear relationship meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Fear'**
+  String get playBondFear;
+
+  /// Label for the rivalry relationship meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Rivalry'**
+  String get playBondRivalry;
+
+  /// Summary line below bond meters showing the latest shift and quote.
+  ///
+  /// In en, this message translates to:
+  /// **'{meter} is {stage} · {delta} · “{evidence}”'**
+  String playBondLatestSummary(
+    String meter,
+    String stage,
+    String delta,
+    String evidence,
+  );
+
+  /// Fear meter stage below 20.
+  ///
+  /// In en, this message translates to:
+  /// **'unafraid'**
+  String get playBondStageUnafraid;
+
+  /// Fear meter stage 20-39.
+  ///
+  /// In en, this message translates to:
+  /// **'uneasy'**
+  String get playBondStageUneasy;
+
+  /// Fear meter stage 40-59.
+  ///
+  /// In en, this message translates to:
+  /// **'wary'**
+  String get playBondStageWary;
+
+  /// Fear meter stage 60-79.
+  ///
+  /// In en, this message translates to:
+  /// **'afraid'**
+  String get playBondStageAfraid;
+
+  /// Fear meter stage 80+.
+  ///
+  /// In en, this message translates to:
+  /// **'terrified'**
+  String get playBondStageTerrified;
+
+  /// Rivalry meter stage below 20.
+  ///
+  /// In en, this message translates to:
+  /// **'uncompetitive'**
+  String get playBondStageUncompetitive;
+
+  /// Rivalry meter stage 20-39.
+  ///
+  /// In en, this message translates to:
+  /// **'watchful'**
+  String get playBondStageWatchful;
+
+  /// Rivalry meter stage 40-59.
+  ///
+  /// In en, this message translates to:
+  /// **'competitive'**
+  String get playBondStageCompetitive;
+
+  /// Hostile stage for rivalry 60-79 or trust below 20.
+  ///
+  /// In en, this message translates to:
+  /// **'hostile'**
+  String get playBondStageHostile;
+
+  /// Rivalry meter stage 80+.
+  ///
+  /// In en, this message translates to:
+  /// **'consumed by rivalry'**
+  String get playBondStageConsumedByRivalry;
+
+  /// Affection meter stage below 20.
+  ///
+  /// In en, this message translates to:
+  /// **'closed off'**
+  String get playBondStageClosedOff;
+
+  /// Trust meter stage 20-39.
+  ///
+  /// In en, this message translates to:
+  /// **'guarded'**
+  String get playBondStageGuarded;
+
+  /// Affection meter stage 20-39.
+  ///
+  /// In en, this message translates to:
+  /// **'reserved'**
+  String get playBondStageReserved;
+
+  /// Trust or affection meter stage 40-59.
+  ///
+  /// In en, this message translates to:
+  /// **'tentative'**
+  String get playBondStageTentative;
+
+  /// Trust meter stage 60-79.
+  ///
+  /// In en, this message translates to:
+  /// **'trusting'**
+  String get playBondStageTrusting;
+
+  /// Affection meter stage 60-79.
+  ///
+  /// In en, this message translates to:
+  /// **'warm'**
+  String get playBondStageWarm;
+
+  /// Trust meter stage 80+.
+  ///
+  /// In en, this message translates to:
+  /// **'deeply loyal'**
+  String get playBondStageDeeplyLoyal;
+
+  /// Affection meter stage 80+.
+  ///
+  /// In en, this message translates to:
+  /// **'deeply attached'**
+  String get playBondStageDeeplyAttached;
+
+  /// Accessibility label for the inline story language offer bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Story language suggestion'**
+  String get playLanguageOfferSemantics;
+
+  /// Uppercase eyebrow on the milestone toast banner.
+  ///
+  /// In en, this message translates to:
+  /// **'A PAGE TURNS'**
+  String get playMilestoneEyebrow;
+
+  /// Loading label inside a turn bubble while a replay variant is generating.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-weaving this turn'**
+  String get playReweavingTurn;
+
+  /// Default loading label inside a turn bubble while prose is generating.
+  ///
+  /// In en, this message translates to:
+  /// **'The world is weaving'**
+  String get playWorldIsWeaving;
+
+  /// Ornamental divider caption for a time-passage turn with no duration label.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME PASSES'**
+  String get playTimePasses;
+
+  /// Ornamental divider caption for a time-passage turn with a duration label.
+  ///
+  /// In en, this message translates to:
+  /// **'TIME PASSES — {label}'**
+  String playTimePassesWithLabel(String label);
+
+  /// Sub-caption under a time-passage divider when a fate thread triggers.
+  ///
+  /// In en, this message translates to:
+  /// **'✦ fate stirs ✦'**
+  String get playFateStirs;
+
+  /// Fallback travel divider caption when no destination label is present.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveled'**
+  String get playTraveledFallback;
+
+  /// Tooltip on the continue-story button under a narrator bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the story continue on its own'**
+  String get playContinueTurnTooltip;
+
+  /// Short button label to replay the latest turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get playReplayButton;
+
+  /// Short notice shown after copying a narrator turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get playCopiedNotice;
+
+  /// Short button label to copy a narrator turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get playCopyButton;
+
+  /// Tooltip on the Media button under a narrator bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture or film this moment'**
+  String get playMediaTooltip;
+
+  /// Short button label for the turn media menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Media'**
+  String get playMediaButton;
+
+  /// Small disclaimer line below the Play composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Everlore is A.I. — stories are imagined, not real.'**
+  String get playAiDisclaimer;
+
+  /// Status and composer hint while reconnecting to the story socket.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get playReconnecting;
+
+  /// Composer hint while the narrator is generating.
+  ///
+  /// In en, this message translates to:
+  /// **'The story unfolds…'**
+  String get playHintStoryUnfolds;
+
+  /// Composer hint when a player message is queued behind an in-flight turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending when this scene settles…'**
+  String get playHintSendingWhenSettled;
+
+  /// Composer hint when prose finished but post-turn bookkeeping is still running.
+  ///
+  /// In en, this message translates to:
+  /// **'You can reply — the scene is still settling.'**
+  String get playHintSceneSettling;
+
+  /// Compact composer hint on narrow phones or large text scale.
+  ///
+  /// In en, this message translates to:
+  /// **'What now?'**
+  String get playHintWhatNow;
+
+  /// Default composer hint on the Play screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get playHintWhatDoYouDo;
+
+  /// Tooltip on the ** action-marker button in the composer.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap selection in *action* markers'**
+  String get playNarrationMarkerTooltip;
+
+  /// Heading of the in-story reminder opt-in sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a nudge when your story\'s waiting?'**
+  String get playReminderTitle;
+
+  /// Body copy of the in-story reminder opt-in sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll let you know now and then, never at night.'**
+  String get playReminderBody;
+
+  /// Primary confirm button on the reminder opt-in sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, remind me'**
+  String get playReminderAccept;
+
+  /// Secondary decline button on the reminder opt-in sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get playReminderDecline;
+
+  /// Link shown on a starter story to browse other worlds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a different story'**
+  String get playStarterPickDifferent;
+
+  /// Title of the story timeline sheet and realm menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Timeline'**
+  String get timelineTitle;
+
+  /// Subtitle of the story timeline sheet and realm menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'The landmarks your story has crossed.'**
+  String get timelineSubtitle;
+
+  /// Empty state copy in the story timeline sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'No landmarks yet — vows, first kisses, victories and betrayals will be sealed here as your story turns.'**
+  String get timelineEmpty;
+
+  /// Footer button in the story timeline sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full Chronicle'**
+  String get timelineOpenChronicle;
+
+  /// Turn number label under a milestone in the story timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {sequence}'**
+  String timelineTurnLabel(int sequence);
+
+  /// Title and barrier label for the daily resting limit screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The Ink Rests'**
+  String get inkRestsTitle;
+
+  /// Body copy on The Ink Rests screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story has run long today, and the quill needs a moment. Everything you\'ve written is kept exactly where you left it.'**
+  String get inkRestsBody;
+
+  /// Reset time line on The Ink Rests screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tale continues at {time}'**
+  String inkRestsContinuesAt(String time);
+
+  /// Primary button on The Ink Rests screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my worlds'**
+  String get inkRestsBackToWorlds;
+
+  /// Accessibility barrier label for the low-Ink modal.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Ink reserve'**
+  String get inkReserveBarrierLabel;
+
+  /// Status line when cached Ink balance is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reserve is empty'**
+  String get inkReserveEmpty;
+
+  /// Title of the low-Ink recovery dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'The Ink Runs Low'**
+  String get inkReserveTitle;
+
+  /// Body copy of the low-Ink recovery dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Every realm pauses between chapters. Restore your Story Ink when you are ready, and this moment will be waiting.'**
+  String get inkReserveBody;
+
+  /// Uppercase primary button on the low-Ink recovery dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'RESTORE STORY INK'**
+  String get inkReserveRestoreCta;
+
+  /// Dismiss button on the low-Ink recovery dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to the scene'**
+  String get inkReserveReturnCta;
+
+  /// Uppercase header label on the collapsible world state bar.
+  ///
+  /// In en, this message translates to:
+  /// **'REALM STATUS'**
+  String get playRealmStatus;
+
+  /// Tooltip line showing a stat's min and max bounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Range: {min}–{max}'**
+  String playStatRange(int min, int max);
+
+  /// Tooltip on the composer's world actions button.
+  ///
+  /// In en, this message translates to:
+  /// **'World actions'**
+  String get worldActionsTooltip;
+
+  /// Uppercase heading of the world actions bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'WORLD ACTIONS'**
+  String get worldActionsTitle;
+
+  /// Subtitle under WORLD ACTIONS.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the change. The story follows.'**
+  String get worldActionsSubtitle;
+
+  /// Tile title to let the story continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue story'**
+  String get worldActionsContinueTitle;
+
+  /// Tile subtitle under Continue story.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the present moment unfold'**
+  String get worldActionsContinueSubtitle;
+
+  /// Uppercase section label for time-skip pills in world actions.
+  ///
+  /// In en, this message translates to:
+  /// **'LET TIME PASS'**
+  String get worldActionsLetTimePass;
+
+  /// Time-skip chip label for hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Later today'**
+  String get worldActionsTimeLaterToday;
+
+  /// Time-skip chip label for a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get worldActionsTimeTomorrow;
+
+  /// Time-skip chip label for several days.
+  ///
+  /// In en, this message translates to:
+  /// **'A few days'**
+  String get worldActionsTimeFewDays;
+
+  /// Time-skip chip label for a season.
+  ///
+  /// In en, this message translates to:
+  /// **'Next season'**
+  String get worldActionsTimeNextSeason;
+
+  /// Uppercase section label and sheet title for pending story detail candidates.
+  ///
+  /// In en, this message translates to:
+  /// **'REVIEW STORY DETAILS'**
+  String get worldActionsReviewDetailsHeading;
+
+  /// Action tile title for reviewing pending story details.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Review story detail} other{Review story details}}'**
+  String worldActionsReviewDetailsTitle(int count);
+
+  /// Action tile subtitle when multiple pending story details await review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} detail awaits your decision} other{{count} details await your decision}}'**
+  String worldActionsDetailsAwait(int count);
+
+  /// Uppercase section label above Travel and Set a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'MAKE A DELIBERATE CHANGE'**
+  String get worldActionsMakeChangeHeading;
+
+  /// Action tile title to open the travel planner.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel to…'**
+  String get worldActionsTravelTitle;
+
+  /// Action tile subtitle under Travel to….
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination and who comes'**
+  String get worldActionsTravelSubtitle;
+
+  /// Action tile title to open the relationship sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a relationship'**
+  String get worldActionsRelationshipTitle;
+
+  /// Action tile subtitle under Set a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm or correct story canon'**
+  String get worldActionsRelationshipSubtitle;
+
+  /// Subtitle on the Review Story Details sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing becomes canon until you confirm it.'**
+  String get worldActionsReviewSubtitle;
+
+  /// Uppercase header on the relationship candidate detail sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'POSSIBLE RELATIONSHIP'**
+  String get worldActionsPossibleRelationshipTitle;
+
+  /// Subtitle sentence on the relationship candidate detail sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} may be your {relation}.'**
+  String worldActionsMayBeRelationSentence(String name, String relation);
+
+  /// Uppercase field label above the story quote supporting a candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'STORY EVIDENCE'**
+  String get worldActionsStoryEvidence;
+
+  /// Uppercase field label above the relationship selector.
+  ///
+  /// In en, this message translates to:
+  /// **'RELATION TO YOU'**
+  String get worldActionsRelationToYou;
+
+  /// Dropdown hint for choosing a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose relationship'**
+  String get worldActionsChooseRelationshipHint;
+
+  /// Primary button to confirm a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm relationship'**
+  String get worldActionsConfirmRelationship;
+
+  /// Button to reject a relationship candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Not related'**
+  String get worldActionsNotRelated;
+
+  /// Button to defer a candidate review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get worldActionsNotNow;
+
+  /// Fallback name when an identity candidate lacks a proposed name.
+  ///
+  /// In en, this message translates to:
+  /// **'this identity'**
+  String get worldActionsThisIdentityFallback;
+
+  /// Uppercase header for an identity merge candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'POSSIBLE SAME PERSON'**
+  String get worldActionsPossibleSamePersonTitle;
+
+  /// Uppercase header for an identity rename candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'POSSIBLE NAME REVEAL'**
+  String get worldActionsPossibleNameRevealTitle;
+
+  /// Subtitle for an identity merge candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is merged until you confirm it.'**
+  String get worldActionsPossibleSamePersonSubtitle;
+
+  /// Subtitle for an identity rename candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'The old name stays as an alias if you confirm it.'**
+  String get worldActionsPossibleNameRevealSubtitle;
+
+  /// Body sentence for an identity merge candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} and {other} may be the same person.'**
+  String worldActionsSamePersonSentence(String character, String other);
+
+  /// Body sentence for an identity rename candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} may actually be {revealed}.'**
+  String worldActionsNameRevealSentence(String character, String revealed);
+
+  /// Primary button to confirm merging two character identities.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge identities'**
+  String get worldActionsMergeIdentities;
+
+  /// Primary button to confirm a character name reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm name reveal'**
+  String get worldActionsConfirmNameReveal;
+
+  /// Success notice after merging two character identities.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity merged — {character} is {revealed}.'**
+  String worldActionsIdentityMergedNotice(String character, String revealed);
+
+  /// Success notice after confirming a character name reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Name revealed — {character} is {revealed}.'**
+  String worldActionsNameRevealedNotice(String character, String revealed);
+
+  /// Button to reject an identity merge or rename candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep separate'**
+  String get worldActionsKeepSeparate;
+
+  /// Uppercase header for a kinship revision candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'POSSIBLE FAMILY RETCON'**
+  String get worldActionsPossibleRetconTitle;
+
+  /// Subtitle for a kinship revision candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'This changes structural canon only if you confirm it.'**
+  String get worldActionsPossibleRetconSubtitle;
+
+  /// Prompt question for a kinship revision candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {character} as not your {relation}?'**
+  String worldActionsRetconQuestion(String character, String relation);
+
+  /// Primary button to confirm a kinship revision.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm retcon'**
+  String get worldActionsConfirmRetcon;
+
+  /// Success notice after confirming a kinship revision.
+  ///
+  /// In en, this message translates to:
+  /// **'Family canon updated — {character} is no longer your {relation}.'**
+  String worldActionsRetconNotice(String character, String relation);
+
+  /// Button to reject a kinship revision candidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep canon'**
+  String get worldActionsKeepCanon;
+
+  /// Uppercase header on the travel sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAN A JOURNEY'**
+  String get worldActionsPlanJourneyTitle;
+
+  /// Subtitle on the travel sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selection becomes the world state.'**
+  String get worldActionsPlanJourneySubtitle;
+
+  /// Uppercase field label above the travel destination field.
+  ///
+  /// In en, this message translates to:
+  /// **'WHERE ARE YOU GOING?'**
+  String get worldActionsWhereGoing;
+
+  /// Hint text inside the travel destination field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name a known or new destination'**
+  String get worldActionsDestinationHint;
+
+  /// Uppercase label above known destination chips.
+  ///
+  /// In en, this message translates to:
+  /// **'KNOWN DESTINATIONS'**
+  String get worldActionsKnownDestinations;
+
+  /// Helper copy under KNOWN DESTINATIONS.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place already in this world, or name somewhere new.'**
+  String get worldActionsKnownDestinationsHint;
+
+  /// Uppercase label above travel companion chips.
+  ///
+  /// In en, this message translates to:
+  /// **'WHO TRAVELS WITH YOU?'**
+  String get worldActionsWhoTravels;
+
+  /// Helper copy when no travel companions are selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Just you — everyone else remains behind.'**
+  String get worldActionsTravelSolo;
+
+  /// Helper copy listing selected travel companions.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} will travel with you.'**
+  String worldActionsTravelCompanions(String names);
+
+  /// Empty state copy when no other characters are present in the scene.
+  ///
+  /// In en, this message translates to:
+  /// **'No one else is in this scene to travel with you.'**
+  String get worldActionsNoOneInScene;
+
+  /// Uppercase label above time-skip chips on the travel sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'HOW MUCH TIME PASSES?'**
+  String get worldActionsHowMuchTime;
+
+  /// Chip label for traveling without a stated time skip.
+  ///
+  /// In en, this message translates to:
+  /// **'No stated skip'**
+  String get worldActionsNoStatedSkip;
+
+  /// Disabled primary button label on the travel sheet before a destination is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination'**
+  String get worldActionsChooseDestinationCta;
+
+  /// Enabled primary button label on the travel sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin journey'**
+  String get worldActionsBeginJourneyCta;
+
+  /// Uppercase header on the Set a Relationship sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'SET A RELATIONSHIP'**
+  String get worldActionsSetRelationshipHeading;
+
+  /// Subtitle on the Set a Relationship sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'This writes confirmed story canon.'**
+  String get worldActionsSetRelationshipSubtitle;
+
+  /// Empty state copy when there are no non-protagonist characters yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet or establish a character before setting a relationship.'**
+  String get worldActionsNoCharactersForRelation;
+
+  /// Uppercase field label above the character name input.
+  ///
+  /// In en, this message translates to:
+  /// **'CHARACTER'**
+  String get worldActionsCharacterLabel;
+
+  /// Hint text inside the character name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name this character'**
+  String get worldActionsNameCharacterHint;
+
+  /// Tooltip on the dropdown arrow to pick an established character.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose established character'**
+  String get worldActionsChooseCharacterTooltip;
+
+  /// Helper copy under the character name field when unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to rename this character, or use the arrow to choose another.'**
+  String get worldActionsRenameCharacterHint;
+
+  /// Helper copy under the character name field when the name has been edited.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving renames {name} and keeps their story ties intact.'**
+  String worldActionsRenameCharacterNotice(String name);
+
+  /// Switch title on the Set a Relationship sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace an existing relationship'**
+  String get worldActionsReplaceRelationTitle;
+
+  /// Switch subtitle on the Set a Relationship sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the earlier relation to remove before saving this one.'**
+  String get worldActionsReplaceRelationSubtitle;
+
+  /// Uppercase label above the earlier-relationship dropdown.
+  ///
+  /// In en, this message translates to:
+  /// **'REPLACE'**
+  String get worldActionsReplaceLabel;
+
+  /// Hint text inside the earlier-relationship dropdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose earlier relationship'**
+  String get worldActionsChooseEarlierRelationHint;
+
+  /// Primary button label when replacing an existing relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct relationship'**
+  String get worldActionsCorrectRelationship;
+
+  /// Fallback label in an identity rename candidate title.
+  ///
+  /// In en, this message translates to:
+  /// **'someone else'**
+  String get worldActionsSomeoneElseFallback;
+
+  /// Fallback label in an identity merge candidate title.
+  ///
+  /// In en, this message translates to:
+  /// **'another character'**
+  String get worldActionsAnotherCharacterFallback;
+
+  /// Candidate list title for an identity rename.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} may actually be {proposed}'**
+  String worldActionsCandidateRenameTitle(String character, String proposed);
+
+  /// Candidate list title for an identity merge.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} and {other} may be the same person'**
+  String worldActionsCandidateMergeTitle(String character, String other);
+
+  /// Candidate list title for a kinship revision.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} may not be your {relation}'**
+  String worldActionsCandidateRetconTitle(String character, String relation);
+
+  /// Candidate list title for a new relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'{character} may be your {relation}'**
+  String worldActionsCandidateRelationTitle(String character, String relation);
+
+  /// Success notice after correcting a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship updated — {character} is your {relation}.'**
+  String worldActionsRelationUpdatedNotice(String character, String relation);
+
+  /// Success notice after confirming a relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship confirmed — {character} is your {relation}.'**
+  String worldActionsRelationConfirmedNotice(String character, String relation);
+
+  /// Tooltip on the back arrow in world action sub-sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to world actions'**
+  String get worldActionsBackTooltip;
+
+  /// Uppercase eyebrow when RealmScreen is opened without args.
+  ///
+  /// In en, this message translates to:
+  /// **'REALM MAP'**
+  String get realmScreenEmptyEyebrow;
+
+  /// Empty state title on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'This realm is waiting'**
+  String get realmScreenEmptyTitle;
+
+  /// Empty state message on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a realm from its story to see its living details.'**
+  String get realmScreenEmptyMessage;
+
+  /// Uppercase sub-header under the realm title showing the current scene.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR REALM · {scene}'**
+  String realmScreenYourRealmScene(String scene);
+
+  /// Uppercase section label above Chronicle links on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'ENTER THE TOMES'**
+  String get realmScreenEnterTheTomes;
+
+  /// Title of the Chronicle overview action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronicle overview'**
+  String get realmScreenChronicleOverviewTitle;
+
+  /// Subtitle of the Chronicle overview action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story so far, current place, and what matters now.'**
+  String get realmScreenChronicleOverviewSubtitle;
+
+  /// Title of the Story timeline action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Story timeline'**
+  String get realmScreenStoryTimelineTitle;
+
+  /// Subtitle of the Story timeline action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Read, revisit, and manage the turns that led here.'**
+  String get realmScreenStoryTimelineSubtitle;
+
+  /// Title of the People & bonds action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'People & bonds'**
+  String get realmScreenPeopleBondsTitle;
+
+  /// Subtitle of People & bonds when no characters are known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The cast will gather here as the story unfolds.'**
+  String get realmScreenPeopleBondsEmpty;
+
+  /// Subtitle of People & bonds showing how many characters are known.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} known character and their evolving bonds.} other{{count} known characters and their evolving bonds.}}'**
+  String realmScreenPeopleBondsCount(int count);
+
+  /// Title of the World atlas action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'World atlas'**
+  String get realmScreenWorldAtlasTitle;
+
+  /// Subtitle of the World atlas action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Places, time, and the shape of the world you have discovered.'**
+  String get realmScreenWorldAtlasSubtitle;
+
+  /// Title of the Echo archive action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Echo archive'**
+  String get realmScreenEchoArchiveTitle;
+
+  /// Subtitle of Echo archive when no echoes exist yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept moments will be gathered here.'**
+  String get realmScreenEchoArchiveEmpty;
+
+  /// Subtitle of Echo archive when echoes exist.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, revisit, and tend the moments worth keeping.'**
+  String get realmScreenEchoArchiveSubtitle;
+
+  /// Uppercase section label above playthrough settings summary on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'THIS PLAYTHROUGH'**
+  String get realmScreenThisPlaythrough;
+
+  /// Info row label for narration POV on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Narration'**
+  String get realmScreenNarrationLabel;
+
+  /// Info row label for reply length on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply length'**
+  String get realmScreenReplyLengthLabel;
+
+  /// Info row label for chat mode on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get realmScreenModeLabel;
+
+  /// Uppercase section label above Reset and Delete on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'MANAGE THIS PLAYTHROUGH'**
+  String get realmScreenManagePlaythrough;
+
+  /// Title for the reset playthrough action.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset this playthrough'**
+  String get realmScreenResetTitle;
+
+  /// Subtitle for the reset playthrough action on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to the opening line while keeping the world.'**
+  String get realmScreenResetSubtitle;
+
+  /// Title for the delete playthrough action.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this playthrough'**
+  String get realmScreenDeleteTitle;
+
+  /// Uppercase stat label for turn count on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{TURN} other{TURNS}}'**
+  String realmScreenStatTurns(int count);
+
+  /// Uppercase stat label for character count on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{PERSON} other{PEOPLE}}'**
+  String realmScreenStatPeople(int count);
+
+  /// Uppercase stat label for echo count on RealmScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ECHO} other{ECHOES}}'**
+  String realmScreenStatEchoes(int count);
+
+  /// Long-press turn menu action to replay the AI response.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay response'**
+  String get playTurnMenuReplay;
+
+  /// Long-press turn menu action to copy the AI response.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy response'**
+  String get playTurnMenuCopy;
+
+  /// Long-press turn menu action to edit the AI response.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit response'**
+  String get playTurnMenuEdit;
+
+  /// Long-press turn menu action to report a turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get playTurnMenuReport;
+
+  /// Long-press turn menu action to rewind the story to this turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewind to here'**
+  String get playTurnMenuRewind;
+
+  /// Notice shown when a deep-linked turn no longer exists.
+  ///
+  /// In en, this message translates to:
+  /// **'That moment was rewritten. Here\'s where the story stands.'**
+  String get playMomentRewrittenNotice;
+
+  /// Helper line in the bond actions sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice plays out in the story.'**
+  String get playBondChoicePlaysOut;
+
+  /// Bond action label to approach a present character.
+  ///
+  /// In en, this message translates to:
+  /// **'Approach {name}'**
+  String playBondApproach(String name);
+
+  /// Bond action label to check in with a present character.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in with {name}'**
+  String playBondCheckIn(String name);
+
+  /// Bond action label to seek out an absent character.
+  ///
+  /// In en, this message translates to:
+  /// **'Seek out {name}'**
+  String playBondSeekOut(String name);
+
+  /// Bond action label to open a character's memories of the player.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} remembers of you'**
+  String playBondWhatRemembersOfYou(String name);
+
+  /// Title of the character memories sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} remembers'**
+  String playBondWhatRemembersTitle(String name);
+
+  /// Empty state copy inside a character's memories sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet — your story together is still unwritten.'**
+  String get playBondMemoriesEmpty;
+
+  /// Empty state copy inside a lore entity's memories sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The story has not marked {name} yet.'**
+  String playEntityMemoriesEmpty(String name);
+
+  /// Accessibility barrier label for the Scene Settings drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'Close scene settings'**
+  String get playCloseSceneSettingsLabel;
+
+  /// First-person narration POV label.
+  ///
+  /// In en, this message translates to:
+  /// **'First person'**
+  String get playPovFirstPerson;
+
+  /// Third-person narration POV label.
+  ///
+  /// In en, this message translates to:
+  /// **'Third person'**
+  String get playPovThirdPerson;
+
+  /// Confirmation notice after saving scene settings.
+  ///
+  /// In en, this message translates to:
+  /// **'{summary} — applies from your next message.'**
+  String playSettingsAppliedNotice(String summary);
+
+  /// Confirmation notice after focusing the story on a named character.
+  ///
+  /// In en, this message translates to:
+  /// **'Now focusing on {name} — applies from your next message.'**
+  String playFocusOnNotice(String name);
+
+  /// Confirmation notice after updating focus when character name is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus updated — applies from your next message.'**
+  String get playFocusUpdatedNotice;
+
+  /// Confirmation notice after clearing character focus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus cleared — applies from your next message.'**
+  String get playFocusClearedNotice;
+
+  /// Cancel button label in Play dialogs and sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get playCancel;
+
+  /// Confirmation dialog title when resetting a playthrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset this playthrough?'**
+  String get playResetDialogTitle;
+
+  /// Confirmation dialog body when resetting a playthrough.
+  ///
+  /// In en, this message translates to:
+  /// **'The entire story, its memories, and everything that happened will be wiped, and it will start over from the opening line. The world and character themselves are kept. This cannot be undone.'**
+  String get playResetDialogBody;
+
+  /// Confirm button in the reset playthrough dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get playResetConfirm;
+
+  /// Success notice shown after resetting a playthrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat reset — starting over from the beginning.'**
+  String get playResetSuccessNotice;
+
+  /// Confirmation dialog title when deleting a playthrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this playthrough?'**
+  String get playDeleteDialogTitle;
+
+  /// Confirmation dialog body when deleting a playthrough.
+  ///
+  /// In en, this message translates to:
+  /// **'This playthrough, its entire story, and all its memories will be permanently deleted. This cannot be undone.'**
+  String get playDeleteDialogBody;
+
+  /// Destructive confirm button in the delete playthrough dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get playDeleteConfirm;
+
+  /// Error notice when deleting a playthrough fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete this playthrough. Try again.'**
+  String get playDeleteErrorNotice;
+
+  /// Dialog title for editing a narrator turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this turn'**
+  String get playEditTurnTitle;
+
+  /// Hint text inside the edit-turn text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite this passage...'**
+  String get playEditTurnHint;
+
+  /// Confirm button in the edit-turn dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save edit'**
+  String get playEditTurnSave;
+
+  /// Confirmation dialog title when rewinding the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewind the tale?'**
+  String get playRewindDialogTitle;
+
+  /// Confirmation dialog body when rewinding the story.
+  ///
+  /// In en, this message translates to:
+  /// **'This turn and everything after it will be permanently removed, and the world will roll back to this point. This cannot be undone.'**
+  String get playRewindDialogBody;
+
+  /// Confirm button in the rewind dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewind'**
+  String get playRewindConfirm;
+
+  /// Tooltip on the header menu button opening Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene settings'**
+  String get playSceneSettingsTooltip;
+
+  /// Quiet hint shown while suggested choices are still loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Weaving your options…'**
+  String get playWeavingOptions;
+
+  /// Loading label on the older-history pill at the top of the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfurling earlier chapters…'**
+  String get playUnfurlingChapters;
+
+  /// Button label at the top of the story to load older turns when total count is known.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Load earlier chapters ({count} turn)} other{Load earlier chapters ({count} turns)}}'**
+  String playLoadEarlierChaptersCount(int count);
+
+  /// Button label at the top of the story to load older turns when total count is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Load earlier chapters'**
+  String get playLoadEarlierChapters;
+
+  /// Heading of the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Realm Menu'**
+  String get playRealmMenuTitle;
+
+  /// Subtitle of the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronicle, cast, and how this story flows.'**
+  String get playRealmMenuSubtitle;
+
+  /// Chronicle choice title in the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronicle'**
+  String get playRealmMenuChronicleTitle;
+
+  /// Chronicle choice subtitle in the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read every turn in this story.'**
+  String get playRealmMenuChronicleSubtitle;
+
+  /// Cast choice title in the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Characters & You'**
+  String get playRealmMenuCastTitle;
+
+  /// Cast choice subtitle in the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'View the cast and edit your protagonist.'**
+  String get playRealmMenuCastSubtitle;
+
+  /// Title of the Scene Settings drawer and realm menu entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene Settings'**
+  String get playSceneSettingsTitle;
+
+  /// Scene Settings choice subtitle in the realm menu sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice, length, and narration style.'**
+  String get playRealmMenuSettingsSubtitle;
+
+  /// Connection status label under the Play header title when connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get playConnected;
+
+  /// Loading label while opening a story.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the tome…'**
+  String get playOpeningTome;
+
+  /// Overlay label while rewinding the story.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewinding to this turn…'**
+  String get playRewindingToTurn;
+
+  /// Empty story heading when no events exist yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Tale Awaits'**
+  String get playEmptyTitle;
+
+  /// Empty story subtitle when no events exist yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The story begins with your first words.'**
+  String get playEmptySubtitle;
+
+  /// Uppercase eyebrow above Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR NARRATIVE'**
+  String get playSceneSettingsEyebrow;
+
+  /// Uppercase section label for Narration POV in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'NARRATION'**
+  String get playSettingsNarrationLabel;
+
+  /// Uppercase section label for Mode in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'MODE'**
+  String get playSettingsModeLabel;
+
+  /// Explanatory blurb shown when Ardent mode is selected in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ardent turns up the passion. Mature scenes appear only in mature worlds, and only if you\'ve allowed mature content in your settings.'**
+  String get playSettingsArdentBlurb;
+
+  /// Uppercase section label for Narrative Voice in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'NARRATIVE VOICE'**
+  String get playSettingsVoiceLabel;
+
+  /// Dropdown option for keeping the world's authored narrative voice.
+  ///
+  /// In en, this message translates to:
+  /// **'World default — {voice}'**
+  String playSettingsWorldDefaultVoice(String voice);
+
+  /// Dropdown option for clearing any narrative voice preset.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral / no voice preset'**
+  String get playSettingsNeutralVoice;
+
+  /// Blurb under Narrative Voice when World default is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses this world\'s authored voice. Your choice affects only this save.'**
+  String get playSettingsWorldDefaultBlurb;
+
+  /// Uppercase section label for Narration Tone in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'NARRATION TONE'**
+  String get playSettingsToneLabel;
+
+  /// Uppercase section label for Persona in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR PERSONA'**
+  String get playSettingsPersonaLabel;
+
+  /// Link button next to YOUR PERSONA in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get playSettingsManage;
+
+  /// Dropdown option for using no persona in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get playSettingsPersonaNone;
+
+  /// Blurb under the persona selector in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This is who you are when you step in. Changing it later does not rewrite what has already been told.'**
+  String get playSettingsPersonaBlurb;
+
+  /// Uppercase section label for Reply Length in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'REPLY LENGTH'**
+  String get playSettingsReplyLengthLabel;
+
+  /// Uppercase section label for Story Language in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'STORY LANGUAGE'**
+  String get playSettingsStoryLanguageLabel;
+
+  /// Blurb under Story Language in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies from your next message are in this language.'**
+  String get playSettingsStoryLanguageBlurb;
+
+  /// Apply button label while scene settings are saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving settings…'**
+  String get playSettingsSaving;
+
+  /// Apply button label when scene settings have unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply changes'**
+  String get playSettingsApplyChanges;
+
+  /// Disabled apply button label when scene settings have no changes.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes'**
+  String get playSettingsNoChanges;
+
+  /// Row and dialog title for destructive playthrough actions in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage this playthrough'**
+  String get playManagePlaythroughTitle;
+
+  /// Subtitle on the Manage this playthrough row in Scene Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset it or remove it entirely'**
+  String get playManagePlaythroughSubtitle;
+
+  /// Subtitle on the reset option inside the manage playthrough dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from the opening line.'**
+  String get playManageResetSubtitle;
+
+  /// Subtitle on the delete option inside the manage playthrough dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently remove this playthrough.'**
+  String get playManageDeleteSubtitle;
+
+  /// Heading of the cast and inner thoughts sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'You & the Cast'**
+  String get playThoughtsTitle;
+
+  /// Subtitle of the cast sheet in a sentient world.
+  ///
+  /// In en, this message translates to:
+  /// **'Private attitudes and inner thoughts inferred from the story. These are not spoken dialogue.'**
+  String get playThoughtsSentientSubtitle;
+
+  /// Subtitle of the cast sheet in a game master world.
+  ///
+  /// In en, this message translates to:
+  /// **'Your protagonist is kept separate from the people you meet. Edit your own card with the pencil icon. Private thoughts are inferred from the story, not spoken dialogue.'**
+  String get playThoughtsGmSubtitle;
+
+  /// Button to clear the focused character in the cast sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear focus'**
+  String get playThoughtsClearFocus;
+
+  /// Empty state copy in the cast sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'No side-character profiles yet. Keep playing and the codex will build itself.'**
+  String get playThoughtsEmpty;
+
+  /// Section header for the protagonist in a sentient world.
+  ///
+  /// In en, this message translates to:
+  /// **'Main character'**
+  String get playThoughtsMainCharacter;
+
+  /// Section header for the player protagonist in a game master world.
+  ///
+  /// In en, this message translates to:
+  /// **'Your protagonist'**
+  String get playThoughtsYourProtagonist;
+
+  /// Section header for side characters when scene presence is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get playThoughtsPeople;
+
+  /// Presence pill and section header for characters in the current scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Here now'**
+  String get playPresenceHereNow;
+
+  /// Presence pill and section header for characters not in the current scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Elsewhere'**
+  String get playPresenceElsewhere;
+
+  /// Uppercase badge next to a sentient world's protagonist.
+  ///
+  /// In en, this message translates to:
+  /// **'MAIN CHARACTER'**
+  String get playThoughtsMainCharacterBadge;
+
+  /// Uppercase badge next to the player's protagonist.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU'**
+  String get playThoughtsYouBadge;
+
+  /// Line showing a character's attitude toward the player.
+  ///
+  /// In en, this message translates to:
+  /// **'Toward you: {disposition}'**
+  String playThoughtsTowardYou(String disposition);
+
+  /// Tooltip on the bond-action button in the cast sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Act'**
+  String get playThoughtsActTooltip;
+
+  /// Tooltip on the edit-character button in the cast sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get playThoughtsEditTooltip;
+
+  /// Disabled button label when a character is currently focused.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused'**
+  String get playThoughtsFocused;
+
+  /// Button label to focus the story on a character.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get playThoughtsFocus;
+
+  /// Retry button label in the Play error banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get playRetry;
+
+  /// Title of the protagonist onboarding sheet in a GM world.
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you in this world?'**
+  String get playProtagonistTitle;
+
+  /// Subtitle of the protagonist onboarding sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your character — the world will remember you and the story will revolve around your journey.'**
+  String get playProtagonistSubtitle;
+
+  /// Uppercase section label above reusable protagonists.
+  ///
+  /// In en, this message translates to:
+  /// **'RETURN AS'**
+  String get playProtagonistReturnAs;
+
+  /// Helper copy under RETURN AS.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies a protagonist from another playthrough of this world. Their stories stay separate.'**
+  String get playProtagonistReturnAsSubtitle;
+
+  /// Loading label on a reusable protagonist chip while copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing them forward…'**
+  String get playProtagonistBringingForward;
+
+  /// Uppercase divider label above the new protagonist inputs.
+  ///
+  /// In en, this message translates to:
+  /// **'OR CREATE SOMEONE NEW'**
+  String get playProtagonistOrCreateNew;
+
+  /// Hint text for the protagonist name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name (e.g. Kael, Aria…)'**
+  String get playProtagonistNameHint;
+
+  /// Hint text for the optional protagonist identity field.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: who are you? (a wandering knight…)'**
+  String get playProtagonistIdentityHint;
+
+  /// Skip button on the protagonist onboarding sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get playProtagonistSkip;
+
+  /// Primary button on the protagonist onboarding sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get playProtagonistBegin;
+
+  /// Title of the character edit sheet when editing the player's protagonist.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Protagonist'**
+  String get playEditProtagonistTitle;
+
+  /// Title of the character edit sheet when editing a cast member.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Character'**
+  String get playEditCharacterTitle;
+
+  /// Subtitle of the character edit sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edits are canon — the story honors them next turn. Removing a fact also lets go of echoes that only existed because of it.'**
+  String get playEditCharacterSubtitle;
+
+  /// Field label for character name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get playEditFieldName;
+
+  /// Field label for character role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get playEditFieldRole;
+
+  /// Field label for character appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get playEditFieldAppearance;
+
+  /// Field label for character persona.
+  ///
+  /// In en, this message translates to:
+  /// **'Persona'**
+  String get playEditFieldPersona;
+
+  /// Field label for character immutable facts.
+  ///
+  /// In en, this message translates to:
+  /// **'Facts (one per line)'**
+  String get playEditFieldFacts;
+
+  /// Field label for character mutable state.
+  ///
+  /// In en, this message translates to:
+  /// **'Current state (one per line)'**
+  String get playEditFieldCurrentState;
+
+  /// Field label for character disposition toward the player.
+  ///
+  /// In en, this message translates to:
+  /// **'How they stand toward you'**
+  String get playEditFieldTowardYou;
+
+  /// Field label for character hidden thought.
+  ///
+  /// In en, this message translates to:
+  /// **'What they do not say'**
+  String get playEditFieldHiddenThought;
+
+  /// Save button label on the character edit sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get playSave;
 }
 
 class _AppLocalizationsDelegate

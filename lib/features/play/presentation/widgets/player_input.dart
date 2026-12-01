@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_ids.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../../app/theme/nexus_theme.dart';
 import '../../../../../shared/models/character_profile.dart';
 import '../../../../../shared/models/relation_candidate.dart';
@@ -224,6 +225,7 @@ class _PlayerInputState extends State<PlayerInput> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final canSend = _hasText && !widget.composerLocked && widget.isConnected;
     final composerEnabled = !widget.composerLocked && widget.isConnected;
     final worldEnabled = !widget.worldActionsLocked && widget.isConnected;
@@ -300,7 +302,7 @@ class _PlayerInputState extends State<PlayerInput> {
                           controller: _controller,
                           focusNode: _focusNode,
                           enabled: composerEnabled,
-                          hintText: _hintText(),
+                          hintText: _hintText(l10n),
                           onSubmit: composerEnabled ? _submit : null,
                         ),
                       ),
@@ -345,7 +347,7 @@ class _PlayerInputState extends State<PlayerInput> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Everlore is A.I. — stories are imagined, not real.',
+                l10n.playAiDisclaimer,
                 style: EverloreTheme.ui(
                   size: 10,
                   color: EverloreTheme.ash.withValues(alpha: 0.4),
@@ -359,23 +361,25 @@ class _PlayerInputState extends State<PlayerInput> {
     );
   }
 
-  String _hintText() {
-    if (!widget.isConnected && !widget.connecting) return 'Reconnecting…';
+  String _hintText(AppLocalizations l10n) {
+    if (!widget.isConnected && !widget.connecting) return l10n.playReconnecting;
     if (widget.composerLocked) {
-      return widget.notice ?? 'The story unfolds…';
+      return widget.notice ?? l10n.playHintStoryUnfolds;
     }
     if (widget.hasQueuedSend) {
-      return widget.notice ?? 'Sending when this scene settles…';
+      return widget.notice ?? l10n.playHintSendingWhenSettled;
     }
     if (widget.worldActionsLocked) {
-      return widget.notice ?? 'You can reply — the scene is still settling.';
+      return widget.notice ?? l10n.playHintSceneSettling;
     }
     if (widget.notice != null) return widget.notice!;
     // Two round controls and the action-marker button leave the field about
     // half a narrow phone wide, and at large system text "What do you do?"
     // came out as "What do y...". Ask it in fewer words instead of in fewer
     // letters.
-    return EvLayout.of(context).isCompact ? 'What now?' : 'What do you do?';
+    return EvLayout.of(context).isCompact
+        ? l10n.playHintWhatNow
+        : l10n.playHintWhatDoYouDo;
   }
 }
 
@@ -488,7 +492,7 @@ class _NarrationMarkerButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Wrap selection in *action* markers',
+      message: context.l10n.playNarrationMarkerTooltip,
       child: InkWell(
         onTap: enabled ? onTap : null,
         borderRadius: const BorderRadius.horizontal(left: Radius.circular(18)),

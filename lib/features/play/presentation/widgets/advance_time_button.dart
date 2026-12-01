@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/telemetry/telemetry.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -21,15 +22,21 @@ class AdvanceTimeButton extends StatelessWidget {
     required this.onAdvance,
   });
 
-  static const _spans = [
-    (key: 'hours', label: 'Hours slip by', icon: Icons.wb_twilight),
-    (key: 'day', label: 'A day passes', icon: Icons.wb_sunny_outlined),
+  static List<({String key, String label, IconData icon})> _spansFor(
+    AppLocalizations l10n,
+  ) => [
+    (key: 'hours', label: l10n.playAdvanceTimeHours, icon: Icons.wb_twilight),
+    (
+      key: 'day',
+      label: l10n.playAdvanceTimeDay,
+      icon: Icons.wb_sunny_outlined,
+    ),
     (
       key: 'days',
-      label: 'Days drift past',
+      label: l10n.playAdvanceTimeDays,
       icon: Icons.calendar_today_outlined,
     ),
-    (key: 'season', label: 'A season turns', icon: Icons.ac_unit),
+    (key: 'season', label: l10n.playAdvanceTimeSeason, icon: Icons.ac_unit),
   ];
 
   void _showTimeSheet(BuildContext context) {
@@ -42,77 +49,82 @@ class AdvanceTimeButton extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'LET TIME PASS',
-                style: EverloreTheme.ui(
-                  size: 11,
-                  weight: FontWeight.w700,
-                  color: EverloreTheme.gold.withValues(alpha: 0.8),
-                  spacing: 2.0,
+      builder: (sheetContext) {
+        final l10n = sheetContext.l10n;
+        final spans = _spansFor(l10n);
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.playAdvanceTimeTitle,
+                  style: EverloreTheme.ui(
+                    size: 11,
+                    weight: FontWeight.w700,
+                    color: EverloreTheme.gold.withValues(alpha: 0.8),
+                    spacing: 2.0,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'The world lives on while you are silent.',
-                style: EverloreTheme.ui(
-                  size: 12,
-                  color: EverloreTheme.ash,
-                  fontStyle: FontStyle.italic,
+                const SizedBox(height: 4),
+                Text(
+                  l10n.playAdvanceTimeSubtitle,
+                  style: EverloreTheme.ui(
+                    size: 12,
+                    color: EverloreTheme.ash,
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 14),
-              // A quiet continue beat — the common case, kept at the top so it
-              // stays one quick gesture even though the sheet now owns the tap.
-              _TimeSpanTile(
-                    icon: Icons.play_arrow_rounded,
-                    label: 'A quiet moment passes',
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      HapticFeedback.lightImpact();
-                      onContinue();
-                    },
-                  )
-                  .animate()
-                  .fadeIn(duration: 200.ms)
-                  .slideX(begin: 0.08, end: 0, curve: Curves.easeOutCubic),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Divider(
-                  height: 1,
-                  color: EverloreTheme.gold.withValues(alpha: 0.12),
-                ),
-              ),
-              for (var i = 0; i < _spans.length; i++)
+                const SizedBox(height: 14),
+                // A quiet continue beat — the common case, kept at the top so it
+                // stays one quick gesture even though the sheet now owns the tap.
                 _TimeSpanTile(
-                      icon: _spans[i].icon,
-                      label: _spans[i].label,
+                      icon: Icons.play_arrow_rounded,
+                      label: l10n.playAdvanceTimeQuietMoment,
                       onTap: () {
                         Navigator.of(sheetContext).pop();
-                        HapticFeedback.mediumImpact();
-                        onAdvance(_spans[i].key);
+                        HapticFeedback.lightImpact();
+                        onContinue();
                       },
                     )
-                    .animate(delay: Duration(milliseconds: 50 * (i + 1)))
+                    .animate()
                     .fadeIn(duration: 200.ms)
                     .slideX(begin: 0.08, end: 0, curve: Curves.easeOutCubic),
-            ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Divider(
+                    height: 1,
+                    color: EverloreTheme.gold.withValues(alpha: 0.12),
+                  ),
+                ),
+                for (var i = 0; i < spans.length; i++)
+                  _TimeSpanTile(
+                        icon: spans[i].icon,
+                        label: spans[i].label,
+                        onTap: () {
+                          Navigator.of(sheetContext).pop();
+                          HapticFeedback.mediumImpact();
+                          onAdvance(spans[i].key);
+                        },
+                      )
+                      .animate(delay: Duration(milliseconds: 50 * (i + 1)))
+                      .fadeIn(duration: 200.ms)
+                      .slideX(begin: 0.08, end: 0, curve: Curves.easeOutCubic),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Tooltip(
-      message: 'Let time pass',
+      message: l10n.playAdvanceTimeTooltip,
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 200),
         opacity: enabled ? 1 : 0.45,

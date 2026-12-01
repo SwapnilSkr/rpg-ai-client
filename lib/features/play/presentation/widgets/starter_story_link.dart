@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 
 /// A quiet, subtle link shown on the first story after onboarding, allowing
 /// a player who doesn't like the starter pick to browse other stories.
@@ -26,7 +27,7 @@ class StarterStoryLink extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Pick a different story',
+                  context.l10n.playStarterPickDifferent,
                   style: EverloreTheme.ui(
                     size: 13,
                     color: EverloreTheme.ash,

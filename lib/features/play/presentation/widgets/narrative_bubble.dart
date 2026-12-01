@@ -8,6 +8,7 @@ import '../../../../../app/theme/nexus_theme.dart';
 import '../../../../../shared/app_icons.dart';
 import '../../../../../shared/widgets/story_prose.dart';
 import '../../../../core/guide/guide_anchor.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/text_format.dart';
 import '../../../../shared/widgets/everlore_notice.dart';
 import '../../../media/models/spoken_line.dart';
@@ -182,7 +183,7 @@ class _NarrativeBubbleState extends State<NarrativeBubble> {
                   unvoiceableLines: widget.unvoiceableLines,
                   onSpokenLineTap: widget.onSpokenLineTap,
                 )
-              : const _GeneratingIndicator(label: 'Re-weaving this turn')
+              : _GeneratingIndicator(label: context.l10n.playReweavingTurn)
         else if (hasProse) ...[
           // Calendar-tick turns open with a passage-of-time ornament so a time
           // skip reads as an interlude card, not another chat reply.
@@ -248,9 +249,10 @@ class _TimePassageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final caption = (label == null || label!.isEmpty)
-        ? 'TIME PASSES'
-        : 'TIME PASSES — ${label!.toUpperCase()}';
+        ? l10n.playTimePasses
+        : l10n.playTimePassesWithLabel(label!.toUpperCase());
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 2),
       child: Column(
@@ -288,7 +290,7 @@ class _TimePassageHeader extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                '✦ fate stirs ✦',
+                l10n.playFateStirs,
                 style: EverloreTheme.ui(
                   size: 10,
                   color: EverloreTheme.ember.withValues(alpha: 0.85),
@@ -328,7 +330,9 @@ class _TravelHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final caption = (label == null || label!.isEmpty) ? 'Traveled' : label!;
+    final caption = (label == null || label!.isEmpty)
+        ? context.l10n.playTraveledFallback
+        : label!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 2),
       child: Container(
@@ -720,7 +724,7 @@ class _ContinueTurnButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Let the story continue on its own',
+      message: context.l10n.playContinueTurnTooltip,
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
@@ -763,7 +767,7 @@ class _ReplayButton extends StatelessWidget {
             if (!compact) ...[
               const SizedBox(width: 4),
               Text(
-                'Replay',
+                context.l10n.playReplayButton,
                 style: EverloreTheme.ui(
                   size: 11,
                   color: EverloreTheme.cyanBright.withValues(alpha: 0.85),
@@ -887,13 +891,14 @@ class _CopyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return InkWell(
       borderRadius: BorderRadius.circular(8),
       onTap: () {
         Clipboard.setData(ClipboardData(text: text));
         showEverloreNotice(
           context,
-          'Copied',
+          l10n.playCopiedNotice,
           tone: NoticeTone.info,
         );
       },
@@ -910,7 +915,7 @@ class _CopyButton extends StatelessWidget {
             if (!compact) ...[
               const SizedBox(width: 4),
               Text(
-                'Copy',
+                l10n.playCopyButton,
                 style: EverloreTheme.ui(
                   size: 11,
                   color: EverloreTheme.ash.withValues(alpha: 0.7),
@@ -935,8 +940,9 @@ class _MediaButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Tooltip(
-      message: 'Picture or film this moment',
+      message: l10n.playMediaTooltip,
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: () {
@@ -958,7 +964,7 @@ class _MediaButton extends StatelessWidget {
               if (!compact) ...[
                 const SizedBox(width: 4),
                 Text(
-                  'Media',
+                  l10n.playMediaButton,
                   style: EverloreTheme.ui(
                     size: 11,
                     color: EverloreTheme.gold.withValues(alpha: 0.85),
@@ -1223,7 +1229,10 @@ class _ProseTextState extends State<_ProseText> with SingleTickerProviderStateMi
           ),
       ]..sort((a, b) => b.length.compareTo(a.length));
       final csEscaped = caseSensitiveTerms.map(RegExp.escape).join('|');
-      csPattern = RegExp('\\b(?:$csEscaped)\\b');
+      csPattern = RegExp(
+        '(?<![\\p{L}\\p{N}_])(?:$csEscaped)(?![\\p{L}\\p{N}_])',
+        unicode: true,
+      );
 
       final charStyle = TextStyle(
         color: EverloreTheme.gold.withValues(alpha: 0.95),
@@ -1381,8 +1390,8 @@ List<InlineSpan> _narrativeSpans(
 );
 
 class _GeneratingIndicator extends StatefulWidget {
-  final String label;
-  const _GeneratingIndicator({this.label = 'The world is weaving'});
+  final String? label;
+  const _GeneratingIndicator({this.label});
 
   @override
   State<_GeneratingIndicator> createState() => _GeneratingIndicatorState();
@@ -1409,6 +1418,7 @@ class _GeneratingIndicatorState extends State<_GeneratingIndicator>
 
   @override
   Widget build(BuildContext context) {
+    final labelText = widget.label ?? context.l10n.playWorldIsWeaving;
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 6, 40, 10),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
@@ -1425,7 +1435,7 @@ class _GeneratingIndicatorState extends State<_GeneratingIndicator>
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              widget.label,
+              labelText,
               style: EverloreTheme.ui(
                 size: 14,
                 color: EverloreTheme.ash.withValues(alpha: 0.78),

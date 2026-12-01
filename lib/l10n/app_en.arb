@@ -1065,5 +1065,1462 @@
   "groupLanguageOfferQuestion": "Prefer to chat in English?",
   "@groupLanguageOfferQuestion": {
     "description": "One-time offer line in a group chat asking if the player wants to switch to their phone's language. Template only in English (English is never offered)."
+  },
+  "playAdvanceTimeTooltip": "Let time pass",
+  "@playAdvanceTimeTooltip": {
+    "description": "Tooltip on the hourglass time-advance button."
+  },
+  "playAdvanceTimeTitle": "LET TIME PASS",
+  "@playAdvanceTimeTitle": {
+    "description": "Uppercase title of the advance-time bottom sheet."
+  },
+  "playAdvanceTimeSubtitle": "The world lives on while you are silent.",
+  "@playAdvanceTimeSubtitle": {
+    "description": "Subtitle under LET TIME PASS in the advance-time sheet."
+  },
+  "playAdvanceTimeQuietMoment": "A quiet moment passes",
+  "@playAdvanceTimeQuietMoment": {
+    "description": "Option to continue the story without a calendar skip."
+  },
+  "playAdvanceTimeHours": "Hours slip by",
+  "@playAdvanceTimeHours": {
+    "description": "Option to advance story time by hours."
+  },
+  "playAdvanceTimeDay": "A day passes",
+  "@playAdvanceTimeDay": {
+    "description": "Option to advance story time by a day."
+  },
+  "playAdvanceTimeDays": "Days drift past",
+  "@playAdvanceTimeDays": {
+    "description": "Option to advance story time by days."
+  },
+  "playAdvanceTimeSeason": "A season turns",
+  "@playAdvanceTimeSeason": {
+    "description": "Option to advance story time by a season."
+  },
+  "playMediaMenuPictureThis": "Picture this",
+  "@playMediaMenuPictureThis": {
+    "description": "Turn media menu action to generate an image."
+  },
+  "playMediaMenuFilmThis": "Film this",
+  "@playMediaMenuFilmThis": {
+    "description": "Turn media menu action to generate a video."
+  },
+  "playMenuDismissLabel": "Dismiss",
+  "@playMenuDismissLabel": {
+    "description": "Accessibility barrier label for anchored popup menus."
+  },
+  "playBondTrust": "Trust",
+  "@playBondTrust": {
+    "description": "Label for the trust relationship meter."
+  },
+  "playBondAffection": "Affection",
+  "@playBondAffection": {
+    "description": "Label for the affection relationship meter."
+  },
+  "playBondFear": "Fear",
+  "@playBondFear": {
+    "description": "Label for the fear relationship meter."
+  },
+  "playBondRivalry": "Rivalry",
+  "@playBondRivalry": {
+    "description": "Label for the rivalry relationship meter."
+  },
+  "playBondLatestSummary": "{meter} is {stage} · {delta} · “{evidence}”",
+  "@playBondLatestSummary": {
+    "description": "Summary line below bond meters showing the latest shift and quote.",
+    "placeholders": {
+      "meter": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      },
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "playBondStageUnafraid": "unafraid",
+  "@playBondStageUnafraid": {
+    "description": "Fear meter stage below 20."
+  },
+  "playBondStageUneasy": "uneasy",
+  "@playBondStageUneasy": {
+    "description": "Fear meter stage 20-39."
+  },
+  "playBondStageWary": "wary",
+  "@playBondStageWary": {
+    "description": "Fear meter stage 40-59."
+  },
+  "playBondStageAfraid": "afraid",
+  "@playBondStageAfraid": {
+    "description": "Fear meter stage 60-79."
+  },
+  "playBondStageTerrified": "terrified",
+  "@playBondStageTerrified": {
+    "description": "Fear meter stage 80+."
+  },
+  "playBondStageUncompetitive": "uncompetitive",
+  "@playBondStageUncompetitive": {
+    "description": "Rivalry meter stage below 20."
+  },
+  "playBondStageWatchful": "watchful",
+  "@playBondStageWatchful": {
+    "description": "Rivalry meter stage 20-39."
+  },
+  "playBondStageCompetitive": "competitive",
+  "@playBondStageCompetitive": {
+    "description": "Rivalry meter stage 40-59."
+  },
+  "playBondStageHostile": "hostile",
+  "@playBondStageHostile": {
+    "description": "Hostile stage for rivalry 60-79 or trust below 20."
+  },
+  "playBondStageConsumedByRivalry": "consumed by rivalry",
+  "@playBondStageConsumedByRivalry": {
+    "description": "Rivalry meter stage 80+."
+  },
+  "playBondStageClosedOff": "closed off",
+  "@playBondStageClosedOff": {
+    "description": "Affection meter stage below 20."
+  },
+  "playBondStageGuarded": "guarded",
+  "@playBondStageGuarded": {
+    "description": "Trust meter stage 20-39."
+  },
+  "playBondStageReserved": "reserved",
+  "@playBondStageReserved": {
+    "description": "Affection meter stage 20-39."
+  },
+  "playBondStageTentative": "tentative",
+  "@playBondStageTentative": {
+    "description": "Trust or affection meter stage 40-59."
+  },
+  "playBondStageTrusting": "trusting",
+  "@playBondStageTrusting": {
+    "description": "Trust meter stage 60-79."
+  },
+  "playBondStageWarm": "warm",
+  "@playBondStageWarm": {
+    "description": "Affection meter stage 60-79."
+  },
+  "playBondStageDeeplyLoyal": "deeply loyal",
+  "@playBondStageDeeplyLoyal": {
+    "description": "Trust meter stage 80+."
+  },
+  "playBondStageDeeplyAttached": "deeply attached",
+  "@playBondStageDeeplyAttached": {
+    "description": "Affection meter stage 80+."
+  },
+  "playLanguageOfferSemantics": "Story language suggestion",
+  "@playLanguageOfferSemantics": {
+    "description": "Accessibility label for the inline story language offer bar."
+  },
+  "playMilestoneEyebrow": "A PAGE TURNS",
+  "@playMilestoneEyebrow": {
+    "description": "Uppercase eyebrow on the milestone toast banner."
+  },
+  "playReweavingTurn": "Re-weaving this turn",
+  "@playReweavingTurn": {
+    "description": "Loading label inside a turn bubble while a replay variant is generating."
+  },
+  "playWorldIsWeaving": "The world is weaving",
+  "@playWorldIsWeaving": {
+    "description": "Default loading label inside a turn bubble while prose is generating."
+  },
+  "playTimePasses": "TIME PASSES",
+  "@playTimePasses": {
+    "description": "Ornamental divider caption for a time-passage turn with no duration label."
+  },
+  "playTimePassesWithLabel": "TIME PASSES — {label}",
+  "@playTimePassesWithLabel": {
+    "description": "Ornamental divider caption for a time-passage turn with a duration label.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "playFateStirs": "✦ fate stirs ✦",
+  "@playFateStirs": {
+    "description": "Sub-caption under a time-passage divider when a fate thread triggers."
+  },
+  "playTraveledFallback": "Traveled",
+  "@playTraveledFallback": {
+    "description": "Fallback travel divider caption when no destination label is present."
+  },
+  "playContinueTurnTooltip": "Let the story continue on its own",
+  "@playContinueTurnTooltip": {
+    "description": "Tooltip on the continue-story button under a narrator bubble."
+  },
+  "playReplayButton": "Replay",
+  "@playReplayButton": {
+    "description": "Short button label to replay the latest turn."
+  },
+  "playCopiedNotice": "Copied",
+  "@playCopiedNotice": {
+    "description": "Short notice shown after copying a narrator turn."
+  },
+  "playCopyButton": "Copy",
+  "@playCopyButton": {
+    "description": "Short button label to copy a narrator turn."
+  },
+  "playMediaTooltip": "Picture or film this moment",
+  "@playMediaTooltip": {
+    "description": "Tooltip on the Media button under a narrator bubble."
+  },
+  "playMediaButton": "Media",
+  "@playMediaButton": {
+    "description": "Short button label for the turn media menu."
+  },
+  "playAiDisclaimer": "Everlore is A.I. — stories are imagined, not real.",
+  "@playAiDisclaimer": {
+    "description": "Small disclaimer line below the Play composer."
+  },
+  "playReconnecting": "Reconnecting…",
+  "@playReconnecting": {
+    "description": "Status and composer hint while reconnecting to the story socket."
+  },
+  "playHintStoryUnfolds": "The story unfolds…",
+  "@playHintStoryUnfolds": {
+    "description": "Composer hint while the narrator is generating."
+  },
+  "playHintSendingWhenSettled": "Sending when this scene settles…",
+  "@playHintSendingWhenSettled": {
+    "description": "Composer hint when a player message is queued behind an in-flight turn."
+  },
+  "playHintSceneSettling": "You can reply — the scene is still settling.",
+  "@playHintSceneSettling": {
+    "description": "Composer hint when prose finished but post-turn bookkeeping is still running."
+  },
+  "playHintWhatNow": "What now?",
+  "@playHintWhatNow": {
+    "description": "Compact composer hint on narrow phones or large text scale."
+  },
+  "playHintWhatDoYouDo": "What do you do?",
+  "@playHintWhatDoYouDo": {
+    "description": "Default composer hint on the Play screen."
+  },
+  "playNarrationMarkerTooltip": "Wrap selection in *action* markers",
+  "@playNarrationMarkerTooltip": {
+    "description": "Tooltip on the ** action-marker button in the composer."
+  },
+  "playReminderTitle": "Want a nudge when your story's waiting?",
+  "@playReminderTitle": {
+    "description": "Heading of the in-story reminder opt-in sheet."
+  },
+  "playReminderBody": "We'll let you know now and then, never at night.",
+  "@playReminderBody": {
+    "description": "Body copy of the in-story reminder opt-in sheet."
+  },
+  "playReminderAccept": "Yes, remind me",
+  "@playReminderAccept": {
+    "description": "Primary confirm button on the reminder opt-in sheet."
+  },
+  "playReminderDecline": "Not now",
+  "@playReminderDecline": {
+    "description": "Secondary decline button on the reminder opt-in sheet."
+  },
+  "playStarterPickDifferent": "Pick a different story",
+  "@playStarterPickDifferent": {
+    "description": "Link shown on a starter story to browse other worlds."
+  },
+  "timelineTitle": "Story Timeline",
+  "@timelineTitle": {
+    "description": "Title of the story timeline sheet and realm menu entry."
+  },
+  "timelineSubtitle": "The landmarks your story has crossed.",
+  "@timelineSubtitle": {
+    "description": "Subtitle of the story timeline sheet and realm menu entry."
+  },
+  "timelineEmpty": "No landmarks yet — vows, first kisses, victories and betrayals will be sealed here as your story turns.",
+  "@timelineEmpty": {
+    "description": "Empty state copy in the story timeline sheet."
+  },
+  "timelineOpenChronicle": "Open full Chronicle",
+  "@timelineOpenChronicle": {
+    "description": "Footer button in the story timeline sheet."
+  },
+  "timelineTurnLabel": "Turn {sequence}",
+  "@timelineTurnLabel": {
+    "description": "Turn number label under a milestone in the story timeline.",
+    "placeholders": {
+      "sequence": {
+        "type": "int"
+      }
+    }
+  },
+  "inkRestsTitle": "The Ink Rests",
+  "@inkRestsTitle": {
+    "description": "Title and barrier label for the daily resting limit screen."
+  },
+  "inkRestsBody": "Your story has run long today, and the quill needs a moment. Everything you've written is kept exactly where you left it.",
+  "@inkRestsBody": {
+    "description": "Body copy on The Ink Rests screen."
+  },
+  "inkRestsContinuesAt": "Your tale continues at {time}",
+  "@inkRestsContinuesAt": {
+    "description": "Reset time line on The Ink Rests screen.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "inkRestsBackToWorlds": "Back to my worlds",
+  "@inkRestsBackToWorlds": {
+    "description": "Primary button on The Ink Rests screen."
+  },
+  "inkReserveBarrierLabel": "Story Ink reserve",
+  "@inkReserveBarrierLabel": {
+    "description": "Accessibility barrier label for the low-Ink modal."
+  },
+  "inkReserveEmpty": "Your reserve is empty",
+  "@inkReserveEmpty": {
+    "description": "Status line when cached Ink balance is zero."
+  },
+  "inkReserveTitle": "The Ink Runs Low",
+  "@inkReserveTitle": {
+    "description": "Title of the low-Ink recovery dialog."
+  },
+  "inkReserveBody": "Every realm pauses between chapters. Restore your Story Ink when you are ready, and this moment will be waiting.",
+  "@inkReserveBody": {
+    "description": "Body copy of the low-Ink recovery dialog."
+  },
+  "inkReserveRestoreCta": "RESTORE STORY INK",
+  "@inkReserveRestoreCta": {
+    "description": "Uppercase primary button on the low-Ink recovery dialog."
+  },
+  "inkReserveReturnCta": "Return to the scene",
+  "@inkReserveReturnCta": {
+    "description": "Dismiss button on the low-Ink recovery dialog."
+  },
+  "playRealmStatus": "REALM STATUS",
+  "@playRealmStatus": {
+    "description": "Uppercase header label on the collapsible world state bar."
+  },
+  "playStatRange": "Range: {min}–{max}",
+  "@playStatRange": {
+    "description": "Tooltip line showing a stat's min and max bounds.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "worldActionsTooltip": "World actions",
+  "@worldActionsTooltip": {
+    "description": "Tooltip on the composer's world actions button."
+  },
+  "worldActionsTitle": "WORLD ACTIONS",
+  "@worldActionsTitle": {
+    "description": "Uppercase heading of the world actions bottom sheet."
+  },
+  "worldActionsSubtitle": "Make the change. The story follows.",
+  "@worldActionsSubtitle": {
+    "description": "Subtitle under WORLD ACTIONS."
+  },
+  "worldActionsContinueTitle": "Continue story",
+  "@worldActionsContinueTitle": {
+    "description": "Tile title to let the story continue."
+  },
+  "worldActionsContinueSubtitle": "Let the present moment unfold",
+  "@worldActionsContinueSubtitle": {
+    "description": "Tile subtitle under Continue story."
+  },
+  "worldActionsLetTimePass": "LET TIME PASS",
+  "@worldActionsLetTimePass": {
+    "description": "Uppercase section label for time-skip pills in world actions."
+  },
+  "worldActionsTimeLaterToday": "Later today",
+  "@worldActionsTimeLaterToday": {
+    "description": "Time-skip chip label for hours."
+  },
+  "worldActionsTimeTomorrow": "Tomorrow",
+  "@worldActionsTimeTomorrow": {
+    "description": "Time-skip chip label for a day."
+  },
+  "worldActionsTimeFewDays": "A few days",
+  "@worldActionsTimeFewDays": {
+    "description": "Time-skip chip label for several days."
+  },
+  "worldActionsTimeNextSeason": "Next season",
+  "@worldActionsTimeNextSeason": {
+    "description": "Time-skip chip label for a season."
+  },
+  "worldActionsReviewDetailsHeading": "REVIEW STORY DETAILS",
+  "@worldActionsReviewDetailsHeading": {
+    "description": "Uppercase section label and sheet title for pending story detail candidates."
+  },
+  "worldActionsReviewDetailsTitle": "{count, plural, =1{Review story detail} other{Review story details}}",
+  "@worldActionsReviewDetailsTitle": {
+    "description": "Action tile title for reviewing pending story details.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldActionsDetailsAwait": "{count, plural, =1{{count} detail awaits your decision} other{{count} details await your decision}}",
+  "@worldActionsDetailsAwait": {
+    "description": "Action tile subtitle when multiple pending story details await review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worldActionsMakeChangeHeading": "MAKE A DELIBERATE CHANGE",
+  "@worldActionsMakeChangeHeading": {
+    "description": "Uppercase section label above Travel and Set a relationship."
+  },
+  "worldActionsTravelTitle": "Travel to…",
+  "@worldActionsTravelTitle": {
+    "description": "Action tile title to open the travel planner."
+  },
+  "worldActionsTravelSubtitle": "Choose a destination and who comes",
+  "@worldActionsTravelSubtitle": {
+    "description": "Action tile subtitle under Travel to…."
+  },
+  "worldActionsRelationshipTitle": "Set a relationship",
+  "@worldActionsRelationshipTitle": {
+    "description": "Action tile title to open the relationship sheet."
+  },
+  "worldActionsRelationshipSubtitle": "Confirm or correct story canon",
+  "@worldActionsRelationshipSubtitle": {
+    "description": "Action tile subtitle under Set a relationship."
+  },
+  "worldActionsReviewSubtitle": "Nothing becomes canon until you confirm it.",
+  "@worldActionsReviewSubtitle": {
+    "description": "Subtitle on the Review Story Details sheet."
+  },
+  "worldActionsPossibleRelationshipTitle": "POSSIBLE RELATIONSHIP",
+  "@worldActionsPossibleRelationshipTitle": {
+    "description": "Uppercase header on the relationship candidate detail sheet."
+  },
+  "worldActionsMayBeRelationSentence": "{name} may be your {relation}.",
+  "@worldActionsMayBeRelationSentence": {
+    "description": "Subtitle sentence on the relationship candidate detail sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsStoryEvidence": "STORY EVIDENCE",
+  "@worldActionsStoryEvidence": {
+    "description": "Uppercase field label above the story quote supporting a candidate."
+  },
+  "worldActionsRelationToYou": "RELATION TO YOU",
+  "@worldActionsRelationToYou": {
+    "description": "Uppercase field label above the relationship selector."
+  },
+  "worldActionsChooseRelationshipHint": "Choose relationship",
+  "@worldActionsChooseRelationshipHint": {
+    "description": "Dropdown hint for choosing a relationship."
+  },
+  "worldActionsConfirmRelationship": "Confirm relationship",
+  "@worldActionsConfirmRelationship": {
+    "description": "Primary button to confirm a relationship."
+  },
+  "worldActionsNotRelated": "Not related",
+  "@worldActionsNotRelated": {
+    "description": "Button to reject a relationship candidate."
+  },
+  "worldActionsNotNow": "Not now",
+  "@worldActionsNotNow": {
+    "description": "Button to defer a candidate review."
+  },
+  "worldActionsThisIdentityFallback": "this identity",
+  "@worldActionsThisIdentityFallback": {
+    "description": "Fallback name when an identity candidate lacks a proposed name."
+  },
+  "worldActionsPossibleSamePersonTitle": "POSSIBLE SAME PERSON",
+  "@worldActionsPossibleSamePersonTitle": {
+    "description": "Uppercase header for an identity merge candidate."
+  },
+  "worldActionsPossibleNameRevealTitle": "POSSIBLE NAME REVEAL",
+  "@worldActionsPossibleNameRevealTitle": {
+    "description": "Uppercase header for an identity rename candidate."
+  },
+  "worldActionsPossibleSamePersonSubtitle": "Nothing is merged until you confirm it.",
+  "@worldActionsPossibleSamePersonSubtitle": {
+    "description": "Subtitle for an identity merge candidate."
+  },
+  "worldActionsPossibleNameRevealSubtitle": "The old name stays as an alias if you confirm it.",
+  "@worldActionsPossibleNameRevealSubtitle": {
+    "description": "Subtitle for an identity rename candidate."
+  },
+  "worldActionsSamePersonSentence": "{character} and {other} may be the same person.",
+  "@worldActionsSamePersonSentence": {
+    "description": "Body sentence for an identity merge candidate.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsNameRevealSentence": "{character} may actually be {revealed}.",
+  "@worldActionsNameRevealSentence": {
+    "description": "Body sentence for an identity rename candidate.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "revealed": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsMergeIdentities": "Merge identities",
+  "@worldActionsMergeIdentities": {
+    "description": "Primary button to confirm merging two character identities."
+  },
+  "worldActionsConfirmNameReveal": "Confirm name reveal",
+  "@worldActionsConfirmNameReveal": {
+    "description": "Primary button to confirm a character name reveal."
+  },
+  "worldActionsIdentityMergedNotice": "Identity merged — {character} is {revealed}.",
+  "@worldActionsIdentityMergedNotice": {
+    "description": "Success notice after merging two character identities.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "revealed": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsNameRevealedNotice": "Name revealed — {character} is {revealed}.",
+  "@worldActionsNameRevealedNotice": {
+    "description": "Success notice after confirming a character name reveal.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "revealed": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsKeepSeparate": "Keep separate",
+  "@worldActionsKeepSeparate": {
+    "description": "Button to reject an identity merge or rename candidate."
+  },
+  "worldActionsPossibleRetconTitle": "POSSIBLE FAMILY RETCON",
+  "@worldActionsPossibleRetconTitle": {
+    "description": "Uppercase header for a kinship revision candidate."
+  },
+  "worldActionsPossibleRetconSubtitle": "This changes structural canon only if you confirm it.",
+  "@worldActionsPossibleRetconSubtitle": {
+    "description": "Subtitle for a kinship revision candidate."
+  },
+  "worldActionsRetconQuestion": "Mark {character} as not your {relation}?",
+  "@worldActionsRetconQuestion": {
+    "description": "Prompt question for a kinship revision candidate.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsConfirmRetcon": "Confirm retcon",
+  "@worldActionsConfirmRetcon": {
+    "description": "Primary button to confirm a kinship revision."
+  },
+  "worldActionsRetconNotice": "Family canon updated — {character} is no longer your {relation}.",
+  "@worldActionsRetconNotice": {
+    "description": "Success notice after confirming a kinship revision.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsKeepCanon": "Keep canon",
+  "@worldActionsKeepCanon": {
+    "description": "Button to reject a kinship revision candidate."
+  },
+  "worldActionsPlanJourneyTitle": "PLAN A JOURNEY",
+  "@worldActionsPlanJourneyTitle": {
+    "description": "Uppercase header on the travel sheet."
+  },
+  "worldActionsPlanJourneySubtitle": "Your selection becomes the world state.",
+  "@worldActionsPlanJourneySubtitle": {
+    "description": "Subtitle on the travel sheet."
+  },
+  "worldActionsWhereGoing": "WHERE ARE YOU GOING?",
+  "@worldActionsWhereGoing": {
+    "description": "Uppercase field label above the travel destination field."
+  },
+  "worldActionsDestinationHint": "Name a known or new destination",
+  "@worldActionsDestinationHint": {
+    "description": "Hint text inside the travel destination field."
+  },
+  "worldActionsKnownDestinations": "KNOWN DESTINATIONS",
+  "@worldActionsKnownDestinations": {
+    "description": "Uppercase label above known destination chips."
+  },
+  "worldActionsKnownDestinationsHint": "Choose a place already in this world, or name somewhere new.",
+  "@worldActionsKnownDestinationsHint": {
+    "description": "Helper copy under KNOWN DESTINATIONS."
+  },
+  "worldActionsWhoTravels": "WHO TRAVELS WITH YOU?",
+  "@worldActionsWhoTravels": {
+    "description": "Uppercase label above travel companion chips."
+  },
+  "worldActionsTravelSolo": "Just you — everyone else remains behind.",
+  "@worldActionsTravelSolo": {
+    "description": "Helper copy when no travel companions are selected."
+  },
+  "worldActionsTravelCompanions": "{names} will travel with you.",
+  "@worldActionsTravelCompanions": {
+    "description": "Helper copy listing selected travel companions.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsNoOneInScene": "No one else is in this scene to travel with you.",
+  "@worldActionsNoOneInScene": {
+    "description": "Empty state copy when no other characters are present in the scene."
+  },
+  "worldActionsHowMuchTime": "HOW MUCH TIME PASSES?",
+  "@worldActionsHowMuchTime": {
+    "description": "Uppercase label above time-skip chips on the travel sheet."
+  },
+  "worldActionsNoStatedSkip": "No stated skip",
+  "@worldActionsNoStatedSkip": {
+    "description": "Chip label for traveling without a stated time skip."
+  },
+  "worldActionsChooseDestinationCta": "Choose a destination",
+  "@worldActionsChooseDestinationCta": {
+    "description": "Disabled primary button label on the travel sheet before a destination is entered."
+  },
+  "worldActionsBeginJourneyCta": "Begin journey",
+  "@worldActionsBeginJourneyCta": {
+    "description": "Enabled primary button label on the travel sheet."
+  },
+  "worldActionsSetRelationshipHeading": "SET A RELATIONSHIP",
+  "@worldActionsSetRelationshipHeading": {
+    "description": "Uppercase header on the Set a Relationship sheet."
+  },
+  "worldActionsSetRelationshipSubtitle": "This writes confirmed story canon.",
+  "@worldActionsSetRelationshipSubtitle": {
+    "description": "Subtitle on the Set a Relationship sheet."
+  },
+  "worldActionsNoCharactersForRelation": "Meet or establish a character before setting a relationship.",
+  "@worldActionsNoCharactersForRelation": {
+    "description": "Empty state copy when there are no non-protagonist characters yet."
+  },
+  "worldActionsCharacterLabel": "CHARACTER",
+  "@worldActionsCharacterLabel": {
+    "description": "Uppercase field label above the character name input."
+  },
+  "worldActionsNameCharacterHint": "Name this character",
+  "@worldActionsNameCharacterHint": {
+    "description": "Hint text inside the character name field."
+  },
+  "worldActionsChooseCharacterTooltip": "Choose established character",
+  "@worldActionsChooseCharacterTooltip": {
+    "description": "Tooltip on the dropdown arrow to pick an established character."
+  },
+  "worldActionsRenameCharacterHint": "Type to rename this character, or use the arrow to choose another.",
+  "@worldActionsRenameCharacterHint": {
+    "description": "Helper copy under the character name field when unchanged."
+  },
+  "worldActionsRenameCharacterNotice": "Saving renames {name} and keeps their story ties intact.",
+  "@worldActionsRenameCharacterNotice": {
+    "description": "Helper copy under the character name field when the name has been edited.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsReplaceRelationTitle": "Replace an existing relationship",
+  "@worldActionsReplaceRelationTitle": {
+    "description": "Switch title on the Set a Relationship sheet."
+  },
+  "worldActionsReplaceRelationSubtitle": "Choose the earlier relation to remove before saving this one.",
+  "@worldActionsReplaceRelationSubtitle": {
+    "description": "Switch subtitle on the Set a Relationship sheet."
+  },
+  "worldActionsReplaceLabel": "REPLACE",
+  "@worldActionsReplaceLabel": {
+    "description": "Uppercase label above the earlier-relationship dropdown."
+  },
+  "worldActionsChooseEarlierRelationHint": "Choose earlier relationship",
+  "@worldActionsChooseEarlierRelationHint": {
+    "description": "Hint text inside the earlier-relationship dropdown."
+  },
+  "worldActionsCorrectRelationship": "Correct relationship",
+  "@worldActionsCorrectRelationship": {
+    "description": "Primary button label when replacing an existing relationship."
+  },
+  "worldActionsSomeoneElseFallback": "someone else",
+  "@worldActionsSomeoneElseFallback": {
+    "description": "Fallback label in an identity rename candidate title."
+  },
+  "worldActionsAnotherCharacterFallback": "another character",
+  "@worldActionsAnotherCharacterFallback": {
+    "description": "Fallback label in an identity merge candidate title."
+  },
+  "worldActionsCandidateRenameTitle": "{character} may actually be {proposed}",
+  "@worldActionsCandidateRenameTitle": {
+    "description": "Candidate list title for an identity rename.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "proposed": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsCandidateMergeTitle": "{character} and {other} may be the same person",
+  "@worldActionsCandidateMergeTitle": {
+    "description": "Candidate list title for an identity merge.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsCandidateRetconTitle": "{character} may not be your {relation}",
+  "@worldActionsCandidateRetconTitle": {
+    "description": "Candidate list title for a kinship revision.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsCandidateRelationTitle": "{character} may be your {relation}",
+  "@worldActionsCandidateRelationTitle": {
+    "description": "Candidate list title for a new relationship.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsRelationUpdatedNotice": "Relationship updated — {character} is your {relation}.",
+  "@worldActionsRelationUpdatedNotice": {
+    "description": "Success notice after correcting a relationship.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsRelationConfirmedNotice": "Relationship confirmed — {character} is your {relation}.",
+  "@worldActionsRelationConfirmedNotice": {
+    "description": "Success notice after confirming a relationship.",
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "worldActionsBackTooltip": "Back to world actions",
+  "@worldActionsBackTooltip": {
+    "description": "Tooltip on the back arrow in world action sub-sheets."
+  },
+  "realmScreenEmptyEyebrow": "REALM MAP",
+  "@realmScreenEmptyEyebrow": {
+    "description": "Uppercase eyebrow when RealmScreen is opened without args."
+  },
+  "realmScreenEmptyTitle": "This realm is waiting",
+  "@realmScreenEmptyTitle": {
+    "description": "Empty state title on RealmScreen."
+  },
+  "realmScreenEmptyMessage": "Open a realm from its story to see its living details.",
+  "@realmScreenEmptyMessage": {
+    "description": "Empty state message on RealmScreen."
+  },
+  "realmScreenYourRealmScene": "YOUR REALM · {scene}",
+  "@realmScreenYourRealmScene": {
+    "description": "Uppercase sub-header under the realm title showing the current scene.",
+    "placeholders": {
+      "scene": {
+        "type": "String"
+      }
+    }
+  },
+  "realmScreenEnterTheTomes": "ENTER THE TOMES",
+  "@realmScreenEnterTheTomes": {
+    "description": "Uppercase section label above Chronicle links on RealmScreen."
+  },
+  "realmScreenChronicleOverviewTitle": "Chronicle overview",
+  "@realmScreenChronicleOverviewTitle": {
+    "description": "Title of the Chronicle overview action on RealmScreen."
+  },
+  "realmScreenChronicleOverviewSubtitle": "Your story so far, current place, and what matters now.",
+  "@realmScreenChronicleOverviewSubtitle": {
+    "description": "Subtitle of the Chronicle overview action on RealmScreen."
+  },
+  "realmScreenStoryTimelineTitle": "Story timeline",
+  "@realmScreenStoryTimelineTitle": {
+    "description": "Title of the Story timeline action on RealmScreen."
+  },
+  "realmScreenStoryTimelineSubtitle": "Read, revisit, and manage the turns that led here.",
+  "@realmScreenStoryTimelineSubtitle": {
+    "description": "Subtitle of the Story timeline action on RealmScreen."
+  },
+  "realmScreenPeopleBondsTitle": "People & bonds",
+  "@realmScreenPeopleBondsTitle": {
+    "description": "Title of the People & bonds action on RealmScreen."
+  },
+  "realmScreenPeopleBondsEmpty": "The cast will gather here as the story unfolds.",
+  "@realmScreenPeopleBondsEmpty": {
+    "description": "Subtitle of People & bonds when no characters are known yet."
+  },
+  "realmScreenPeopleBondsCount": "{count, plural, =1{{count} known character and their evolving bonds.} other{{count} known characters and their evolving bonds.}}",
+  "@realmScreenPeopleBondsCount": {
+    "description": "Subtitle of People & bonds showing how many characters are known.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmScreenWorldAtlasTitle": "World atlas",
+  "@realmScreenWorldAtlasTitle": {
+    "description": "Title of the World atlas action on RealmScreen."
+  },
+  "realmScreenWorldAtlasSubtitle": "Places, time, and the shape of the world you have discovered.",
+  "@realmScreenWorldAtlasSubtitle": {
+    "description": "Subtitle of the World atlas action on RealmScreen."
+  },
+  "realmScreenEchoArchiveTitle": "Echo archive",
+  "@realmScreenEchoArchiveTitle": {
+    "description": "Title of the Echo archive action on RealmScreen."
+  },
+  "realmScreenEchoArchiveEmpty": "Kept moments will be gathered here.",
+  "@realmScreenEchoArchiveEmpty": {
+    "description": "Subtitle of Echo archive when no echoes exist yet."
+  },
+  "realmScreenEchoArchiveSubtitle": "Search, revisit, and tend the moments worth keeping.",
+  "@realmScreenEchoArchiveSubtitle": {
+    "description": "Subtitle of Echo archive when echoes exist."
+  },
+  "realmScreenThisPlaythrough": "THIS PLAYTHROUGH",
+  "@realmScreenThisPlaythrough": {
+    "description": "Uppercase section label above playthrough settings summary on RealmScreen."
+  },
+  "realmScreenNarrationLabel": "Narration",
+  "@realmScreenNarrationLabel": {
+    "description": "Info row label for narration POV on RealmScreen."
+  },
+  "realmScreenReplyLengthLabel": "Reply length",
+  "@realmScreenReplyLengthLabel": {
+    "description": "Info row label for reply length on RealmScreen."
+  },
+  "realmScreenModeLabel": "Mode",
+  "@realmScreenModeLabel": {
+    "description": "Info row label for chat mode on RealmScreen."
+  },
+  "realmScreenManagePlaythrough": "MANAGE THIS PLAYTHROUGH",
+  "@realmScreenManagePlaythrough": {
+    "description": "Uppercase section label above Reset and Delete on RealmScreen."
+  },
+  "realmScreenResetTitle": "Reset this playthrough",
+  "@realmScreenResetTitle": {
+    "description": "Title for the reset playthrough action."
+  },
+  "realmScreenResetSubtitle": "Return to the opening line while keeping the world.",
+  "@realmScreenResetSubtitle": {
+    "description": "Subtitle for the reset playthrough action on RealmScreen."
+  },
+  "realmScreenDeleteTitle": "Delete this playthrough",
+  "@realmScreenDeleteTitle": {
+    "description": "Title for the delete playthrough action."
+  },
+  "realmScreenStatTurns": "{count, plural, =1{TURN} other{TURNS}}",
+  "@realmScreenStatTurns": {
+    "description": "Uppercase stat label for turn count on RealmScreen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmScreenStatPeople": "{count, plural, =1{PERSON} other{PEOPLE}}",
+  "@realmScreenStatPeople": {
+    "description": "Uppercase stat label for character count on RealmScreen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "realmScreenStatEchoes": "{count, plural, =1{ECHO} other{ECHOES}}",
+  "@realmScreenStatEchoes": {
+    "description": "Uppercase stat label for echo count on RealmScreen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playTurnMenuReplay": "Replay response",
+  "@playTurnMenuReplay": {
+    "description": "Long-press turn menu action to replay the AI response."
+  },
+  "playTurnMenuCopy": "Copy response",
+  "@playTurnMenuCopy": {
+    "description": "Long-press turn menu action to copy the AI response."
+  },
+  "playTurnMenuEdit": "Edit response",
+  "@playTurnMenuEdit": {
+    "description": "Long-press turn menu action to edit the AI response."
+  },
+  "playTurnMenuReport": "Report",
+  "@playTurnMenuReport": {
+    "description": "Long-press turn menu action to report a turn."
+  },
+  "playTurnMenuRewind": "Rewind to here",
+  "@playTurnMenuRewind": {
+    "description": "Long-press turn menu action to rewind the story to this turn."
+  },
+  "playMomentRewrittenNotice": "That moment was rewritten. Here's where the story stands.",
+  "@playMomentRewrittenNotice": {
+    "description": "Notice shown when a deep-linked turn no longer exists."
+  },
+  "playBondChoicePlaysOut": "Your choice plays out in the story.",
+  "@playBondChoicePlaysOut": {
+    "description": "Helper line in the bond actions sheet."
+  },
+  "playBondApproach": "Approach {name}",
+  "@playBondApproach": {
+    "description": "Bond action label to approach a present character.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playBondCheckIn": "Check in with {name}",
+  "@playBondCheckIn": {
+    "description": "Bond action label to check in with a present character.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playBondSeekOut": "Seek out {name}",
+  "@playBondSeekOut": {
+    "description": "Bond action label to seek out an absent character.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playBondWhatRemembersOfYou": "What {name} remembers of you",
+  "@playBondWhatRemembersOfYou": {
+    "description": "Bond action label to open a character's memories of the player.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playBondWhatRemembersTitle": "What {name} remembers",
+  "@playBondWhatRemembersTitle": {
+    "description": "Title of the character memories sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playBondMemoriesEmpty": "Nothing yet — your story together is still unwritten.",
+  "@playBondMemoriesEmpty": {
+    "description": "Empty state copy inside a character's memories sheet."
+  },
+  "playEntityMemoriesEmpty": "The story has not marked {name} yet.",
+  "@playEntityMemoriesEmpty": {
+    "description": "Empty state copy inside a lore entity's memories sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playCloseSceneSettingsLabel": "Close scene settings",
+  "@playCloseSceneSettingsLabel": {
+    "description": "Accessibility barrier label for the Scene Settings drawer."
+  },
+  "playPovFirstPerson": "First person",
+  "@playPovFirstPerson": {
+    "description": "First-person narration POV label."
+  },
+  "playPovThirdPerson": "Third person",
+  "@playPovThirdPerson": {
+    "description": "Third-person narration POV label."
+  },
+  "playSettingsAppliedNotice": "{summary} — applies from your next message.",
+  "@playSettingsAppliedNotice": {
+    "description": "Confirmation notice after saving scene settings.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "playFocusOnNotice": "Now focusing on {name} — applies from your next message.",
+  "@playFocusOnNotice": {
+    "description": "Confirmation notice after focusing the story on a named character.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playFocusUpdatedNotice": "Focus updated — applies from your next message.",
+  "@playFocusUpdatedNotice": {
+    "description": "Confirmation notice after updating focus when character name is unknown."
+  },
+  "playFocusClearedNotice": "Focus cleared — applies from your next message.",
+  "@playFocusClearedNotice": {
+    "description": "Confirmation notice after clearing character focus."
+  },
+  "playCancel": "Cancel",
+  "@playCancel": {
+    "description": "Cancel button label in Play dialogs and sheets."
+  },
+  "playResetDialogTitle": "Reset this playthrough?",
+  "@playResetDialogTitle": {
+    "description": "Confirmation dialog title when resetting a playthrough."
+  },
+  "playResetDialogBody": "The entire story, its memories, and everything that happened will be wiped, and it will start over from the opening line. The world and character themselves are kept. This cannot be undone.",
+  "@playResetDialogBody": {
+    "description": "Confirmation dialog body when resetting a playthrough."
+  },
+  "playResetConfirm": "Reset",
+  "@playResetConfirm": {
+    "description": "Confirm button in the reset playthrough dialog."
+  },
+  "playResetSuccessNotice": "Chat reset — starting over from the beginning.",
+  "@playResetSuccessNotice": {
+    "description": "Success notice shown after resetting a playthrough."
+  },
+  "playDeleteDialogTitle": "Delete this playthrough?",
+  "@playDeleteDialogTitle": {
+    "description": "Confirmation dialog title when deleting a playthrough."
+  },
+  "playDeleteDialogBody": "This playthrough, its entire story, and all its memories will be permanently deleted. This cannot be undone.",
+  "@playDeleteDialogBody": {
+    "description": "Confirmation dialog body when deleting a playthrough."
+  },
+  "playDeleteConfirm": "Delete",
+  "@playDeleteConfirm": {
+    "description": "Destructive confirm button in the delete playthrough dialog."
+  },
+  "playDeleteErrorNotice": "Could not delete this playthrough. Try again.",
+  "@playDeleteErrorNotice": {
+    "description": "Error notice when deleting a playthrough fails."
+  },
+  "playEditTurnTitle": "Edit this turn",
+  "@playEditTurnTitle": {
+    "description": "Dialog title for editing a narrator turn."
+  },
+  "playEditTurnHint": "Rewrite this passage...",
+  "@playEditTurnHint": {
+    "description": "Hint text inside the edit-turn text field."
+  },
+  "playEditTurnSave": "Save edit",
+  "@playEditTurnSave": {
+    "description": "Confirm button in the edit-turn dialog."
+  },
+  "playRewindDialogTitle": "Rewind the tale?",
+  "@playRewindDialogTitle": {
+    "description": "Confirmation dialog title when rewinding the story."
+  },
+  "playRewindDialogBody": "This turn and everything after it will be permanently removed, and the world will roll back to this point. This cannot be undone.",
+  "@playRewindDialogBody": {
+    "description": "Confirmation dialog body when rewinding the story."
+  },
+  "playRewindConfirm": "Rewind",
+  "@playRewindConfirm": {
+    "description": "Confirm button in the rewind dialog."
+  },
+  "playSceneSettingsTooltip": "Scene settings",
+  "@playSceneSettingsTooltip": {
+    "description": "Tooltip on the header menu button opening Scene Settings."
+  },
+  "playWeavingOptions": "Weaving your options…",
+  "@playWeavingOptions": {
+    "description": "Quiet hint shown while suggested choices are still loading."
+  },
+  "playUnfurlingChapters": "Unfurling earlier chapters…",
+  "@playUnfurlingChapters": {
+    "description": "Loading label on the older-history pill at the top of the story."
+  },
+  "playLoadEarlierChaptersCount": "{count, plural, =1{Load earlier chapters ({count} turn)} other{Load earlier chapters ({count} turns)}}",
+  "@playLoadEarlierChaptersCount": {
+    "description": "Button label at the top of the story to load older turns when total count is known.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playLoadEarlierChapters": "Load earlier chapters",
+  "@playLoadEarlierChapters": {
+    "description": "Button label at the top of the story to load older turns when total count is zero."
+  },
+  "playRealmMenuTitle": "Realm Menu",
+  "@playRealmMenuTitle": {
+    "description": "Heading of the realm menu sheet."
+  },
+  "playRealmMenuSubtitle": "Chronicle, cast, and how this story flows.",
+  "@playRealmMenuSubtitle": {
+    "description": "Subtitle of the realm menu sheet."
+  },
+  "playRealmMenuChronicleTitle": "Chronicle",
+  "@playRealmMenuChronicleTitle": {
+    "description": "Chronicle choice title in the realm menu sheet."
+  },
+  "playRealmMenuChronicleSubtitle": "Read every turn in this story.",
+  "@playRealmMenuChronicleSubtitle": {
+    "description": "Chronicle choice subtitle in the realm menu sheet."
+  },
+  "playRealmMenuCastTitle": "Characters & You",
+  "@playRealmMenuCastTitle": {
+    "description": "Cast choice title in the realm menu sheet."
+  },
+  "playRealmMenuCastSubtitle": "View the cast and edit your protagonist.",
+  "@playRealmMenuCastSubtitle": {
+    "description": "Cast choice subtitle in the realm menu sheet."
+  },
+  "playSceneSettingsTitle": "Scene Settings",
+  "@playSceneSettingsTitle": {
+    "description": "Title of the Scene Settings drawer and realm menu entry."
+  },
+  "playRealmMenuSettingsSubtitle": "Voice, length, and narration style.",
+  "@playRealmMenuSettingsSubtitle": {
+    "description": "Scene Settings choice subtitle in the realm menu sheet."
+  },
+  "playConnected": "Connected",
+  "@playConnected": {
+    "description": "Connection status label under the Play header title when connected."
+  },
+  "playOpeningTome": "Opening the tome…",
+  "@playOpeningTome": {
+    "description": "Loading label while opening a story."
+  },
+  "playRewindingToTurn": "Rewinding to this turn…",
+  "@playRewindingToTurn": {
+    "description": "Overlay label while rewinding the story."
+  },
+  "playEmptyTitle": "Your Tale Awaits",
+  "@playEmptyTitle": {
+    "description": "Empty story heading when no events exist yet."
+  },
+  "playEmptySubtitle": "The story begins with your first words.",
+  "@playEmptySubtitle": {
+    "description": "Empty story subtitle when no events exist yet."
+  },
+  "playSceneSettingsEyebrow": "YOUR NARRATIVE",
+  "@playSceneSettingsEyebrow": {
+    "description": "Uppercase eyebrow above Scene Settings."
+  },
+  "playSettingsNarrationLabel": "NARRATION",
+  "@playSettingsNarrationLabel": {
+    "description": "Uppercase section label for Narration POV in Scene Settings."
+  },
+  "playSettingsModeLabel": "MODE",
+  "@playSettingsModeLabel": {
+    "description": "Uppercase section label for Mode in Scene Settings."
+  },
+  "playSettingsArdentBlurb": "Ardent turns up the passion. Mature scenes appear only in mature worlds, and only if you've allowed mature content in your settings.",
+  "@playSettingsArdentBlurb": {
+    "description": "Explanatory blurb shown when Ardent mode is selected in Scene Settings."
+  },
+  "playSettingsVoiceLabel": "NARRATIVE VOICE",
+  "@playSettingsVoiceLabel": {
+    "description": "Uppercase section label for Narrative Voice in Scene Settings."
+  },
+  "playSettingsWorldDefaultVoice": "World default — {voice}",
+  "@playSettingsWorldDefaultVoice": {
+    "description": "Dropdown option for keeping the world's authored narrative voice.",
+    "placeholders": {
+      "voice": {
+        "type": "String"
+      }
+    }
+  },
+  "playSettingsNeutralVoice": "Neutral / no voice preset",
+  "@playSettingsNeutralVoice": {
+    "description": "Dropdown option for clearing any narrative voice preset."
+  },
+  "playSettingsWorldDefaultBlurb": "Uses this world's authored voice. Your choice affects only this save.",
+  "@playSettingsWorldDefaultBlurb": {
+    "description": "Blurb under Narrative Voice when World default is selected."
+  },
+  "playSettingsToneLabel": "NARRATION TONE",
+  "@playSettingsToneLabel": {
+    "description": "Uppercase section label for Narration Tone in Scene Settings."
+  },
+  "playSettingsPersonaLabel": "YOUR PERSONA",
+  "@playSettingsPersonaLabel": {
+    "description": "Uppercase section label for Persona in Scene Settings."
+  },
+  "playSettingsManage": "Manage",
+  "@playSettingsManage": {
+    "description": "Link button next to YOUR PERSONA in Scene Settings."
+  },
+  "playSettingsPersonaNone": "None",
+  "@playSettingsPersonaNone": {
+    "description": "Dropdown option for using no persona in Scene Settings."
+  },
+  "playSettingsPersonaBlurb": "This is who you are when you step in. Changing it later does not rewrite what has already been told.",
+  "@playSettingsPersonaBlurb": {
+    "description": "Blurb under the persona selector in Scene Settings."
+  },
+  "playSettingsReplyLengthLabel": "REPLY LENGTH",
+  "@playSettingsReplyLengthLabel": {
+    "description": "Uppercase section label for Reply Length in Scene Settings."
+  },
+  "playSettingsStoryLanguageLabel": "STORY LANGUAGE",
+  "@playSettingsStoryLanguageLabel": {
+    "description": "Uppercase section label for Story Language in Scene Settings."
+  },
+  "playSettingsStoryLanguageBlurb": "Replies from your next message are in this language.",
+  "@playSettingsStoryLanguageBlurb": {
+    "description": "Blurb under Story Language in Scene Settings."
+  },
+  "playSettingsSaving": "Saving settings…",
+  "@playSettingsSaving": {
+    "description": "Apply button label while scene settings are saving."
+  },
+  "playSettingsApplyChanges": "Apply changes",
+  "@playSettingsApplyChanges": {
+    "description": "Apply button label when scene settings have unsaved changes."
+  },
+  "playSettingsNoChanges": "No changes",
+  "@playSettingsNoChanges": {
+    "description": "Disabled apply button label when scene settings have no changes."
+  },
+  "playManagePlaythroughTitle": "Manage this playthrough",
+  "@playManagePlaythroughTitle": {
+    "description": "Row and dialog title for destructive playthrough actions in Scene Settings."
+  },
+  "playManagePlaythroughSubtitle": "Reset it or remove it entirely",
+  "@playManagePlaythroughSubtitle": {
+    "description": "Subtitle on the Manage this playthrough row in Scene Settings."
+  },
+  "playManageResetSubtitle": "Start again from the opening line.",
+  "@playManageResetSubtitle": {
+    "description": "Subtitle on the reset option inside the manage playthrough dialog."
+  },
+  "playManageDeleteSubtitle": "Permanently remove this playthrough.",
+  "@playManageDeleteSubtitle": {
+    "description": "Subtitle on the delete option inside the manage playthrough dialog."
+  },
+  "playThoughtsTitle": "You & the Cast",
+  "@playThoughtsTitle": {
+    "description": "Heading of the cast and inner thoughts sheet."
+  },
+  "playThoughtsSentientSubtitle": "Private attitudes and inner thoughts inferred from the story. These are not spoken dialogue.",
+  "@playThoughtsSentientSubtitle": {
+    "description": "Subtitle of the cast sheet in a sentient world."
+  },
+  "playThoughtsGmSubtitle": "Your protagonist is kept separate from the people you meet. Edit your own card with the pencil icon. Private thoughts are inferred from the story, not spoken dialogue.",
+  "@playThoughtsGmSubtitle": {
+    "description": "Subtitle of the cast sheet in a game master world."
+  },
+  "playThoughtsClearFocus": "Clear focus",
+  "@playThoughtsClearFocus": {
+    "description": "Button to clear the focused character in the cast sheet."
+  },
+  "playThoughtsEmpty": "No side-character profiles yet. Keep playing and the codex will build itself.",
+  "@playThoughtsEmpty": {
+    "description": "Empty state copy in the cast sheet."
+  },
+  "playThoughtsMainCharacter": "Main character",
+  "@playThoughtsMainCharacter": {
+    "description": "Section header for the protagonist in a sentient world."
+  },
+  "playThoughtsYourProtagonist": "Your protagonist",
+  "@playThoughtsYourProtagonist": {
+    "description": "Section header for the player protagonist in a game master world."
+  },
+  "playThoughtsPeople": "People",
+  "@playThoughtsPeople": {
+    "description": "Section header for side characters when scene presence is unknown."
+  },
+  "playPresenceHereNow": "Here now",
+  "@playPresenceHereNow": {
+    "description": "Presence pill and section header for characters in the current scene."
+  },
+  "playPresenceElsewhere": "Elsewhere",
+  "@playPresenceElsewhere": {
+    "description": "Presence pill and section header for characters not in the current scene."
+  },
+  "playThoughtsMainCharacterBadge": "MAIN CHARACTER",
+  "@playThoughtsMainCharacterBadge": {
+    "description": "Uppercase badge next to a sentient world's protagonist."
+  },
+  "playThoughtsYouBadge": "YOU",
+  "@playThoughtsYouBadge": {
+    "description": "Uppercase badge next to the player's protagonist."
+  },
+  "playThoughtsTowardYou": "Toward you: {disposition}",
+  "@playThoughtsTowardYou": {
+    "description": "Line showing a character's attitude toward the player.",
+    "placeholders": {
+      "disposition": {
+        "type": "String"
+      }
+    }
+  },
+  "playThoughtsActTooltip": "Act",
+  "@playThoughtsActTooltip": {
+    "description": "Tooltip on the bond-action button in the cast sheet."
+  },
+  "playThoughtsEditTooltip": "Edit",
+  "@playThoughtsEditTooltip": {
+    "description": "Tooltip on the edit-character button in the cast sheet."
+  },
+  "playThoughtsFocused": "Focused",
+  "@playThoughtsFocused": {
+    "description": "Disabled button label when a character is currently focused."
+  },
+  "playThoughtsFocus": "Focus",
+  "@playThoughtsFocus": {
+    "description": "Button label to focus the story on a character."
+  },
+  "playRetry": "Retry",
+  "@playRetry": {
+    "description": "Retry button label in the Play error banner."
+  },
+  "playProtagonistTitle": "Who are you in this world?",
+  "@playProtagonistTitle": {
+    "description": "Title of the protagonist onboarding sheet in a GM world."
+  },
+  "playProtagonistSubtitle": "Name your character — the world will remember you and the story will revolve around your journey.",
+  "@playProtagonistSubtitle": {
+    "description": "Subtitle of the protagonist onboarding sheet."
+  },
+  "playProtagonistReturnAs": "RETURN AS",
+  "@playProtagonistReturnAs": {
+    "description": "Uppercase section label above reusable protagonists."
+  },
+  "playProtagonistReturnAsSubtitle": "Copies a protagonist from another playthrough of this world. Their stories stay separate.",
+  "@playProtagonistReturnAsSubtitle": {
+    "description": "Helper copy under RETURN AS."
+  },
+  "playProtagonistBringingForward": "Bringing them forward…",
+  "@playProtagonistBringingForward": {
+    "description": "Loading label on a reusable protagonist chip while copying."
+  },
+  "playProtagonistOrCreateNew": "OR CREATE SOMEONE NEW",
+  "@playProtagonistOrCreateNew": {
+    "description": "Uppercase divider label above the new protagonist inputs."
+  },
+  "playProtagonistNameHint": "Your name (e.g. Kael, Aria…)",
+  "@playProtagonistNameHint": {
+    "description": "Hint text for the protagonist name field."
+  },
+  "playProtagonistIdentityHint": "Optional: who are you? (a wandering knight…)",
+  "@playProtagonistIdentityHint": {
+    "description": "Hint text for the optional protagonist identity field."
+  },
+  "playProtagonistSkip": "Skip",
+  "@playProtagonistSkip": {
+    "description": "Skip button on the protagonist onboarding sheet."
+  },
+  "playProtagonistBegin": "Begin",
+  "@playProtagonistBegin": {
+    "description": "Primary button on the protagonist onboarding sheet."
+  },
+  "playEditProtagonistTitle": "Edit Protagonist",
+  "@playEditProtagonistTitle": {
+    "description": "Title of the character edit sheet when editing the player's protagonist."
+  },
+  "playEditCharacterTitle": "Edit Character",
+  "@playEditCharacterTitle": {
+    "description": "Title of the character edit sheet when editing a cast member."
+  },
+  "playEditCharacterSubtitle": "Your edits are canon — the story honors them next turn. Removing a fact also lets go of echoes that only existed because of it.",
+  "@playEditCharacterSubtitle": {
+    "description": "Subtitle of the character edit sheet."
+  },
+  "playEditFieldName": "Name",
+  "@playEditFieldName": {
+    "description": "Field label for character name."
+  },
+  "playEditFieldRole": "Role",
+  "@playEditFieldRole": {
+    "description": "Field label for character role."
+  },
+  "playEditFieldAppearance": "Appearance",
+  "@playEditFieldAppearance": {
+    "description": "Field label for character appearance."
+  },
+  "playEditFieldPersona": "Persona",
+  "@playEditFieldPersona": {
+    "description": "Field label for character persona."
+  },
+  "playEditFieldFacts": "Facts (one per line)",
+  "@playEditFieldFacts": {
+    "description": "Field label for character immutable facts."
+  },
+  "playEditFieldCurrentState": "Current state (one per line)",
+  "@playEditFieldCurrentState": {
+    "description": "Field label for character mutable state."
+  },
+  "playEditFieldTowardYou": "How they stand toward you",
+  "@playEditFieldTowardYou": {
+    "description": "Field label for character disposition toward the player."
+  },
+  "playEditFieldHiddenThought": "What they do not say",
+  "@playEditFieldHiddenThought": {
+    "description": "Field label for character hidden thought."
+  },
+  "playSave": "Save",
+  "@playSave": {
+    "description": "Save button label on the character edit sheet."
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/ink_mark.dart';
 
 class TheInkRestsDialog extends StatelessWidget {
@@ -31,6 +32,7 @@ class TheInkRestsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final localTime = _formatLocalTime(context);
     return Material(
       color: EverloreTheme.void0,
@@ -83,7 +85,7 @@ class TheInkRestsDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'The Ink Rests',
+                    l10n.inkRestsTitle,
                     textAlign: TextAlign.center,
                     style: EverloreTheme.serifDisplay(
                       size: 30,
@@ -110,7 +112,7 @@ class TheInkRestsDialog extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 330),
                     child: Text(
-                      'Your story has run long today, and the quill needs a moment. Everything you\'ve written is kept exactly where you left it.',
+                      l10n.inkRestsBody,
                       textAlign: TextAlign.center,
                       style: EverloreTheme.aiText.copyWith(
                         fontSize: 16,
@@ -122,7 +124,7 @@ class TheInkRestsDialog extends StatelessWidget {
                   if (localTime != null) ...[
                     const SizedBox(height: 14),
                     Text(
-                      'Your tale continues at $localTime',
+                      l10n.inkRestsContinuesAt(localTime),
                       textAlign: TextAlign.center,
                       style: EverloreTheme.ui(
                         size: 13,
@@ -146,7 +148,7 @@ class TheInkRestsDialog extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Back to my worlds',
+                        l10n.inkRestsBackToWorlds,
                         style: EverloreTheme.ui(
                           size: 14,
                           color: EverloreTheme.void0,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/reminders/reminder_service.dart';
 import '../../../../shared/widgets/everlore_sheet.dart';
 
@@ -38,6 +39,7 @@ class _ReminderAskSheetState extends State<ReminderAskSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       top: false,
       child: Padding(
@@ -49,7 +51,7 @@ class _ReminderAskSheetState extends State<ReminderAskSheet> {
             const SheetGrabHandle(),
             const SizedBox(height: 16),
             Text(
-              "Want a nudge when your story's waiting?",
+              l10n.playReminderTitle,
               style: EverloreTheme.serifDisplay(
                 size: 20,
                 color: EverloreTheme.parchment,
@@ -59,7 +61,7 @@ class _ReminderAskSheetState extends State<ReminderAskSheet> {
             ),
             const SizedBox(height: 8),
             Text(
-              "We'll let you know now and then, never at night.",
+              l10n.playReminderBody,
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 15,
                 color: EverloreTheme.ash,
@@ -81,7 +83,7 @@ class _ReminderAskSheetState extends State<ReminderAskSheet> {
                   ),
                 ),
                 child: Text(
-                  'Yes, remind me',
+                  l10n.playReminderAccept,
                   style: EverloreTheme.ui(
                     size: 15,
                     weight: FontWeight.w700,
@@ -103,7 +105,7 @@ class _ReminderAskSheetState extends State<ReminderAskSheet> {
                   ),
                 ),
                 child: Text(
-                  'Not now',
+                  l10n.playReminderDecline,
                   style: EverloreTheme.ui(
                     size: 14,
                     weight: FontWeight.w600,

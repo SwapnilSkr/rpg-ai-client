@@ -5,6 +5,7 @@ import '../../../core/guide/guide_anchor.dart';
 import '../../../core/guide/guide_flows.dart';
 import '../../../core/guide/guide_ids.dart';
 import '../../../core/guide/guide_trigger.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/models/character_profile.dart';
 import '../../../shared/models/world_instance.dart';
@@ -52,16 +53,17 @@ class RealmScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final realm = args;
     if (realm == null) {
       return Scaffold(
         backgroundColor: EverloreTheme.void1,
         appBar: AppBar(backgroundColor: EverloreTheme.void1),
-        body: const EverloreEmptyState(
+        body: EverloreEmptyState(
           icon: Icons.auto_stories_outlined,
-          eyebrow: 'REALM MAP',
-          title: 'This realm is waiting',
-          message: 'Open a realm from its story to see its living details.',
+          eyebrow: l10n.realmScreenEmptyEyebrow,
+          title: l10n.realmScreenEmptyTitle,
+          message: l10n.realmScreenEmptyMessage,
           accent: EverloreTheme.gold,
           compact: true,
           artAsset: 'assets/art/forge-muse.webp',
@@ -153,7 +155,9 @@ class RealmScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'YOUR REALM · ${sceneLabel.toUpperCase()}',
+                                l10n.realmScreenYourRealmScene(
+                                  sceneLabel.toUpperCase(),
+                                ),
                                 style: EverloreTheme.ui(
                                   size: 11,
                                   color: EverloreTheme.gold,
@@ -193,7 +197,7 @@ class RealmScreen extends StatelessWidget {
                         characters: characters.length,
                       ),
                       const SizedBox(height: 24),
-                      _SectionLabel('ENTER THE TOMES'),
+                      _SectionLabel(l10n.realmScreenEnterTheTomes),
                       const SizedBox(height: 10),
                       GuideAnchor(
                         id: GuideIds.realmTomes,
@@ -201,36 +205,36 @@ class RealmScreen extends StatelessWidget {
                           children: [
                             _RealmAction(
                               icon: Icons.auto_stories_outlined,
-                              title: 'Chronicle overview',
+                              title: l10n.realmScreenChronicleOverviewTitle,
                               subtitle:
-                                  'Your story so far, current place, and what matters now.',
+                                  l10n.realmScreenChronicleOverviewSubtitle,
                               onTap: () =>
                                   context.push('/chronicle/$instanceId'),
                             ),
                             _RealmAction(
                               icon: Icons.timeline_outlined,
-                              title: 'Story timeline',
-                              subtitle:
-                                  'Read, revisit, and manage the turns that led here.',
+                              title: l10n.realmScreenStoryTimelineTitle,
+                              subtitle: l10n.realmScreenStoryTimelineSubtitle,
                               onTap: () => context.push(
                                 '/chronicle/$instanceId?section=story',
                               ),
                             ),
                             _RealmAction(
                               icon: Icons.people_alt_outlined,
-                              title: 'People & bonds',
+                              title: l10n.realmScreenPeopleBondsTitle,
                               subtitle: characters.isEmpty
-                                  ? 'The cast will gather here as the story unfolds.'
-                                  : '${characters.length} known character${characters.length == 1 ? '' : 's'} and their evolving bonds.',
+                                  ? l10n.realmScreenPeopleBondsEmpty
+                                  : l10n.realmScreenPeopleBondsCount(
+                                      characters.length,
+                                    ),
                               onTap: () => context.push(
                                 '/chronicle/$instanceId?section=people',
                               ),
                             ),
                             _RealmAction(
                               icon: Icons.public_outlined,
-                              title: 'World atlas',
-                              subtitle:
-                                  'Places, time, and the shape of the world you have discovered.',
+                              title: l10n.realmScreenWorldAtlasTitle,
+                              subtitle: l10n.realmScreenWorldAtlasSubtitle,
                               onTap: () => context.push(
                                 '/chronicle/$instanceId?section=world',
                               ),
@@ -241,13 +245,13 @@ class RealmScreen extends StatelessWidget {
                             // only signposted way in — skipped it entirely.
                             _RealmAction(
                               icon: Icons.bookmark_outline,
-                              title: 'Echo archive',
+                              title: l10n.realmScreenEchoArchiveTitle,
                               subtitle:
                                   (realm.liveTotalMemories ??
                                           instance.meta.totalMemories) ==
                                       0
-                                  ? 'Kept moments will be gathered here.'
-                                  : 'Search, revisit, and tend the moments worth keeping.',
+                                  ? l10n.realmScreenEchoArchiveEmpty
+                                  : l10n.realmScreenEchoArchiveSubtitle,
                               onTap: () => context.push(
                                 '/chronicle/$instanceId?section=archive',
                               ),
@@ -256,7 +260,7 @@ class RealmScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 22),
-                      _SectionLabel('THIS PLAYTHROUGH'),
+                      _SectionLabel(l10n.realmScreenThisPlaythrough),
                       const SizedBox(height: 10),
                       GuideAnchor(
                         id: GuideIds.realmPlaythrough,
@@ -264,21 +268,21 @@ class RealmScreen extends StatelessWidget {
                           children: [
                             _RealmInfo(
                               icon: Icons.visibility_outlined,
-                              label: 'Narration',
+                              label: l10n.realmScreenNarrationLabel,
                               value: instance.narrationPov == 'first'
-                                  ? 'First person'
-                                  : 'Third person',
+                                  ? l10n.playPovFirstPerson
+                                  : l10n.playPovThirdPerson,
                             ),
                             _RealmInfo(
                               icon: Icons.forum_outlined,
-                              label: 'Reply length',
+                              label: l10n.realmScreenReplyLengthLabel,
                               value:
                                   instance.messageLength[0].toUpperCase() +
                                   instance.messageLength.substring(1),
                             ),
                             _RealmInfo(
                               icon: Icons.theater_comedy_outlined,
-                              label: 'Mode',
+                              label: l10n.realmScreenModeLabel,
                               // `free_play` reads as "free play" without
                               // this — the only lower-case value in a column
                               // of proper ones.
@@ -289,7 +293,7 @@ class RealmScreen extends StatelessWidget {
                       ),
                       if (realm.onReset != null || realm.onDelete != null) ...[
                         const SizedBox(height: 22),
-                        _SectionLabel('MANAGE THIS PLAYTHROUGH'),
+                        _SectionLabel(l10n.realmScreenManagePlaythrough),
                         const SizedBox(height: 6),
                         GuideAnchor(
                           id: GuideIds.realmManage,
@@ -305,14 +309,14 @@ class RealmScreen extends StatelessWidget {
                                     color: EverloreTheme.gold,
                                   ),
                                   title: Text(
-                                    'Reset this playthrough',
+                                    l10n.realmScreenResetTitle,
                                     style: EverloreTheme.ui(
                                       size: 14,
                                       color: EverloreTheme.parchment,
                                     ),
                                   ),
                                   subtitle: Text(
-                                    'Return to the opening line while keeping the world.',
+                                    l10n.realmScreenResetSubtitle,
                                     style: EverloreTheme.ui(
                                       size: 12,
                                       color: EverloreTheme.ash,
@@ -333,7 +337,7 @@ class RealmScreen extends StatelessWidget {
                                     color: EverloreTheme.crimson,
                                   ),
                                   title: Text(
-                                    'Delete this playthrough',
+                                    l10n.realmScreenDeleteTitle,
                                     style: EverloreTheme.ui(
                                       size: 14,
                                       color: EverloreTheme.crimson,
@@ -394,29 +398,32 @@ class _RealmStatus extends StatelessWidget {
     required this.characters,
   });
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-    decoration: BoxDecoration(
-      color: EverloreTheme.void2,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: EverloreTheme.white10),
-    ),
-    child: Row(
-      children: [
-        // Labels agree with their count — a realm one turn old read
-        // "1 TURNS", which is the shape of the row, not of the story.
-        _RealmStat(value: '$turns', label: turns == 1 ? 'TURN' : 'TURNS'),
-        _RealmStat(
-          value: '$characters',
-          label: characters == 1 ? 'PERSON' : 'PEOPLE',
-        ),
-        _RealmStat(
-          value: '$memories',
-          label: memories == 1 ? 'ECHO' : 'ECHOES',
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+      decoration: BoxDecoration(
+        color: EverloreTheme.void2,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: EverloreTheme.white10),
+      ),
+      child: Row(
+        children: [
+          // Labels agree with their count — a realm one turn old read
+          // "1 TURNS", which is the shape of the row, not of the story.
+          _RealmStat(value: '$turns', label: l10n.realmScreenStatTurns(turns)),
+          _RealmStat(
+            value: '$characters',
+            label: l10n.realmScreenStatPeople(characters),
+          ),
+          _RealmStat(
+            value: '$memories',
+            label: l10n.realmScreenStatEchoes(memories),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _RealmStat extends StatelessWidget {

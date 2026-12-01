@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/models/world_instance.dart';
 
 /// The story spine — landmarks the playthrough has crossed, rendered as a
@@ -18,6 +19,7 @@ class StoryTimelineSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
@@ -33,11 +35,13 @@ class StoryTimelineSheet extends StatelessWidget {
                   color: EverloreTheme.gold,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  'Story Timeline',
-                  style: EverloreTheme.serifDisplay(
-                    size: 18,
-                    color: EverloreTheme.parchment,
+                Flexible(
+                  child: Text(
+                    l10n.timelineTitle,
+                    style: EverloreTheme.serifDisplay(
+                      size: 18,
+                      color: EverloreTheme.parchment,
+                    ),
                   ),
                 ),
                 const Spacer(),
@@ -54,7 +58,7 @@ class StoryTimelineSheet extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'The landmarks your story has crossed.',
+              l10n.timelineSubtitle,
               style: EverloreTheme.ui(
                 size: 12,
                 color: EverloreTheme.ash,
@@ -66,8 +70,7 @@ class StoryTimelineSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  'No landmarks yet — vows, first kisses, victories and '
-                  'betrayals will be sealed here as your story turns.',
+                  l10n.timelineEmpty,
                   style: EverloreTheme.ui(
                     size: 13,
                     color: EverloreTheme.ash,
@@ -97,7 +100,7 @@ class StoryTimelineSheet extends StatelessWidget {
                 onPressed: onOpenChronicle,
                 icon: const Icon(Icons.menu_book_outlined, size: 16),
                 label: Text(
-                  'Open full Chronicle',
+                  l10n.timelineOpenChronicle,
                   style: EverloreTheme.ui(size: 13, color: EverloreTheme.gold),
                 ),
                 style: TextButton.styleFrom(
@@ -183,7 +186,7 @@ class _MilestoneRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Turn ${milestone.sequence}',
+                      context.l10n.timelineTurnLabel(milestone.sequence),
                       style: EverloreTheme.ui(
                         size: 11,
                         color: EverloreTheme.ash,

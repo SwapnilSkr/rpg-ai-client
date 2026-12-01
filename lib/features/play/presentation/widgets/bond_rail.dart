@@ -41,8 +41,12 @@ class BondRail extends StatelessWidget {
           ..sort((a, b) => b.mentionCount.compareTo(a.mentionCount));
     if (shown.isEmpty) return const SizedBox.shrink();
 
+    final railHeight = math.max(
+      78.0,
+      62.0 + MediaQuery.textScalerOf(context).scale(16.0),
+    );
     return SizedBox(
-      height: 78,
+      height: railHeight,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(14, 6, 14, 4),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/models/character_profile.dart';
 
 /// Compact relationship ledger readout — the four meters that make a bond
@@ -19,16 +20,17 @@ class BondMeters extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final observed = moments.map((moment) => moment.meter).toSet();
     final rows = <(String, int, Color)>[
       if (observed.contains('trust') || meters.trust != 50)
-        ('Trust', meters.trust, EverloreTheme.verdant),
+        (l10n.playBondTrust, meters.trust, EverloreTheme.verdant),
       if (observed.contains('affection') || meters.affection != 50)
-        ('Affection', meters.affection, EverloreTheme.ember),
+        (l10n.playBondAffection, meters.affection, EverloreTheme.ember),
       if (observed.contains('fear') || meters.fear > 0)
-        ('Fear', meters.fear, EverloreTheme.violetBright),
+        (l10n.playBondFear, meters.fear, EverloreTheme.violetBright),
       if (observed.contains('rivalry') || meters.rivalry > 0)
-        ('Rivalry', meters.rivalry, EverloreTheme.crimson),
+        (l10n.playBondRivalry, meters.rivalry, EverloreTheme.crimson),
     ];
     final latest = moments.isEmpty ? null : moments.last;
     final latestValue = latest == null
@@ -116,9 +118,12 @@ class BondMeters extends StatelessWidget {
         if (latest != null && latest.evidence.isNotEmpty && !dense) ...[
           const SizedBox(height: 8),
           Text(
-            '${latest.meter[0].toUpperCase()}${latest.meter.substring(1)} is '
-            '${_stage(latest.meter, latestValue!)} · '
-            '${latest.delta > 0 ? '+' : ''}${latest.delta} · “${latest.evidence}”',
+            l10n.playBondLatestSummary(
+              _meterLabel(l10n, latest.meter),
+              _stage(l10n, latest.meter, latestValue!),
+              '${latest.delta > 0 ? '+' : ''}${latest.delta}',
+              latest.evidence,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: EverloreTheme.ui(
@@ -132,25 +137,50 @@ class BondMeters extends StatelessWidget {
     );
   }
 
-  String _stage(String meter, int value) {
+  String _meterLabel(AppLocalizations l10n, String meter) {
+    return switch (meter) {
+      'trust' => l10n.playBondTrust,
+      'affection' => l10n.playBondAffection,
+      'fear' => l10n.playBondFear,
+      'rivalry' => l10n.playBondRivalry,
+      _ =>
+        meter.isEmpty ? meter : '${meter[0].toUpperCase()}${meter.substring(1)}',
+    };
+  }
+
+  String _stage(AppLocalizations l10n, String meter, int value) {
     if (meter == 'fear') {
-      if (value < 20) return 'unafraid';
-      if (value < 40) return 'uneasy';
-      if (value < 60) return 'wary';
-      if (value < 80) return 'afraid';
-      return 'terrified';
+      if (value < 20) return l10n.playBondStageUnafraid;
+      if (value < 40) return l10n.playBondStageUneasy;
+      if (value < 60) return l10n.playBondStageWary;
+      if (value < 80) return l10n.playBondStageAfraid;
+      return l10n.playBondStageTerrified;
     }
     if (meter == 'rivalry') {
-      if (value < 20) return 'uncompetitive';
-      if (value < 40) return 'watchful';
-      if (value < 60) return 'competitive';
-      if (value < 80) return 'hostile';
-      return 'consumed by rivalry';
+      if (value < 20) return l10n.playBondStageUncompetitive;
+      if (value < 40) return l10n.playBondStageWatchful;
+      if (value < 60) return l10n.playBondStageCompetitive;
+      if (value < 80) return l10n.playBondStageHostile;
+      return l10n.playBondStageConsumedByRivalry;
     }
-    if (value < 20) return meter == 'trust' ? 'hostile' : 'closed off';
-    if (value < 40) return meter == 'trust' ? 'guarded' : 'reserved';
-    if (value < 60) return 'tentative';
-    if (value < 80) return meter == 'trust' ? 'trusting' : 'warm';
-    return meter == 'trust' ? 'deeply loyal' : 'deeply attached';
+    if (value < 20) {
+      return meter == 'trust'
+          ? l10n.playBondStageHostile
+          : l10n.playBondStageClosedOff;
+    }
+    if (value < 40) {
+      return meter == 'trust'
+          ? l10n.playBondStageGuarded
+          : l10n.playBondStageReserved;
+    }
+    if (value < 60) return l10n.playBondStageTentative;
+    if (value < 80) {
+      return meter == 'trust'
+          ? l10n.playBondStageTrusting
+          : l10n.playBondStageWarm;
+    }
+    return meter == 'trust'
+        ? l10n.playBondStageDeeplyLoyal
+        : l10n.playBondStageDeeplyAttached;
   }
 }

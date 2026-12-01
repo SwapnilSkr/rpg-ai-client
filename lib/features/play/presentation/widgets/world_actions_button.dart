@@ -83,6 +83,7 @@ class WorldActionsButton extends StatelessWidget {
                 })
                 .catchError((_) {});
           }
+          final l10n = modalContext.l10n;
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
@@ -92,7 +93,7 @@ class WorldActionsButton extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'WORLD ACTIONS',
+                      l10n.worldActionsTitle,
                       style: EverloreTheme.ui(
                         size: 11,
                         weight: FontWeight.w700,
@@ -102,7 +103,7 @@ class WorldActionsButton extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Make the change. The story follows.',
+                      l10n.worldActionsSubtitle,
                       style: EverloreTheme.ui(
                         size: 12,
                         color: EverloreTheme.ash,
@@ -112,37 +113,37 @@ class WorldActionsButton extends StatelessWidget {
                     const SizedBox(height: 14),
                     _ActionTile(
                       icon: Icons.play_arrow_rounded,
-                      title: 'Continue story',
-                      subtitle: 'Let the present moment unfold',
+                      title: l10n.worldActionsContinueTitle,
+                      subtitle: l10n.worldActionsContinueSubtitle,
                       onTap: () {
                         Navigator.of(sheetContext).pop();
                         onContinue();
                       },
                     ),
-                    _SheetLabel('LET TIME PASS'),
+                    _SheetLabel(l10n.worldActionsLetTimePass),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children:
-                          const [
+                          [
                                 _TimeChoice(
                                   'hours',
-                                  'Later today',
+                                  l10n.worldActionsTimeLaterToday,
                                   Icons.wb_twilight_outlined,
                                 ),
                                 _TimeChoice(
                                   'day',
-                                  'Tomorrow',
+                                  l10n.worldActionsTimeTomorrow,
                                   Icons.wb_sunny_outlined,
                                 ),
                                 _TimeChoice(
                                   'days',
-                                  'A few days',
+                                  l10n.worldActionsTimeFewDays,
                                   Icons.calendar_today_outlined,
                                 ),
                                 _TimeChoice(
                                   'season',
-                                  'Next season',
+                                  l10n.worldActionsTimeNextSeason,
                                   Icons.ac_unit,
                                 ),
                               ]
@@ -158,25 +159,26 @@ class WorldActionsButton extends StatelessWidget {
                               .toList(),
                     ),
                     if (candidates.isNotEmpty) ...[
-                      _SheetLabel('REVIEW STORY DETAILS'),
+                      _SheetLabel(l10n.worldActionsReviewDetailsHeading),
                       _ActionTile(
                         icon: Icons.fact_check_outlined,
-                        title:
-                            'Review story detail${candidates.length > 1 ? 's' : ''}',
+                        title: l10n.worldActionsReviewDetailsTitle(
+                          candidates.length,
+                        ),
                         subtitle: candidates.length == 1
-                            ? _candidateSummary(context, candidates.first)
-                            : '${candidates.length} details await your decision',
+                            ? _candidateSummary(modalContext, candidates.first)
+                            : l10n.worldActionsDetailsAwait(candidates.length),
                         onTap: () {
                           Navigator.of(sheetContext).pop();
                           _showRelationCandidates(context, candidates);
                         },
                       ),
                     ],
-                    _SheetLabel('MAKE A DELIBERATE CHANGE'),
+                    _SheetLabel(l10n.worldActionsMakeChangeHeading),
                     _ActionTile(
                       icon: Icons.explore_outlined,
-                      title: 'Travel to…',
-                      subtitle: 'Choose a destination and who comes',
+                      title: l10n.worldActionsTravelTitle,
+                      subtitle: l10n.worldActionsTravelSubtitle,
                       onTap: () {
                         Navigator.of(sheetContext).pop();
                         _showTravelSheet(context);
@@ -184,8 +186,8 @@ class WorldActionsButton extends StatelessWidget {
                     ),
                     _ActionTile(
                       icon: Icons.account_tree_outlined,
-                      title: 'Set a relationship',
-                      subtitle: 'Confirm or correct story canon',
+                      title: l10n.worldActionsRelationshipTitle,
+                      subtitle: l10n.worldActionsRelationshipSubtitle,
                       onTap: () {
                         Navigator.of(sheetContext).pop();
                         _showRelationshipSheet(context);
@@ -213,39 +215,42 @@ class WorldActionsButton extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _SheetHeader(
-                  icon: Icons.fact_check_outlined,
-                  title: 'REVIEW STORY DETAILS',
-                  subtitle: 'Nothing becomes canon until you confirm it.',
-                  onBack: () {
-                    Navigator.of(sheetContext).pop();
-                    _open(context);
-                  },
-                ),
-                ...candidates.map(
-                  (candidate) => _ActionTile(
-                    icon: Icons.account_tree_outlined,
-                    title: _candidateTitle(context, candidate),
-                    subtitle: candidate.evidence,
-                    onTap: () {
+      builder: (sheetContext) {
+        final l10n = sheetContext.l10n;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _SheetHeader(
+                    icon: Icons.fact_check_outlined,
+                    title: l10n.worldActionsReviewDetailsHeading,
+                    subtitle: l10n.worldActionsReviewSubtitle,
+                    onBack: () {
                       Navigator.of(sheetContext).pop();
-                      _showRelationCandidateDetail(context, candidate);
+                      _open(context);
                     },
                   ),
-                ),
-              ],
+                  ...candidates.map(
+                    (candidate) => _ActionTile(
+                      icon: Icons.account_tree_outlined,
+                      title: _candidateTitle(sheetContext, candidate),
+                      subtitle: candidate.evidence,
+                      onTap: () {
+                        Navigator.of(sheetContext).pop();
+                        _showRelationCandidateDetail(context, candidate);
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -292,111 +297,118 @@ class WorldActionsButton extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (sheetContext) => StatefulBuilder(
-        builder: (modalContext, setSheetState) => Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _SheetHeader(
-                icon: Icons.account_tree_outlined,
-                title: 'POSSIBLE RELATIONSHIP',
-                subtitle:
-                    '${candidate.characterName} may be your ${_relationLabel(context, relation)}.',
-                onBack: () {
-                  Navigator.of(sheetContext).pop();
-                  _showRelationCandidates(context, [candidate]);
-                },
-              ),
-              _FieldLabel('STORY EVIDENCE'),
-              Text(
-                candidate.evidence,
-                style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
-              ),
-              _FieldLabel('RELATION TO YOU'),
-              DropdownButtonFormField<String>(
-                initialValue: relation,
-                dropdownColor: EverloreTheme.void3,
-                style: EverloreTheme.ui(
-                  size: 14,
-                  color: EverloreTheme.parchment,
-                ),
-                decoration: _inputDecoration('Choose relationship'),
-                items: relations
-                    .map(
-                      (item) => DropdownMenuItem(
-                        value: item,
-                        child: Text(_relationLabel(context, item)),
-                      ),
-                    )
-                    .toList(),
-                onChanged: (value) => setSheetState(() => relation = value!),
-              ),
-              const SizedBox(height: 14),
-              _PrimaryAction(
-                label: 'Confirm relationship',
-                enabled: onResolveRelationCandidate != null,
-                onTap: () async {
-                  final resolve = onResolveRelationCandidate;
-                  if (resolve == null ||
-                      !await resolve(candidate.id, 'accept', relation)) {
-                    return;
-                  }
-                  if (sheetContext.mounted) {
+        builder: (modalContext, setSheetState) {
+          final l10n = modalContext.l10n;
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SheetHeader(
+                  icon: Icons.account_tree_outlined,
+                  title: l10n.worldActionsPossibleRelationshipTitle,
+                  subtitle: l10n.worldActionsMayBeRelationSentence(
+                    candidate.characterName,
+                    _relationLabel(modalContext, relation),
+                  ),
+                  onBack: () {
                     Navigator.of(sheetContext).pop();
-                  }
-                  if (context.mounted) {
-                    _showRelationshipToast(
-                      context,
-                      character: candidate.characterName,
-                      relation: relation,
-                    );
-                  }
-                },
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onResolveRelationCandidate == null
-                          ? null
-                          : () async {
-                              if (await onResolveRelationCandidate!(
-                                    candidate.id,
-                                    'reject',
-                                    null,
-                                  ) &&
-                                  sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                            },
-                      child: const Text('Not related'),
-                    ),
+                    _showRelationCandidates(context, [candidate]);
+                  },
+                ),
+                _FieldLabel(l10n.worldActionsStoryEvidence),
+                Text(
+                  candidate.evidence,
+                  style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
+                ),
+                _FieldLabel(l10n.worldActionsRelationToYou),
+                DropdownButtonFormField<String>(
+                  initialValue: relation,
+                  dropdownColor: EverloreTheme.void3,
+                  style: EverloreTheme.ui(
+                    size: 14,
+                    color: EverloreTheme.parchment,
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onResolveRelationCandidate == null
-                          ? null
-                          : () async {
-                              if (await onResolveRelationCandidate!(
-                                    candidate.id,
-                                    'defer',
-                                    null,
-                                  ) &&
-                                  sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                            },
-                      child: const Text('Not now'),
-                    ),
+                  decoration: _inputDecoration(
+                    l10n.worldActionsChooseRelationshipHint,
                   ),
-                ],
-              ),
-            ],
-          ),
-        ),
+                  items: relations
+                      .map(
+                        (item) => DropdownMenuItem(
+                          value: item,
+                          child: Text(_relationLabel(context, item)),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (value) => setSheetState(() => relation = value!),
+                ),
+                const SizedBox(height: 14),
+                _PrimaryAction(
+                  label: l10n.worldActionsConfirmRelationship,
+                  enabled: onResolveRelationCandidate != null,
+                  onTap: () async {
+                    final resolve = onResolveRelationCandidate;
+                    if (resolve == null ||
+                        !await resolve(candidate.id, 'accept', relation)) {
+                      return;
+                    }
+                    if (sheetContext.mounted) {
+                      Navigator.of(sheetContext).pop();
+                    }
+                    if (context.mounted) {
+                      _showRelationshipToast(
+                        context,
+                        character: candidate.characterName,
+                        relation: relation,
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: onResolveRelationCandidate == null
+                            ? null
+                            : () async {
+                                if (await onResolveRelationCandidate!(
+                                      candidate.id,
+                                      'reject',
+                                      null,
+                                    ) &&
+                                    sheetContext.mounted) {
+                                  Navigator.of(sheetContext).pop();
+                                }
+                              },
+                        child: Text(l10n.worldActionsNotRelated),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: onResolveRelationCandidate == null
+                            ? null
+                            : () async {
+                                if (await onResolveRelationCandidate!(
+                                      candidate.id,
+                                      'defer',
+                                      null,
+                                    ) &&
+                                    sheetContext.mounted) {
+                                  Navigator.of(sheetContext).pop();
+                                }
+                              },
+                        child: Text(l10n.worldActionsNotNow),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -409,7 +421,7 @@ class WorldActionsButton extends StatelessWidget {
     final revealedName =
         candidate.proposedName ??
         candidate.counterpartCharacterName ??
-        'this identity';
+        context.l10n.worldActionsThisIdentityFallback;
     showModalBottomSheet<void>(
       useRootNavigator: true,
       context: context,
@@ -418,109 +430,127 @@ class WorldActionsButton extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _SheetHeader(
-                icon: Icons.person_search_outlined,
-                title: isMerge
-                    ? 'POSSIBLE SAME PERSON'
-                    : 'POSSIBLE NAME REVEAL',
-                subtitle: isMerge
-                    ? 'Nothing is merged until you confirm it.'
-                    : 'The old name stays as an alias if you confirm it.',
-                onBack: () {
-                  Navigator.of(sheetContext).pop();
-                  _showRelationCandidates(context, [candidate]);
-                },
-              ),
-              Text(
-                isMerge
-                    ? '${candidate.characterName} and $revealedName may be the same person.'
-                    : '${candidate.characterName} may actually be $revealedName.',
-                style: EverloreTheme.ui(
-                  size: 15,
-                  color: EverloreTheme.parchment,
-                ),
-              ),
-              _FieldLabel('STORY EVIDENCE'),
-              Text(
-                candidate.evidence,
-                style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
-              ),
-              const SizedBox(height: 16),
-              _PrimaryAction(
-                label: isMerge ? 'Merge identities' : 'Confirm name reveal',
-                enabled: onResolveRelationCandidate != null,
-                onTap: () async {
-                  final resolve = onResolveRelationCandidate;
-                  if (resolve == null ||
-                      !await resolve(candidate.id, 'accept', null)) {
-                    return;
-                  }
-                  if (sheetContext.mounted) {
+      builder: (sheetContext) {
+        final l10n = sheetContext.l10n;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SheetHeader(
+                  icon: Icons.person_search_outlined,
+                  title: isMerge
+                      ? l10n.worldActionsPossibleSamePersonTitle
+                      : l10n.worldActionsPossibleNameRevealTitle,
+                  subtitle: isMerge
+                      ? l10n.worldActionsPossibleSamePersonSubtitle
+                      : l10n.worldActionsPossibleNameRevealSubtitle,
+                  onBack: () {
                     Navigator.of(sheetContext).pop();
-                  }
-                  if (context.mounted) {
-                    showEverloreNotice(
-                      context,
-                      isMerge
-                          ? 'Identity merged — ${candidate.characterName} is $revealedName.'
-                          : 'Name revealed — ${candidate.characterName} is $revealedName.',
-                      tone: NoticeTone.success,
-                      icon: Icons.verified_user_outlined,
-                    );
-                  }
-                },
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onResolveRelationCandidate == null
-                          ? null
-                          : () async {
-                              if (await onResolveRelationCandidate!(
-                                    candidate.id,
-                                    'reject',
-                                    null,
-                                  ) &&
-                                  sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                            },
-                      child: const Text('Keep separate'),
-                    ),
+                    _showRelationCandidates(context, [candidate]);
+                  },
+                ),
+                Text(
+                  isMerge
+                      ? l10n.worldActionsSamePersonSentence(
+                          candidate.characterName,
+                          revealedName,
+                        )
+                      : l10n.worldActionsNameRevealSentence(
+                          candidate.characterName,
+                          revealedName,
+                        ),
+                  style: EverloreTheme.ui(
+                    size: 15,
+                    color: EverloreTheme.parchment,
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onResolveRelationCandidate == null
-                          ? null
-                          : () async {
-                              if (await onResolveRelationCandidate!(
-                                    candidate.id,
-                                    'defer',
-                                    null,
-                                  ) &&
-                                  sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                            },
-                      child: const Text('Not now'),
+                ),
+                _FieldLabel(l10n.worldActionsStoryEvidence),
+                Text(
+                  candidate.evidence,
+                  style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
+                ),
+                const SizedBox(height: 16),
+                _PrimaryAction(
+                  label: isMerge
+                      ? l10n.worldActionsMergeIdentities
+                      : l10n.worldActionsConfirmNameReveal,
+                  enabled: onResolveRelationCandidate != null,
+                  onTap: () async {
+                    final resolve = onResolveRelationCandidate;
+                    if (resolve == null ||
+                        !await resolve(candidate.id, 'accept', null)) {
+                      return;
+                    }
+                    if (sheetContext.mounted) {
+                      Navigator.of(sheetContext).pop();
+                    }
+                    if (context.mounted) {
+                      final noticeL10n = context.l10n;
+                      showEverloreNotice(
+                        context,
+                        isMerge
+                            ? noticeL10n.worldActionsIdentityMergedNotice(
+                                candidate.characterName,
+                                revealedName,
+                              )
+                            : noticeL10n.worldActionsNameRevealedNotice(
+                                candidate.characterName,
+                                revealedName,
+                              ),
+                        tone: NoticeTone.success,
+                        icon: Icons.verified_user_outlined,
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: onResolveRelationCandidate == null
+                            ? null
+                            : () async {
+                                if (await onResolveRelationCandidate!(
+                                      candidate.id,
+                                      'reject',
+                                      null,
+                                    ) &&
+                                    sheetContext.mounted) {
+                                  Navigator.of(sheetContext).pop();
+                                }
+                              },
+                        child: Text(l10n.worldActionsKeepSeparate),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: onResolveRelationCandidate == null
+                            ? null
+                            : () async {
+                                if (await onResolveRelationCandidate!(
+                                      candidate.id,
+                                      'defer',
+                                      null,
+                                    ) &&
+                                    sheetContext.mounted) {
+                                  Navigator.of(sheetContext).pop();
+                                }
+                              },
+                        child: Text(l10n.worldActionsNotNow),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -537,102 +567,110 @@ class WorldActionsButton extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _SheetHeader(
-                icon: Icons.history_toggle_off_outlined,
-                title: 'POSSIBLE FAMILY RETCON',
-                subtitle:
-                    'This changes structural canon only if you confirm it.',
-                onBack: () {
-                  Navigator.of(sheetContext).pop();
-                  _showRelationCandidates(context, [candidate]);
-                },
-              ),
-              Text(
-                'Mark ${candidate.characterName} as not your ${_relationLabel(context, relation).toLowerCase()}?',
-                style: EverloreTheme.ui(
-                  size: 15,
-                  color: EverloreTheme.parchment,
-                ),
-              ),
-              _FieldLabel('STORY EVIDENCE'),
-              Text(
-                candidate.evidence,
-                style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
-              ),
-              const SizedBox(height: 16),
-              _PrimaryAction(
-                label: 'Confirm retcon',
-                enabled: onResolveRelationCandidate != null,
-                onTap: () async {
-                  final resolve = onResolveRelationCandidate;
-                  if (resolve == null ||
-                      !await resolve(candidate.id, 'accept', null)) {
-                    return;
-                  }
-                  if (sheetContext.mounted) {
+      builder: (sheetContext) {
+        final l10n = sheetContext.l10n;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SheetHeader(
+                  icon: Icons.history_toggle_off_outlined,
+                  title: l10n.worldActionsPossibleRetconTitle,
+                  subtitle: l10n.worldActionsPossibleRetconSubtitle,
+                  onBack: () {
                     Navigator.of(sheetContext).pop();
-                  }
-                  if (context.mounted) {
-                    showEverloreNotice(
-                      context,
-                      'Family canon updated — ${candidate.characterName} is no longer your ${_relationLabel(context, relation).toLowerCase()}.',
-                      tone: NoticeTone.success,
-                      icon: Icons.history_toggle_off_outlined,
-                    );
-                  }
-                },
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onResolveRelationCandidate == null
-                          ? null
-                          : () async {
-                              if (await onResolveRelationCandidate!(
-                                    candidate.id,
-                                    'reject',
-                                    null,
-                                  ) &&
-                                  sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                            },
-                      child: const Text('Keep canon'),
-                    ),
+                    _showRelationCandidates(context, [candidate]);
+                  },
+                ),
+                Text(
+                  l10n.worldActionsRetconQuestion(
+                    candidate.characterName,
+                    _relationLabel(sheetContext, relation).toLowerCase(),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: onResolveRelationCandidate == null
-                          ? null
-                          : () async {
-                              if (await onResolveRelationCandidate!(
-                                    candidate.id,
-                                    'defer',
-                                    null,
-                                  ) &&
-                                  sheetContext.mounted) {
-                                Navigator.of(sheetContext).pop();
-                              }
-                            },
-                      child: const Text('Not now'),
-                    ),
+                  style: EverloreTheme.ui(
+                    size: 15,
+                    color: EverloreTheme.parchment,
                   ),
-                ],
-              ),
-            ],
+                ),
+                _FieldLabel(l10n.worldActionsStoryEvidence),
+                Text(
+                  candidate.evidence,
+                  style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
+                ),
+                const SizedBox(height: 16),
+                _PrimaryAction(
+                  label: l10n.worldActionsConfirmRetcon,
+                  enabled: onResolveRelationCandidate != null,
+                  onTap: () async {
+                    final resolve = onResolveRelationCandidate;
+                    if (resolve == null ||
+                        !await resolve(candidate.id, 'accept', null)) {
+                      return;
+                    }
+                    if (sheetContext.mounted) {
+                      Navigator.of(sheetContext).pop();
+                    }
+                    if (context.mounted) {
+                      showEverloreNotice(
+                        context,
+                        context.l10n.worldActionsRetconNotice(
+                          candidate.characterName,
+                          _relationLabel(context, relation).toLowerCase(),
+                        ),
+                        tone: NoticeTone.success,
+                        icon: Icons.history_toggle_off_outlined,
+                      );
+                    }
+                  },
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: onResolveRelationCandidate == null
+                            ? null
+                            : () async {
+                                if (await onResolveRelationCandidate!(
+                                      candidate.id,
+                                      'reject',
+                                      null,
+                                    ) &&
+                                    sheetContext.mounted) {
+                                  Navigator.of(sheetContext).pop();
+                                }
+                              },
+                        child: Text(l10n.worldActionsKeepCanon),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: onResolveRelationCandidate == null
+                            ? null
+                            : () async {
+                                if (await onResolveRelationCandidate!(
+                                      candidate.id,
+                                      'defer',
+                                      null,
+                                    ) &&
+                                    sheetContext.mounted) {
+                                  Navigator.of(sheetContext).pop();
+                                }
+                              },
+                        child: Text(l10n.worldActionsNotNow),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -672,6 +710,7 @@ class WorldActionsButton extends StatelessWidget {
                   })
                   .catchError((_) {});
             }
+            final l10n = modalContext.l10n;
             return Padding(
               padding: EdgeInsets.fromLTRB(
                 20,
@@ -686,14 +725,14 @@ class WorldActionsButton extends StatelessWidget {
                   children: [
                     _SheetHeader(
                       icon: Icons.explore_outlined,
-                      title: 'PLAN A JOURNEY',
-                      subtitle: 'Your selection becomes the world state.',
+                      title: l10n.worldActionsPlanJourneyTitle,
+                      subtitle: l10n.worldActionsPlanJourneySubtitle,
                       onBack: () {
                         Navigator.of(sheetContext).pop();
                         _open(context);
                       },
                     ),
-                    _FieldLabel('WHERE ARE YOU GOING?'),
+                    _FieldLabel(l10n.worldActionsWhereGoing),
                     TextField(
                       controller: destination,
                       autofocus: true,
@@ -705,13 +744,13 @@ class WorldActionsButton extends StatelessWidget {
                         color: EverloreTheme.parchment,
                       ),
                       decoration: _inputDecoration(
-                        'Name a known or new destination',
+                        l10n.worldActionsDestinationHint,
                       ),
                     ),
                     if (knownDestinations.isNotEmpty) ...[
-                      _FieldLabel('KNOWN DESTINATIONS'),
+                      _FieldLabel(l10n.worldActionsKnownDestinations),
                       Text(
-                        'Choose a place already in this world, or name somewhere new.',
+                        l10n.worldActionsKnownDestinationsHint,
                         style: EverloreTheme.ui(
                           size: 12,
                           color: EverloreTheme.ash,
@@ -755,11 +794,13 @@ class WorldActionsButton extends StatelessWidget {
                         }).toList(),
                       ),
                     ],
-                    _FieldLabel('WHO TRAVELS WITH YOU?'),
+                    _FieldLabel(l10n.worldActionsWhoTravels),
                     Text(
                       companions.isEmpty
-                          ? 'Just you — everyone else remains behind.'
-                          : '${companions.join(', ')} will travel with you.',
+                          ? l10n.worldActionsTravelSolo
+                          : l10n.worldActionsTravelCompanions(
+                              companions.join(', '),
+                            ),
                       style: EverloreTheme.ui(
                         size: 12,
                         color: EverloreTheme.ash,
@@ -768,7 +809,7 @@ class WorldActionsButton extends StatelessWidget {
                     const SizedBox(height: 10),
                     if (available.isEmpty)
                       Text(
-                        'No one else is in this scene to travel with you.',
+                        l10n.worldActionsNoOneInScene,
                         style: EverloreTheme.ui(
                           size: 12,
                           color: EverloreTheme.ash,
@@ -808,30 +849,30 @@ class WorldActionsButton extends StatelessWidget {
                           );
                         }).toList(),
                       ),
-                    _FieldLabel('HOW MUCH TIME PASSES?'),
+                    _FieldLabel(l10n.worldActionsHowMuchTime),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children:
                           [
-                                const _TimeChoice(
+                                _TimeChoice(
                                   null,
-                                  'No stated skip',
+                                  l10n.worldActionsNoStatedSkip,
                                   Icons.timelapse_outlined,
                                 ),
-                                const _TimeChoice(
+                                _TimeChoice(
                                   'hours',
-                                  'Later today',
+                                  l10n.worldActionsTimeLaterToday,
                                   Icons.wb_twilight_outlined,
                                 ),
-                                const _TimeChoice(
+                                _TimeChoice(
                                   'day',
-                                  'Tomorrow',
+                                  l10n.worldActionsTimeTomorrow,
                                   Icons.wb_sunny_outlined,
                                 ),
-                                const _TimeChoice(
+                                _TimeChoice(
                                   'days',
-                                  'A few days',
+                                  l10n.worldActionsTimeFewDays,
                                   Icons.calendar_today_outlined,
                                 ),
                               ]
@@ -865,8 +906,8 @@ class WorldActionsButton extends StatelessWidget {
                     const SizedBox(height: 20),
                     _PrimaryAction(
                       label: destination.text.trim().isEmpty
-                          ? 'Choose a destination'
-                          : 'Begin journey',
+                          ? l10n.worldActionsChooseDestinationCta
+                          : l10n.worldActionsBeginJourneyCta,
                       enabled: destination.text.trim().length >= 2,
                       onTap: () {
                         if (destination.text.trim().length < 2) return;
@@ -985,6 +1026,7 @@ class WorldActionsButton extends StatelessWidget {
                   })
                   .catchError((_) {});
             }
+            final l10n = modalContext.l10n;
             return Padding(
               padding: EdgeInsets.fromLTRB(
                 20,
@@ -999,8 +1041,8 @@ class WorldActionsButton extends StatelessWidget {
                   children: [
                     _SheetHeader(
                       icon: Icons.account_tree_outlined,
-                      title: 'SET A RELATIONSHIP',
-                      subtitle: 'This writes confirmed story canon.',
+                      title: l10n.worldActionsSetRelationshipHeading,
+                      subtitle: l10n.worldActionsSetRelationshipSubtitle,
                       onBack: () {
                         Navigator.of(sheetContext).pop();
                         _open(context);
@@ -1008,14 +1050,14 @@ class WorldActionsButton extends StatelessWidget {
                     ),
                     if (candidates.isEmpty)
                       Text(
-                        'Meet or establish a character before setting a relationship.',
+                        l10n.worldActionsNoCharactersForRelation,
                         style: EverloreTheme.ui(
                           size: 13,
                           color: EverloreTheme.ash,
                         ),
                       )
                     else ...[
-                      _FieldLabel('CHARACTER'),
+                      _FieldLabel(l10n.worldActionsCharacterLabel),
                       TextField(
                         controller: name,
                         textCapitalization: TextCapitalization.words,
@@ -1043,10 +1085,13 @@ class WorldActionsButton extends StatelessWidget {
                           size: 15,
                           color: EverloreTheme.parchment,
                         ),
-                        decoration: _inputDecoration('Name this character')
+                        decoration: _inputDecoration(
+                              l10n.worldActionsNameCharacterHint,
+                            )
                             .copyWith(
                               suffixIcon: PopupMenuButton<CharacterProfile>(
-                                tooltip: 'Choose established character',
+                                tooltip:
+                                    l10n.worldActionsChooseCharacterTooltip,
                                 color: EverloreTheme.void3,
                                 icon: Icon(
                                   Icons.arrow_drop_down_rounded,
@@ -1080,21 +1125,23 @@ class WorldActionsButton extends StatelessWidget {
                       Text(
                         name.text.trim().toLowerCase() ==
                                 character?.canonicalName.toLowerCase()
-                            ? 'Type to rename this character, or use the arrow to choose another.'
-                            : 'Saving renames ${character?.canonicalName} and keeps their story ties intact.',
+                            ? l10n.worldActionsRenameCharacterHint
+                            : l10n.worldActionsRenameCharacterNotice(
+                                character?.canonicalName ?? '',
+                              ),
                         style: EverloreTheme.ui(
                           size: 11,
                           color: EverloreTheme.ash,
                         ),
                       ),
-                      _FieldLabel('RELATION TO YOU'),
+                      _FieldLabel(l10n.worldActionsRelationToYou),
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
                         children: relations
                             .map(
                               (item) => ChoiceChip(
-                                label: Text(_relationLabel(context, item)),
+                                label: Text(_relationLabel(modalContext, item)),
                                 selected: relation == item,
                                 onSelected: (_) => setSheetState(() {
                                   relation = item;
@@ -1130,14 +1177,14 @@ class WorldActionsButton extends StatelessWidget {
                                 replacesRelation = null;
                               }),
                         title: Text(
-                          'Replace an existing relationship',
+                          l10n.worldActionsReplaceRelationTitle,
                           style: EverloreTheme.ui(
                             size: 13,
                             color: EverloreTheme.parchment,
                           ),
                         ),
                         subtitle: Text(
-                          'Choose the earlier relation to remove before saving this one.',
+                          l10n.worldActionsReplaceRelationSubtitle,
                           style: EverloreTheme.ui(
                             size: 11,
                             color: EverloreTheme.ash,
@@ -1148,7 +1195,7 @@ class WorldActionsButton extends StatelessWidget {
                         ),
                       ),
                       if (correction) ...[
-                        _FieldLabel('REPLACE'),
+                        _FieldLabel(l10n.worldActionsReplaceLabel),
                         DropdownButtonFormField<String>(
                           initialValue: replacesRelation,
                           dropdownColor: EverloreTheme.void3,
@@ -1157,7 +1204,7 @@ class WorldActionsButton extends StatelessWidget {
                             color: EverloreTheme.parchment,
                           ),
                           decoration: _inputDecoration(
-                            'Choose earlier relationship',
+                            l10n.worldActionsChooseEarlierRelationHint,
                           ),
                           items: relations
                               .where((item) => item != relation)
@@ -1175,8 +1222,8 @@ class WorldActionsButton extends StatelessWidget {
                       const SizedBox(height: 14),
                       _PrimaryAction(
                         label: correction
-                            ? 'Correct relationship'
-                            : 'Confirm relationship',
+                            ? l10n.worldActionsCorrectRelationship
+                            : l10n.worldActionsConfirmRelationship,
                         enabled:
                             character != null &&
                             relation != null &&
@@ -1230,15 +1277,33 @@ class WorldActionsButton extends StatelessWidget {
   }
 
   String _candidateTitle(BuildContext context, RelationCandidate candidate) {
+    final l10n = context.l10n;
     switch (candidate.kind) {
       case 'identity_rename':
-        return '${candidate.characterName} may actually be ${candidate.proposedName ?? 'someone else'}';
+        return l10n.worldActionsCandidateRenameTitle(
+          candidate.characterName,
+          candidate.proposedName ?? l10n.worldActionsSomeoneElseFallback,
+        );
       case 'identity_merge':
-        return '${candidate.characterName} and ${candidate.counterpartCharacterName ?? candidate.proposedName ?? 'another character'} may be the same person';
+        return l10n.worldActionsCandidateMergeTitle(
+          candidate.characterName,
+          candidate.counterpartCharacterName ??
+              candidate.proposedName ??
+              l10n.worldActionsAnotherCharacterFallback,
+        );
       case 'kinship_revision':
-        return '${candidate.characterName} may not be your ${_relationLabel(context, candidate.replacesRelation ?? candidate.relation).toLowerCase()}';
+        return l10n.worldActionsCandidateRetconTitle(
+          candidate.characterName,
+          _relationLabel(
+            context,
+            candidate.replacesRelation ?? candidate.relation,
+          ).toLowerCase(),
+        );
       default:
-        return '${candidate.characterName} may be your ${_relationLabel(context, candidate.relation)}';
+        return l10n.worldActionsCandidateRelationTitle(
+          candidate.characterName,
+          _relationLabel(context, candidate.relation),
+        );
     }
   }
 
@@ -1259,11 +1324,13 @@ class WorldActionsButton extends StatelessWidget {
     required String relation,
     bool correction = false,
   }) {
-    final relationLabel = _relationLabel(context, relation).toLowerCase();
-    final action = correction ? 'updated' : 'confirmed';
+    final l10n = context.l10n;
+    final label = _relationLabel(context, relation).toLowerCase();
     showEverloreNotice(
       context,
-      'Relationship $action — $character is your $relationLabel.',
+      correction
+          ? l10n.worldActionsRelationUpdatedNotice(character, label)
+          : l10n.worldActionsRelationConfirmedNotice(character, label),
       tone: NoticeTone.success,
       icon: Icons.account_tree_outlined,
     );
@@ -1271,7 +1338,7 @@ class WorldActionsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: 'World actions',
+    message: context.l10n.worldActionsTooltip,
     child: AnimatedOpacity(
       duration: const Duration(milliseconds: 200),
       opacity: enabled ? 1 : 0.45,
@@ -1494,7 +1561,7 @@ class _SheetHeader extends StatelessWidget {
     children: [
       if (onBack != null) ...[
         IconButton(
-          tooltip: 'Back to world actions',
+          tooltip: context.l10n.worldActionsBackTooltip,
           onPressed: onBack,
           icon: Icon(
             Icons.arrow_back_rounded,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/l10n/story_strings.dart';
 import 'package:flutter/material.dart';
 import '../../../core/guest/guest_limit.dart';
@@ -52,7 +53,6 @@ import '../../home/data/home_repository.dart';
 import '../../chronicle/data/chronicle_repository.dart';
 import 'realm_screen.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
-import '../../../shared/text_format.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../../media/presentation/floating_mini_player.dart';
 import '../../media/presentation/spoken_line_menu.dart';
@@ -146,6 +146,7 @@ class PlayScreen extends StatelessWidget {
     required VoidCallback onEditResponse,
     required VoidCallback onRewind,
   }) {
+    final l10n = context.l10n;
     final hasAiResponse = (event.aiResponse ?? '').trim().isNotEmpty;
     return [
       if (canReplay)
@@ -155,7 +156,7 @@ class PlayScreen extends StatelessWidget {
             color: EverloreTheme.cyanBright,
             size: 16,
           ),
-          label: 'Replay response',
+          label: l10n.playTurnMenuReplay,
           onTap: () => cubit.replayAiResponse(event),
         ),
       if (hasAiResponse)
@@ -165,14 +166,14 @@ class PlayScreen extends StatelessWidget {
             color: EverloreTheme.ash,
             size: 16,
           ),
-          label: 'Copy response',
+          label: l10n.playTurnMenuCopy,
           onTap: () {
             Clipboard.setData(
               ClipboardData(text: event.aiResponse?.trim() ?? ''),
             );
             showEverloreNotice(
               context,
-              'Copied',
+              l10n.playCopiedNotice,
               tone: NoticeTone.info,
             );
           },
@@ -184,7 +185,7 @@ class PlayScreen extends StatelessWidget {
             color: EverloreTheme.violetBright,
             size: 16,
           ),
-          label: 'Edit response',
+          label: l10n.playTurnMenuEdit,
           onTap: onEditResponse,
         ),
       if (hasAiResponse)
@@ -194,7 +195,7 @@ class PlayScreen extends StatelessWidget {
             color: EverloreTheme.crimson,
             size: 16,
           ),
-          label: 'Report',
+          label: l10n.playTurnMenuReport,
           onTap: () {
             if (!context.mounted) return;
             showReportChatTurnSheet(
@@ -210,7 +211,7 @@ class PlayScreen extends StatelessWidget {
           color: EverloreTheme.crimson,
           size: 16,
         ),
-        label: 'Rewind to here',
+        label: l10n.playTurnMenuRewind,
         onTap: onRewind,
       ),
     ];
@@ -426,7 +427,7 @@ class _PlayViewState extends State<_PlayView> {
         if (!mounted) return;
         showEverloreNotice(
           context,
-          "That moment was rewritten. Here's where the story stands.",
+          context.l10n.playMomentRewrittenNotice,
         );
         return;
       }
@@ -525,7 +526,7 @@ class _PlayViewState extends State<_PlayView> {
     showGeneralDialog<void>(
       context: context,
       barrierDismissible: false,
-      barrierLabel: 'Story Ink reserve',
+      barrierLabel: context.l10n.inkReserveBarrierLabel,
       barrierColor: Colors.black.withValues(alpha: 0.76),
       transitionDuration: const Duration(milliseconds: 360),
       pageBuilder: (dialogContext, _, __) => _InkReserveDialog(
@@ -562,7 +563,7 @@ class _PlayViewState extends State<_PlayView> {
     showGeneralDialog<void>(
       context: context,
       barrierDismissible: false,
-      barrierLabel: 'The Ink Rests',
+      barrierLabel: context.l10n.inkRestsTitle,
       barrierColor: Colors.black.withValues(alpha: 0.76),
       transitionDuration: const Duration(milliseconds: 360),
       pageBuilder: (dialogContext, _, __) => TheInkRestsDialog(
@@ -635,123 +636,137 @@ class _PlayViewState extends State<_PlayView> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (sheetCtx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                style: EverloreTheme.serifDisplay(
-                  size: 18,
-                  color: EverloreTheme.parchment,
-                ),
-              ),
-              if (character.relationship != null) ...[
-                const SizedBox(height: 8),
-                BondMeters(
-                  meters: character.relationship!,
-                  moments: character.relationshipMoments,
-                ),
-              ],
-              if (character.relationshipState?.summary.trim().isNotEmpty ??
-                  false) ...[
-                const SizedBox(height: 10),
+      builder: (sheetCtx) {
+        final l10n = sheetCtx.l10n;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  character.relationshipState!.summary,
+                  name,
+                  style: EverloreTheme.serifDisplay(
+                    size: 18,
+                    color: EverloreTheme.parchment,
+                  ),
+                ),
+                if (character.relationship != null) ...[
+                  const SizedBox(height: 8),
+                  BondMeters(
+                    meters: character.relationship!,
+                    moments: character.relationshipMoments,
+                  ),
+                ],
+                if (character.relationshipState?.summary.trim().isNotEmpty ??
+                    false) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    character.relationshipState!.summary,
+                    style: EverloreTheme.ui(
+                      size: 12,
+                      color: EverloreTheme.ash,
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Text(
+                  l10n.playBondChoicePlaysOut,
                   style: EverloreTheme.ui(
-                    size: 12,
-                    color: EverloreTheme.ash,
+                    size: 11,
+                    color: EverloreTheme.goldDim,
                     height: 1.35,
                   ),
                 ),
-              ],
-              const SizedBox(height: 8),
-              Text(
-                'Your choice plays out in the story.',
-                style: EverloreTheme.ui(
-                  size: 11,
-                  color: EverloreTheme.goldDim,
-                  height: 1.35,
-                ),
-              ),
-              // Tell the player where this character stands relative to the
-              // scene, so "Seek out" vs "Approach" reads as intentional.
-              if (presence != null) ...[
-                const SizedBox(height: 10),
-                _PresenceTag(present: isPresent),
-              ],
-              const SizedBox(height: 12),
-              if (isPresent) ...[
-                _BondActionTile(
-                  icon: Icons.record_voice_over_outlined,
-                  label: 'Approach $name',
-                  onTap: () {
-                    Navigator.pop(sheetCtx);
-                    _composerDraft.value = bondDraft(BondDraft.approach, name, storyCode: storyCode);
-                  },
-                ),
-                // These are server-authored and validated alongside the
-                // character's canonical state. Never turn raw mutable_state
-                // strings into UI copy here: values like "irritated" are
-                // continuity facts, not necessarily grammatical topics.
-                ...(() {
-                  final hints = character.interactionHints;
-                  if (hints.isEmpty) {
+                // Tell the player where this character stands relative to the
+                // scene, so "Seek out" vs "Approach" reads as intentional.
+                if (presence != null) ...[
+                  const SizedBox(height: 10),
+                  _PresenceTag(present: isPresent),
+                ],
+                const SizedBox(height: 12),
+                if (isPresent) ...[
+                  _BondActionTile(
+                    icon: Icons.record_voice_over_outlined,
+                    label: l10n.playBondApproach(name),
+                    onTap: () {
+                      Navigator.pop(sheetCtx);
+                      _composerDraft.value = bondDraft(
+                        BondDraft.approach,
+                        name,
+                        storyCode: storyCode,
+                      );
+                    },
+                  ),
+                  // These are server-authored and validated alongside the
+                  // character's canonical state. Never turn raw mutable_state
+                  // strings into UI copy here: values like "irritated" are
+                  // continuity facts, not necessarily grammatical topics.
+                  ...(() {
+                    final hints = character.interactionHints;
+                    if (hints.isEmpty) {
+                      return [
+                        _BondActionTile(
+                          icon: Icons.help_outline,
+                          label: l10n.playBondCheckIn(name),
+                          onTap: () {
+                            Navigator.pop(sheetCtx);
+                            _composerDraft.value = bondDraft(
+                              BondDraft.checkIn,
+                              name,
+                              storyCode: storyCode,
+                            );
+                          },
+                        ),
+                      ];
+                    }
                     return [
-                      _BondActionTile(
-                        icon: Icons.help_outline,
-                        label: 'Check in with $name',
-                        onTap: () {
-                          Navigator.pop(sheetCtx);
-                          _composerDraft.value = bondDraft(BondDraft.checkIn, name, storyCode: storyCode);
-                        },
-                      ),
+                      for (final hint in hints)
+                        _BondActionTile(
+                          icon: Icons.help_outline,
+                          label: hint.label,
+                          onTap: () {
+                            Navigator.pop(sheetCtx);
+                            _composerDraft.value = hint.draft;
+                          },
+                        ),
                     ];
-                  }
-                  return [
-                    for (final hint in hints)
-                      _BondActionTile(
-                        icon: Icons.help_outline,
-                        label: hint.label,
-                        onTap: () {
-                          Navigator.pop(sheetCtx);
-                          _composerDraft.value = hint.draft;
-                        },
-                      ),
-                  ];
-                })(),
-              ] else
-                // Elsewhere — the move is to go find them, not address the room.
+                  })(),
+                ] else
+                  // Elsewhere — the move is to go find them, not address the room.
+                  _BondActionTile(
+                    icon: Icons.directions_walk_outlined,
+                    label: l10n.playBondSeekOut(name),
+                    onTap: () {
+                      Navigator.pop(sheetCtx);
+                      _composerDraft.value = bondDraft(
+                        BondDraft.seekOut,
+                        name,
+                        storyCode: storyCode,
+                      );
+                    },
+                  ),
                 _BondActionTile(
-                  icon: Icons.directions_walk_outlined,
-                  label: 'Seek out $name',
+                  icon: Icons.history_edu_outlined,
+                  label: l10n.playBondWhatRemembersOfYou(name),
                   onTap: () {
                     Navigator.pop(sheetCtx);
-                    _composerDraft.value = bondDraft(BondDraft.seekOut, name, storyCode: storyCode);
+                    _showEntityMemories(
+                      context,
+                      cubit,
+                      name,
+                      title: l10n.playBondWhatRemembersTitle(name),
+                      emptyText: l10n.playBondMemoriesEmpty,
+                    );
                   },
                 ),
-              _BondActionTile(
-                icon: Icons.history_edu_outlined,
-                label: 'What $name remembers of you',
-                onTap: () {
-                  Navigator.pop(sheetCtx);
-                  _showEntityMemories(
-                    context,
-                    cubit,
-                    name,
-                    title: 'What $name remembers',
-                    emptyText:
-                        'Nothing yet — your story together is still unwritten.',
-                  );
-                },
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -1194,7 +1209,7 @@ class _PlayViewState extends State<_PlayView> {
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Close scene settings',
+      barrierLabel: context.l10n.playCloseSceneSettingsLabel,
       barrierColor: Colors.black54,
       transitionDuration: const Duration(milliseconds: 260),
       pageBuilder: (dialogContext, _, __) => Align(
@@ -1307,13 +1322,18 @@ class _PlayViewState extends State<_PlayView> {
     required String tone,
     required String length,
   }) {
-    final povLabel = pov == 'first' ? 'First person' : 'Third person';
+    final l10n = context.l10n;
+    final povLabel = pov == 'first'
+        ? l10n.playPovFirstPerson
+        : l10n.playPovThirdPerson;
     final modeLabel = chatModeLabel(mode);
     final voiceLabel = narrativeStyleLabel(voiceOverride ?? worldVoice);
     final lenLabel = length[0].toUpperCase() + length.substring(1);
     _showSceneSnack(
       context,
-      '$povLabel · $modeLabel · $voiceLabel · ${narrationToneLabel(tone)} · $lenLabel — applies from your next message.',
+      l10n.playSettingsAppliedNotice(
+        '$povLabel · $modeLabel · $voiceLabel · ${narrationToneLabel(tone)} · $lenLabel',
+      ),
     );
   }
 
@@ -1390,11 +1410,12 @@ class _PlayViewState extends State<_PlayView> {
                   break;
                 }
               }
+              final l10n = context.l10n;
               _showSceneSnack(
                 context,
                 name != null
-                    ? 'Now focusing on $name — applies from your next message.'
-                    : 'Focus updated — applies from your next message.',
+                    ? l10n.playFocusOnNotice(name)
+                    : l10n.playFocusUpdatedNotice,
               );
             },
             onClearFocus: () {
@@ -1403,7 +1424,7 @@ class _PlayViewState extends State<_PlayView> {
               Navigator.pop(sheetCtx);
               _showSceneSnack(
                 context,
-                'Focus cleared — applies from your next message.',
+                context.l10n.playFocusClearedNotice,
               );
             },
             onEdit: (c) => _showCharacterEdit(ctx, cubit, c),
@@ -1446,111 +1467,114 @@ class _PlayViewState extends State<_PlayView> {
   void _confirmResetChat(BuildContext context, PlayCubit cubit) {
     showDialog(
       context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: EverloreTheme.void2,
-        title: Text(
-          'Reset this playthrough?',
-          style: EverloreTheme.serifDisplay(
-            size: 18,
-            color: EverloreTheme.parchment,
-          ),
-        ),
-        content: Text(
-          'The entire story, its memories, and everything that happened will be '
-          'wiped, and it will start over from the opening line. The world '
-          'and character themselves are kept. This cannot be undone.',
-          style: EverloreTheme.ui(
-            size: 14,
-            color: EverloreTheme.ash,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(
-              'Cancel',
-              style: EverloreTheme.ui(color: EverloreTheme.ash),
+      builder: (dialogCtx) {
+        final l10n = dialogCtx.l10n;
+        return AlertDialog(
+          backgroundColor: EverloreTheme.void2,
+          title: Text(
+            l10n.playResetDialogTitle,
+            style: EverloreTheme.serifDisplay(
+              size: 18,
+              color: EverloreTheme.parchment,
             ),
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(dialogCtx);
-              cubit.resetChat();
-              showEverloreNotice(
-                context,
-                'Chat reset — starting over from the beginning.',
-                tone: NoticeTone.success,
-              );
-            },
-            child: Text(
-              'Reset',
-              style: EverloreTheme.ui(color: EverloreTheme.gold),
+          content: Text(
+            l10n.playResetDialogBody,
+            style: EverloreTheme.ui(
+              size: 14,
+              color: EverloreTheme.ash,
+              height: 1.5,
             ),
           ),
-        ],
-      ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: Text(
+                l10n.playCancel,
+                style: EverloreTheme.ui(color: EverloreTheme.ash),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogCtx);
+                cubit.resetChat();
+                showEverloreNotice(
+                  context,
+                  context.l10n.playResetSuccessNotice,
+                  tone: NoticeTone.success,
+                );
+              },
+              child: Text(
+                l10n.playResetConfirm,
+                style: EverloreTheme.ui(color: EverloreTheme.gold),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
   void _confirmDeleteChat(BuildContext context, String instanceId) {
     showDialog(
       context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: EverloreTheme.void2,
-        title: Text(
-          'Delete this playthrough?',
-          style: EverloreTheme.serifDisplay(
-            size: 18,
-            color: EverloreTheme.parchment,
-          ),
-        ),
-        content: Text(
-          'This playthrough, its entire story, and all its memories will be '
-          'permanently deleted. This cannot be undone.',
-          style: EverloreTheme.ui(
-            size: 14,
-            color: EverloreTheme.ash,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(
-              'Cancel',
-              style: EverloreTheme.ui(color: EverloreTheme.ash),
+      builder: (dialogCtx) {
+        final l10n = dialogCtx.l10n;
+        return AlertDialog(
+          backgroundColor: EverloreTheme.void2,
+          title: Text(
+            l10n.playDeleteDialogTitle,
+            style: EverloreTheme.serifDisplay(
+              size: 18,
+              color: EverloreTheme.parchment,
             ),
           ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(dialogCtx);
-              final router = GoRouter.of(context);
-              try {
-                await HomeRepository.deleteInstance(instanceId);
-                Telemetry.instance.track('story_action', {'action': 'delete'});
-                await LocalDb.clearInstanceCache(instanceId);
-                router.go('/'); // home route is '/', not '/home'
-              } catch (_) {
-                if (context.mounted) {
-                  showEverloreNotice(
-                    context,
-                    'Could not delete this playthrough. Try again.',
-                    tone: NoticeTone.error,
-                  );
-                }
-              }
-            },
-            child: Text(
-              'Delete',
-              style: EverloreTheme.ui(
-                color: EverloreTheme.crimson,
-                weight: FontWeight.w700,
+          content: Text(
+            l10n.playDeleteDialogBody,
+            style: EverloreTheme.ui(
+              size: 14,
+              color: EverloreTheme.ash,
+              height: 1.5,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: Text(
+                l10n.playCancel,
+                style: EverloreTheme.ui(color: EverloreTheme.ash),
               ),
             ),
-          ),
-        ],
-      ),
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(dialogCtx);
+                final router = GoRouter.of(context);
+                try {
+                  await HomeRepository.deleteInstance(instanceId);
+                  Telemetry.instance.track('story_action', {'action': 'delete'});
+                  await LocalDb.clearInstanceCache(instanceId);
+                  router.go('/'); // home route is '/', not '/home'
+                } catch (_) {
+                  if (context.mounted) {
+                    showEverloreNotice(
+                      context,
+                      context.l10n.playDeleteErrorNotice,
+                      tone: NoticeTone.error,
+                    );
+                  }
+                }
+              },
+              child: Text(
+                l10n.playDeleteConfirm,
+                style: EverloreTheme.ui(
+                  color: EverloreTheme.crimson,
+                  weight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -1603,124 +1627,129 @@ class _PlayViewState extends State<_PlayView> {
     final controller = TextEditingController(text: event.aiResponse ?? '');
     showDialog(
       context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: EverloreTheme.void2,
-        title: Text(
-          'Edit this turn',
-          style: EverloreTheme.serifDisplay(
-            size: 18,
-            color: EverloreTheme.parchment,
-          ),
-        ),
-        content: SizedBox(
-          width: 560,
-          child: TextField(
-            controller: controller,
-            autofocus: true,
-            maxLines: 14,
-            minLines: 6,
-            maxLength: 10000,
-            style: EverloreTheme.aiText.copyWith(
+      builder: (dialogCtx) {
+        final l10n = dialogCtx.l10n;
+        return AlertDialog(
+          backgroundColor: EverloreTheme.void2,
+          title: Text(
+            l10n.playEditTurnTitle,
+            style: EverloreTheme.serifDisplay(
+              size: 18,
               color: EverloreTheme.parchment,
-              height: 1.45,
             ),
-            decoration: InputDecoration(
-              hintText: 'Rewrite this passage...',
-              hintStyle: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
-              filled: true,
-              fillColor: EverloreTheme.void3,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: EverloreTheme.goldDim.withValues(alpha: 0.2),
-                ),
+          ),
+          content: SizedBox(
+            width: 560,
+            child: TextField(
+              controller: controller,
+              autofocus: true,
+              maxLines: 14,
+              minLines: 6,
+              maxLength: 10000,
+              style: EverloreTheme.aiText.copyWith(
+                color: EverloreTheme.parchment,
+                height: 1.45,
               ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: EverloreTheme.goldDim.withValues(alpha: 0.2),
+              decoration: InputDecoration(
+                hintText: l10n.playEditTurnHint,
+                hintStyle: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
+                filled: true,
+                fillColor: EverloreTheme.void3,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: EverloreTheme.goldDim.withValues(alpha: 0.2),
+                  ),
                 ),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(
-                  color: EverloreTheme.violet.withValues(alpha: 0.5),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: EverloreTheme.goldDim.withValues(alpha: 0.2),
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: EverloreTheme.violet.withValues(alpha: 0.5),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(
-              'Cancel',
-              style: EverloreTheme.ui(color: EverloreTheme.ash),
-            ),
-          ),
-          TextButton(
-            onPressed: () {
-              final edited = controller.text.trim();
-              Navigator.pop(dialogCtx);
-              cubit.editAiResponse(event, edited);
-            },
-            child: Text(
-              'Save edit',
-              style: EverloreTheme.ui(
-                color: EverloreTheme.violetBright,
-                weight: FontWeight.w700,
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: Text(
+                l10n.playCancel,
+                style: EverloreTheme.ui(color: EverloreTheme.ash),
               ),
             ),
-          ),
-        ],
-      ),
+            TextButton(
+              onPressed: () {
+                final edited = controller.text.trim();
+                Navigator.pop(dialogCtx);
+                cubit.editAiResponse(event, edited);
+              },
+              child: Text(
+                l10n.playEditTurnSave,
+                style: EverloreTheme.ui(
+                  color: EverloreTheme.violetBright,
+                  weight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
   void _confirmRewind(BuildContext context, PlayCubit cubit, int sequence) {
     showDialog(
       context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: EverloreTheme.void2,
-        title: Text(
-          'Rewind the tale?',
-          style: EverloreTheme.serifDisplay(
-            size: 18,
-            color: EverloreTheme.parchment,
-          ),
-        ),
-        content: Text(
-          'This turn and everything after it will be permanently removed, and the '
-          'world will roll back to this point. This cannot be undone.',
-          style: EverloreTheme.ui(
-            size: 14,
-            color: EverloreTheme.ash,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text(
-              'Cancel',
-              style: EverloreTheme.ui(color: EverloreTheme.ash),
+      builder: (dialogCtx) {
+        final l10n = dialogCtx.l10n;
+        return AlertDialog(
+          backgroundColor: EverloreTheme.void2,
+          title: Text(
+            l10n.playRewindDialogTitle,
+            style: EverloreTheme.serifDisplay(
+              size: 18,
+              color: EverloreTheme.parchment,
             ),
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(dialogCtx);
-              cubit.rewind(sequence);
-            },
-            child: Text(
-              'Rewind',
-              style: EverloreTheme.ui(
-                color: EverloreTheme.crimson,
-                weight: FontWeight.w700,
+          content: Text(
+            l10n.playRewindDialogBody,
+            style: EverloreTheme.ui(
+              size: 14,
+              color: EverloreTheme.ash,
+              height: 1.5,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: Text(
+                l10n.playCancel,
+                style: EverloreTheme.ui(color: EverloreTheme.ash),
               ),
             ),
-          ),
-        ],
-      ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogCtx);
+                cubit.rewind(sequence);
+              },
+              child: Text(
+                l10n.playRewindConfirm,
+                style: EverloreTheme.ui(
+                  color: EverloreTheme.crimson,
+                  weight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -2319,8 +2348,8 @@ class _PlayViewState extends State<_PlayView> {
                                         context.read<PlayCubit>(),
                                         name,
                                         title: name,
-                                        emptyText:
-                                            'The story has not marked $name yet.',
+                                        emptyText: context.l10n
+                                            .playEntityMemoriesEmpty(name),
                                       ),
                                       // Tracking unnamed people, naming them later, and
                                       // resolving their kinship is now done ENTIRELY in
@@ -2784,7 +2813,7 @@ class _PlayHeader extends StatelessWidget {
                     icon: Icons.menu_rounded,
                     onTap: onOpenSettings!,
                     accent: EverloreTheme.gold,
-                    tooltip: 'Scene settings',
+                    tooltip: context.l10n.playSceneSettingsTooltip,
                   ),
                 ),
             ],
@@ -2834,7 +2863,7 @@ class _ChoicesPreparingHintState extends State<_ChoicesPreparingHint>
   @override
   Widget build(BuildContext context) {
     final label = Text(
-      'Weaving your options…',
+      context.l10n.playWeavingOptions,
       style: EverloreTheme.ui(
         size: 13,
         color: EverloreTheme.ash,
@@ -2866,6 +2895,7 @@ class _OlderHistoryLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
       child: Center(
@@ -2891,10 +2921,10 @@ class _OlderHistoryLoader extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   isLoading
-                      ? 'Unfurling earlier chapters…'
+                      ? l10n.playUnfurlingChapters
                       : totalEvents > 0
-                      ? 'Load earlier chapters (${countLabel(totalEvents, 'turn')})'
-                      : 'Load earlier chapters',
+                      ? l10n.playLoadEarlierChaptersCount(totalEvents)
+                      : l10n.playLoadEarlierChapters,
                   style: EverloreTheme.ui(
                     size: 12,
                     weight: FontWeight.w700,
@@ -2926,6 +2956,7 @@ class _RealmMenuSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: const BoxDecoration(
         color: EverloreTheme.void2,
@@ -2943,7 +2974,7 @@ class _RealmMenuSheet extends StatelessWidget {
                 const SheetGrabHandle(),
                 const SizedBox(height: 18),
                 Text(
-                  'Realm Menu',
+                  l10n.playRealmMenuTitle,
                   style: EverloreTheme.serifDisplay(
                     size: 17,
                     color: EverloreTheme.parchment,
@@ -2952,35 +2983,35 @@ class _RealmMenuSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Chronicle, cast, and how this story flows.',
+                  l10n.playRealmMenuSubtitle,
                   style: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
                 ),
                 const SizedBox(height: 18),
                 _RealmMenuChoice(
                   icon: AppIcons.chronicle,
-                  title: 'Chronicle',
-                  subtitle: 'Read every turn in this story.',
+                  title: l10n.playRealmMenuChronicleTitle,
+                  subtitle: l10n.playRealmMenuChronicleSubtitle,
                   onTap: onChronicle,
                 ),
                 const SizedBox(height: 12),
                 _RealmMenuChoice(
                   materialIcon: Icons.timeline_outlined,
-                  title: 'Story Timeline',
-                  subtitle: 'The landmarks your story has crossed.',
+                  title: l10n.timelineTitle,
+                  subtitle: l10n.timelineSubtitle,
                   onTap: onTimeline,
                 ),
                 const SizedBox(height: 12),
                 _RealmMenuChoice(
                   materialIcon: Icons.psychology_alt_outlined,
-                  title: 'Characters & You',
-                  subtitle: 'View the cast and edit your protagonist.',
+                  title: l10n.playRealmMenuCastTitle,
+                  subtitle: l10n.playRealmMenuCastSubtitle,
                   onTap: onThoughts,
                 ),
                 const SizedBox(height: 12),
                 _RealmMenuChoice(
                   icon: AppIcons.voice,
-                  title: 'Scene Settings',
-                  subtitle: 'Voice, length, and narration style.',
+                  title: l10n.playSceneSettingsTitle,
+                  subtitle: l10n.playRealmMenuSettingsSubtitle,
                   onTap: onSettings,
                 ),
               ],
@@ -3292,7 +3323,7 @@ class _PlayConnectionStatusState extends State<PlayConnectionStatus> {
           ),
           const SizedBox(width: 6),
           Text(
-            connected ? 'Connected' : 'Reconnecting…',
+            connected ? context.l10n.playConnected : context.l10n.playReconnecting,
             style: EverloreTheme.ui(
               size: 11,
               spacing: 0.5,
@@ -3319,7 +3350,7 @@ class _LoadingNarrative extends StatelessWidget {
           const EverloreRing(size: 26),
           const SizedBox(height: 18),
           Text(
-            'Opening the tome…',
+            context.l10n.playOpeningTome,
             style: EverloreTheme.ui(
               size: 14,
               color: EverloreTheme.ash,
@@ -3349,7 +3380,7 @@ class _RewindVeil extends StatelessWidget {
             const EverloreRing(size: 26),
             const SizedBox(height: 18),
             Text(
-              'Rewinding to this turn…',
+              context.l10n.playRewindingToTurn,
               style: EverloreTheme.ui(
                 size: 14,
                 color: EverloreTheme.ash,
@@ -3368,6 +3399,7 @@ class _EmptyNarrative extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(40),
@@ -3397,7 +3429,7 @@ class _EmptyNarrative extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Your Tale Awaits',
+              l10n.playEmptyTitle,
               textAlign: TextAlign.center,
               style: EverloreTheme.serifDisplay(
                 size: 20,
@@ -3407,7 +3439,7 @@ class _EmptyNarrative extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'The story begins with your first words.',
+              l10n.playEmptySubtitle,
               textAlign: TextAlign.center,
               style: EverloreTheme.ui(
                 size: 14,
@@ -3577,6 +3609,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return LayoutBuilder(
       builder: (context, constraints) {
         final topInset = MediaQuery.paddingOf(context).top;
@@ -3622,7 +3655,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'YOUR NARRATIVE',
+                                    l10n.playSceneSettingsEyebrow,
                                     style: EverloreTheme.ui(
                                       size: 10,
                                       color: EverloreTheme.gold,
@@ -3632,7 +3665,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    'Scene Settings',
+                                    l10n.playSceneSettingsTitle,
                                     style: EverloreTheme.serifDisplay(
                                       size: 22,
                                       color: EverloreTheme.parchment,
@@ -3646,9 +3679,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             // Narration POV
                             GuideAnchor(
                               id: GuideIds.settingsNarration,
-                              child: const _SettingsLabel(
+                              child: _SettingsLabel(
                                 icon: AppIcons.pov,
-                                label: 'NARRATION',
+                                label: l10n.playSettingsNarrationLabel,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -3657,13 +3690,13 @@ class _SettingsSheetState extends State<SettingsSheet> {
                               child: Row(
                                 children: [
                                   _SegOption(
-                                    label: 'Third person',
+                                    label: l10n.playPovThirdPerson,
                                     selected: _pov == 'third',
                                     onTap: () => setState(() => _pov = 'third'),
                                   ),
                                   const SizedBox(width: 8),
                                   _SegOption(
-                                    label: 'First person',
+                                    label: l10n.playPovFirstPerson,
                                     selected: _pov == 'first',
                                     onTap: () => setState(() => _pov = 'first'),
                                   ),
@@ -3676,9 +3709,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             // control prose register; that is the Narration Tone below.
                             GuideAnchor(
                               id: GuideIds.settingsMode,
-                              child: const _SettingsLabel(
+                              child: _SettingsLabel(
                                 icon: AppIcons.voice,
-                                label: 'MODE',
+                                label: l10n.playSettingsModeLabel,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -3740,7 +3773,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                   const SizedBox(height: 8),
                                   Text(
                                     _mode == 'ardent'
-                                        ? "Ardent turns up the passion. Mature scenes appear only in mature worlds, and only if you've allowed mature content in your settings."
+                                        ? l10n.playSettingsArdentBlurb
                                         : kChatModes
                                               .firstWhere(
                                                 (m) => m.key == _mode,
@@ -3763,9 +3796,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             // world default without mutating that template for anyone else.
                             GuideAnchor(
                               id: GuideIds.settingsVoice,
-                              child: const _SettingsLabel(
+                              child: _SettingsLabel(
                                 icon: AppIcons.voice,
-                                label: 'NARRATIVE VOICE',
+                                label: l10n.playSettingsVoiceLabel,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -3793,7 +3826,11 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                       DropdownMenuItem<String?>(
                                         value: null,
                                         child: Text(
-                                          'World default — ${narrativeStyleLabel(widget.worldVoice)}',
+                                          l10n.playSettingsWorldDefaultVoice(
+                                            narrativeStyleLabel(
+                                              widget.worldVoice,
+                                            ),
+                                          ),
                                           overflow: TextOverflow.ellipsis,
                                           style: EverloreTheme.ui(
                                             size: 13,
@@ -3806,7 +3843,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                           value: voice.key,
                                           child: Text(
                                             voice.key.isEmpty
-                                                ? 'Neutral / no voice preset'
+                                                ? l10n.playSettingsNeutralVoice
                                                 : voice.label,
                                             overflow: TextOverflow.ellipsis,
                                             style: EverloreTheme.ui(
@@ -3822,7 +3859,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                   const SizedBox(height: 8),
                                   Text(
                                     _voiceOverride == null
-                                        ? 'Uses this world\'s authored voice. Your choice affects only this save.'
+                                        ? l10n.playSettingsWorldDefaultBlurb
                                         : kNarrativeStyles
                                               .firstWhere(
                                                 (voice) =>
@@ -3847,9 +3884,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             // wording and literary register of future turns.
                             GuideAnchor(
                               id: GuideIds.settingsTone,
-                              child: const _SettingsLabel(
+                              child: _SettingsLabel(
                                 icon: AppIcons.voice,
-                                label: 'NARRATION TONE',
+                                label: l10n.playSettingsToneLabel,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -3934,9 +3971,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                 children: [
                                   GuideAnchor(
                                     id: GuideIds.settingsPersona,
-                                    child: const _SettingsLabel(
+                                    child: _SettingsLabel(
                                       icon: AppIcons.createCharacter,
-                                      label: 'YOUR PERSONA',
+                                      label: l10n.playSettingsPersonaLabel,
                                     ),
                                   ),
                                   GestureDetector(
@@ -3962,7 +3999,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                     },
                                     behavior: HitTestBehavior.opaque,
                                     child: Text(
-                                      'Manage',
+                                      l10n.playSettingsManage,
                                       style: EverloreTheme.ui(
                                         size: 12,
                                         weight: FontWeight.w600,
@@ -3990,7 +4027,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                     DropdownMenuItem<String?>(
                                       value: null,
                                       child: Text(
-                                        'None',
+                                        l10n.playSettingsPersonaNone,
                                         style: EverloreTheme.ui(
                                           size: 13,
                                           color: EverloreTheme.ash,
@@ -4016,8 +4053,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'This is who you are when you step in. Changing it later '
-                                'does not rewrite what has already been told.',
+                                l10n.playSettingsPersonaBlurb,
                                 style: EverloreTheme.ui(
                                   size: 11,
                                   color: EverloreTheme.ash,
@@ -4030,9 +4066,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             // Message length — drives both the prompt directive and max tokens.
                             GuideAnchor(
                               id: GuideIds.settingsLength,
-                              child: const _SettingsLabel(
+                              child: _SettingsLabel(
                                 icon: AppIcons.length,
-                                label: 'REPLY LENGTH',
+                                label: l10n.playSettingsReplyLengthLabel,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -4055,9 +4091,9 @@ class _SettingsSheetState extends State<SettingsSheet> {
                             ),
                             if (widget.replyLanguages.isNotEmpty) ...[
                               const SizedBox(height: 20),
-                              const _SettingsLabel(
+                              _SettingsLabel(
                                 icon: AppIcons.voice,
-                                label: 'STORY LANGUAGE',
+                                label: l10n.playSettingsStoryLanguageLabel,
                               ),
                               const SizedBox(height: 8),
                               Row(
@@ -4083,7 +4119,7 @@ class _SettingsSheetState extends State<SettingsSheet> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'Replies from your next message are in this language.',
+                                l10n.playSettingsStoryLanguageBlurb,
                                 style: EverloreTheme.ui(
                                   size: 11,
                                   color: EverloreTheme.ash,
@@ -4142,10 +4178,10 @@ class _SettingsSheetState extends State<SettingsSheet> {
                                   child: Center(
                                     child: Text(
                                       _isApplying
-                                          ? 'Saving settings…'
+                                          ? l10n.playSettingsSaving
                                           : _dirty
-                                          ? 'Apply changes'
-                                          : 'No changes',
+                                          ? l10n.playSettingsApplyChanges
+                                          : l10n.playSettingsNoChanges,
                                       style: EverloreTheme.ui(
                                         size: 14,
                                         weight: FontWeight.w600,
@@ -4209,113 +4245,122 @@ class _PlaythroughManagement extends StatelessWidget {
   const _PlaythroughManagement({required this.onReset, required this.onDelete});
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.transparent,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: () => _openManagementModal(context),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              EverloreTheme.void4.withValues(alpha: 0.76),
-              EverloreTheme.void2.withValues(alpha: 0.92),
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _openManagementModal(context),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                EverloreTheme.void4.withValues(alpha: 0.76),
+                EverloreTheme.void2.withValues(alpha: 0.92),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: EverloreTheme.goldDim.withValues(alpha: 0.22),
+            ),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x33000000),
+                offset: Offset(0, 2),
+                blurRadius: 4,
+              ),
             ],
           ),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: EverloreTheme.goldDim.withValues(alpha: 0.22),
-          ),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x33000000),
-              offset: Offset(0, 2),
-              blurRadius: 4,
-            ),
-          ],
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        child: Row(
-          children: [
-            const Icon(Icons.more_horiz_rounded, color: EverloreTheme.ash),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Manage this playthrough',
-                    style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Reset it or remove it entirely',
-                    style: EverloreTheme.ui(
-                      size: 11,
-                      color: EverloreTheme.ash.withValues(alpha: 0.72),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              const Icon(Icons.more_horiz_rounded, color: EverloreTheme.ash),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.playManagePlaythroughTitle,
+                      style: EverloreTheme.ui(
+                        size: 13,
+                        color: EverloreTheme.ash,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.playManagePlaythroughSubtitle,
+                      style: EverloreTheme.ui(
+                        size: 11,
+                        color: EverloreTheme.ash.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 
   void _openManagementModal(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (modalContext) => AlertDialog(
-        backgroundColor: EverloreTheme.void2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(
-            color: EverloreTheme.goldDim.withValues(alpha: 0.32),
-          ),
-        ),
-        title: Text(
-          'Manage this playthrough',
-          style: EverloreTheme.serifDisplay(
-            size: 19,
-            color: EverloreTheme.parchment,
-          ),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _managementAction(
-              modalContext,
-              Icons.restart_alt_rounded,
-              'Reset this playthrough',
-              'Start again from the opening line.',
-              EverloreTheme.gold,
-              onReset,
+      builder: (modalContext) {
+        final l10n = modalContext.l10n;
+        return AlertDialog(
+          backgroundColor: EverloreTheme.void2,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(
+              color: EverloreTheme.goldDim.withValues(alpha: 0.32),
             ),
-            const SizedBox(height: 8),
-            _managementAction(
-              modalContext,
-              Icons.delete_outline,
-              'Delete this playthrough',
-              'Permanently remove this playthrough.',
-              EverloreTheme.crimson,
-              onDelete,
+          ),
+          title: Text(
+            l10n.playManagePlaythroughTitle,
+            style: EverloreTheme.serifDisplay(
+              size: 19,
+              color: EverloreTheme.parchment,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _managementAction(
+                modalContext,
+                Icons.restart_alt_rounded,
+                l10n.realmScreenResetTitle,
+                l10n.playManageResetSubtitle,
+                EverloreTheme.gold,
+                onReset,
+              ),
+              const SizedBox(height: 8),
+              _managementAction(
+                modalContext,
+                Icons.delete_outline,
+                l10n.realmScreenDeleteTitle,
+                l10n.playManageDeleteSubtitle,
+                EverloreTheme.crimson,
+                onDelete,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(modalContext).pop(),
+              child: Text(
+                l10n.playCancel,
+                style: EverloreTheme.ui(color: EverloreTheme.ash),
+              ),
             ),
           ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(modalContext).pop(),
-            child: Text(
-              'Cancel',
-              style: EverloreTheme.ui(color: EverloreTheme.ash),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -4482,6 +4527,7 @@ class _ThoughtsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
@@ -4492,7 +4538,7 @@ class _ThoughtsSheet extends StatelessWidget {
             const SheetGrabHandle(),
             const SizedBox(height: 16),
             Text(
-              'You & the Cast',
+              l10n.playThoughtsTitle,
               style: EverloreTheme.serifDisplay(
                 size: 18,
                 color: EverloreTheme.parchment,
@@ -4501,11 +4547,8 @@ class _ThoughtsSheet extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               isSentientWorld
-                  ? 'Private attitudes and inner thoughts inferred from the story. '
-                        'These are not spoken dialogue.'
-                  : 'Your protagonist is kept separate from the people you meet. '
-                        'Edit your own card with the pencil icon. '
-                        'Private thoughts are inferred from the story, not spoken dialogue.',
+                  ? l10n.playThoughtsSentientSubtitle
+                  : l10n.playThoughtsGmSubtitle,
               style: EverloreTheme.ui(
                 size: 12,
                 color: EverloreTheme.ash,
@@ -4522,7 +4565,7 @@ class _ThoughtsSheet extends StatelessWidget {
                   color: EverloreTheme.ash,
                 ),
                 label: Text(
-                  'Clear focus',
+                  l10n.playThoughtsClearFocus,
                   style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
                 ),
               ),
@@ -4530,7 +4573,7 @@ class _ThoughtsSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
-                  'No side-character profiles yet. Keep playing and the codex will build itself.',
+                  l10n.playThoughtsEmpty,
                   style: EverloreTheme.ui(
                     size: 13,
                     color: EverloreTheme.ash,
@@ -4544,7 +4587,7 @@ class _ThoughtsSheet extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: _rosterChildren(),
+                    children: _rosterChildren(l10n),
                   ),
                 ),
               ),
@@ -4557,7 +4600,7 @@ class _ThoughtsSheet extends StatelessWidget {
   /// The player protagonist is a continuity card, not a member of the NPC
   /// roster. Keep it visibly separate so a GM world's "People" never counts
   /// or presents the player as someone they met.
-  List<Widget> _rosterChildren() {
+  List<Widget> _rosterChildren(AppLocalizations l10n) {
     const divider = Divider(color: EverloreTheme.white10, height: 1);
     Widget header(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(2, 14, 2, 6),
@@ -4575,7 +4618,7 @@ class _ThoughtsSheet extends StatelessWidget {
       final out = <Widget>[];
       for (var i = 0; i < list.length; i++) {
         if (i > 0) out.add(divider);
-        out.add(_characterTile(list[i], list[i].id == focusedCharacterId));
+        out.add(_characterTile(l10n, list[i], list[i].id == focusedCharacterId));
       }
       return out;
     }
@@ -4586,7 +4629,9 @@ class _ThoughtsSheet extends StatelessWidget {
     final cast = characters
         .where((c) => !c.isProtagonist)
         .toList(growable: false);
-    final selfLabel = isSentientWorld ? 'Main character' : 'Your protagonist';
+    final selfLabel = isSentientWorld
+        ? l10n.playThoughtsMainCharacter
+        : l10n.playThoughtsYourProtagonist;
 
     if (presentNames == null) {
       return [
@@ -4594,7 +4639,7 @@ class _ThoughtsSheet extends StatelessWidget {
           header(selfLabel),
           ...section(protagonists),
         ],
-        if (cast.isNotEmpty) ...[header('People'), ...section(cast)],
+        if (cast.isNotEmpty) ...[header(l10n.playThoughtsPeople), ...section(cast)],
       ];
     }
 
@@ -4605,12 +4650,16 @@ class _ThoughtsSheet extends StatelessWidget {
         header(selfLabel),
         ...section(protagonists),
       ],
-      if (here.isNotEmpty) ...[header('Here now'), ...section(here)],
-      if (away.isNotEmpty) ...[header('Elsewhere'), ...section(away)],
+      if (here.isNotEmpty) ...[header(l10n.playPresenceHereNow), ...section(here)],
+      if (away.isNotEmpty) ...[header(l10n.playPresenceElsewhere), ...section(away)],
     ];
   }
 
-  Widget _characterTile(CharacterProfile c, bool isFocused) {
+  Widget _characterTile(
+    AppLocalizations l10n,
+    CharacterProfile c,
+    bool isFocused,
+  ) {
     final isPlayerProtagonist = c.isProtagonist && !isSentientWorld;
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -4638,7 +4687,9 @@ class _ThoughtsSheet extends StatelessWidget {
                 ),
               ),
               child: Text(
-                isSentientWorld ? 'MAIN CHARACTER' : 'YOU',
+                isSentientWorld
+                    ? l10n.playThoughtsMainCharacterBadge
+                    : l10n.playThoughtsYouBadge,
                 style: EverloreTheme.ui(
                   size: 9,
                   color: EverloreTheme.gold,
@@ -4657,7 +4708,7 @@ class _ThoughtsSheet extends StatelessWidget {
           children: [
             if (!isPlayerProtagonist && c.dispositionToPlayer.trim().isNotEmpty)
               Text(
-                'Toward you: ${c.dispositionToPlayer}',
+                l10n.playThoughtsTowardYou(c.dispositionToPlayer),
                 style: EverloreTheme.ui(size: 12, color: EverloreTheme.goldDim),
               ),
             if (!isPlayerProtagonist && c.hiddenThought.trim().isNotEmpty)
@@ -4696,7 +4747,7 @@ class _ThoughtsSheet extends StatelessWidget {
                 size: 17,
                 color: EverloreTheme.gold,
               ),
-              tooltip: 'Act',
+              tooltip: l10n.playThoughtsActTooltip,
             ),
           // The creator's locked protagonist (sentient/character
           // worlds) can't be edited; everything else can.
@@ -4709,13 +4760,13 @@ class _ThoughtsSheet extends StatelessWidget {
                 size: 17,
                 color: EverloreTheme.ash,
               ),
-              tooltip: 'Edit',
+              tooltip: l10n.playThoughtsEditTooltip,
             ),
           if (!c.isProtagonist)
             TextButton(
               onPressed: isFocused ? null : () => onFocus(c.id),
               child: Text(
-                isFocused ? 'Focused' : 'Focus',
+                isFocused ? l10n.playThoughtsFocused : l10n.playThoughtsFocus,
                 style: EverloreTheme.ui(
                   size: 12,
                   color: isFocused
@@ -4802,7 +4853,9 @@ class _PresenceTag extends StatelessWidget {
         ),
         const SizedBox(width: 7),
         Text(
-          present ? 'Here now' : 'Elsewhere',
+          present
+              ? context.l10n.playPresenceHereNow
+              : context.l10n.playPresenceElsewhere,
           style: EverloreTheme.ui(
             size: 11,
             color: color.withValues(alpha: 0.85),
@@ -4864,7 +4917,7 @@ class _ErrorBar extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Text(
-                'Retry',
+                context.l10n.playRetry,
                 style: EverloreTheme.ui(size: 13, color: EverloreTheme.crimson),
               ),
             ),
@@ -4897,7 +4950,7 @@ class _InkReserveDialog extends StatelessWidget {
   /// Read from the cache only — this screen appears the moment a reservation
   /// fails, so the balance was refreshed on the way here, and a paywall must
   /// never make the player wait on a request to tell them where they stand.
-  String? get _reserveLine {
+  String? _reserveLine(AppLocalizations l10n) {
     final balance = BillingRepository.instance.cachedWallet?.balance;
     // Only ever states that the reserve is spent, never a count. This screen
     // exists *because* the reserve could not cover a turn, so a positive
@@ -4905,12 +4958,13 @@ class _InkReserveDialog extends StatelessWidget {
     // and "179 measures remain" under "The Ink Runs Low" reads as a bug.
     // Saying nothing is the honest answer when the number cannot be trusted.
     if (balance == null || balance > 0) return null;
-    return 'Your reserve is empty';
+    return l10n.inkReserveEmpty;
   }
 
   @override
   Widget build(BuildContext context) {
-    final reserve = _reserveLine;
+    final l10n = context.l10n;
+    final reserve = _reserveLine(l10n);
     return Material(
       color: EverloreTheme.void0,
       child: Stack(
@@ -4974,7 +5028,7 @@ class _InkReserveDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'The Ink Runs Low',
+                    l10n.inkReserveTitle,
                     textAlign: TextAlign.center,
                     style: EverloreTheme.serifDisplay(
                       size: 30,
@@ -5003,8 +5057,7 @@ class _InkReserveDialog extends StatelessWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 330),
                     child: Text(
-                      'Every realm pauses between chapters. Restore your Story '
-                      'Ink when you are ready, and this moment will be waiting.',
+                      l10n.inkReserveBody,
                       textAlign: TextAlign.center,
                       style: EverloreTheme.ui(
                         size: 13.5,
@@ -5035,7 +5088,7 @@ class _InkReserveDialog extends StatelessWidget {
                         color: EverloreTheme.void0,
                       ),
                       label: Text(
-                        'RESTORE STORY INK',
+                        l10n.inkReserveRestoreCta,
                         style: EverloreTheme.ui(
                           size: 13,
                           color: EverloreTheme.void0,
@@ -5066,7 +5119,7 @@ class _InkReserveDialog extends StatelessWidget {
                         minimumSize: const Size.fromHeight(48),
                       ),
                       child: Text(
-                        'Return to the scene',
+                        l10n.inkReserveReturnCta,
                         style: EverloreTheme.ui(
                           size: 12.5,
                           color: EverloreTheme.ash,
@@ -5120,6 +5173,7 @@ class _ProtagonistOnboardingSheetState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final ready = _nameCtrl.text.trim().length >= 2;
     return Padding(
       padding: EdgeInsets.only(
@@ -5135,7 +5189,7 @@ class _ProtagonistOnboardingSheetState
           const SheetGrabHandle(),
           const SizedBox(height: 16),
           Text(
-            'Who are you in this world?',
+            l10n.playProtagonistTitle,
             style: EverloreTheme.serifDisplay(
               size: 18,
               color: EverloreTheme.parchment,
@@ -5143,8 +5197,7 @@ class _ProtagonistOnboardingSheetState
           ),
           const SizedBox(height: 6),
           Text(
-            'Name your character — the world will remember you and the story '
-            'will revolve around your journey.',
+            l10n.playProtagonistSubtitle,
             style: EverloreTheme.ui(
               size: 12.5,
               color: EverloreTheme.ash,
@@ -5154,7 +5207,7 @@ class _ProtagonistOnboardingSheetState
           if (widget.reusable.isNotEmpty) ...[
             const SizedBox(height: 18),
             Text(
-              'RETURN AS',
+              l10n.playProtagonistReturnAs,
               style: EverloreTheme.ui(
                 size: 11,
                 color: EverloreTheme.gold,
@@ -5163,8 +5216,7 @@ class _ProtagonistOnboardingSheetState
             ),
             const SizedBox(height: 8),
             Text(
-              'Copies a protagonist from another playthrough of this world. '
-              'Their stories stay separate.',
+              l10n.playProtagonistReturnAsSubtitle,
               style: EverloreTheme.ui(
                 size: 12,
                 color: EverloreTheme.ash,
@@ -5201,7 +5253,7 @@ class _ProtagonistOnboardingSheetState
                       ),
                     ),
                     child: Text(
-                      _isReusing ? 'Bringing them forward…' : label,
+                      _isReusing ? l10n.playProtagonistBringingForward : label,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: EverloreTheme.ui(
@@ -5216,7 +5268,7 @@ class _ProtagonistOnboardingSheetState
             ),
             const SizedBox(height: 18),
             Text(
-              'OR CREATE SOMEONE NEW',
+              l10n.playProtagonistOrCreateNew,
               style: EverloreTheme.ui(
                 size: 11,
                 color: EverloreTheme.gold,
@@ -5231,7 +5283,7 @@ class _ProtagonistOnboardingSheetState
             textCapitalization: TextCapitalization.words,
             style: EverloreTheme.ui(size: 15, color: EverloreTheme.parchment),
             onChanged: (_) => setState(() {}),
-            decoration: _dec('Your name (e.g. Kael, Aria…)'),
+            decoration: _dec(l10n.playProtagonistNameHint),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -5240,7 +5292,7 @@ class _ProtagonistOnboardingSheetState
             maxLines: 2,
             minLines: 1,
             style: EverloreTheme.ui(size: 14, color: EverloreTheme.parchment),
-            decoration: _dec('Optional: who are you? (a wandering knight…)'),
+            decoration: _dec(l10n.playProtagonistIdentityHint),
           ),
           const SizedBox(height: 20),
           Row(
@@ -5248,7 +5300,7 @@ class _ProtagonistOnboardingSheetState
               TextButton(
                 onPressed: widget.onSkip,
                 child: Text(
-                  'Skip',
+                  l10n.playProtagonistSkip,
                   style: EverloreTheme.ui(size: 14, color: EverloreTheme.ash),
                 ),
               ),
@@ -5280,7 +5332,7 @@ class _ProtagonistOnboardingSheetState
                     color: ready ? null : EverloreTheme.void3,
                   ),
                   child: Text(
-                    'Begin',
+                    l10n.playProtagonistBegin,
                     style: EverloreTheme.ui(
                       size: 14,
                       color: ready ? EverloreTheme.void1 : EverloreTheme.ash,
@@ -5394,6 +5446,7 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isProtagonist = widget.character.isProtagonist;
     return SafeArea(
       child: Padding(
@@ -5413,7 +5466,9 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
               Row(
                 children: [
                   Text(
-                    isProtagonist ? 'Edit Protagonist' : 'Edit Character',
+                    isProtagonist
+                        ? l10n.playEditProtagonistTitle
+                        : l10n.playEditCharacterTitle,
                     style: EverloreTheme.serifDisplay(
                       size: 18,
                       color: EverloreTheme.parchment,
@@ -5427,8 +5482,7 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Your edits are canon — the story honors them next turn. '
-                'Removing a fact also lets go of echoes that only existed because of it.',
+                l10n.playEditCharacterSubtitle,
                 style: EverloreTheme.ui(
                   size: 12,
                   color: EverloreTheme.ash,
@@ -5436,15 +5490,15 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
                 ),
               ),
               const SizedBox(height: 14),
-              _field('Name', _name),
-              _field('Role', _role),
-              _field('Appearance', _appearance, maxLines: 2),
-              _field('Persona', _persona, maxLines: 3),
-              _field('Facts (one per line)', _facts, maxLines: 5),
-              _field('Current state (one per line)', _state, maxLines: 3),
+              _field(l10n.playEditFieldName, _name),
+              _field(l10n.playEditFieldRole, _role),
+              _field(l10n.playEditFieldAppearance, _appearance, maxLines: 2),
+              _field(l10n.playEditFieldPersona, _persona, maxLines: 3),
+              _field(l10n.playEditFieldFacts, _facts, maxLines: 5),
+              _field(l10n.playEditFieldCurrentState, _state, maxLines: 3),
               if (!isProtagonist) ...[
-                _field('How they stand toward you', _disposition, maxLines: 2),
-                _field('What they do not say', _thought, maxLines: 2),
+                _field(l10n.playEditFieldTowardYou, _disposition, maxLines: 2),
+                _field(l10n.playEditFieldHiddenThought, _thought, maxLines: 2),
               ],
               const SizedBox(height: 18),
               Row(
@@ -5452,7 +5506,7 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
                   TextButton(
                     onPressed: () => Navigator.pop(context),
                     child: Text(
-                      'Cancel',
+                      l10n.playCancel,
                       style: EverloreTheme.ui(
                         size: 14,
                         color: EverloreTheme.ash,
@@ -5474,7 +5528,7 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
                         ),
                       ),
                       child: Text(
-                        'Save',
+                        l10n.playSave,
                         style: EverloreTheme.ui(
                           size: 14,
                           color: EverloreTheme.void1,

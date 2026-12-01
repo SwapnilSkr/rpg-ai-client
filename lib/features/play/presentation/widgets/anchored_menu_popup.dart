@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../state/play_cubit.dart';
 
 /// Single item displayed in an anchored compact popup menu.
@@ -136,6 +137,7 @@ Future<void> showTurnMediaMenu({
   Rect? anchorRect,
   double? composerTop,
 }) {
+  final l10n = context.l10n;
   return showAnchoredMenu<void>(
     context: context,
     anchorRect: anchorRect,
@@ -147,7 +149,7 @@ Future<void> showTurnMediaMenu({
           color: EverloreTheme.goldGlow,
           size: 16,
         ),
-        label: 'Picture this',
+        label: l10n.playMediaMenuPictureThis,
         onTap: () => cubit.requestPicture(eventId),
       ),
       AnchoredMenuItem(
@@ -156,7 +158,7 @@ Future<void> showTurnMediaMenu({
           color: EverloreTheme.cyanBright,
           size: 16,
         ),
-        label: 'Film this',
+        label: l10n.playMediaMenuFilmThis,
         onTap: () => cubit.requestTurnVideo(eventId),
       ),
     ],
@@ -272,7 +274,7 @@ Future<T?> showAnchoredMenu<T>({
     context: context,
     useRootNavigator: false,
     barrierDismissible: true,
-    barrierLabel: 'Dismiss',
+    barrierLabel: context.l10n.playMenuDismissLabel,
     barrierColor: Colors.black.withValues(alpha: 0.15),
     transitionDuration: const Duration(milliseconds: 140),
     pageBuilder: (dialogCtx, anim1, anim2) {

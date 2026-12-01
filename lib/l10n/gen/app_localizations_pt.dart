@@ -870,4 +870,1107 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get groupLanguageOfferQuestion => 'Prefere conversar em português?';
+
+  @override
+  String get playAdvanceTimeTooltip => 'Deixar o tempo passar';
+
+  @override
+  String get playAdvanceTimeTitle => 'DEIXAR O TEMPO PASSAR';
+
+  @override
+  String get playAdvanceTimeSubtitle =>
+      'O mundo segue vivo enquanto você silencia.';
+
+  @override
+  String get playAdvanceTimeQuietMoment => 'Um breve momento passa';
+
+  @override
+  String get playAdvanceTimeHours => 'Horas se passam';
+
+  @override
+  String get playAdvanceTimeDay => 'Um dia se passa';
+
+  @override
+  String get playAdvanceTimeDays => 'Dias se passam';
+
+  @override
+  String get playAdvanceTimeSeason => 'Uma estação muda';
+
+  @override
+  String get playMediaMenuPictureThis => 'Criar imagem';
+
+  @override
+  String get playMediaMenuFilmThis => 'Criar vídeo';
+
+  @override
+  String get playMenuDismissLabel => 'Fechar';
+
+  @override
+  String get playBondTrust => 'Confiança';
+
+  @override
+  String get playBondAffection => 'Afeto';
+
+  @override
+  String get playBondFear => 'Medo';
+
+  @override
+  String get playBondRivalry => 'Rivalidade';
+
+  @override
+  String playBondLatestSummary(
+    String meter,
+    String stage,
+    String delta,
+    String evidence,
+  ) {
+    return '$meter: $stage · $delta · “$evidence”';
+  }
+
+  @override
+  String get playBondStageUnafraid => 'sem medo';
+
+  @override
+  String get playBondStageUneasy => 'inquietude';
+
+  @override
+  String get playBondStageWary => 'cautela';
+
+  @override
+  String get playBondStageAfraid => 'temor';
+
+  @override
+  String get playBondStageTerrified => 'pavor';
+
+  @override
+  String get playBondStageUncompetitive => 'sem disputa';
+
+  @override
+  String get playBondStageWatchful => 'em alerta';
+
+  @override
+  String get playBondStageCompetitive => 'em disputa';
+
+  @override
+  String get playBondStageHostile => 'hostil';
+
+  @override
+  String get playBondStageConsumedByRivalry => 'em rivalidade intensa';
+
+  @override
+  String get playBondStageClosedOff => 'distância';
+
+  @override
+  String get playBondStageGuarded => 'na defensiva';
+
+  @override
+  String get playBondStageReserved => 'reserva';
+
+  @override
+  String get playBondStageTentative => 'hesitação';
+
+  @override
+  String get playBondStageTrusting => 'firme';
+
+  @override
+  String get playBondStageWarm => 'calor';
+
+  @override
+  String get playBondStageDeeplyLoyal => 'lealdade profunda';
+
+  @override
+  String get playBondStageDeeplyAttached => 'apego profundo';
+
+  @override
+  String get playLanguageOfferSemantics => 'Sugestão de idioma da história';
+
+  @override
+  String get playMilestoneEyebrow => 'UMA PÁGINA VIRA';
+
+  @override
+  String get playReweavingTurn => 'Retecendo este turno';
+
+  @override
+  String get playWorldIsWeaving => 'O mundo está tecendo';
+
+  @override
+  String get playTimePasses => 'O TEMPO PASSA';
+
+  @override
+  String playTimePassesWithLabel(String label) {
+    return 'O TEMPO PASSA — $label';
+  }
+
+  @override
+  String get playFateStirs => '✦ o destino se move ✦';
+
+  @override
+  String get playTraveledFallback => 'Viagem';
+
+  @override
+  String get playContinueTurnTooltip => 'Deixar a história continuar sozinha';
+
+  @override
+  String get playReplayButton => 'Refazer';
+
+  @override
+  String get playCopiedNotice => 'Copiado';
+
+  @override
+  String get playCopyButton => 'Copiar';
+
+  @override
+  String get playMediaTooltip => 'Criar imagem ou vídeo deste momento';
+
+  @override
+  String get playMediaButton => 'Mídia';
+
+  @override
+  String get playAiDisclaimer =>
+      'Everlore usa I.A. — as histórias são imaginadas, não reais.';
+
+  @override
+  String get playReconnecting => 'Reconectando…';
+
+  @override
+  String get playHintStoryUnfolds => 'A história se desenrola…';
+
+  @override
+  String get playHintSendingWhenSettled =>
+      'Enviando assim que a cena assentar…';
+
+  @override
+  String get playHintSceneSettling =>
+      'Pode responder — a cena ainda está assentando.';
+
+  @override
+  String get playHintWhatNow => 'E agora?';
+
+  @override
+  String get playHintWhatDoYouDo => 'O que você faz?';
+
+  @override
+  String get playNarrationMarkerTooltip => 'Envolver seleção com *ação*';
+
+  @override
+  String get playReminderTitle => 'Quer um aviso quando sua história esperar?';
+
+  @override
+  String get playReminderBody => 'Avisamos de vez em quando, nunca à noite.';
+
+  @override
+  String get playReminderAccept => 'Sim, me avise';
+
+  @override
+  String get playReminderDecline => 'Agora não';
+
+  @override
+  String get playStarterPickDifferent => 'Escolher outra história';
+
+  @override
+  String get timelineTitle => 'Linha do tempo';
+
+  @override
+  String get timelineSubtitle => 'Os marcos que sua história atravessou.';
+
+  @override
+  String get timelineEmpty =>
+      'Nenhum marco ainda — juras, primeiros beijos, vitórias e traições ficarão selados aqui conforme sua história avança.';
+
+  @override
+  String get timelineOpenChronicle => 'Abrir Crônica completa';
+
+  @override
+  String timelineTurnLabel(int sequence) {
+    return 'Turno $sequence';
+  }
+
+  @override
+  String get inkRestsTitle => 'A tinta descansa';
+
+  @override
+  String get inkRestsBody =>
+      'Sua história foi longa hoje, e a pena precisa de uma pausa. Tudo o que você escreveu continua exatamente onde parou.';
+
+  @override
+  String inkRestsContinuesAt(String time) {
+    return 'Sua história continua às $time';
+  }
+
+  @override
+  String get inkRestsBackToWorlds => 'Voltar aos meus mundos';
+
+  @override
+  String get inkReserveBarrierLabel => 'Reserva de Tinta';
+
+  @override
+  String get inkReserveEmpty => 'Sua reserva está vazia';
+
+  @override
+  String get inkReserveTitle => 'A tinta está acabando';
+
+  @override
+  String get inkReserveBody =>
+      'Todo reino faz uma pausa entre capítulos. Recarregue sua Tinta quando quiser, e este momento estará esperando.';
+
+  @override
+  String get inkReserveRestoreCta => 'RECARREGAR TINTA';
+
+  @override
+  String get inkReserveReturnCta => 'Voltar à cena';
+
+  @override
+  String get playRealmStatus => 'ESTADO DO REINO';
+
+  @override
+  String playStatRange(int min, int max) {
+    return 'Faixa: $min–$max';
+  }
+
+  @override
+  String get worldActionsTooltip => 'Ações do mundo';
+
+  @override
+  String get worldActionsTitle => 'AÇÕES DO MUNDO';
+
+  @override
+  String get worldActionsSubtitle => 'Faça a mudança. A história acompanha.';
+
+  @override
+  String get worldActionsContinueTitle => 'Continuar história';
+
+  @override
+  String get worldActionsContinueSubtitle =>
+      'Deixar o momento atual se desenrolar';
+
+  @override
+  String get worldActionsLetTimePass => 'DEIXAR O TEMPO PASSAR';
+
+  @override
+  String get worldActionsTimeLaterToday => 'Mais tarde hoje';
+
+  @override
+  String get worldActionsTimeTomorrow => 'Amanhã';
+
+  @override
+  String get worldActionsTimeFewDays => 'Alguns dias';
+
+  @override
+  String get worldActionsTimeNextSeason => 'Próxima estação';
+
+  @override
+  String get worldActionsReviewDetailsHeading => 'REVISAR DETALHES DA HISTÓRIA';
+
+  @override
+  String worldActionsReviewDetailsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Revisar detalhes da história',
+      one: 'Revisar detalhe da história',
+      zero: 'Revisar detalhes da história',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String worldActionsDetailsAwait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count detalhes aguardam sua decisão',
+      one: '$count detalhe aguarda sua decisão',
+      zero: '$count detalhes aguardam sua decisão',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get worldActionsMakeChangeHeading => 'FAZER UMA MUDANÇA DIRETA';
+
+  @override
+  String get worldActionsTravelTitle => 'Viajar para…';
+
+  @override
+  String get worldActionsTravelSubtitle =>
+      'Escolha um destino e quem vai junto';
+
+  @override
+  String get worldActionsRelationshipTitle => 'Definir um vínculo';
+
+  @override
+  String get worldActionsRelationshipSubtitle =>
+      'Confirmar ou corrigir o cânone da história';
+
+  @override
+  String get worldActionsReviewSubtitle =>
+      'Nada vira cânone até você confirmar.';
+
+  @override
+  String get worldActionsPossibleRelationshipTitle => 'POSSÍVEL VÍNCULO';
+
+  @override
+  String worldActionsMayBeRelationSentence(String name, String relation) {
+    return '$name pode ter vínculo de $relation com você.';
+  }
+
+  @override
+  String get worldActionsStoryEvidence => 'INDÍCIO NA HISTÓRIA';
+
+  @override
+  String get worldActionsRelationToYou => 'VÍNCULO COM VOCÊ';
+
+  @override
+  String get worldActionsChooseRelationshipHint => 'Escolha o vínculo';
+
+  @override
+  String get worldActionsConfirmRelationship => 'Confirmar vínculo';
+
+  @override
+  String get worldActionsNotRelated => 'Sem vínculo';
+
+  @override
+  String get worldActionsNotNow => 'Agora não';
+
+  @override
+  String get worldActionsThisIdentityFallback => 'esta identidade';
+
+  @override
+  String get worldActionsPossibleSamePersonTitle => 'POSSÍVEL MESMA PESSOA';
+
+  @override
+  String get worldActionsPossibleNameRevealTitle => 'POSSÍVEL NOME REVELADO';
+
+  @override
+  String get worldActionsPossibleSamePersonSubtitle =>
+      'Nada é unido até você confirmar.';
+
+  @override
+  String get worldActionsPossibleNameRevealSubtitle =>
+      'O nome antigo continua como apelido se você confirmar.';
+
+  @override
+  String worldActionsSamePersonSentence(String character, String other) {
+    return '$character e $other podem ser a mesma pessoa.';
+  }
+
+  @override
+  String worldActionsNameRevealSentence(String character, String revealed) {
+    return '$character pode na verdade ser $revealed.';
+  }
+
+  @override
+  String get worldActionsMergeIdentities => 'Unir identidades';
+
+  @override
+  String get worldActionsConfirmNameReveal => 'Confirmar nome revelado';
+
+  @override
+  String worldActionsIdentityMergedNotice(String character, String revealed) {
+    return 'Identidades unidas — $character é $revealed.';
+  }
+
+  @override
+  String worldActionsNameRevealedNotice(String character, String revealed) {
+    return 'Nome revelado — $character é $revealed.';
+  }
+
+  @override
+  String get worldActionsKeepSeparate => 'Manter separados';
+
+  @override
+  String get worldActionsPossibleRetconTitle => 'POSSÍVEL AJUSTE DE FAMÍLIA';
+
+  @override
+  String get worldActionsPossibleRetconSubtitle =>
+      'Isso só altera o cânone se você confirmar.';
+
+  @override
+  String worldActionsRetconQuestion(String character, String relation) {
+    return 'Marcar que $character não tem vínculo de $relation com você?';
+  }
+
+  @override
+  String get worldActionsConfirmRetcon => 'Confirmar ajuste';
+
+  @override
+  String worldActionsRetconNotice(String character, String relation) {
+    return 'Cânone atualizado — $character não tem mais vínculo de $relation com você.';
+  }
+
+  @override
+  String get worldActionsKeepCanon => 'Manter cânone';
+
+  @override
+  String get worldActionsPlanJourneyTitle => 'PLANEJAR UMA JORNADA';
+
+  @override
+  String get worldActionsPlanJourneySubtitle =>
+      'Sua escolha passa a valer no mundo.';
+
+  @override
+  String get worldActionsWhereGoing => 'PARA ONDE VOCÊ VAI?';
+
+  @override
+  String get worldActionsDestinationHint => 'Nomeie um lugar conhecido ou novo';
+
+  @override
+  String get worldActionsKnownDestinations => 'DESTINOS CONHECIDOS';
+
+  @override
+  String get worldActionsKnownDestinationsHint =>
+      'Escolha um lugar já visto neste mundo ou crie um novo.';
+
+  @override
+  String get worldActionsWhoTravels => 'QUEM VIAJA COM VOCÊ?';
+
+  @override
+  String get worldActionsTravelSolo => 'Só você — todo mundo fica para trás.';
+
+  @override
+  String worldActionsTravelCompanions(String names) {
+    return 'Companhia na viagem: $names.';
+  }
+
+  @override
+  String get worldActionsNoOneInScene =>
+      'Não há mais ninguém nesta cena para viajar com você.';
+
+  @override
+  String get worldActionsHowMuchTime => 'QUANTO TEMPO PASSA?';
+
+  @override
+  String get worldActionsNoStatedSkip => 'Sem salto de tempo';
+
+  @override
+  String get worldActionsChooseDestinationCta => 'Escolha um destino';
+
+  @override
+  String get worldActionsBeginJourneyCta => 'Iniciar jornada';
+
+  @override
+  String get worldActionsSetRelationshipHeading => 'DEFINIR UM VÍNCULO';
+
+  @override
+  String get worldActionsSetRelationshipSubtitle =>
+      'Isso grava um vínculo confirmado na história.';
+
+  @override
+  String get worldActionsNoCharactersForRelation =>
+      'Conheça ou estabeleça um personagem antes de definir um vínculo.';
+
+  @override
+  String get worldActionsCharacterLabel => 'PERSONAGEM';
+
+  @override
+  String get worldActionsNameCharacterHint => 'Nome deste personagem';
+
+  @override
+  String get worldActionsChooseCharacterTooltip =>
+      'Escolher personagem conhecido';
+
+  @override
+  String get worldActionsRenameCharacterHint =>
+      'Digite para renomear ou use a seta para escolher outro.';
+
+  @override
+  String worldActionsRenameCharacterNotice(String name) {
+    return 'Salvar renomeia $name mantendo seus laços na história.';
+  }
+
+  @override
+  String get worldActionsReplaceRelationTitle =>
+      'Substituir um vínculo existente';
+
+  @override
+  String get worldActionsReplaceRelationSubtitle =>
+      'Escolha o vínculo anterior para remover antes de salvar este.';
+
+  @override
+  String get worldActionsReplaceLabel => 'SUBSTITUIR';
+
+  @override
+  String get worldActionsChooseEarlierRelationHint =>
+      'Escolha o vínculo anterior';
+
+  @override
+  String get worldActionsCorrectRelationship => 'Corrigir vínculo';
+
+  @override
+  String get worldActionsSomeoneElseFallback => 'outra pessoa';
+
+  @override
+  String get worldActionsAnotherCharacterFallback => 'outro personagem';
+
+  @override
+  String worldActionsCandidateRenameTitle(String character, String proposed) {
+    return '$character pode na verdade ser $proposed';
+  }
+
+  @override
+  String worldActionsCandidateMergeTitle(String character, String other) {
+    return '$character e $other podem ser a mesma pessoa';
+  }
+
+  @override
+  String worldActionsCandidateRetconTitle(String character, String relation) {
+    return '$character pode não ter vínculo de $relation';
+  }
+
+  @override
+  String worldActionsCandidateRelationTitle(String character, String relation) {
+    return '$character pode ter vínculo de $relation';
+  }
+
+  @override
+  String worldActionsRelationUpdatedNotice(String character, String relation) {
+    return 'Vínculo atualizado — $character: $relation.';
+  }
+
+  @override
+  String worldActionsRelationConfirmedNotice(
+    String character,
+    String relation,
+  ) {
+    return 'Vínculo confirmado — $character: $relation.';
+  }
+
+  @override
+  String get worldActionsBackTooltip => 'Voltar às ações do mundo';
+
+  @override
+  String get realmScreenEmptyEyebrow => 'MAPA DO REINO';
+
+  @override
+  String get realmScreenEmptyTitle => 'Este reino está esperando';
+
+  @override
+  String get realmScreenEmptyMessage =>
+      'Abra um reino a partir da história para ver seus detalhes vivos.';
+
+  @override
+  String realmScreenYourRealmScene(String scene) {
+    return 'SEU REINO · $scene';
+  }
+
+  @override
+  String get realmScreenEnterTheTomes => 'ENTRAR NOS TOMOS';
+
+  @override
+  String get realmScreenChronicleOverviewTitle => 'Visão geral da Crônica';
+
+  @override
+  String get realmScreenChronicleOverviewSubtitle =>
+      'Sua história até aqui, onde você está e o que importa agora.';
+
+  @override
+  String get realmScreenStoryTimelineTitle => 'Linha do tempo';
+
+  @override
+  String get realmScreenStoryTimelineSubtitle =>
+      'Leia, revisite e gerencie os turnos que levaram até aqui.';
+
+  @override
+  String get realmScreenPeopleBondsTitle => 'Pessoas e laços';
+
+  @override
+  String get realmScreenPeopleBondsEmpty =>
+      'O elenco vai se reunir aqui conforme a história se desenrola.';
+
+  @override
+  String realmScreenPeopleBondsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personagens conhecidos e seus laços em evolução.',
+      one: '$count personagem conhecido e seus laços em evolução.',
+      zero: '$count personagens conhecidos e seus laços em evolução.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get realmScreenWorldAtlasTitle => 'Atlas do mundo';
+
+  @override
+  String get realmScreenWorldAtlasSubtitle =>
+      'Lugares, tempo e o desenho do mundo que você descobriu.';
+
+  @override
+  String get realmScreenEchoArchiveTitle => 'Arquivo de Ecos';
+
+  @override
+  String get realmScreenEchoArchiveEmpty =>
+      'Os momentos guardados aparecerão aqui.';
+
+  @override
+  String get realmScreenEchoArchiveSubtitle =>
+      'Busque, revisite e cuide dos momentos que valem guardar.';
+
+  @override
+  String get realmScreenThisPlaythrough => 'ESTA HISTÓRIA';
+
+  @override
+  String get realmScreenNarrationLabel => 'Narração';
+
+  @override
+  String get realmScreenReplyLengthLabel => 'Tamanho da resposta';
+
+  @override
+  String get realmScreenModeLabel => 'Modo';
+
+  @override
+  String get realmScreenManagePlaythrough => 'GERENCIAR ESTA HISTÓRIA';
+
+  @override
+  String get realmScreenResetTitle => 'Reiniciar esta história';
+
+  @override
+  String get realmScreenResetSubtitle =>
+      'Voltar à linha inicial mantendo o mundo.';
+
+  @override
+  String get realmScreenDeleteTitle => 'Excluir esta história';
+
+  @override
+  String realmScreenStatTurns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'TURNOS',
+      one: 'TURNO',
+      zero: 'TURNOS',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realmScreenStatPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'PESSOAS',
+      one: 'PESSOA',
+      zero: 'PESSOAS',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String realmScreenStatEchoes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ECOS',
+      one: 'ECO',
+      zero: 'ECOS',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playTurnMenuReplay => 'Refazer resposta';
+
+  @override
+  String get playTurnMenuCopy => 'Copiar resposta';
+
+  @override
+  String get playTurnMenuEdit => 'Editar resposta';
+
+  @override
+  String get playTurnMenuReport => 'Denunciar';
+
+  @override
+  String get playTurnMenuRewind => 'Voltar até aqui';
+
+  @override
+  String get playMomentRewrittenNotice =>
+      'Esse momento foi reescrito. A história continua daqui.';
+
+  @override
+  String get playBondChoicePlaysOut => 'Sua escolha se desenrola na história.';
+
+  @override
+  String playBondApproach(String name) {
+    return 'Aproximar-se de $name';
+  }
+
+  @override
+  String playBondCheckIn(String name) {
+    return 'Conversar com $name';
+  }
+
+  @override
+  String playBondSeekOut(String name) {
+    return 'Procurar $name';
+  }
+
+  @override
+  String playBondWhatRemembersOfYou(String name) {
+    return 'O que $name lembra de você';
+  }
+
+  @override
+  String playBondWhatRemembersTitle(String name) {
+    return 'O que $name lembra';
+  }
+
+  @override
+  String get playBondMemoriesEmpty =>
+      'Nada ainda — a história de vocês ainda está sendo escrita.';
+
+  @override
+  String playEntityMemoriesEmpty(String name) {
+    return 'A história ainda não marcou $name.';
+  }
+
+  @override
+  String get playCloseSceneSettingsLabel => 'Fechar ajustes da cena';
+
+  @override
+  String get playPovFirstPerson => 'Primeira pessoa';
+
+  @override
+  String get playPovThirdPerson => 'Terceira pessoa';
+
+  @override
+  String playSettingsAppliedNotice(String summary) {
+    return '$summary — vale a partir da próxima mensagem.';
+  }
+
+  @override
+  String playFocusOnNotice(String name) {
+    return 'Agora com foco em $name — vale a partir da próxima mensagem.';
+  }
+
+  @override
+  String get playFocusUpdatedNotice =>
+      'Foco atualizado — vale a partir da próxima mensagem.';
+
+  @override
+  String get playFocusClearedNotice =>
+      'Foco limpo — vale a partir da próxima mensagem.';
+
+  @override
+  String get playCancel => 'Cancelar';
+
+  @override
+  String get playResetDialogTitle => 'Reiniciar esta história?';
+
+  @override
+  String get playResetDialogBody =>
+      'Toda a história, suas memórias e tudo o que aconteceu serão apagados, recomeçando da linha inicial. O mundo e o personagem continuam salvos. Isso não pode ser desfeito.';
+
+  @override
+  String get playResetConfirm => 'Reiniciar';
+
+  @override
+  String get playResetSuccessNotice =>
+      'História reiniciada — começando de novo do início.';
+
+  @override
+  String get playDeleteDialogTitle => 'Excluir esta história?';
+
+  @override
+  String get playDeleteDialogBody =>
+      'Esta história, todo o seu enredo e suas memórias serão excluídos para sempre. Isso não pode ser desfeito.';
+
+  @override
+  String get playDeleteConfirm => 'Excluir';
+
+  @override
+  String get playDeleteErrorNotice =>
+      'Não foi possível excluir esta história. Tente de novo.';
+
+  @override
+  String get playEditTurnTitle => 'Editar este turno';
+
+  @override
+  String get playEditTurnHint => 'Reescreva esta passagem...';
+
+  @override
+  String get playEditTurnSave => 'Salvar edição';
+
+  @override
+  String get playRewindDialogTitle => 'Voltar a história até aqui?';
+
+  @override
+  String get playRewindDialogBody =>
+      'Este turno e tudo o que veio depois serão removidos para sempre, e o mundo voltará a este ponto. Isso não pode ser desfeito.';
+
+  @override
+  String get playRewindConfirm => 'Voltar';
+
+  @override
+  String get playSceneSettingsTooltip => 'Ajustes da cena';
+
+  @override
+  String get playWeavingOptions => 'Tecendo suas opções…';
+
+  @override
+  String get playUnfurlingChapters => 'Abrindo capítulos anteriores…';
+
+  @override
+  String playLoadEarlierChaptersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Carregar capítulos anteriores ($count turnos)',
+      one: 'Carregar capítulos anteriores ($count turno)',
+      zero: 'Carregar capítulos anteriores ($count turnos)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playLoadEarlierChapters => 'Carregar capítulos anteriores';
+
+  @override
+  String get playRealmMenuTitle => 'Menu do Reino';
+
+  @override
+  String get playRealmMenuSubtitle =>
+      'Crônica, elenco e como esta história flui.';
+
+  @override
+  String get playRealmMenuChronicleTitle => 'Crônica';
+
+  @override
+  String get playRealmMenuChronicleSubtitle =>
+      'Leia cada turno desta história.';
+
+  @override
+  String get playRealmMenuCastTitle => 'Personagens e você';
+
+  @override
+  String get playRealmMenuCastSubtitle =>
+      'Veja o elenco e edite seu protagonista.';
+
+  @override
+  String get playSceneSettingsTitle => 'Ajustes da cena';
+
+  @override
+  String get playRealmMenuSettingsSubtitle =>
+      'Voz, tamanho e estilo da narração.';
+
+  @override
+  String get playConnected => 'Conectado';
+
+  @override
+  String get playOpeningTome => 'Abrindo o tomo…';
+
+  @override
+  String get playRewindingToTurn => 'Voltando a este turno…';
+
+  @override
+  String get playEmptyTitle => 'Sua história espera';
+
+  @override
+  String get playEmptySubtitle =>
+      'A história começa com suas primeiras palavras.';
+
+  @override
+  String get playSceneSettingsEyebrow => 'SUA NARRATIVA';
+
+  @override
+  String get playSettingsNarrationLabel => 'NARRAÇÃO';
+
+  @override
+  String get playSettingsModeLabel => 'MODO';
+
+  @override
+  String get playSettingsArdentBlurb =>
+      'Ardente aumenta a paixão. Cenas adultas só aparecem em mundos adultos e se você tiver permitido conteúdo adulto nos ajustes.';
+
+  @override
+  String get playSettingsVoiceLabel => 'VOZ NARRATIVA';
+
+  @override
+  String playSettingsWorldDefaultVoice(String voice) {
+    return 'Padrão do mundo — $voice';
+  }
+
+  @override
+  String get playSettingsNeutralVoice => 'Neutro / sem voz predefinida';
+
+  @override
+  String get playSettingsWorldDefaultBlurb =>
+      'Usa a voz criada para este mundo. Sua escolha vale apenas para esta história.';
+
+  @override
+  String get playSettingsToneLabel => 'TOM DA NARRAÇÃO';
+
+  @override
+  String get playSettingsPersonaLabel => 'SUA PERSONA';
+
+  @override
+  String get playSettingsManage => 'Gerenciar';
+
+  @override
+  String get playSettingsPersonaNone => 'Nenhuma';
+
+  @override
+  String get playSettingsPersonaBlurb =>
+      'É quem você é ao entrar. Mudar depois não reescreve o que já foi contado.';
+
+  @override
+  String get playSettingsReplyLengthLabel => 'TAMANHO DA RESPOSTA';
+
+  @override
+  String get playSettingsStoryLanguageLabel => 'IDIOMA DA HISTÓRIA';
+
+  @override
+  String get playSettingsStoryLanguageBlurb =>
+      'As respostas a partir da sua próxima mensagem virão neste idioma.';
+
+  @override
+  String get playSettingsSaving => 'Salvando ajustes…';
+
+  @override
+  String get playSettingsApplyChanges => 'Aplicar alterações';
+
+  @override
+  String get playSettingsNoChanges => 'Sem alterações';
+
+  @override
+  String get playManagePlaythroughTitle => 'Gerenciar esta história';
+
+  @override
+  String get playManagePlaythroughSubtitle =>
+      'Reiniciar ou remover por completo';
+
+  @override
+  String get playManageResetSubtitle => 'Começar de novo pela linha inicial.';
+
+  @override
+  String get playManageDeleteSubtitle => 'Remover esta história para sempre.';
+
+  @override
+  String get playThoughtsTitle => 'Você e o elenco';
+
+  @override
+  String get playThoughtsSentientSubtitle =>
+      'Atitudes e pensamentos íntimos percebidos na história. Não são falas em voz alta.';
+
+  @override
+  String get playThoughtsGmSubtitle =>
+      'Seu protagonista fica separado das pessoas que você conhece. Edite seu cartão pelo ícone de lápis. Pensamentos íntimos são percebidos na história, não falados.';
+
+  @override
+  String get playThoughtsClearFocus => 'Limpar foco';
+
+  @override
+  String get playThoughtsEmpty =>
+      'Ainda não há perfis de personagens secundários. Continue jogando e o registro se monta sozinho.';
+
+  @override
+  String get playThoughtsMainCharacter => 'Personagem principal';
+
+  @override
+  String get playThoughtsYourProtagonist => 'Seu protagonista';
+
+  @override
+  String get playThoughtsPeople => 'Pessoas';
+
+  @override
+  String get playPresenceHereNow => 'Aqui agora';
+
+  @override
+  String get playPresenceElsewhere => 'Em outro lugar';
+
+  @override
+  String get playThoughtsMainCharacterBadge => 'PERSONAGEM PRINCIPAL';
+
+  @override
+  String get playThoughtsYouBadge => 'VOCÊ';
+
+  @override
+  String playThoughtsTowardYou(String disposition) {
+    return 'Em relação a você: $disposition';
+  }
+
+  @override
+  String get playThoughtsActTooltip => 'Agir';
+
+  @override
+  String get playThoughtsEditTooltip => 'Editar';
+
+  @override
+  String get playThoughtsFocused => 'Em foco';
+
+  @override
+  String get playThoughtsFocus => 'Focar';
+
+  @override
+  String get playRetry => 'Tentar de novo';
+
+  @override
+  String get playProtagonistTitle => 'Quem é você neste mundo?';
+
+  @override
+  String get playProtagonistSubtitle =>
+      'Dê um nome ao seu personagem — o mundo vai lembrar de você e a história vai girar em torno da sua jornada.';
+
+  @override
+  String get playProtagonistReturnAs => 'VOLTAR COMO';
+
+  @override
+  String get playProtagonistReturnAsSubtitle =>
+      'Copia um protagonista de outra história deste mundo. As jornadas continuam separadas.';
+
+  @override
+  String get playProtagonistBringingForward => 'Trazendo de volta…';
+
+  @override
+  String get playProtagonistOrCreateNew => 'OU CRIE ALGUÉM NOVO';
+
+  @override
+  String get playProtagonistNameHint => 'Seu nome (ex.: Kael, Aria…)';
+
+  @override
+  String get playProtagonistIdentityHint =>
+      'Opcional: quem é você? (um cavaleiro errante…)';
+
+  @override
+  String get playProtagonistSkip => 'Pular';
+
+  @override
+  String get playProtagonistBegin => 'Começar';
+
+  @override
+  String get playEditProtagonistTitle => 'Editar protagonista';
+
+  @override
+  String get playEditCharacterTitle => 'Editar personagem';
+
+  @override
+  String get playEditCharacterSubtitle =>
+      'Suas edições viram cânone — a história segue a mudança no próximo turno. Remover um fato também solta ecos que só existiam por causa dele.';
+
+  @override
+  String get playEditFieldName => 'Nome';
+
+  @override
+  String get playEditFieldRole => 'Papel';
+
+  @override
+  String get playEditFieldAppearance => 'Aparência';
+
+  @override
+  String get playEditFieldPersona => 'Personalidade';
+
+  @override
+  String get playEditFieldFacts => 'Fatos (um por linha)';
+
+  @override
+  String get playEditFieldCurrentState => 'Estado atual (um por linha)';
+
+  @override
+  String get playEditFieldTowardYou => 'Como reage a você';
+
+  @override
+  String get playEditFieldHiddenThought => 'O que não diz';
+
+  @override
+  String get playSave => 'Salvar';
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/motion.dart';
 
 /// Brass-seal banner stamped over the play screen when a story landmark is
@@ -43,7 +44,7 @@ class _MilestoneToastState extends State<MilestoneToast> {
     super.dispose();
   }
 
-  Widget _card() {
+  Widget _card(AppLocalizations l10n) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 36),
       padding: const EdgeInsets.fromLTRB(22, 16, 22, 18),
@@ -66,7 +67,7 @@ class _MilestoneToastState extends State<MilestoneToast> {
           _SealWithBurst(stamp: widget.stamp),
           const SizedBox(height: 10),
           Text(
-            'A PAGE TURNS',
+            l10n.playMilestoneEyebrow,
             style: EverloreTheme.ui(
               size: 10,
               weight: FontWeight.w700,
@@ -90,6 +91,7 @@ class _MilestoneToastState extends State<MilestoneToast> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (reducedMotion(context)) {
       // Static card, plain timed dismissal — no scale/fade theatrics.
       _reducedMotionDismiss ??= Timer(
@@ -97,14 +99,14 @@ class _MilestoneToastState extends State<MilestoneToast> {
         widget.onDismissed,
       );
       return IgnorePointer(
-        child: Align(alignment: const Alignment(0, -0.55), child: _card()),
+        child: Align(alignment: const Alignment(0, -0.55), child: _card(l10n)),
       );
     }
 
     return IgnorePointer(
       child: Align(
         alignment: const Alignment(0, -0.55),
-        child: _card()
+        child: _card(l10n)
             .animate(key: ValueKey('milestone${widget.stamp}'))
             .fadeIn(duration: 300.ms)
             .scaleXY(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/motion.dart';
 import '../../../../shared/models/world_template.dart';
 
@@ -49,7 +50,7 @@ class WorldStateBar extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'REALM STATUS',
+                    context.l10n.playRealmStatus,
                     style: TextStyle(
                       color: EverloreTheme.gold.withValues(alpha: 0.7),
                       fontSize: 9,
@@ -238,7 +239,7 @@ class _RPGStatBar extends StatelessWidget {
             message: [
               if ((definition?.description ?? '').isNotEmpty)
                 definition!.description,
-              'Range: ${min.round()}–${max.round()}',
+              context.l10n.playStatRange(min.round(), max.round()),
             ].join('\n'),
             child: Text(
               label,
