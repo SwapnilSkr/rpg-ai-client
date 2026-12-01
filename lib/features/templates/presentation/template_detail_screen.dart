@@ -385,7 +385,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                         icon: Icons.auto_awesome_outlined,
                         label: t.narrativeStyle.trim().isEmpty
                             ? l10n.worldFactOpenEnded
-                            : narrativeStyleLabel(t.narrativeStyle),
+                            : narrativeStyleLabelIn(t.narrativeStyle, l10n),
                         accent: accentColor,
                       ),
                       _WorldFact(

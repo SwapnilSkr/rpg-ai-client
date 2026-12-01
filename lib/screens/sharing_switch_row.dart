@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/l10n/l10n.dart';
 import '../core/telemetry/telemetry.dart';
 import '../shared/widgets/settings_group.dart';
 
@@ -31,11 +32,11 @@ class _SharingSwitchRowState extends State<SharingSwitchRow> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SettingsSwitchRow(
       icon: Icons.insights_outlined,
-      title: 'Share usage and crash reports',
-      subtitle:
-          'Helps us find and fix problems. Never includes what you write.',
+      title: l10n.settingsShareUsageTitle,
+      subtitle: l10n.settingsShareUsageSubtitle,
       value: _t.enabled,
       onChanged: _updating ? null : _toggle,
       busy: _updating,

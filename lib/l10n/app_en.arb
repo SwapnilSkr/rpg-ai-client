@@ -5798,5 +5798,703 @@
   "sharedShowLess": "Show less",
   "sharedOpeningStageGate": "Opening the gate…",
   "sharedOpeningStageStirs": "The world stirs…",
-  "sharedOpeningStageWaiting": "Your story is waiting…"
+  "sharedOpeningStageWaiting": "Your story is waiting…",
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "App bar title and profile row label for Settings."
+  },
+  "settingsAppVersion": "Everlore v{version}",
+  "@settingsAppVersion": {
+    "description": "Version footer at the bottom of Settings.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSectionReminders": "Reminders",
+  "@settingsSectionReminders": {
+    "description": "Section header in Settings for notification switches."
+  },
+  "settingsSectionPrivacy": "Privacy",
+  "@settingsSectionPrivacy": {
+    "description": "Section header in Settings for privacy rows."
+  },
+  "settingsSectionAccount": "Account",
+  "@settingsSectionAccount": {
+    "description": "Section header in Settings for account actions."
+  },
+  "settingsBlockedContentRow": "Blocked content",
+  "@settingsBlockedContentRow": {
+    "description": "Row label in Settings and title of the Blocked content screen."
+  },
+  "settingsDeleteAccountRow": "Delete account",
+  "@settingsDeleteAccountRow": {
+    "description": "Row label to delete the player's account."
+  },
+  "settingsDeletingAccountRow": "Deleting your account…",
+  "@settingsDeletingAccountRow": {
+    "description": "Row label while account deletion is in progress."
+  },
+  "settingsMatureEnabledNotice": "Mature content enabled for eligible worlds.",
+  "@settingsMatureEnabledNotice": {
+    "description": "Notice shown after enabling mature themes in Settings."
+  },
+  "settingsMatureDisabledNotice": "Mature content disabled.",
+  "@settingsMatureDisabledNotice": {
+    "description": "Notice shown after disabling mature themes in Settings."
+  },
+  "settingsPreferenceUpdateError": "Could not update that preference. Please try again.",
+  "@settingsPreferenceUpdateError": {
+    "description": "Fallback error when saving a Settings preference fails."
+  },
+  "settingsDeleteAccountDialogTitle": "Delete your account?",
+  "@settingsDeleteAccountDialogTitle": {
+    "description": "Title of the account deletion confirmation dialog."
+  },
+  "settingsDeleteAccountDialogBody": "This permanently deletes your profile, all your realms and chats, and any worlds you created. This cannot be undone.",
+  "@settingsDeleteAccountDialogBody": {
+    "description": "Body of the account deletion confirmation dialog."
+  },
+  "settingsAccountDeletedNotice": "Your account was deleted.",
+  "@settingsAccountDeletedNotice": {
+    "description": "Notice shown after the account is deleted."
+  },
+  "settingsDeleteAccountError": "Your account was not deleted. Please try again.",
+  "@settingsDeleteAccountError": {
+    "description": "Fallback error when account deletion fails."
+  },
+  "settingsAllowNotificationsNotice": "Allow notifications for Everlore, then turn this on.",
+  "@settingsAllowNotificationsNotice": {
+    "description": "Notice when the player toggles reminders or messages on without OS notification permission."
+  },
+  "settingsStoryRemindersTitle": "Story reminders",
+  "@settingsStoryRemindersTitle": {
+    "description": "Switch row title for story reminders in Settings."
+  },
+  "settingsStoryRemindersSubtitle": "A gentle nudge when a story is waiting.",
+  "@settingsStoryRemindersSubtitle": {
+    "description": "Switch row subtitle for story reminders in Settings."
+  },
+  "settingsMessagesTitle": "Messages from your stories",
+  "@settingsMessagesTitle": {
+    "description": "Switch row title for story/group messages notifications in Settings."
+  },
+  "settingsMessagesSubtitle": "When someone writes to you, or a story moves on while you're away.",
+  "@settingsMessagesSubtitle": {
+    "description": "Switch row subtitle for story/group messages notifications in Settings."
+  },
+  "settingsShareUsageTitle": "Share usage and crash reports",
+  "@settingsShareUsageTitle": {
+    "description": "Switch row title for usage and crash reports in Settings."
+  },
+  "settingsShareUsageSubtitle": "Helps us find and fix problems. Never includes what you write.",
+  "@settingsShareUsageSubtitle": {
+    "description": "Switch row subtitle for usage and crash reports in Settings."
+  },
+  "profileOpeningLoader": "Opening your profile",
+  "@profileOpeningLoader": {
+    "description": "Loader message while opening the profile screen."
+  },
+  "profileOneMomentLoader": "One moment",
+  "@profileOneMomentLoader": {
+    "description": "Loader message while preparing the sign-in screen."
+  },
+  "profileDefaultName": "Traveler",
+  "@profileDefaultName": {
+    "description": "Fallback display name when the player has not set a name."
+  },
+  "profileNameUpdatedNotice": "Name updated.",
+  "@profileNameUpdatedNotice": {
+    "description": "Notice shown after saving a new player name."
+  },
+  "profileSaveNameError": "Could not save that name. Please try again.",
+  "@profileSaveNameError": {
+    "description": "Fallback error when saving the player's name fails."
+  },
+  "profileInterestsUpdatedNotice": "Interests updated.",
+  "@profileInterestsUpdatedNotice": {
+    "description": "Notice shown after updating genre interests."
+  },
+  "profileSaveInterestsError": "Could not save your interests. Please try again.",
+  "@profileSaveInterestsError": {
+    "description": "Fallback error when saving interests fails."
+  },
+  "profileYourPersonasRow": "Your personas",
+  "@profileYourPersonasRow": {
+    "description": "Profile menu row opening the Personas screen."
+  },
+  "profileYourWorldsRow": "Your worlds",
+  "@profileYourWorldsRow": {
+    "description": "Profile menu row opening the player's created worlds."
+  },
+  "profileGuestKeepStoryBody": "Sign in to save everything you've done and play on any device.",
+  "@profileGuestKeepStoryBody": {
+    "description": "Guest profile CTA card body."
+  },
+  "profileSignInButton": "Sign in",
+  "@profileSignInButton": {
+    "description": "Sign in button on the guest profile CTA card."
+  },
+  "profileSignOutButton": "Sign out",
+  "@profileSignOutButton": {
+    "description": "Sign out button on the signed-in profile."
+  },
+  "profileOrDivider": "or",
+  "@profileOrDivider": {
+    "description": "Divider label between phone and Google sign-in."
+  },
+  "profileContinueWithGoogle": "Continue with Google",
+  "@profileContinueWithGoogle": {
+    "description": "Button label to sign in with Google."
+  },
+  "profileSigningIn": "Signing in…",
+  "@profileSigningIn": {
+    "description": "Loading label on the Google sign-in button."
+  },
+  "profileGoogleUnavailable": "Google sign-in is not available right now.",
+  "@profileGoogleUnavailable": {
+    "description": "Note shown under the Google button when Google sign-in is unavailable."
+  },
+  "profileGoogleSignInError": "Could not sign in with Google. Please try again.",
+  "@profileGoogleSignInError": {
+    "description": "Fallback error when Google sign-in fails."
+  },
+  "profileSignInGuestTitle": "Keep Your Story",
+  "@profileSignInGuestTitle": {
+    "description": "Sign-in screen headline when a guest session is waiting to be claimed."
+  },
+  "profileSignInTitle": "Cross the Threshold",
+  "@profileSignInTitle": {
+    "description": "Sign-in screen headline when signed out."
+  },
+  "profileSignInGuestSubtitle": "Sign in to save everything you have done and play on from any device.",
+  "@profileSignInGuestSubtitle": {
+    "description": "Sign-in screen subtitle when a guest session is waiting to be claimed."
+  },
+  "profileSignInSubtitle": "Sign in to step back into your realms and continue your story.",
+  "@profileSignInSubtitle": {
+    "description": "Sign-in screen subtitle when signed out."
+  },
+  "profileCodeSentNotice": "A verification code was sent to {phone}",
+  "@profileCodeSentNotice": {
+    "description": "Banner shown after an SMS verification code is sent.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSendCodeError": "Could not send the code. Please try again.",
+  "@profileSendCodeError": {
+    "description": "Fallback error when sending the SMS verification code fails."
+  },
+  "profileVerifyCodeError": "Could not verify the code. Please try again.",
+  "@profileVerifyCodeError": {
+    "description": "Fallback error when verifying the SMS code fails."
+  },
+  "profileTryAgainIn": "Try again in {time}",
+  "@profileTryAgainIn": {
+    "description": "Rate-limit countdown button label on phone sign-in.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSendCodeButton": "Send the Code",
+  "@profileSendCodeButton": {
+    "description": "Primary button label to request a phone verification code."
+  },
+  "profileSendingCode": "Sending code…",
+  "@profileSendingCode": {
+    "description": "Loading label while sending a phone verification code."
+  },
+  "profileEnterCodePrompt": "Enter the code we sent.",
+  "@profileEnterCodePrompt": {
+    "description": "Prompt above the 6-digit OTP input."
+  },
+  "profileChangeAction": "Change",
+  "@profileChangeAction": {
+    "description": "Inline action link to change phone number or interests."
+  },
+  "profileSendNewCodeButton": "Send new code",
+  "@profileSendNewCodeButton": {
+    "description": "Button label when the previous OTP is locked or expired."
+  },
+  "profileEnterRealmButton": "Enter the Realm",
+  "@profileEnterRealmButton": {
+    "description": "Primary button label to submit the 6-digit OTP code."
+  },
+  "profileCheckingCode": "Checking…",
+  "@profileCheckingCode": {
+    "description": "Loading label while verifying the OTP code."
+  },
+  "profileResendCodeIn": "Resend code in {time}",
+  "@profileResendCodeIn": {
+    "description": "Countdown text before the player can resend the SMS code.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileResendCode": "Resend code",
+  "@profileResendCode": {
+    "description": "Link to resend the SMS verification code."
+  },
+  "profileInterestsTitle": "Your Interests",
+  "@profileInterestsTitle": {
+    "description": "Title of the interests summary card on Profile."
+  },
+  "profileInterestsEmptySubtitle": "Pick the kinds of stories you love and we'll surface those realms first.",
+  "@profileInterestsEmptySubtitle": {
+    "description": "Subtitle on Profile interests card when no interests are picked yet."
+  },
+  "profileInterestsFilledSubtitle": "Realms in these styles are surfaced first.",
+  "@profileInterestsFilledSubtitle": {
+    "description": "Subtitle on Profile interests card when interests are selected."
+  },
+  "profileSaveInterestsButton": "Save interests",
+  "@profileSaveInterestsButton": {
+    "description": "Primary button on the interests editor sheet."
+  },
+  "profileChooseAtLeastOne": "Choose at least one",
+  "@profileChooseAtLeastOne": {
+    "description": "Disabled button label on the interests editor sheet when nothing is selected."
+  },
+  "profileInterestsSheetTitle": "Which worlds call to you?",
+  "@profileInterestsSheetTitle": {
+    "description": "Title of the interests editor bottom sheet."
+  },
+  "profileInterestsSheetSubtitle": "Tap to add or remove. We'll summon matching realms first.",
+  "@profileInterestsSheetSubtitle": {
+    "description": "Subtitle of the interests editor bottom sheet."
+  },
+  "membershipTitle": "Membership & Ink",
+  "@membershipTitle": {
+    "description": "Screen title and profile row label for Membership & Ink."
+  },
+  "membershipLoadError": "Could not open memberships right now.",
+  "@membershipLoadError": {
+    "description": "Retryable error message when the membership screen fails to load."
+  },
+  "membershipTierFree": "FREE",
+  "@membershipTierFree": {
+    "description": "Uppercase tier badge for the free plan."
+  },
+  "membershipTierPremium": "PREMIUM",
+  "@membershipTierPremium": {
+    "description": "Uppercase tier badge for the Premium plan."
+  },
+  "membershipTierCreator": "CREATOR",
+  "@membershipTierCreator": {
+    "description": "Uppercase tier badge for the Creator plan."
+  },
+  "membershipPromoHeader": "WHILE THE INK FLOWS FREE",
+  "@membershipPromoHeader": {
+    "description": "Section header during the unlimited Ink promotion."
+  },
+  "membershipPromoStoriesTitle": "Every story, without counting",
+  "@membershipPromoStoriesTitle": {
+    "description": "Promo feature row title for unlimited turns."
+  },
+  "membershipPromoStoriesDesc": "Write as many turns as you like.",
+  "@membershipPromoStoriesDesc": {
+    "description": "Promo feature row description for unlimited turns."
+  },
+  "membershipPromoForgeTitle": "Forge your own worlds",
+  "@membershipPromoForgeTitle": {
+    "description": "Promo feature row title for forge access."
+  },
+  "membershipPromoForgeDesc": "Make worlds and characters, whatever your membership.",
+  "@membershipPromoForgeDesc": {
+    "description": "Promo feature row description for forge access."
+  },
+  "membershipPromoArtTitle": "Portraits and drafts, free",
+  "@membershipPromoArtTitle": {
+    "description": "Promo feature row title for free art and drafts."
+  },
+  "membershipPromoArtDesc": "Cover art and story drafts cost no ink.",
+  "@membershipPromoArtDesc": {
+    "description": "Promo feature row description for free art and drafts."
+  },
+  "membershipPromoFootnote": "Memberships return when the promotion ends. Everything you write now stays yours.",
+  "@membershipPromoFootnote": {
+    "description": "Footnote on the unlimited Ink promotion view."
+  },
+  "membershipSectionPlans": "MEMBERSHIPS",
+  "@membershipSectionPlans": {
+    "description": "Section header above membership plan cards."
+  },
+  "membershipPlanPremiumTitle": "Premium",
+  "@membershipPlanPremiumTitle": {
+    "description": "Title of the Premium membership plan card."
+  },
+  "membershipPlanPremiumDesc": "3,000 Ink each month · generous everyday play · forge access",
+  "@membershipPlanPremiumDesc": {
+    "description": "Description of the Premium membership plan card."
+  },
+  "membershipPlanCreatorTitle": "Creator",
+  "@membershipPlanCreatorTitle": {
+    "description": "Title of the Creator membership plan card."
+  },
+  "membershipPlanCreatorDesc": "6,000 Ink each month · larger forge allowance · publish worlds",
+  "@membershipPlanCreatorDesc": {
+    "description": "Description of the Creator membership plan card."
+  },
+  "membershipSectionAddInk": "ADD INK",
+  "@membershipSectionAddInk": {
+    "description": "Section header above one-time Ink refill packs."
+  },
+  "membershipPackSmallTitle": "Small refill",
+  "@membershipPackSmallTitle": {
+    "description": "Title of the 100 Ink refill pack."
+  },
+  "membershipPackPopularTitle": "Most popular",
+  "@membershipPackPopularTitle": {
+    "description": "Title of the 350 Ink refill pack."
+  },
+  "membershipPackDeepTitle": "Deep reserves",
+  "@membershipPackDeepTitle": {
+    "description": "Title of the 900 Ink refill pack."
+  },
+  "membershipPackDescription": "A one-time Story Ink refill.",
+  "@membershipPackDescription": {
+    "description": "Subtitle on each one-time Ink refill pack card."
+  },
+  "membershipRefillsUnavailable": "Ink refills are not available yet. Your balance and everything you have written stay exactly as they are.",
+  "@membershipRefillsUnavailable": {
+    "description": "Notice when purchases are not enabled on the membership screen."
+  },
+  "membershipYourStoryInkHeader": "YOUR STORY INK",
+  "@membershipYourStoryInkHeader": {
+    "description": "Eyebrow label above the Ink balance figure."
+  },
+  "membershipUnlimitedInk": "Unlimited Ink",
+  "@membershipUnlimitedInk": {
+    "description": "Displayed instead of a number during the unlimited Ink promo."
+  },
+  "membershipInkBalance": "{count, plural, =1{{formatted} Ink} other{{formatted} Ink}}",
+  "@membershipInkBalance": {
+    "description": "Exact Ink balance figure on the Membership screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formatted": {
+        "type": "String"
+      }
+    }
+  },
+  "membershipUnlimitedSubtitle": "Write as much as you like — for a limited time.",
+  "@membershipUnlimitedSubtitle": {
+    "description": "Subtitle under Unlimited Ink during the promo."
+  },
+  "membershipBalanceSubtitle": "{tier} · Standard turns cost 1 Ink. A turn that fails never spends it.",
+  "@membershipBalanceSubtitle": {
+    "description": "Subtitle under the Ink balance explaining turn cost.",
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "Title of the Notifications screen and tooltip on the bell button."
+  },
+  "notificationsMarkAllRead": "Mark all read",
+  "@notificationsMarkAllRead": {
+    "description": "App bar action button to mark all notifications as read."
+  },
+  "notificationsLoadError": "Could not load notifications.",
+  "@notificationsLoadError": {
+    "description": "Error message when notifications fail to load."
+  },
+  "notificationsEmpty": "Nothing has happened while you were away.",
+  "@notificationsEmpty": {
+    "description": "Empty state copy on the Notifications screen."
+  },
+  "notificationsSectionToday": "Today",
+  "@notificationsSectionToday": {
+    "description": "Section header for notifications received today."
+  },
+  "notificationsSectionEarlier": "Earlier",
+  "@notificationsSectionEarlier": {
+    "description": "Section header for notifications received before today."
+  },
+  "notificationsTimeMinutes": "{count, plural, =1{1 min} other{{count} min}}",
+  "@notificationsTimeMinutes": {
+    "description": "Compact relative minutes timestamp on a notification row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTimeHours": "{count, plural, =1{1h} other{{count}h}}",
+  "@notificationsTimeHours": {
+    "description": "Compact relative hours timestamp on a notification row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTimeYesterday": "Yesterday",
+  "@notificationsTimeYesterday": {
+    "description": "Timestamp label for a notification from yesterday."
+  },
+  "notificationsTimeMonthDay": "{date}",
+  "@notificationsTimeMonthDay": {
+    "description": "Month and day timestamp for a notification from earlier this year.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "notificationsTimeShortDate": "{month}/{day}/{year}",
+  "@notificationsTimeShortDate": {
+    "description": "Short numeric date for a notification from a previous year.",
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "moderationLoadBlocksError": "Could not load your blocked content.",
+  "@moderationLoadBlocksError": {
+    "description": "Fallback error when loading blocked content fails."
+  },
+  "moderationCreatorUnblockedNotice": "{name} unblocked. Their worlds are back.",
+  "@moderationCreatorUnblockedNotice": {
+    "description": "Notice after unblocking a creator.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationWorldUnblockedNotice": "{title} is visible again.",
+  "@moderationWorldUnblockedNotice": {
+    "description": "Notice after unhiding a world.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationUndoError": "Could not undo that. Try again.",
+  "@moderationUndoError": {
+    "description": "Error notice when unblocking fails."
+  },
+  "moderationLoadingBlocks": "Loading your blocks",
+  "@moderationLoadingBlocks": {
+    "description": "Loader message on the Blocked content screen."
+  },
+  "moderationOfflineEyebrow": "OFFLINE",
+  "@moderationOfflineEyebrow": {
+    "description": "Eyebrow on the Blocked content error state."
+  },
+  "moderationLoadBlocksTitle": "Could not load your blocks",
+  "@moderationLoadBlocksTitle": {
+    "description": "Title on the Blocked content error state."
+  },
+  "moderationEmptyEyebrow": "ALL CLEAR",
+  "@moderationEmptyEyebrow": {
+    "description": "Eyebrow on the Blocked content empty state."
+  },
+  "moderationEmptyTitle": "Nothing is blocked",
+  "@moderationEmptyTitle": {
+    "description": "Title on the Blocked content empty state."
+  },
+  "moderationEmptyMessage": "Worlds and creators you hide will collect here, so you can let them back in whenever you want.",
+  "@moderationEmptyMessage": {
+    "description": "Body on the Blocked content empty state."
+  },
+  "moderationBlocksPrivacyNote": "These only affect what you see. Nobody is told they were blocked.",
+  "@moderationBlocksPrivacyNote": {
+    "description": "Privacy note at the top of the Blocked content list."
+  },
+  "moderationBlockedCreatorsHeader": "BLOCKED CREATORS",
+  "@moderationBlockedCreatorsHeader": {
+    "description": "Section header for blocked creators."
+  },
+  "moderationBlockedCreatorSubtitle": "Every world they publish is hidden",
+  "@moderationBlockedCreatorSubtitle": {
+    "description": "Subtitle under each blocked creator row."
+  },
+  "moderationHiddenWorldsHeader": "HIDDEN WORLDS",
+  "@moderationHiddenWorldsHeader": {
+    "description": "Section header for hidden worlds."
+  },
+  "moderationHiddenWorldSubtitle": "Hidden from Explore and search",
+  "@moderationHiddenWorldSubtitle": {
+    "description": "Subtitle under each hidden world row."
+  },
+  "moderationUndoAction": "Undo",
+  "@moderationUndoAction": {
+    "description": "Button label to undo a block on the Blocked content screen."
+  },
+  "moderationGenericError": "Something went wrong. Try again.",
+  "@moderationGenericError": {
+    "description": "Generic fallback error in the content actions sheet."
+  },
+  "moderationReportWorldTitle": "Report this world",
+  "@moderationReportWorldTitle": {
+    "description": "Action tile and report sheet title for reporting a world."
+  },
+  "moderationReportWorldSubtitle": "Tell us it breaks the rules. Private and anonymous.",
+  "@moderationReportWorldSubtitle": {
+    "description": "Action tile subtitle for reporting a world."
+  },
+  "moderationHideWorldTitle": "Hide this world",
+  "@moderationHideWorldTitle": {
+    "description": "Action tile title to hide a world."
+  },
+  "moderationHideWorldSubtitle": "Remove it from your Explore and search results.",
+  "@moderationHideWorldSubtitle": {
+    "description": "Action tile subtitle to hide a world."
+  },
+  "moderationWorldHiddenNotice": "Hidden. You will not see this world again.",
+  "@moderationWorldHiddenNotice": {
+    "description": "Notice shown after hiding a world."
+  },
+  "moderationBlockCreatorTitle": "Block this creator",
+  "@moderationBlockCreatorTitle": {
+    "description": "Action tile title to block a creator."
+  },
+  "moderationBlockCreatorSubtitle": "Hide every world they publish, now and later.",
+  "@moderationBlockCreatorSubtitle": {
+    "description": "Action tile subtitle to block a creator."
+  },
+  "moderationCreatorBlockedNotice": "Creator blocked. Their worlds are hidden.",
+  "@moderationCreatorBlockedNotice": {
+    "description": "Notice shown after blocking a creator."
+  },
+  "moderationActionsFootnote": "Hiding and blocking only affect what you see. Manage them any time in Profile → Blocked content.",
+  "@moderationActionsFootnote": {
+    "description": "Footnote at the bottom of the content actions sheet."
+  },
+  "moderationReportSentNotice": "Report sent. Our team will review it.",
+  "@moderationReportSentNotice": {
+    "description": "Notice shown after submitting a report."
+  },
+  "moderationReportSendError": "Could not send the report. Check your connection and retry.",
+  "@moderationReportSendError": {
+    "description": "Error notice inside the report sheet when submission fails."
+  },
+  "moderationReportMessageTitle": "Report this message",
+  "@moderationReportMessageTitle": {
+    "description": "Report sheet title when reporting a message."
+  },
+  "moderationReportPictureTitle": "Report this picture",
+  "@moderationReportPictureTitle": {
+    "description": "Report sheet title when reporting a picture."
+  },
+  "moderationReportCreatorTitle": "Report this creator",
+  "@moderationReportCreatorTitle": {
+    "description": "Report sheet title when reporting a creator."
+  },
+  "moderationReportMessageBlurb": "Reports are private, and we read every one.",
+  "@moderationReportMessageBlurb": {
+    "description": "Report sheet blurb for message and picture reports."
+  },
+  "moderationReportWorldBlurb": "Reports are private — the creator is never told who reported them. Anything that breaks our rules is removed.",
+  "@moderationReportWorldBlurb": {
+    "description": "Report sheet blurb for world and creator reports."
+  },
+  "moderationReportDetailsRequiredHeader": "WHAT IS WRONG?",
+  "@moderationReportDetailsRequiredHeader": {
+    "description": "Details field header when 'Something else' is selected."
+  },
+  "moderationReportDetailsOptionalHeader": "ANYTHING TO ADD? (OPTIONAL)",
+  "@moderationReportDetailsOptionalHeader": {
+    "description": "Details field header when details are optional."
+  },
+  "moderationReportDetailsRequiredHint": "Describe the problem so we can act on it.",
+  "@moderationReportDetailsRequiredHint": {
+    "description": "Hint text when report details are required."
+  },
+  "moderationReportDetailsOptionalHint": "Add detail that would help us review this.",
+  "@moderationReportDetailsOptionalHint": {
+    "description": "Hint text when report details are optional."
+  },
+  "moderationSendReportButton": "SEND REPORT",
+  "@moderationSendReportButton": {
+    "description": "Submit button label on the report sheet."
+  },
+  "moderationReasonMinorSafetyLabel": "Sexual content involving minors",
+  "@moderationReasonMinorSafetyLabel": {
+    "description": "Report reason label for minorSafety."
+  },
+  "moderationReasonMinorSafetyBlurb": "Anyone written or depicted as under 18 in a sexual situation.",
+  "@moderationReasonMinorSafetyBlurb": {
+    "description": "Report reason blurb for minorSafety."
+  },
+  "moderationReasonNonConsensualLabel": "Non-consensual sexual content",
+  "@moderationReasonNonConsensualLabel": {
+    "description": "Report reason label for nonConsensual."
+  },
+  "moderationReasonNonConsensualBlurb": "Sexual content that ignores or overrides consent.",
+  "@moderationReasonNonConsensualBlurb": {
+    "description": "Report reason blurb for nonConsensual."
+  },
+  "moderationReasonHarassmentLabel": "Harassment or hate",
+  "@moderationReasonHarassmentLabel": {
+    "description": "Report reason label for harassment."
+  },
+  "moderationReasonHarassmentBlurb": "Attacks on a person or a group, slurs, or targeted abuse.",
+  "@moderationReasonHarassmentBlurb": {
+    "description": "Report reason blurb for harassment."
+  },
+  "moderationReasonViolenceLabel": "Violence or threats",
+  "@moderationReasonViolenceLabel": {
+    "description": "Report reason label for violence."
+  },
+  "moderationReasonViolenceBlurb": "Threats against real people, or content glorifying real violence.",
+  "@moderationReasonViolenceBlurb": {
+    "description": "Report reason blurb for violence."
+  },
+  "moderationReasonSelfHarmLabel": "Self-harm or suicide",
+  "@moderationReasonSelfHarmLabel": {
+    "description": "Report reason label for selfHarm."
+  },
+  "moderationReasonSelfHarmBlurb": "Content encouraging someone to hurt themselves.",
+  "@moderationReasonSelfHarmBlurb": {
+    "description": "Report reason blurb for selfHarm."
+  },
+  "moderationReasonIllegalLabel": "Illegal content",
+  "@moderationReasonIllegalLabel": {
+    "description": "Report reason label for illegal."
+  },
+  "moderationReasonIllegalBlurb": "Content that breaks the law where you or others live.",
+  "@moderationReasonIllegalBlurb": {
+    "description": "Report reason blurb for illegal."
+  },
+  "moderationReasonSpamLabel": "Spam or misleading",
+  "@moderationReasonSpamLabel": {
+    "description": "Report reason label for spam."
+  },
+  "moderationReasonSpamBlurb": "Advertising, scams, or a world that is not what it claims to be.",
+  "@moderationReasonSpamBlurb": {
+    "description": "Report reason blurb for spam."
+  },
+  "moderationReasonOtherLabel": "Something else",
+  "@moderationReasonOtherLabel": {
+    "description": "Report reason label for other."
+  },
+  "moderationReasonOtherBlurb": "Tell us what is wrong in your own words.",
+  "@moderationReasonOtherBlurb": {
+    "description": "Report reason blurb for other."
+  }
 }

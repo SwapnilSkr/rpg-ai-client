@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../core/auth/auth_service.dart';
 import '../core/guest/guest_session.dart';
 import '../core/guide/guide_controller.dart';
+import '../core/l10n/l10n.dart';
 import '../core/onboarding/interests_store.dart';
 import '../app/theme/nexus_theme.dart';
 import '../shared/app_icons.dart';
@@ -381,6 +382,7 @@ class _NameBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     const spacing = 20 * 0.32;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -400,7 +402,7 @@ class _NameBlock extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Step into a story that remembers you',
+          l10n.welcomeTagline,
           style: GoogleFonts.ebGaramond(
             color: EverloreTheme.ash,
             fontSize: 14,

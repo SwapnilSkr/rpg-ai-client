@@ -1044,7 +1044,7 @@ class _DiscoverCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final genre = template.narrativeStyle.isNotEmpty
-        ? narrativeStyleLabel(template.narrativeStyle)
+        ? narrativeStyleLabelIn(template.narrativeStyle, l10n)
         : (template.isCharacter
               ? l10n.exploreKindCharacter
               : template.isSentient

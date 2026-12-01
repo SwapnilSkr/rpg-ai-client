@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/network/api_client.dart';
@@ -88,7 +89,7 @@ class _ContentActionsSheetState extends State<_ContentActionsSheet> {
       setState(() => _busy = false);
       showEverloreNotice(
         context,
-        'Something went wrong. Try again.',
+        context.l10n.moderationGenericError,
         tone: NoticeTone.error,
         icon: Icons.error_outline_rounded,
       );
@@ -97,11 +98,11 @@ class _ContentActionsSheetState extends State<_ContentActionsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: EverloreTheme.void2,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
+    final l10n = context.l10n;
+    return Material(
+      color: EverloreTheme.void2,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+      clipBehavior: Clip.antiAlias,
       // Three tiles of two-line prose plus a footnote: taller than a small
       // phone at large text, where this used to run 139pt off the bottom.
       child: SheetFrame(
@@ -127,8 +128,8 @@ class _ContentActionsSheetState extends State<_ContentActionsSheet> {
             ),
             _ActionTile(
               icon: Icons.flag_outlined,
-              title: 'Report this world',
-              subtitle: 'Tell us it breaks the rules. Private and anonymous.',
+              title: l10n.moderationReportWorldTitle,
+              subtitle: l10n.moderationReportWorldSubtitle,
               enabled: !_busy,
               onTap: () async {
                 final navigator = Navigator.of(context);
@@ -147,24 +148,24 @@ class _ContentActionsSheetState extends State<_ContentActionsSheet> {
             ),
             _ActionTile(
               icon: Icons.visibility_off_outlined,
-              title: 'Hide this world',
-              subtitle: 'Remove it from your Explore and search results.',
+              title: l10n.moderationHideWorldTitle,
+              subtitle: l10n.moderationHideWorldSubtitle,
               enabled: !_busy,
               onTap: () => _run(
                 () => ModerationRepository.blockWorld(widget.worldId),
-                confirmation: 'Hidden. You will not see this world again.',
+                confirmation: l10n.moderationWorldHiddenNotice,
                 result: ContentActionResult.worldHidden,
               ),
             ),
             _ActionTile(
               icon: Icons.block_outlined,
-              title: 'Block this creator',
-              subtitle: 'Hide every world they publish, now and later.',
+              title: l10n.moderationBlockCreatorTitle,
+              subtitle: l10n.moderationBlockCreatorSubtitle,
               danger: true,
               enabled: !_busy,
               onTap: () => _run(
                 () => ModerationRepository.blockCreator(widget.creatorId),
-                confirmation: 'Creator blocked. Their worlds are hidden.',
+                confirmation: l10n.moderationCreatorBlockedNotice,
                 result: ContentActionResult.creatorBlocked,
               ),
             ),
@@ -172,8 +173,7 @@ class _ContentActionsSheetState extends State<_ContentActionsSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
               child: Text(
-                'Hiding and blocking only affect what you see. Manage them any '
-                'time in Profile → Blocked content.',
+                l10n.moderationActionsFootnote,
                 style: EverloreTheme.ui(
                   size: 11.5,
                   color: EverloreTheme.ash,

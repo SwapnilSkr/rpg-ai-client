@@ -4855,4 +4855,574 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedOpeningStageWaiting => 'Your story is waiting…';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String settingsAppVersion(String version) {
+    return 'Everlore v$version';
+  }
+
+  @override
+  String get settingsSectionReminders => 'Reminders';
+
+  @override
+  String get settingsSectionPrivacy => 'Privacy';
+
+  @override
+  String get settingsSectionAccount => 'Account';
+
+  @override
+  String get settingsBlockedContentRow => 'Blocked content';
+
+  @override
+  String get settingsDeleteAccountRow => 'Delete account';
+
+  @override
+  String get settingsDeletingAccountRow => 'Deleting your account…';
+
+  @override
+  String get settingsMatureEnabledNotice =>
+      'Mature content enabled for eligible worlds.';
+
+  @override
+  String get settingsMatureDisabledNotice => 'Mature content disabled.';
+
+  @override
+  String get settingsPreferenceUpdateError =>
+      'Could not update that preference. Please try again.';
+
+  @override
+  String get settingsDeleteAccountDialogTitle => 'Delete your account?';
+
+  @override
+  String get settingsDeleteAccountDialogBody =>
+      'This permanently deletes your profile, all your realms and chats, and any worlds you created. This cannot be undone.';
+
+  @override
+  String get settingsAccountDeletedNotice => 'Your account was deleted.';
+
+  @override
+  String get settingsDeleteAccountError =>
+      'Your account was not deleted. Please try again.';
+
+  @override
+  String get settingsAllowNotificationsNotice =>
+      'Allow notifications for Everlore, then turn this on.';
+
+  @override
+  String get settingsStoryRemindersTitle => 'Story reminders';
+
+  @override
+  String get settingsStoryRemindersSubtitle =>
+      'A gentle nudge when a story is waiting.';
+
+  @override
+  String get settingsMessagesTitle => 'Messages from your stories';
+
+  @override
+  String get settingsMessagesSubtitle =>
+      'When someone writes to you, or a story moves on while you\'re away.';
+
+  @override
+  String get settingsShareUsageTitle => 'Share usage and crash reports';
+
+  @override
+  String get settingsShareUsageSubtitle =>
+      'Helps us find and fix problems. Never includes what you write.';
+
+  @override
+  String get profileOpeningLoader => 'Opening your profile';
+
+  @override
+  String get profileOneMomentLoader => 'One moment';
+
+  @override
+  String get profileDefaultName => 'Traveler';
+
+  @override
+  String get profileNameUpdatedNotice => 'Name updated.';
+
+  @override
+  String get profileSaveNameError =>
+      'Could not save that name. Please try again.';
+
+  @override
+  String get profileInterestsUpdatedNotice => 'Interests updated.';
+
+  @override
+  String get profileSaveInterestsError =>
+      'Could not save your interests. Please try again.';
+
+  @override
+  String get profileYourPersonasRow => 'Your personas';
+
+  @override
+  String get profileYourWorldsRow => 'Your worlds';
+
+  @override
+  String get profileGuestKeepStoryBody =>
+      'Sign in to save everything you\'ve done and play on any device.';
+
+  @override
+  String get profileSignInButton => 'Sign in';
+
+  @override
+  String get profileSignOutButton => 'Sign out';
+
+  @override
+  String get profileOrDivider => 'or';
+
+  @override
+  String get profileContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get profileSigningIn => 'Signing in…';
+
+  @override
+  String get profileGoogleUnavailable =>
+      'Google sign-in is not available right now.';
+
+  @override
+  String get profileGoogleSignInError =>
+      'Could not sign in with Google. Please try again.';
+
+  @override
+  String get profileSignInGuestTitle => 'Keep Your Story';
+
+  @override
+  String get profileSignInTitle => 'Cross the Threshold';
+
+  @override
+  String get profileSignInGuestSubtitle =>
+      'Sign in to save everything you have done and play on from any device.';
+
+  @override
+  String get profileSignInSubtitle =>
+      'Sign in to step back into your realms and continue your story.';
+
+  @override
+  String profileCodeSentNotice(String phone) {
+    return 'A verification code was sent to $phone';
+  }
+
+  @override
+  String get profileSendCodeError =>
+      'Could not send the code. Please try again.';
+
+  @override
+  String get profileVerifyCodeError =>
+      'Could not verify the code. Please try again.';
+
+  @override
+  String profileTryAgainIn(String time) {
+    return 'Try again in $time';
+  }
+
+  @override
+  String get profileSendCodeButton => 'Send the Code';
+
+  @override
+  String get profileSendingCode => 'Sending code…';
+
+  @override
+  String get profileEnterCodePrompt => 'Enter the code we sent.';
+
+  @override
+  String get profileChangeAction => 'Change';
+
+  @override
+  String get profileSendNewCodeButton => 'Send new code';
+
+  @override
+  String get profileEnterRealmButton => 'Enter the Realm';
+
+  @override
+  String get profileCheckingCode => 'Checking…';
+
+  @override
+  String profileResendCodeIn(String time) {
+    return 'Resend code in $time';
+  }
+
+  @override
+  String get profileResendCode => 'Resend code';
+
+  @override
+  String get profileInterestsTitle => 'Your Interests';
+
+  @override
+  String get profileInterestsEmptySubtitle =>
+      'Pick the kinds of stories you love and we\'ll surface those realms first.';
+
+  @override
+  String get profileInterestsFilledSubtitle =>
+      'Realms in these styles are surfaced first.';
+
+  @override
+  String get profileSaveInterestsButton => 'Save interests';
+
+  @override
+  String get profileChooseAtLeastOne => 'Choose at least one';
+
+  @override
+  String get profileInterestsSheetTitle => 'Which worlds call to you?';
+
+  @override
+  String get profileInterestsSheetSubtitle =>
+      'Tap to add or remove. We\'ll summon matching realms first.';
+
+  @override
+  String get membershipTitle => 'Membership & Ink';
+
+  @override
+  String get membershipLoadError => 'Could not open memberships right now.';
+
+  @override
+  String get membershipTierFree => 'FREE';
+
+  @override
+  String get membershipTierPremium => 'PREMIUM';
+
+  @override
+  String get membershipTierCreator => 'CREATOR';
+
+  @override
+  String get membershipPromoHeader => 'WHILE THE INK FLOWS FREE';
+
+  @override
+  String get membershipPromoStoriesTitle => 'Every story, without counting';
+
+  @override
+  String get membershipPromoStoriesDesc => 'Write as many turns as you like.';
+
+  @override
+  String get membershipPromoForgeTitle => 'Forge your own worlds';
+
+  @override
+  String get membershipPromoForgeDesc =>
+      'Make worlds and characters, whatever your membership.';
+
+  @override
+  String get membershipPromoArtTitle => 'Portraits and drafts, free';
+
+  @override
+  String get membershipPromoArtDesc =>
+      'Cover art and story drafts cost no ink.';
+
+  @override
+  String get membershipPromoFootnote =>
+      'Memberships return when the promotion ends. Everything you write now stays yours.';
+
+  @override
+  String get membershipSectionPlans => 'MEMBERSHIPS';
+
+  @override
+  String get membershipPlanPremiumTitle => 'Premium';
+
+  @override
+  String get membershipPlanPremiumDesc =>
+      '3,000 Ink each month · generous everyday play · forge access';
+
+  @override
+  String get membershipPlanCreatorTitle => 'Creator';
+
+  @override
+  String get membershipPlanCreatorDesc =>
+      '6,000 Ink each month · larger forge allowance · publish worlds';
+
+  @override
+  String get membershipSectionAddInk => 'ADD INK';
+
+  @override
+  String get membershipPackSmallTitle => 'Small refill';
+
+  @override
+  String get membershipPackPopularTitle => 'Most popular';
+
+  @override
+  String get membershipPackDeepTitle => 'Deep reserves';
+
+  @override
+  String get membershipPackDescription => 'A one-time Story Ink refill.';
+
+  @override
+  String get membershipRefillsUnavailable =>
+      'Ink refills are not available yet. Your balance and everything you have written stay exactly as they are.';
+
+  @override
+  String get membershipYourStoryInkHeader => 'YOUR STORY INK';
+
+  @override
+  String get membershipUnlimitedInk => 'Unlimited Ink';
+
+  @override
+  String membershipInkBalance(int count, String formatted) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formatted Ink',
+      one: '$formatted Ink',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get membershipUnlimitedSubtitle =>
+      'Write as much as you like — for a limited time.';
+
+  @override
+  String membershipBalanceSubtitle(String tier) {
+    return '$tier · Standard turns cost 1 Ink. A turn that fails never spends it.';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all read';
+
+  @override
+  String get notificationsLoadError => 'Could not load notifications.';
+
+  @override
+  String get notificationsEmpty => 'Nothing has happened while you were away.';
+
+  @override
+  String get notificationsSectionToday => 'Today';
+
+  @override
+  String get notificationsSectionEarlier => 'Earlier';
+
+  @override
+  String notificationsTimeMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min',
+      one: '1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notificationsTimeHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '${count}h',
+      one: '1h',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsTimeYesterday => 'Yesterday';
+
+  @override
+  String notificationsTimeMonthDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String notificationsTimeShortDate(int month, int day, int year) {
+    return '$month/$day/$year';
+  }
+
+  @override
+  String get moderationLoadBlocksError =>
+      'Could not load your blocked content.';
+
+  @override
+  String moderationCreatorUnblockedNotice(String name) {
+    return '$name unblocked. Their worlds are back.';
+  }
+
+  @override
+  String moderationWorldUnblockedNotice(String title) {
+    return '$title is visible again.';
+  }
+
+  @override
+  String get moderationUndoError => 'Could not undo that. Try again.';
+
+  @override
+  String get moderationLoadingBlocks => 'Loading your blocks';
+
+  @override
+  String get moderationOfflineEyebrow => 'OFFLINE';
+
+  @override
+  String get moderationLoadBlocksTitle => 'Could not load your blocks';
+
+  @override
+  String get moderationEmptyEyebrow => 'ALL CLEAR';
+
+  @override
+  String get moderationEmptyTitle => 'Nothing is blocked';
+
+  @override
+  String get moderationEmptyMessage =>
+      'Worlds and creators you hide will collect here, so you can let them back in whenever you want.';
+
+  @override
+  String get moderationBlocksPrivacyNote =>
+      'These only affect what you see. Nobody is told they were blocked.';
+
+  @override
+  String get moderationBlockedCreatorsHeader => 'BLOCKED CREATORS';
+
+  @override
+  String get moderationBlockedCreatorSubtitle =>
+      'Every world they publish is hidden';
+
+  @override
+  String get moderationHiddenWorldsHeader => 'HIDDEN WORLDS';
+
+  @override
+  String get moderationHiddenWorldSubtitle => 'Hidden from Explore and search';
+
+  @override
+  String get moderationUndoAction => 'Undo';
+
+  @override
+  String get moderationGenericError => 'Something went wrong. Try again.';
+
+  @override
+  String get moderationReportWorldTitle => 'Report this world';
+
+  @override
+  String get moderationReportWorldSubtitle =>
+      'Tell us it breaks the rules. Private and anonymous.';
+
+  @override
+  String get moderationHideWorldTitle => 'Hide this world';
+
+  @override
+  String get moderationHideWorldSubtitle =>
+      'Remove it from your Explore and search results.';
+
+  @override
+  String get moderationWorldHiddenNotice =>
+      'Hidden. You will not see this world again.';
+
+  @override
+  String get moderationBlockCreatorTitle => 'Block this creator';
+
+  @override
+  String get moderationBlockCreatorSubtitle =>
+      'Hide every world they publish, now and later.';
+
+  @override
+  String get moderationCreatorBlockedNotice =>
+      'Creator blocked. Their worlds are hidden.';
+
+  @override
+  String get moderationActionsFootnote =>
+      'Hiding and blocking only affect what you see. Manage them any time in Profile → Blocked content.';
+
+  @override
+  String get moderationReportSentNotice =>
+      'Report sent. Our team will review it.';
+
+  @override
+  String get moderationReportSendError =>
+      'Could not send the report. Check your connection and retry.';
+
+  @override
+  String get moderationReportMessageTitle => 'Report this message';
+
+  @override
+  String get moderationReportPictureTitle => 'Report this picture';
+
+  @override
+  String get moderationReportCreatorTitle => 'Report this creator';
+
+  @override
+  String get moderationReportMessageBlurb =>
+      'Reports are private, and we read every one.';
+
+  @override
+  String get moderationReportWorldBlurb =>
+      'Reports are private — the creator is never told who reported them. Anything that breaks our rules is removed.';
+
+  @override
+  String get moderationReportDetailsRequiredHeader => 'WHAT IS WRONG?';
+
+  @override
+  String get moderationReportDetailsOptionalHeader =>
+      'ANYTHING TO ADD? (OPTIONAL)';
+
+  @override
+  String get moderationReportDetailsRequiredHint =>
+      'Describe the problem so we can act on it.';
+
+  @override
+  String get moderationReportDetailsOptionalHint =>
+      'Add detail that would help us review this.';
+
+  @override
+  String get moderationSendReportButton => 'SEND REPORT';
+
+  @override
+  String get moderationReasonMinorSafetyLabel =>
+      'Sexual content involving minors';
+
+  @override
+  String get moderationReasonMinorSafetyBlurb =>
+      'Anyone written or depicted as under 18 in a sexual situation.';
+
+  @override
+  String get moderationReasonNonConsensualLabel =>
+      'Non-consensual sexual content';
+
+  @override
+  String get moderationReasonNonConsensualBlurb =>
+      'Sexual content that ignores or overrides consent.';
+
+  @override
+  String get moderationReasonHarassmentLabel => 'Harassment or hate';
+
+  @override
+  String get moderationReasonHarassmentBlurb =>
+      'Attacks on a person or a group, slurs, or targeted abuse.';
+
+  @override
+  String get moderationReasonViolenceLabel => 'Violence or threats';
+
+  @override
+  String get moderationReasonViolenceBlurb =>
+      'Threats against real people, or content glorifying real violence.';
+
+  @override
+  String get moderationReasonSelfHarmLabel => 'Self-harm or suicide';
+
+  @override
+  String get moderationReasonSelfHarmBlurb =>
+      'Content encouraging someone to hurt themselves.';
+
+  @override
+  String get moderationReasonIllegalLabel => 'Illegal content';
+
+  @override
+  String get moderationReasonIllegalBlurb =>
+      'Content that breaks the law where you or others live.';
+
+  @override
+  String get moderationReasonSpamLabel => 'Spam or misleading';
+
+  @override
+  String get moderationReasonSpamBlurb =>
+      'Advertising, scams, or a world that is not what it claims to be.';
+
+  @override
+  String get moderationReasonOtherLabel => 'Something else';
+
+  @override
+  String get moderationReasonOtherBlurb =>
+      'Tell us what is wrong in your own words.';
 }

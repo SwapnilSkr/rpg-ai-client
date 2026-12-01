@@ -547,8 +547,9 @@ class _WorldCard extends StatelessWidget {
                                   Flexible(
                                     child: Text(
                                       template.narrativeStyle.isNotEmpty
-                                          ? narrativeStyleLabel(
+                                          ? narrativeStyleLabelIn(
                                               template.narrativeStyle,
+                                              l10n,
                                             )
                                           : template.isCharacter
                                           ? l10n.exploreKindCharacter

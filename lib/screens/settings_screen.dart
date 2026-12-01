@@ -66,7 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final info = await PackageInfo.fromPlatform();
       if (!mounted) return;
       if (info.version.trim().isNotEmpty) {
-        setState(() => _version = 'Everlore v${info.version.trim()}');
+        setState(() => _version = info.version.trim());
       }
     } catch (_) {}
   }
@@ -99,18 +99,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final updated = await AuthService.updatePreferences(payload);
       if (!mounted) return;
       setState(() => _user = updated);
+      final l10n = context.l10n;
       showEverloreNotice(
         context,
         enabled
-            ? 'Mature content enabled for eligible worlds.'
-            : 'Mature content disabled.',
+            ? l10n.settingsMatureEnabledNotice
+            : l10n.settingsMatureDisabledNotice,
         tone: NoticeTone.success,
       );
     } catch (e) {
       if (!mounted) return;
       final message = userFacingError(
         e,
-        fallback: 'Could not update that preference. Please try again.',
+        fallback: context.l10n.settingsPreferenceUpdateError,
       );
       showEverloreNotice(context, message, tone: NoticeTone.error);
     } finally {
@@ -119,20 +120,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _confirmDeleteAccount() {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (dialogCtx) => AlertDialog(
         backgroundColor: EverloreTheme.void2,
         title: Text(
-          'Delete your account?',
+          l10n.settingsDeleteAccountDialogTitle,
           style: EverloreTheme.serifDisplay(
             size: 18,
             color: EverloreTheme.parchment,
           ),
         ),
         content: Text(
-          'This permanently deletes your profile, all your realms and chats, '
-          'and any worlds you created. This cannot be undone.',
+          l10n.settingsDeleteAccountDialogBody,
           style: EverloreTheme.ui(
             size: 14,
             color: EverloreTheme.ash,
@@ -143,7 +144,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
             child: Text(
-              'Cancel',
+              l10n.playCancel,
               style: EverloreTheme.ui(color: EverloreTheme.ash),
             ),
           ),
@@ -153,7 +154,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _handleDeleteAccount();
             },
             child: Text(
-              'Delete',
+              l10n.playDeleteConfirm,
               style: EverloreTheme.ui(color: EverloreTheme.crimson),
             ),
           ),
@@ -166,6 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     // Taken before the awaits: the account is gone once the call succeeds, so
     // the player must still reach /auth even if they backed out meanwhile.
     final router = GoRouter.of(context);
+    final l10n = context.l10n;
     setState(() => _isDeletingAccount = true);
     try {
       await AuthService.deleteAccount();
@@ -181,21 +183,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
       showEverloreNotice(
         context,
-        'Your account was deleted.',
+        l10n.settingsAccountDeletedNotice,
         tone: NoticeTone.success,
       );
     } catch (e) {
       if (!mounted) return;
       final message = userFacingError(
         e,
-        fallback: 'Your account was not deleted. Please try again.',
+        fallback: l10n.settingsDeleteAccountError,
       );
       setState(() => _isDeletingAccount = false);
       showEverloreNotice(context, message, tone: NoticeTone.error);
     }
   }
 
-  Widget _body() {
+  Widget _body(AppLocalizations l10n) {
     if (!_loaded) {
       return const Center(
         child: EverloreRing(size: 28),
@@ -208,13 +210,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return ListView(
       padding: EdgeInsets.fromLTRB(28, 12, 28, 40 + bottomInset),
       children: [
-        const SettingsSectionLabel('Story', isFirst: true),
+        SettingsSectionLabel(l10n.tomeTabStory, isFirst: true),
         SettingsGroup(
           children: [
             SettingsSwitchRow(
               icon: Icons.local_fire_department_outlined,
-              title: context.l10n.settingsMatureTitle,
-              subtitle: context.l10n.settingsMatureSubtitle,
+              title: l10n.settingsMatureTitle,
+              subtitle: l10n.settingsMatureSubtitle,
               value: user?.preferences.nsfwEnabled ?? false,
               onChanged: (user == null || _isUpdatingPreferences)
                   ? null
@@ -223,7 +225,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
-        const SettingsSectionLabel('Reminders'),
+        SettingsSectionLabel(l10n.settingsSectionReminders),
         SettingsGroup(
           children: [
             ReminderSwitchRow(service: widget.reminders),
@@ -234,26 +236,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
           ],
         ),
-        const SettingsSectionLabel('Privacy'),
+        SettingsSectionLabel(l10n.settingsSectionPrivacy),
         SettingsGroup(
           children: [
             const SharingSwitchRow(),
             SettingsNavRow(
               icon: Icons.shield_outlined,
-              label: 'Blocked content',
+              label: l10n.settingsBlockedContentRow,
               onTap: () => context.push('/blocked-content'),
             ),
           ],
         ),
         if (signedIn) ...[
-          const SettingsSectionLabel('Account'),
+          SettingsSectionLabel(l10n.settingsSectionAccount),
           SettingsGroup(
             children: [
               SettingsNavRow(
                 icon: Icons.delete_outline_rounded,
                 label: _isDeletingAccount
-                    ? 'Deleting your account…'
-                    : 'Delete account',
+                    ? l10n.settingsDeletingAccountRow
+                    : l10n.settingsDeleteAccountRow,
                 tone: EverloreTheme.crimson,
                 busy: _isDeletingAccount,
                 onTap: _isDeletingAccount ? null : _confirmDeleteAccount,
@@ -265,7 +267,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 24),
           Center(
             child: Text(
-              _version!,
+              l10n.settingsAppVersion(_version!),
               style: EverloreTheme.ui(
                 size: 11.5,
                 color: EverloreTheme.ash.withValues(alpha: 0.6),
@@ -279,6 +281,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       appBar: AppBar(
@@ -293,14 +296,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
         title: Text(
-          'Settings',
+          l10n.settingsTitle,
           style: EverloreTheme.serifDisplay(
             size: 19,
             color: EverloreTheme.parchment,
           ),
         ),
       ),
-      body: _body(),
+      body: _body(l10n),
     );
   }
 }
@@ -366,7 +369,7 @@ class _MessagesSwitchRowState extends State<_MessagesSwitchRow> {
         context,
         userFacingError(
           e,
-          fallback: 'Could not update that preference. Please try again.',
+          fallback: context.l10n.settingsPreferenceUpdateError,
         ),
         tone: NoticeTone.error,
       );
@@ -378,7 +381,7 @@ class _MessagesSwitchRowState extends State<_MessagesSwitchRow> {
       if (!mounted) return;
       showEverloreNotice(
         context,
-        'Allow notifications for Everlore, then turn this on.',
+        context.l10n.settingsAllowNotificationsNotice,
         tone: NoticeTone.info,
       );
     }
@@ -386,10 +389,11 @@ class _MessagesSwitchRowState extends State<_MessagesSwitchRow> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SettingsSwitchRow(
       icon: Icons.chat_bubble_outline_rounded,
-      title: 'Messages from your stories',
-      subtitle: "When someone writes to you, or a story moves on while you're away.",
+      title: l10n.settingsMessagesTitle,
+      subtitle: l10n.settingsMessagesSubtitle,
       value: _on,
       onChanged: _updating ? null : _toggle,
       busy: _updating,

@@ -27,6 +27,7 @@ import '../shared/widgets/everlore_sheet.dart';
 import '../shared/widgets/everlore_notice.dart';
 import '../shared/widgets/settings_group.dart';
 import '../core/l10n/app_language.dart';
+import '../core/l10n/l10n.dart';
 import '../core/l10n/language_section.dart';
 
 typedef SendCodeFn = Future<bool> Function(String phone);
@@ -290,7 +291,7 @@ class AuthScreenState extends State<AuthScreen> {
       setState(
         () => _errorMessage = userFacingError(
           e,
-          fallback: 'Could not sign in with Google. Please try again.',
+          fallback: context.l10n.profileGoogleSignInError,
         ),
       );
     } finally {
@@ -347,7 +348,7 @@ class AuthScreenState extends State<AuthScreen> {
       setState(() {
         _codeSent = true;
         _needsNewCode = false;
-        _successMessage = 'A verification code was sent to $phone';
+        _successMessage = context.l10n.profileCodeSentNotice(phone);
       });
     } catch (e) {
       Telemetry.instance.track('sign_in_failed', {
@@ -358,7 +359,7 @@ class AuthScreenState extends State<AuthScreen> {
         if (e is ApiException && e.code == 'send_limited') _holdFor(e);
         _errorMessage = _signInError(
           e,
-          'Could not send the code. Please try again.',
+          context.l10n.profileSendCodeError,
         );
       });
     } finally {
@@ -412,7 +413,7 @@ class AuthScreenState extends State<AuthScreen> {
         }
         _errorMessage = _signInError(
           e,
-          'Could not verify the code. Please try again.',
+          context.l10n.profileVerifyCodeError,
         );
       });
     } finally {
@@ -453,6 +454,7 @@ class AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       // Shrink the scroll viewport with keyboard [viewInsets] (see [Padding]
       // on the scroll area) — avoids Android resize/viewport mismatches.
@@ -481,13 +483,13 @@ class AuthScreenState extends State<AuthScreen> {
                       ),
                       onPressed: () =>
                           context.canPop() ? context.pop() : context.go('/'),
-                      tooltip: 'Back',
+                      tooltip: l10n.groupChatBackLabel,
                     ),
                   ),
                 )
               else
                 const SizedBox(height: 12),
-              Expanded(child: _buildSessionBody(context)),
+              Expanded(child: _buildSessionBody(context, l10n)),
             ],
           ),
         ),
@@ -495,10 +497,12 @@ class AuthScreenState extends State<AuthScreen> {
     );
   }
 
-  Widget _buildSessionBody(BuildContext context) {
+  Widget _buildSessionBody(BuildContext context, AppLocalizations l10n) {
     if (!_sessionReady) {
       return EverloreSessionLoader(
-        message: _isProfileTab(context) ? 'Opening your profile' : 'One moment',
+        message: _isProfileTab(context)
+            ? l10n.profileOpeningLoader
+            : l10n.profileOneMomentLoader,
       );
     }
     if (_currentUser != null) {
@@ -506,18 +510,18 @@ class AuthScreenState extends State<AuthScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 28),
         keyboardOpenBottomSlack: 120,
         closedBottomSlack: 0,
-        child: _buildProfile(_currentUser!),
+        child: _buildProfile(_currentUser!, l10n),
       );
     }
     return KeyboardAwareScroll(
       padding: const EdgeInsets.symmetric(horizontal: 28),
-      child: _buildSignIn(),
+      child: _buildSignIn(l10n),
     );
   }
 
-  String _displayName(User user) {
+  String _displayName(User user, AppLocalizations l10n) {
     final name = user.preferences.playerName.trim();
-    return name.isNotEmpty ? name : 'Traveler';
+    return name.isNotEmpty ? name : l10n.profileDefaultName;
   }
 
   void _beginNameEdit(User user) {
@@ -549,14 +553,18 @@ class AuthScreenState extends State<AuthScreen> {
         _currentUser = updated;
         _editingName = false;
       });
-      showEverloreNotice(context, 'Name updated.', tone: NoticeTone.success);
+      showEverloreNotice(
+        context,
+        context.l10n.profileNameUpdatedNotice,
+        tone: NoticeTone.success,
+      );
     } catch (e) {
       if (!mounted) return;
       showEverloreNotice(
         context,
         userFacingError(
           e,
-          fallback: 'Could not save that name. Please try again.',
+          fallback: context.l10n.profileSaveNameError,
         ),
         tone: NoticeTone.error,
       );
@@ -606,7 +614,7 @@ class AuthScreenState extends State<AuthScreen> {
       });
       showEverloreNotice(
         context,
-        'Interests updated.',
+        context.l10n.profileInterestsUpdatedNotice,
         tone: NoticeTone.success,
       );
     } catch (e) {
@@ -616,7 +624,7 @@ class AuthScreenState extends State<AuthScreen> {
         context,
         userFacingError(
           e,
-          fallback: 'Could not save your interests. Please try again.',
+          fallback: context.l10n.profileSaveInterestsError,
         ),
         tone: NoticeTone.error,
       );
@@ -625,8 +633,8 @@ class AuthScreenState extends State<AuthScreen> {
     }
   }
 
-  Widget _buildProfile(User user) {
-    final displayName = _displayName(user);
+  Widget _buildProfile(User user, AppLocalizations l10n) {
+    final displayName = _displayName(user, l10n);
     final nameReady = _nameEditCtrl.text.trim().length >= 2;
 
     return Column(
@@ -646,7 +654,7 @@ class AuthScreenState extends State<AuthScreen> {
               child: NeuField(
                 controller: _nameEditCtrl,
                 focusNode: _nameEditFocus,
-                hintText: 'Your name',
+                hintText: l10n.onboardingNameLabel,
                 // Same reason as the onboarding name field: an undeclared
                 // field lets the platform offer whatever it guessed.
                 autofillHints: const [AutofillHints.name],
@@ -659,7 +667,7 @@ class AuthScreenState extends State<AuthScreen> {
             children: [
               Expanded(
                 child: NeuButton(
-                  label: 'Cancel',
+                  label: l10n.playCancel,
                   primary: false,
                   onTap: _isSavingName ? null : _cancelNameEdit,
                 ),
@@ -667,8 +675,8 @@ class AuthScreenState extends State<AuthScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: NeuButton(
-                  label: 'Save',
-                  loadingLabel: 'Saving…',
+                  label: l10n.playSave,
+                  loadingLabel: l10n.onboardingSaving,
                   loading: _isSavingName,
                   onTap: nameReady && !_isSavingName ? _saveNameEdit : null,
                 ),
@@ -731,7 +739,7 @@ class AuthScreenState extends State<AuthScreen> {
             ),
           ),
           child: Text(
-            user.tier.toUpperCase(),
+            _tierLabel(user.tier, l10n),
             style: TextStyle(
               color: _tierColor(user.tier),
               fontSize: 11,
@@ -754,22 +762,22 @@ class AuthScreenState extends State<AuthScreen> {
           children: [
             SettingsNavRow(
               icon: Icons.badge_outlined,
-              label: 'Your personas',
+              label: l10n.profileYourPersonasRow,
               onTap: () => context.push('/personas?from=profile'),
             ),
             SettingsNavRow(
               icon: Icons.public_rounded,
-              label: 'Your worlds',
+              label: l10n.profileYourWorldsRow,
               onTap: () => context.push('/my-worlds'),
             ),
             SettingsNavRow(
               icon: Icons.auto_awesome_rounded,
-              label: 'Membership & Ink',
+              label: l10n.membershipTitle,
               onTap: () => context.push('/membership?source=profile'),
             ),
             SettingsNavRow(
               icon: Icons.tune_rounded,
-              label: 'Settings',
+              label: l10n.settingsTitle,
               onTap: () => context.push('/settings'),
             ),
           ],
@@ -795,7 +803,7 @@ class AuthScreenState extends State<AuthScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Keep your story',
+                  l10n.keepStoryTitle,
                   style: EverloreTheme.ui(
                     size: 16,
                     weight: FontWeight.w700,
@@ -804,7 +812,7 @@ class AuthScreenState extends State<AuthScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  "Sign in to save everything you've done and play on any device.",
+                  l10n.profileGuestKeepStoryBody,
                   style: EverloreTheme.ui(
                     size: 13,
                     color: EverloreTheme.ash,
@@ -813,7 +821,7 @@ class AuthScreenState extends State<AuthScreen> {
                 ),
                 const SizedBox(height: 16),
                 NeuButton(
-                  label: 'Sign in',
+                  label: l10n.profileSignInButton,
                   primary: true,
                   onTap: () => context.push('/auth'),
                 ),
@@ -831,7 +839,7 @@ class AuthScreenState extends State<AuthScreen> {
                 color: EverloreTheme.ash,
               ),
               label: Text(
-                'Sign out',
+                l10n.profileSignOutButton,
                 style: EverloreTheme.ui(
                   size: 14,
                   weight: FontWeight.w600,
@@ -850,6 +858,15 @@ class AuthScreenState extends State<AuthScreen> {
     );
   }
 
+  String _tierLabel(String tier, AppLocalizations l10n) {
+    return switch (tier) {
+      'free' => l10n.membershipTierFree,
+      'premium' => l10n.membershipTierPremium,
+      'creator' => l10n.membershipTierCreator,
+      _ => tier.toUpperCase(),
+    };
+  }
+
   Color _tierColor(String tier) {
     return switch (tier) {
       'creator' => EverloreTheme.violet,
@@ -860,7 +877,7 @@ class AuthScreenState extends State<AuthScreen> {
 
   /// Messages, phone code entry and Google: the ways to sign in. Used by the
   /// sign-in screen (/auth).
-  List<Widget> _signInOptions() {
+  List<Widget> _signInOptions(AppLocalizations l10n) {
     return [
       // Messages
       //
@@ -909,7 +926,7 @@ class AuthScreenState extends State<AuthScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Text(
-              'or',
+              l10n.profileOrDivider,
               style: TextStyle(
                 fontFamily: EverloreTheme.uiFamily,
                 color: EverloreTheme.ash,
@@ -928,8 +945,8 @@ class AuthScreenState extends State<AuthScreen> {
       ),
       const SizedBox(height: 28),
       NeuButton(
-        label: 'Continue with Google',
-        loadingLabel: 'Signing in…',
+        label: l10n.profileContinueWithGoogle,
+        loadingLabel: l10n.profileSigningIn,
         icon: Icons.g_mobiledata,
         primary: false,
         loading: _isGoogleLoading,
@@ -939,7 +956,7 @@ class AuthScreenState extends State<AuthScreen> {
         Padding(
           padding: const EdgeInsets.only(top: 10),
           child: Text(
-            'Google sign-in is not available right now.',
+            l10n.profileGoogleUnavailable,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: EverloreTheme.uiFamily,
@@ -951,7 +968,7 @@ class AuthScreenState extends State<AuthScreen> {
     ];
   }
 
-  Widget _buildSignIn() {
+  Widget _buildSignIn(AppLocalizations l10n) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -961,7 +978,7 @@ class AuthScreenState extends State<AuthScreen> {
         const Center(child: ForgeMark(size: 76)),
         const SizedBox(height: 20),
         Text(
-          _guestPending ? 'Keep Your Story' : 'Cross the Threshold',
+          _guestPending ? l10n.profileSignInGuestTitle : l10n.profileSignInTitle,
           textAlign: TextAlign.center,
           style: GoogleFonts.cinzel(
             color: EverloreTheme.gold,
@@ -973,8 +990,8 @@ class AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 10),
         Text(
           _guestPending
-              ? 'Sign in to save everything you have done and play on from any device.'
-              : 'Sign in to step back into your realms and continue your story.',
+              ? l10n.profileSignInGuestSubtitle
+              : l10n.profileSignInSubtitle,
           textAlign: TextAlign.center,
           style: GoogleFonts.ebGaramond(
             color: EverloreTheme.ash,
@@ -983,7 +1000,7 @@ class AuthScreenState extends State<AuthScreen> {
           ),
         ),
 
-        ..._signInOptions(),
+        ..._signInOptions(l10n),
 
         const SizedBox(height: 32),
       ],
@@ -1122,6 +1139,7 @@ class PhoneTabState extends State<PhoneTab> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 260),
       transitionBuilder: (child, anim) => FadeTransition(
@@ -1134,11 +1152,11 @@ class PhoneTabState extends State<PhoneTab> {
           child: child,
         ),
       ),
-      child: widget.codeSent ? _buildOtpStep() : _buildPhoneStep(),
+      child: widget.codeSent ? _buildOtpStep(l10n) : _buildPhoneStep(l10n),
     );
   }
 
-  Widget _buildPhoneStep() {
+  Widget _buildPhoneStep(AppLocalizations l10n) {
     return Column(
       key: const ValueKey('phone-step'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1170,9 +1188,9 @@ class PhoneTabState extends State<PhoneTab> {
               const SizedBox(height: 14),
               NeuButton(
                 label: (_holding && _cooldown > 0)
-                    ? 'Try again in ${_clock(_cooldown)}'
-                    : 'Send the Code',
-                loadingLabel: 'Sending code…',
+                    ? l10n.profileTryAgainIn(_clock(_cooldown))
+                    : l10n.profileSendCodeButton,
+                loadingLabel: l10n.profileSendingCode,
                 loading: widget.isLoading,
                 onTap:
                     (widget.isLoading ||
@@ -1188,7 +1206,7 @@ class PhoneTabState extends State<PhoneTab> {
     );
   }
 
-  Widget _buildOtpStep() {
+  Widget _buildOtpStep(AppLocalizations l10n) {
     final fullNumber =
         '${widget.dialCode.code} ${widget.phoneController.text.trim()}';
     final hasValidOtp = widget.otpController.text.trim().length == 6;
@@ -1197,7 +1215,7 @@ class PhoneTabState extends State<PhoneTab> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Enter the code we sent.',
+          l10n.profileEnterCodePrompt,
           textAlign: TextAlign.center,
           style: GoogleFonts.ebGaramond(color: EverloreTheme.ash, fontSize: 15),
         ),
@@ -1222,7 +1240,7 @@ class PhoneTabState extends State<PhoneTab> {
               onTap: widget.isLoading ? null : widget.onEditPhone,
               behavior: HitTestBehavior.opaque,
               child: Text(
-                'Change',
+                l10n.profileChangeAction,
                 style: TextStyle(
                   fontFamily: EverloreTheme.uiFamily,
                   color: EverloreTheme.gold,
@@ -1255,9 +1273,9 @@ class PhoneTabState extends State<PhoneTab> {
               if (widget.needsNewCode)
                 NeuButton(
                   label: (_holding && _cooldown > 0)
-                      ? 'Try again in ${_clock(_cooldown)}'
-                      : 'Send new code',
-                  loadingLabel: 'Sending code…',
+                      ? l10n.profileTryAgainIn(_clock(_cooldown))
+                      : l10n.profileSendNewCodeButton,
+                  loadingLabel: l10n.profileSendingCode,
                   loading: widget.isLoading,
                   onTap:
                       (widget.isLoading ||
@@ -1268,8 +1286,8 @@ class PhoneTabState extends State<PhoneTab> {
                 )
               else
                 NeuButton(
-                  label: 'Enter the Realm',
-                  loadingLabel: 'Checking…',
+                  label: l10n.profileEnterRealmButton,
+                  loadingLabel: l10n.profileCheckingCode,
                   accent: EverloreTheme.aether,
                   loading: widget.isLoading,
                   onTap: (widget.isLoading || !hasValidOtp)
@@ -1286,7 +1304,7 @@ class PhoneTabState extends State<PhoneTab> {
           Center(
             child: _cooldown > 0
                 ? Text(
-                    'Resend code in ${_clock(_cooldown)}',
+                    l10n.profileResendCodeIn(_clock(_cooldown)),
                     style: TextStyle(
                       fontFamily: EverloreTheme.uiFamily,
                       color: EverloreTheme.ash,
@@ -1297,7 +1315,7 @@ class PhoneTabState extends State<PhoneTab> {
                     onTap: widget.isLoading ? null : _resend,
                     behavior: HitTestBehavior.opaque,
                     child: Text(
-                      'Resend code',
+                      l10n.profileResendCode,
                       style: TextStyle(
                         fontFamily: EverloreTheme.uiFamily,
                         color: EverloreTheme.gold,
@@ -1367,6 +1385,7 @@ class _InterestsSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: EverloreTheme.cardDecoration,
       // Same icon column and text column as the settings rows below it.
@@ -1387,7 +1406,7 @@ class _InterestsSummary extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
-                  'Your Interests',
+                  l10n.profileInterestsTitle,
                   style: TextStyle(
                     fontFamily: EverloreTheme.uiFamily,
                     color: EverloreTheme.parchment,
@@ -1399,7 +1418,7 @@ class _InterestsSummary extends StatelessWidget {
               TextButton(
                 onPressed: saving ? null : onEdit,
                 child: Text(
-                  saving ? 'Saving…' : 'Change',
+                  saving ? l10n.onboardingSaving : l10n.profileChangeAction,
                   style: TextStyle(
                     fontFamily: EverloreTheme.uiFamily,
                     color: saving ? EverloreTheme.ash : EverloreTheme.gold,
@@ -1413,8 +1432,8 @@ class _InterestsSummary extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             interests.isEmpty
-                ? 'Pick the kinds of stories you love and we\'ll surface those realms first.'
-                : 'Realms in these styles are surfaced first.',
+                ? l10n.profileInterestsEmptySubtitle
+                : l10n.profileInterestsFilledSubtitle,
             style: const TextStyle(
               fontFamily: EverloreTheme.uiFamily,
               color: EverloreTheme.ash,
@@ -1442,7 +1461,7 @@ class _InterestsSummary extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      narrativeStyleLabel(key),
+                      narrativeStyleLabelIn(key, l10n),
                       style: TextStyle(
                         fontFamily: EverloreTheme.uiFamily,
                         color: EverloreTheme.parchment,
@@ -1481,11 +1500,14 @@ class _InterestsEditorSheetState extends State<_InterestsEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final ready = _selected.isNotEmpty;
     return SheetFrame(
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
       footer: NeuButton(
-        label: ready ? 'Save interests' : 'Choose at least one',
+        label: ready
+            ? l10n.profileSaveInterestsButton
+            : l10n.profileChooseAtLeastOne,
         icon: ready ? Icons.auto_awesome : null,
         onTap: ready ? () => Navigator.pop(context, _selected.toList()) : null,
       ),
@@ -1493,7 +1515,7 @@ class _InterestsEditorSheetState extends State<_InterestsEditorSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Which worlds call to you?',
+            l10n.profileInterestsSheetTitle,
             style: GoogleFonts.cinzel(
               color: EverloreTheme.gold,
               fontSize: 20,
@@ -1505,7 +1527,7 @@ class _InterestsEditorSheetState extends State<_InterestsEditorSheet> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(
-              'Tap to add or remove. We\'ll summon matching realms first.',
+              l10n.profileInterestsSheetSubtitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.ebGaramond(
                 color: EverloreTheme.ash,

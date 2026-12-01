@@ -7,6 +7,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_controller.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_top_bar.dart';
 import '../../state/notifications_cubit.dart';
 import '../../state/notifications_state.dart';
@@ -26,6 +27,7 @@ class NotificationsBellButton extends StatefulWidget {
 class _NotificationsBellButtonState extends State<NotificationsBellButton> {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     NotificationsCubit? effectiveCubit = widget.cubit;
     if (effectiveCubit == null) {
       try {
@@ -40,7 +42,7 @@ class _NotificationsBellButtonState extends State<NotificationsBellButton> {
         id: GuideIds.notificationsBell,
         child: EverloreTopBarIcon(
           icon: Icons.notifications_none_rounded,
-          tooltip: 'Notifications',
+          tooltip: l10n.notificationsTitle,
           onTap: () => context.push('/notifications'),
         ),
       );
@@ -62,7 +64,7 @@ class _NotificationsBellButtonState extends State<NotificationsBellButton> {
             children: [
               EverloreTopBarIcon(
                 icon: Icons.notifications_none_rounded,
-                tooltip: 'Notifications',
+                tooltip: l10n.notificationsTitle,
                 onTap: () => context.push('/notifications'),
               ),
               if (state.hasUnread)

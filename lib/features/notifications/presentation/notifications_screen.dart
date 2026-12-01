@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
 import '../../../shared/widgets/everlore_ring.dart';
 import '../../../shared/widgets/page_skeletons.dart';
@@ -45,6 +49,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       appBar: AppBar(
@@ -57,10 +62,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             size: 18,
             color: EverloreTheme.ash,
           ),
-          tooltip: 'Back',
+          tooltip: l10n.groupChatBackLabel,
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
-        title: Text('Notifications', style: EverloreTheme.screenTitle),
+        title: Text(
+          l10n.notificationsTitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: EverloreTheme.screenTitle,
+        ),
         actions: [
           BlocBuilder<NotificationsCubit, NotificationsState>(
             buildWhen: (a, b) => a.hasUnread != b.hasUnread,
@@ -69,7 +79,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     onPressed: () =>
                         context.read<NotificationsCubit>().markAllRead(),
                     child: Text(
-                      'Mark all read',
+                      l10n.notificationsMarkAllRead,
                       style: EverloreTheme.ui(
                         size: 13,
                         weight: FontWeight.w600,
@@ -93,7 +103,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Could not load notifications.',
+                        l10n.notificationsLoadError,
                         textAlign: TextAlign.center,
                         style: EverloreTheme.aiText.copyWith(
                           color: EverloreTheme.ash,
@@ -105,7 +115,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         onPressed: () =>
                             context.read<NotificationsCubit>().load(),
                         child: Text(
-                          'Try again',
+                          l10n.keepsakesTryAgain,
                           style: EverloreTheme.ui(
                             size: 14,
                             weight: FontWeight.w600,
@@ -130,7 +140,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),
                 child: Text(
-                  'Nothing has happened while you were away.',
+                  l10n.notificationsEmpty,
                   textAlign: TextAlign.center,
                   style: EverloreTheme.aiText.copyWith(
                     color: EverloreTheme.ash,
@@ -167,15 +177,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
               children: [
                 if (today.isNotEmpty) ...[
-                  _SectionHeader(title: 'Today'),
-                  for (final item in today) _NotificationRow(item: item),
+                  _SectionHeader(title: l10n.notificationsSectionToday),
+                  for (final item in today)
+                    _NotificationRow(item: item, l10n: l10n),
                 ],
                 if (earlier.isNotEmpty) ...[
                   _SectionHeader(
-                    title: 'Earlier',
+                    title: l10n.notificationsSectionEarlier,
                     topPadding: today.isNotEmpty ? 24 : 8,
                   ),
-                  for (final item in earlier) _NotificationRow(item: item),
+                  for (final item in earlier)
+                    _NotificationRow(item: item, l10n: l10n),
                 ],
                 if (state.isLoadingMore)
                   const Padding(
@@ -213,8 +225,18 @@ class _SectionHeader extends StatelessWidget {
 
 class _NotificationRow extends StatelessWidget {
   final AppNotification item;
+  final AppLocalizations l10n;
 
-  const _NotificationRow({required this.item});
+  const _NotificationRow({required this.item, required this.l10n});
+
+  String _formatMonthDay(DateTime local) {
+    try {
+      return l10n.notificationsTimeMonthDay(local);
+    } on Exception {
+      unawaited(initializeDateFormatting(l10n.localeName));
+      return l10n.notificationsTimeMonthDay(local);
+    }
+  }
 
   String _formatRelativeTime(DateTime created) {
     final now = DateTime.now();
@@ -222,10 +244,10 @@ class _NotificationRow extends StatelessWidget {
     final diff = now.difference(local);
 
     if (diff.isNegative || diff.inSeconds < 60) {
-      return '1 min';
+      return l10n.notificationsTimeMinutes(1);
     }
     if (diff.inMinutes < 60) {
-      return '${diff.inMinutes} min';
+      return l10n.notificationsTimeMinutes(diff.inMinutes);
     }
 
     final today = DateTime(now.year, now.month, now.day);
@@ -233,29 +255,19 @@ class _NotificationRow extends StatelessWidget {
     final daysDiff = today.difference(itemDay).inDays;
 
     if (daysDiff == 0) {
-      return '${diff.inHours}h';
+      return l10n.notificationsTimeHours(diff.inHours);
     }
     if (daysDiff == 1) {
-      return 'Yesterday';
+      return l10n.notificationsTimeYesterday;
     }
     if (now.year == local.year) {
-      const months = [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec',
-      ];
-      return '${months[local.month - 1]} ${local.day}';
+      return _formatMonthDay(local);
     }
-    return '${local.month}/${local.day}/${local.year % 100}';
+    return l10n.notificationsTimeShortDate(
+      local.month,
+      local.day,
+      local.year % 100,
+    );
   }
 
   @override

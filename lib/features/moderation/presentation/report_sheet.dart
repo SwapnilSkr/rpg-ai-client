@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/network/api_client.dart';
@@ -71,7 +72,9 @@ Future<bool> showReportLineSheet(
     builder: (_) => _ReportSheet(
       targetType: 'group_line',
       targetId: eventId,
-      targetTitle: speakerName.isNotEmpty ? speakerName : 'Someone',
+      targetTitle: speakerName.isNotEmpty
+          ? speakerName
+          : context.l10n.groupRoomSomeoneFallback,
       characterId: characterId,
       lineText: text,
     ),
@@ -95,7 +98,9 @@ Future<bool> showReportSelfieSheet(
     builder: (_) => _ReportSheet(
       targetType: 'group_selfie',
       targetId: mediaId,
-      targetTitle: speakerName.isNotEmpty ? speakerName : 'Someone',
+      targetTitle: speakerName.isNotEmpty
+          ? speakerName
+          : context.l10n.groupRoomSomeoneFallback,
     ),
   );
   return filed ?? false;
@@ -193,7 +198,7 @@ class _ReportSheetState extends State<_ReportSheet> {
       Navigator.of(context).pop(true);
       showEverloreNotice(
         context,
-        'Report sent. Our team will review it.',
+        context.l10n.moderationReportSentNotice,
         tone: NoticeTone.success,
         icon: Icons.shield_outlined,
       );
@@ -207,13 +212,14 @@ class _ReportSheetState extends State<_ReportSheet> {
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = 'Could not send the report. Check your connection and retry.';
+        _error = context.l10n.moderationReportSendError;
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     // The sheet has to stay usable with the keyboard up while the details field
     // is focused, so it is sized against the visible viewport rather than the
     // full screen.
@@ -233,7 +239,7 @@ class _ReportSheetState extends State<_ReportSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const _SheetGrabber(),
-              _header(),
+              _header(l10n),
               Flexible(
                 child: ListView(
                   shrinkWrap: true,
@@ -242,15 +248,16 @@ class _ReportSheetState extends State<_ReportSheet> {
                     for (final reason in ReportReason.values)
                       _ReasonTile(
                         reason: reason,
+                        l10n: l10n,
                         selected: _reason == reason,
                         onTap: () => setState(() => _reason = reason),
                       ),
                     const SizedBox(height: 16),
-                    _detailsField(),
+                    _detailsField(l10n),
                   ],
                 ),
               ),
-              _footer(),
+              _footer(l10n),
             ],
           ),
         ),
@@ -258,20 +265,21 @@ class _ReportSheetState extends State<_ReportSheet> {
     );
   }
 
-  Widget _header() {
+  Widget _header(AppLocalizations l10n) {
     final title = (widget.targetType == 'group_line' ||
             widget.targetType == 'chat_line')
-        ? 'Report this message'
+        ? l10n.moderationReportMessageTitle
         : widget.targetType == 'group_selfie'
-            ? 'Report this picture'
-            : 'Report this ${widget.targetType == 'user' ? 'creator' : 'world'}';
+            ? l10n.moderationReportPictureTitle
+            : widget.targetType == 'user'
+                ? l10n.moderationReportCreatorTitle
+                : l10n.moderationReportWorldTitle;
 
     final blurb = (widget.targetType == 'group_line' ||
             widget.targetType == 'chat_line' ||
             widget.targetType == 'group_selfie')
-        ? 'Reports are private, and we read every one.'
-        : 'Reports are private — the creator is never told who reported them. '
-            'Anything that breaks our rules is removed.';
+        ? l10n.moderationReportMessageBlurb
+        : l10n.moderationReportWorldBlurb;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
@@ -297,7 +305,7 @@ class _ReportSheetState extends State<_ReportSheet> {
                   color: EverloreTheme.ash,
                   size: 20,
                 ),
-                tooltip: 'Close',
+                tooltip: l10n.exploreFilterCloseTooltip,
               ),
             ],
           ),
@@ -342,13 +350,15 @@ class _ReportSheetState extends State<_ReportSheet> {
     );
   }
 
-  Widget _detailsField() {
+  Widget _detailsField(AppLocalizations l10n) {
     final required = _reason == ReportReason.other;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          required ? 'WHAT IS WRONG?' : 'ANYTHING TO ADD? (OPTIONAL)',
+          required
+              ? l10n.moderationReportDetailsRequiredHeader
+              : l10n.moderationReportDetailsOptionalHeader,
           style: EverloreTheme.sectionHeader,
         ),
         const SizedBox(height: 8),
@@ -361,8 +371,8 @@ class _ReportSheetState extends State<_ReportSheet> {
           style: EverloreTheme.ui(size: 14, color: EverloreTheme.parchment),
           decoration: InputDecoration(
             hintText: required
-                ? 'Describe the problem so we can act on it.'
-                : 'Add detail that would help us review this.',
+                ? l10n.moderationReportDetailsRequiredHint
+                : l10n.moderationReportDetailsOptionalHint,
             hintStyle: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
             counterStyle: EverloreTheme.ui(size: 10, color: EverloreTheme.ash),
             filled: true,
@@ -424,7 +434,7 @@ class _ReportSheetState extends State<_ReportSheet> {
     );
   }
 
-  Widget _footer() {
+  Widget _footer(AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       decoration: const BoxDecoration(
@@ -461,7 +471,7 @@ class _ReportSheetState extends State<_ReportSheet> {
                       color: EverloreTheme.void0,
                     )
                   : Text(
-                      'SEND REPORT',
+                      l10n.moderationSendReportButton,
                       style: EverloreTheme.ui(
                         size: 14,
                         weight: FontWeight.w800,
@@ -479,13 +489,39 @@ class _ReportSheetState extends State<_ReportSheet> {
   }
 }
 
+String _reasonLabel(ReportReason reason, AppLocalizations l10n) =>
+    switch (reason) {
+      ReportReason.minorSafety => l10n.moderationReasonMinorSafetyLabel,
+      ReportReason.nonConsensual => l10n.moderationReasonNonConsensualLabel,
+      ReportReason.harassment => l10n.moderationReasonHarassmentLabel,
+      ReportReason.violence => l10n.moderationReasonViolenceLabel,
+      ReportReason.selfHarm => l10n.moderationReasonSelfHarmLabel,
+      ReportReason.illegal => l10n.moderationReasonIllegalLabel,
+      ReportReason.spam => l10n.moderationReasonSpamLabel,
+      ReportReason.other => l10n.moderationReasonOtherLabel,
+    };
+
+String _reasonBlurb(ReportReason reason, AppLocalizations l10n) =>
+    switch (reason) {
+      ReportReason.minorSafety => l10n.moderationReasonMinorSafetyBlurb,
+      ReportReason.nonConsensual => l10n.moderationReasonNonConsensualBlurb,
+      ReportReason.harassment => l10n.moderationReasonHarassmentBlurb,
+      ReportReason.violence => l10n.moderationReasonViolenceBlurb,
+      ReportReason.selfHarm => l10n.moderationReasonSelfHarmBlurb,
+      ReportReason.illegal => l10n.moderationReasonIllegalBlurb,
+      ReportReason.spam => l10n.moderationReasonSpamBlurb,
+      ReportReason.other => l10n.moderationReasonOtherBlurb,
+    };
+
 class _ReasonTile extends StatelessWidget {
   final ReportReason reason;
+  final AppLocalizations l10n;
   final bool selected;
   final VoidCallback onTap;
 
   const _ReasonTile({
     required this.reason,
+    required this.l10n,
     required this.selected,
     required this.onTap,
   });
@@ -539,7 +575,7 @@ class _ReasonTile extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          reason.label,
+                          _reasonLabel(reason, l10n),
                           style: EverloreTheme.ui(
                             size: 14,
                             color: EverloreTheme.parchment,
@@ -548,7 +584,7 @@ class _ReasonTile extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          reason.blurb,
+                          _reasonBlurb(reason, l10n),
                           style: EverloreTheme.ui(
                             size: 12,
                             color: EverloreTheme.ash,

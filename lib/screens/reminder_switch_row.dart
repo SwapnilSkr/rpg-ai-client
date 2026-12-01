@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/l10n/l10n.dart';
 import '../core/reminders/reminder_service.dart';
 import '../shared/widgets/everlore_notice.dart';
 import '../shared/widgets/settings_group.dart';
@@ -78,7 +79,7 @@ class _ReminderSwitchRowState extends State<ReminderSwitchRow>
     if (result == ReminderToggleResult.needsSystemSettings) {
       showEverloreNotice(
         context,
-        'Allow notifications for Everlore, then turn this on.',
+        context.l10n.settingsAllowNotificationsNotice,
         tone: NoticeTone.info,
       );
     }
@@ -86,10 +87,11 @@ class _ReminderSwitchRowState extends State<ReminderSwitchRow>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SettingsSwitchRow(
       icon: Icons.notifications_none_rounded,
-      title: 'Story reminders',
-      subtitle: 'A gentle nudge when a story is waiting.',
+      title: l10n.settingsStoryRemindersTitle,
+      subtitle: l10n.settingsStoryRemindersSubtitle,
       value: _on ?? _s.enabled,
       onChanged: _updating ? null : _toggle,
       busy: _updating,

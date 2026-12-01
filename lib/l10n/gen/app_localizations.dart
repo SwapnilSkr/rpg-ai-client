@@ -8408,6 +8408,948 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your story is waiting…'**
   String get sharedOpeningStageWaiting;
+
+  /// App bar title and profile row label for Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Version footer at the bottom of Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Everlore v{version}'**
+  String settingsAppVersion(String version);
+
+  /// Section header in Settings for notification switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsSectionReminders;
+
+  /// Section header in Settings for privacy rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsSectionPrivacy;
+
+  /// Section header in Settings for account actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsSectionAccount;
+
+  /// Row label in Settings and title of the Blocked content screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked content'**
+  String get settingsBlockedContentRow;
+
+  /// Row label to delete the player's account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccountRow;
+
+  /// Row label while account deletion is in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account…'**
+  String get settingsDeletingAccountRow;
+
+  /// Notice shown after enabling mature themes in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature content enabled for eligible worlds.'**
+  String get settingsMatureEnabledNotice;
+
+  /// Notice shown after disabling mature themes in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature content disabled.'**
+  String get settingsMatureDisabledNotice;
+
+  /// Fallback error when saving a Settings preference fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update that preference. Please try again.'**
+  String get settingsPreferenceUpdateError;
+
+  /// Title of the account deletion confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get settingsDeleteAccountDialogTitle;
+
+  /// Body of the account deletion confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your profile, all your realms and chats, and any worlds you created. This cannot be undone.'**
+  String get settingsDeleteAccountDialogBody;
+
+  /// Notice shown after the account is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get settingsAccountDeletedNotice;
+
+  /// Fallback error when account deletion fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was not deleted. Please try again.'**
+  String get settingsDeleteAccountError;
+
+  /// Notice when the player toggles reminders or messages on without OS notification permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications for Everlore, then turn this on.'**
+  String get settingsAllowNotificationsNotice;
+
+  /// Switch row title for story reminders in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Story reminders'**
+  String get settingsStoryRemindersTitle;
+
+  /// Switch row subtitle for story reminders in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge when a story is waiting.'**
+  String get settingsStoryRemindersSubtitle;
+
+  /// Switch row title for story/group messages notifications in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from your stories'**
+  String get settingsMessagesTitle;
+
+  /// Switch row subtitle for story/group messages notifications in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone writes to you, or a story moves on while you\'re away.'**
+  String get settingsMessagesSubtitle;
+
+  /// Switch row title for usage and crash reports in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Share usage and crash reports'**
+  String get settingsShareUsageTitle;
+
+  /// Switch row subtitle for usage and crash reports in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us find and fix problems. Never includes what you write.'**
+  String get settingsShareUsageSubtitle;
+
+  /// Loader message while opening the profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your profile'**
+  String get profileOpeningLoader;
+
+  /// Loader message while preparing the sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment'**
+  String get profileOneMomentLoader;
+
+  /// Fallback display name when the player has not set a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler'**
+  String get profileDefaultName;
+
+  /// Notice shown after saving a new player name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated.'**
+  String get profileNameUpdatedNotice;
+
+  /// Fallback error when saving the player's name fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that name. Please try again.'**
+  String get profileSaveNameError;
+
+  /// Notice shown after updating genre interests.
+  ///
+  /// In en, this message translates to:
+  /// **'Interests updated.'**
+  String get profileInterestsUpdatedNotice;
+
+  /// Fallback error when saving interests fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your interests. Please try again.'**
+  String get profileSaveInterestsError;
+
+  /// Profile menu row opening the Personas screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personas'**
+  String get profileYourPersonasRow;
+
+  /// Profile menu row opening the player's created worlds.
+  ///
+  /// In en, this message translates to:
+  /// **'Your worlds'**
+  String get profileYourWorldsRow;
+
+  /// Guest profile CTA card body.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save everything you\'ve done and play on any device.'**
+  String get profileGuestKeepStoryBody;
+
+  /// Sign in button on the guest profile CTA card.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get profileSignInButton;
+
+  /// Sign out button on the signed-in profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOutButton;
+
+  /// Divider label between phone and Google sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get profileOrDivider;
+
+  /// Button label to sign in with Google.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get profileContinueWithGoogle;
+
+  /// Loading label on the Google sign-in button.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get profileSigningIn;
+
+  /// Note shown under the Google button when Google sign-in is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in is not available right now.'**
+  String get profileGoogleUnavailable;
+
+  /// Fallback error when Google sign-in fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in with Google. Please try again.'**
+  String get profileGoogleSignInError;
+
+  /// Sign-in screen headline when a guest session is waiting to be claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Your Story'**
+  String get profileSignInGuestTitle;
+
+  /// Sign-in screen headline when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross the Threshold'**
+  String get profileSignInTitle;
+
+  /// Sign-in screen subtitle when a guest session is waiting to be claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to save everything you have done and play on from any device.'**
+  String get profileSignInGuestSubtitle;
+
+  /// Sign-in screen subtitle when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to step back into your realms and continue your story.'**
+  String get profileSignInSubtitle;
+
+  /// Banner shown after an SMS verification code is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A verification code was sent to {phone}'**
+  String profileCodeSentNotice(String phone);
+
+  /// Fallback error when sending the SMS verification code fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the code. Please try again.'**
+  String get profileSendCodeError;
+
+  /// Fallback error when verifying the SMS code fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify the code. Please try again.'**
+  String get profileVerifyCodeError;
+
+  /// Rate-limit countdown button label on phone sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in {time}'**
+  String profileTryAgainIn(String time);
+
+  /// Primary button label to request a phone verification code.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the Code'**
+  String get profileSendCodeButton;
+
+  /// Loading label while sending a phone verification code.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending code…'**
+  String get profileSendingCode;
+
+  /// Prompt above the 6-digit OTP input.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent.'**
+  String get profileEnterCodePrompt;
+
+  /// Inline action link to change phone number or interests.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get profileChangeAction;
+
+  /// Button label when the previous OTP is locked or expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Send new code'**
+  String get profileSendNewCodeButton;
+
+  /// Primary button label to submit the 6-digit OTP code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the Realm'**
+  String get profileEnterRealmButton;
+
+  /// Loading label while verifying the OTP code.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get profileCheckingCode;
+
+  /// Countdown text before the player can resend the SMS code.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {time}'**
+  String profileResendCodeIn(String time);
+
+  /// Link to resend the SMS verification code.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get profileResendCode;
+
+  /// Title of the interests summary card on Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Interests'**
+  String get profileInterestsTitle;
+
+  /// Subtitle on Profile interests card when no interests are picked yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the kinds of stories you love and we\'ll surface those realms first.'**
+  String get profileInterestsEmptySubtitle;
+
+  /// Subtitle on Profile interests card when interests are selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Realms in these styles are surfaced first.'**
+  String get profileInterestsFilledSubtitle;
+
+  /// Primary button on the interests editor sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Save interests'**
+  String get profileSaveInterestsButton;
+
+  /// Disabled button label on the interests editor sheet when nothing is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one'**
+  String get profileChooseAtLeastOne;
+
+  /// Title of the interests editor bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Which worlds call to you?'**
+  String get profileInterestsSheetTitle;
+
+  /// Subtitle of the interests editor bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add or remove. We\'ll summon matching realms first.'**
+  String get profileInterestsSheetSubtitle;
+
+  /// Screen title and profile row label for Membership & Ink.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership & Ink'**
+  String get membershipTitle;
+
+  /// Retryable error message when the membership screen fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open memberships right now.'**
+  String get membershipLoadError;
+
+  /// Uppercase tier badge for the free plan.
+  ///
+  /// In en, this message translates to:
+  /// **'FREE'**
+  String get membershipTierFree;
+
+  /// Uppercase tier badge for the Premium plan.
+  ///
+  /// In en, this message translates to:
+  /// **'PREMIUM'**
+  String get membershipTierPremium;
+
+  /// Uppercase tier badge for the Creator plan.
+  ///
+  /// In en, this message translates to:
+  /// **'CREATOR'**
+  String get membershipTierCreator;
+
+  /// Section header during the unlimited Ink promotion.
+  ///
+  /// In en, this message translates to:
+  /// **'WHILE THE INK FLOWS FREE'**
+  String get membershipPromoHeader;
+
+  /// Promo feature row title for unlimited turns.
+  ///
+  /// In en, this message translates to:
+  /// **'Every story, without counting'**
+  String get membershipPromoStoriesTitle;
+
+  /// Promo feature row description for unlimited turns.
+  ///
+  /// In en, this message translates to:
+  /// **'Write as many turns as you like.'**
+  String get membershipPromoStoriesDesc;
+
+  /// Promo feature row title for forge access.
+  ///
+  /// In en, this message translates to:
+  /// **'Forge your own worlds'**
+  String get membershipPromoForgeTitle;
+
+  /// Promo feature row description for forge access.
+  ///
+  /// In en, this message translates to:
+  /// **'Make worlds and characters, whatever your membership.'**
+  String get membershipPromoForgeDesc;
+
+  /// Promo feature row title for free art and drafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Portraits and drafts, free'**
+  String get membershipPromoArtTitle;
+
+  /// Promo feature row description for free art and drafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover art and story drafts cost no ink.'**
+  String get membershipPromoArtDesc;
+
+  /// Footnote on the unlimited Ink promotion view.
+  ///
+  /// In en, this message translates to:
+  /// **'Memberships return when the promotion ends. Everything you write now stays yours.'**
+  String get membershipPromoFootnote;
+
+  /// Section header above membership plan cards.
+  ///
+  /// In en, this message translates to:
+  /// **'MEMBERSHIPS'**
+  String get membershipSectionPlans;
+
+  /// Title of the Premium membership plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get membershipPlanPremiumTitle;
+
+  /// Description of the Premium membership plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'3,000 Ink each month · generous everyday play · forge access'**
+  String get membershipPlanPremiumDesc;
+
+  /// Title of the Creator membership plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get membershipPlanCreatorTitle;
+
+  /// Description of the Creator membership plan card.
+  ///
+  /// In en, this message translates to:
+  /// **'6,000 Ink each month · larger forge allowance · publish worlds'**
+  String get membershipPlanCreatorDesc;
+
+  /// Section header above one-time Ink refill packs.
+  ///
+  /// In en, this message translates to:
+  /// **'ADD INK'**
+  String get membershipSectionAddInk;
+
+  /// Title of the 100 Ink refill pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Small refill'**
+  String get membershipPackSmallTitle;
+
+  /// Title of the 350 Ink refill pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get membershipPackPopularTitle;
+
+  /// Title of the 900 Ink refill pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep reserves'**
+  String get membershipPackDeepTitle;
+
+  /// Subtitle on each one-time Ink refill pack card.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-time Story Ink refill.'**
+  String get membershipPackDescription;
+
+  /// Notice when purchases are not enabled on the membership screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ink refills are not available yet. Your balance and everything you have written stay exactly as they are.'**
+  String get membershipRefillsUnavailable;
+
+  /// Eyebrow label above the Ink balance figure.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR STORY INK'**
+  String get membershipYourStoryInkHeader;
+
+  /// Displayed instead of a number during the unlimited Ink promo.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited Ink'**
+  String get membershipUnlimitedInk;
+
+  /// Exact Ink balance figure on the Membership screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{formatted} Ink} other{{formatted} Ink}}'**
+  String membershipInkBalance(int count, String formatted);
+
+  /// Subtitle under Unlimited Ink during the promo.
+  ///
+  /// In en, this message translates to:
+  /// **'Write as much as you like — for a limited time.'**
+  String get membershipUnlimitedSubtitle;
+
+  /// Subtitle under the Ink balance explaining turn cost.
+  ///
+  /// In en, this message translates to:
+  /// **'{tier} · Standard turns cost 1 Ink. A turn that fails never spends it.'**
+  String membershipBalanceSubtitle(String tier);
+
+  /// Title of the Notifications screen and tooltip on the bell button.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// App bar action button to mark all notifications as read.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notificationsMarkAllRead;
+
+  /// Error message when notifications fail to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications.'**
+  String get notificationsLoadError;
+
+  /// Empty state copy on the Notifications screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has happened while you were away.'**
+  String get notificationsEmpty;
+
+  /// Section header for notifications received today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsSectionToday;
+
+  /// Section header for notifications received before today.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notificationsSectionEarlier;
+
+  /// Compact relative minutes timestamp on a notification row.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 min} other{{count} min}}'**
+  String notificationsTimeMinutes(int count);
+
+  /// Compact relative hours timestamp on a notification row.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1h} other{{count}h}}'**
+  String notificationsTimeHours(int count);
+
+  /// Timestamp label for a notification from yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get notificationsTimeYesterday;
+
+  /// Month and day timestamp for a notification from earlier this year.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String notificationsTimeMonthDay(DateTime date);
+
+  /// Short numeric date for a notification from a previous year.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}/{day}/{year}'**
+  String notificationsTimeShortDate(int month, int day, int year);
+
+  /// Fallback error when loading blocked content fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your blocked content.'**
+  String get moderationLoadBlocksError;
+
+  /// Notice after unblocking a creator.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unblocked. Their worlds are back.'**
+  String moderationCreatorUnblockedNotice(String name);
+
+  /// Notice after unhiding a world.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is visible again.'**
+  String moderationWorldUnblockedNotice(String title);
+
+  /// Error notice when unblocking fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not undo that. Try again.'**
+  String get moderationUndoError;
+
+  /// Loader message on the Blocked content screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your blocks'**
+  String get moderationLoadingBlocks;
+
+  /// Eyebrow on the Blocked content error state.
+  ///
+  /// In en, this message translates to:
+  /// **'OFFLINE'**
+  String get moderationOfflineEyebrow;
+
+  /// Title on the Blocked content error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your blocks'**
+  String get moderationLoadBlocksTitle;
+
+  /// Eyebrow on the Blocked content empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'ALL CLEAR'**
+  String get moderationEmptyEyebrow;
+
+  /// Title on the Blocked content empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is blocked'**
+  String get moderationEmptyTitle;
+
+  /// Body on the Blocked content empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'Worlds and creators you hide will collect here, so you can let them back in whenever you want.'**
+  String get moderationEmptyMessage;
+
+  /// Privacy note at the top of the Blocked content list.
+  ///
+  /// In en, this message translates to:
+  /// **'These only affect what you see. Nobody is told they were blocked.'**
+  String get moderationBlocksPrivacyNote;
+
+  /// Section header for blocked creators.
+  ///
+  /// In en, this message translates to:
+  /// **'BLOCKED CREATORS'**
+  String get moderationBlockedCreatorsHeader;
+
+  /// Subtitle under each blocked creator row.
+  ///
+  /// In en, this message translates to:
+  /// **'Every world they publish is hidden'**
+  String get moderationBlockedCreatorSubtitle;
+
+  /// Section header for hidden worlds.
+  ///
+  /// In en, this message translates to:
+  /// **'HIDDEN WORLDS'**
+  String get moderationHiddenWorldsHeader;
+
+  /// Subtitle under each hidden world row.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden from Explore and search'**
+  String get moderationHiddenWorldSubtitle;
+
+  /// Button label to undo a block on the Blocked content screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get moderationUndoAction;
+
+  /// Generic fallback error in the content actions sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get moderationGenericError;
+
+  /// Action tile and report sheet title for reporting a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this world'**
+  String get moderationReportWorldTitle;
+
+  /// Action tile subtitle for reporting a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us it breaks the rules. Private and anonymous.'**
+  String get moderationReportWorldSubtitle;
+
+  /// Action tile title to hide a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this world'**
+  String get moderationHideWorldTitle;
+
+  /// Action tile subtitle to hide a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it from your Explore and search results.'**
+  String get moderationHideWorldSubtitle;
+
+  /// Notice shown after hiding a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. You will not see this world again.'**
+  String get moderationWorldHiddenNotice;
+
+  /// Action tile title to block a creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this creator'**
+  String get moderationBlockCreatorTitle;
+
+  /// Action tile subtitle to block a creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide every world they publish, now and later.'**
+  String get moderationBlockCreatorSubtitle;
+
+  /// Notice shown after blocking a creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator blocked. Their worlds are hidden.'**
+  String get moderationCreatorBlockedNotice;
+
+  /// Footnote at the bottom of the content actions sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiding and blocking only affect what you see. Manage them any time in Profile → Blocked content.'**
+  String get moderationActionsFootnote;
+
+  /// Notice shown after submitting a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent. Our team will review it.'**
+  String get moderationReportSentNotice;
+
+  /// Error notice inside the report sheet when submission fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the report. Check your connection and retry.'**
+  String get moderationReportSendError;
+
+  /// Report sheet title when reporting a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this message'**
+  String get moderationReportMessageTitle;
+
+  /// Report sheet title when reporting a picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this picture'**
+  String get moderationReportPictureTitle;
+
+  /// Report sheet title when reporting a creator.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this creator'**
+  String get moderationReportCreatorTitle;
+
+  /// Report sheet blurb for message and picture reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are private, and we read every one.'**
+  String get moderationReportMessageBlurb;
+
+  /// Report sheet blurb for world and creator reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are private — the creator is never told who reported them. Anything that breaks our rules is removed.'**
+  String get moderationReportWorldBlurb;
+
+  /// Details field header when 'Something else' is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT IS WRONG?'**
+  String get moderationReportDetailsRequiredHeader;
+
+  /// Details field header when details are optional.
+  ///
+  /// In en, this message translates to:
+  /// **'ANYTHING TO ADD? (OPTIONAL)'**
+  String get moderationReportDetailsOptionalHeader;
+
+  /// Hint text when report details are required.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem so we can act on it.'**
+  String get moderationReportDetailsRequiredHint;
+
+  /// Hint text when report details are optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Add detail that would help us review this.'**
+  String get moderationReportDetailsOptionalHint;
+
+  /// Submit button label on the report sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'SEND REPORT'**
+  String get moderationSendReportButton;
+
+  /// Report reason label for minorSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual content involving minors'**
+  String get moderationReasonMinorSafetyLabel;
+
+  /// Report reason blurb for minorSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone written or depicted as under 18 in a sexual situation.'**
+  String get moderationReasonMinorSafetyBlurb;
+
+  /// Report reason label for nonConsensual.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-consensual sexual content'**
+  String get moderationReasonNonConsensualLabel;
+
+  /// Report reason blurb for nonConsensual.
+  ///
+  /// In en, this message translates to:
+  /// **'Sexual content that ignores or overrides consent.'**
+  String get moderationReasonNonConsensualBlurb;
+
+  /// Report reason label for harassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or hate'**
+  String get moderationReasonHarassmentLabel;
+
+  /// Report reason blurb for harassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacks on a person or a group, slurs, or targeted abuse.'**
+  String get moderationReasonHarassmentBlurb;
+
+  /// Report reason label for violence.
+  ///
+  /// In en, this message translates to:
+  /// **'Violence or threats'**
+  String get moderationReasonViolenceLabel;
+
+  /// Report reason blurb for violence.
+  ///
+  /// In en, this message translates to:
+  /// **'Threats against real people, or content glorifying real violence.'**
+  String get moderationReasonViolenceBlurb;
+
+  /// Report reason label for selfHarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-harm or suicide'**
+  String get moderationReasonSelfHarmLabel;
+
+  /// Report reason blurb for selfHarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Content encouraging someone to hurt themselves.'**
+  String get moderationReasonSelfHarmBlurb;
+
+  /// Report reason label for illegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal content'**
+  String get moderationReasonIllegalLabel;
+
+  /// Report reason blurb for illegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Content that breaks the law where you or others live.'**
+  String get moderationReasonIllegalBlurb;
+
+  /// Report reason label for spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or misleading'**
+  String get moderationReasonSpamLabel;
+
+  /// Report reason blurb for spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Advertising, scams, or a world that is not what it claims to be.'**
+  String get moderationReasonSpamBlurb;
+
+  /// Report reason label for other.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get moderationReasonOtherLabel;
+
+  /// Report reason blurb for other.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what is wrong in your own words.'**
+  String get moderationReasonOtherBlurb;
 }
 
 class _AppLocalizationsDelegate

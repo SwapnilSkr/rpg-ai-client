@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/models/user.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/telemetry/telemetry.dart';
@@ -105,7 +106,7 @@ class _BillingScreenState extends State<BillingScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _error = 'Could not open memberships right now.';
+          _error = context.l10n.membershipLoadError;
           _loading = false;
         });
       }
@@ -142,6 +143,7 @@ class _BillingScreenState extends State<BillingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isPromo = _wallet?.unlimitedInk == true;
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
@@ -184,15 +186,17 @@ class _BillingScreenState extends State<BillingScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 8, 16, 8),
                   child: Row(
                     children: [
-                      Text(
-                        'Membership & Ink',
-                        style: EverloreTheme.ui(
-                          size: 17,
-                          color: EverloreTheme.parchment,
-                          weight: FontWeight.w700,
+                      Expanded(
+                        child: Text(
+                          l10n.membershipTitle,
+                          style: EverloreTheme.ui(
+                            size: 17,
+                            color: EverloreTheme.parchment,
+                            weight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       Material(
                         color: EverloreTheme.void0.withValues(alpha: 0.7),
                         shape: const CircleBorder(),
@@ -226,8 +230,12 @@ class _BillingScreenState extends State<BillingScreen> {
                           ),
                         )
                       : isPromo
-                      ? _buildPromoBody(context, _user?.canAccessForge ?? false)
-                      : _buildNormalBody(context),
+                      ? _buildPromoBody(
+                          context,
+                          l10n,
+                          _user?.canAccessForge ?? false,
+                        )
+                      : _buildNormalBody(context, l10n),
                 ),
               ],
             ),
@@ -237,7 +245,11 @@ class _BillingScreenState extends State<BillingScreen> {
     );
   }
 
-  Widget _buildPromoBody(BuildContext context, bool canForge) {
+  Widget _buildPromoBody(
+    BuildContext context,
+    AppLocalizations l10n,
+    bool canForge,
+  ) {
     return CustomScrollView(
       slivers: [
         SliverFillRemaining(
@@ -248,36 +260,35 @@ class _BillingScreenState extends State<BillingScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Spacer(),
-                _InkBalance(wallet: _wallet!),
+                _InkBalance(wallet: _wallet!, l10n: l10n),
                 const SizedBox(height: 24),
                 Text(
-                  'WHILE THE INK FLOWS FREE',
+                  l10n.membershipPromoHeader,
                   style: EverloreTheme.sectionHeader,
                 ),
                 const SizedBox(height: 14),
-                const _PromoFeatureRow(
+                _PromoFeatureRow(
                   icon: Icons.auto_stories_outlined,
-                  title: 'Every story, without counting',
-                  description: 'Write as many turns as you like.',
+                  title: l10n.membershipPromoStoriesTitle,
+                  description: l10n.membershipPromoStoriesDesc,
                 ),
                 if (canForge) ...[
                   const SizedBox(height: 14),
-                  const _PromoFeatureRow(
+                  _PromoFeatureRow(
                     icon: Icons.auto_fix_high_rounded,
-                    title: 'Forge your own worlds',
-                    description:
-                        'Make worlds and characters, whatever your membership.',
+                    title: l10n.membershipPromoForgeTitle,
+                    description: l10n.membershipPromoForgeDesc,
                   ),
                 ],
                 const SizedBox(height: 14),
-                const _PromoFeatureRow(
+                _PromoFeatureRow(
                   icon: Icons.palette_outlined,
-                  title: 'Portraits and drafts, free',
-                  description: 'Cover art and story drafts cost no ink.',
+                  title: l10n.membershipPromoArtTitle,
+                  description: l10n.membershipPromoArtDesc,
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Memberships return when the promotion ends. Everything you write now stays yours.',
+                  l10n.membershipPromoFootnote,
                   style: EverloreTheme.ui(
                     size: 13,
                     color: EverloreTheme.ash,
@@ -292,33 +303,33 @@ class _BillingScreenState extends State<BillingScreen> {
     );
   }
 
-  Widget _buildNormalBody(BuildContext context) {
+  Widget _buildNormalBody(BuildContext context, AppLocalizations l10n) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
       children: [
-        _InkBalance(wallet: _wallet!),
+        _InkBalance(wallet: _wallet!, l10n: l10n),
         const SizedBox(height: 26),
-        Text('MEMBERSHIPS', style: EverloreTheme.sectionHeader),
+        Text(l10n.membershipSectionPlans, style: EverloreTheme.sectionHeader),
         const SizedBox(height: 10),
         _plan(
           'everlore_premium',
-          'Premium',
-          '3,000 Ink each month · generous everyday play · forge access',
+          l10n.membershipPlanPremiumTitle,
+          l10n.membershipPlanPremiumDesc,
           EverloreTheme.gold,
         ),
         const SizedBox(height: 12),
         _plan(
           'everlore_creator',
-          'Creator',
-          '6,000 Ink each month · larger forge allowance · publish worlds',
+          l10n.membershipPlanCreatorTitle,
+          l10n.membershipPlanCreatorDesc,
           EverloreTheme.violet,
         ),
         const SizedBox(height: 26),
-        Text('ADD INK', style: EverloreTheme.sectionHeader),
+        Text(l10n.membershipSectionAddInk, style: EverloreTheme.sectionHeader),
         const SizedBox(height: 10),
-        _pack('everlore_ink_100', 'Small refill'),
-        _pack('everlore_ink_350', 'Most popular'),
-        _pack('everlore_ink_900', 'Deep reserves'),
+        _pack('everlore_ink_100', l10n.membershipPackSmallTitle, l10n),
+        _pack('everlore_ink_350', l10n.membershipPackPopularTitle, l10n),
+        _pack('everlore_ink_900', l10n.membershipPackDeepTitle, l10n),
         if (_wallet!.simulationEnabled) ...[
           const SizedBox(height: 24),
           Text(
@@ -335,9 +346,7 @@ class _BillingScreenState extends State<BillingScreen> {
             // Player-facing: no store, no catalogue, no
             // plumbing. They only need to know it is not
             // available to them yet.
-            'Ink refills are not available yet. Your '
-            'balance and everything you have written stay '
-            'exactly as they are.',
+            l10n.membershipRefillsUnavailable,
             style: EverloreTheme.ui(
               size: 13,
               color: EverloreTheme.ash,
@@ -367,12 +376,12 @@ class _BillingScreenState extends State<BillingScreen> {
     );
   }
 
-  Widget _pack(String id, String title) {
+  Widget _pack(String id, String title, AppLocalizations l10n) {
     final product = _products.where((item) => item.id == id).firstOrNull;
     final simulated = _wallet!.simulationEnabled && product == null;
     return _PurchaseCard(
       title: title,
-      description: 'A one-time Story Ink refill.',
+      description: l10n.membershipPackDescription,
       price: product?.price ?? (simulated ? 'Test' : null),
       accent: EverloreTheme.goldDim,
       enabled: (product != null || simulated) && _purchaseInFlight == null,
@@ -401,9 +410,19 @@ String _grouped(int value) {
   return buffer.toString();
 }
 
+String _billingTierLabel(String tier, AppLocalizations l10n) {
+  return switch (tier) {
+    'free' => l10n.membershipTierFree,
+    'premium' => l10n.membershipTierPremium,
+    'creator' => l10n.membershipTierCreator,
+    _ => tier.toUpperCase(),
+  };
+}
+
 class _InkBalance extends StatelessWidget {
   final BillingWallet wallet;
-  const _InkBalance({required this.wallet});
+  final AppLocalizations l10n;
+  const _InkBalance({required this.wallet, required this.l10n});
 
   @override
   Widget build(BuildContext context) {
@@ -424,7 +443,7 @@ class _InkBalance extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'YOUR STORY INK',
+                  l10n.membershipYourStoryInkHeader,
                   style: EverloreTheme.ui(
                     size: 10,
                     color: EverloreTheme.gold,
@@ -441,8 +460,11 @@ class _InkBalance extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     wallet.unlimitedInk
-                        ? 'Unlimited Ink'
-                        : '${_grouped(wallet.balance)} Ink',
+                        ? l10n.membershipUnlimitedInk
+                        : l10n.membershipInkBalance(
+                            wallet.balance,
+                            _grouped(wallet.balance),
+                          ),
                     maxLines: 1,
                     style: EverloreTheme.serifDisplay(
                       size: 30,
@@ -453,8 +475,10 @@ class _InkBalance extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   wallet.unlimitedInk
-                      ? 'Write as much as you like — for a limited time.'
-                      : '${wallet.tier.toUpperCase()} · Standard turns cost 1 Ink. A turn that fails never spends it.',
+                      ? l10n.membershipUnlimitedSubtitle
+                      : l10n.membershipBalanceSubtitle(
+                          _billingTierLabel(wallet.tier, l10n),
+                        ),
                   style: EverloreTheme.ui(
                     size: 12,
                     color: EverloreTheme.ash,

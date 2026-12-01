@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
@@ -55,7 +56,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'Could not load your blocked content.';
+        _error = context.l10n.moderationLoadBlocksError;
       });
     }
   }
@@ -77,6 +78,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
       // them or the restored world stays missing until the cache expires.
       TemplateRepository.invalidate();
       if (!mounted) return;
+      final l10n = context.l10n;
       setState(() {
         _pending.remove(id);
         _blocks = BlockedContent(
@@ -87,8 +89,8 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
       showEverloreNotice(
         context,
         isCreator
-            ? '$label unblocked. Their worlds are back.'
-            : '$label is visible again.',
+            ? l10n.moderationCreatorUnblockedNotice(label)
+            : l10n.moderationWorldUnblockedNotice(label),
         tone: NoticeTone.success,
         icon: Icons.visibility_outlined,
       );
@@ -97,7 +99,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
       setState(() => _pending.remove(id));
       showEverloreNotice(
         context,
-        'Could not undo that. Try again.',
+        context.l10n.moderationUndoError,
         tone: NoticeTone.error,
         icon: Icons.error_outline_rounded,
       );
@@ -106,6 +108,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       appBar: AppBar(
@@ -120,31 +123,31 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
           onPressed: () => context.canPop() ? context.pop() : context.go('/'),
         ),
         title: Text(
-          'Blocked content',
+          l10n.settingsBlockedContentRow,
           style: EverloreTheme.serifDisplay(
             size: 19,
             color: EverloreTheme.parchment,
           ),
         ),
       ),
-      body: _body(),
+      body: _body(l10n),
     );
   }
 
-  Widget _body() {
+  Widget _body(AppLocalizations l10n) {
     if (_loading) {
-      return const Center(
-        child: EverloreSessionLoader(message: 'Loading your blocks'),
+      return Center(
+        child: EverloreSessionLoader(message: l10n.moderationLoadingBlocks),
       );
     }
 
     if (_error != null) {
       return EverloreEmptyState(
         icon: Icons.cloud_off_rounded,
-        eyebrow: 'OFFLINE',
-        title: 'Could not load your blocks',
+        eyebrow: l10n.moderationOfflineEyebrow,
+        title: l10n.moderationLoadBlocksTitle,
         message: _error!,
-        actionLabel: 'Try again',
+        actionLabel: l10n.keepsakesTryAgain,
         actionIcon: Icons.refresh_rounded,
         onAction: _load,
         accent: EverloreTheme.gold,
@@ -152,13 +155,11 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
     }
 
     if (_blocks.isEmpty) {
-      return const EverloreEmptyState(
+      return EverloreEmptyState(
         icon: Icons.shield_outlined,
-        eyebrow: 'ALL CLEAR',
-        title: 'Nothing is blocked',
-        message:
-            'Worlds and creators you hide will collect here, so you can let '
-            'them back in whenever you want.',
+        eyebrow: l10n.moderationEmptyEyebrow,
+        title: l10n.moderationEmptyTitle,
+        message: l10n.moderationEmptyMessage,
         accent: EverloreTheme.gold,
       );
     }
@@ -171,7 +172,7 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
         children: [
           Text(
-            'These only affect what you see. Nobody is told they were blocked.',
+            l10n.moderationBlocksPrivacyNote,
             style: EverloreTheme.ui(
               size: 12.5,
               color: EverloreTheme.ash,
@@ -181,14 +182,15 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
           if (_blocks.creators.isNotEmpty) ...[
             const SizedBox(height: 26),
             _SectionHeader(
-              label: 'BLOCKED CREATORS',
+              label: l10n.moderationBlockedCreatorsHeader,
               count: _blocks.creators.length,
             ),
             const SizedBox(height: 12),
             for (final creator in _blocks.creators)
               _BlockRow(
                 title: creator.username,
-                subtitle: 'Every world they publish is hidden',
+                subtitle: l10n.moderationBlockedCreatorSubtitle,
+                undoLabel: l10n.moderationUndoAction,
                 busy: _pending.contains(creator.id),
                 leading: CircleAvatar(
                   radius: 22,
@@ -214,14 +216,15 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
           if (_blocks.worlds.isNotEmpty) ...[
             const SizedBox(height: 26),
             _SectionHeader(
-              label: 'HIDDEN WORLDS',
+              label: l10n.moderationHiddenWorldsHeader,
               count: _blocks.worlds.length,
             ),
             const SizedBox(height: 12),
             for (final world in _blocks.worlds)
               _BlockRow(
                 title: world.title,
-                subtitle: 'Hidden from Explore and search',
+                subtitle: l10n.moderationHiddenWorldSubtitle,
+                undoLabel: l10n.moderationUndoAction,
                 busy: _pending.contains(world.id),
                 leading: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
@@ -266,26 +269,37 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Text(label, style: EverloreTheme.sectionHeader),
-        const SizedBox(width: 8),
-        Text(
-          '$count',
-          style: EverloreTheme.ui(
-            size: 11,
-            color: EverloreTheme.gold,
-            weight: FontWeight.w700,
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: (constraints.maxWidth - 44).clamp(0.0, double.infinity),
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(label, style: EverloreTheme.sectionHeader),
+            ),
           ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            height: 1,
-            color: EverloreTheme.goldDim.withValues(alpha: 0.2),
+          const SizedBox(width: 8),
+          Text(
+            '$count',
+            style: EverloreTheme.ui(
+              size: 11,
+              color: EverloreTheme.gold,
+              weight: FontWeight.w700,
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: Container(
+              height: 1,
+              color: EverloreTheme.goldDim.withValues(alpha: 0.2),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -293,6 +307,7 @@ class _SectionHeader extends StatelessWidget {
 class _BlockRow extends StatelessWidget {
   final String title;
   final String subtitle;
+  final String undoLabel;
   final Widget leading;
   final bool busy;
   final VoidCallback onUndo;
@@ -300,6 +315,7 @@ class _BlockRow extends StatelessWidget {
   const _BlockRow({
     required this.title,
     required this.subtitle,
+    required this.undoLabel,
     required this.leading,
     required this.busy,
     required this.onUndo,
@@ -362,7 +378,7 @@ class _BlockRow extends StatelessWidget {
             child: busy
                 ? const EverloreRing(size: 14)
                 : Text(
-                    'Undo',
+                    undoLabel,
                     style: EverloreTheme.ui(
                       size: 13,
                       color: EverloreTheme.gold,
