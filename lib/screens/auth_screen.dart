@@ -26,6 +26,8 @@ import '../shared/narrative_styles.dart';
 import '../shared/widgets/everlore_sheet.dart';
 import '../shared/widgets/everlore_notice.dart';
 import '../shared/widgets/settings_group.dart';
+import '../core/l10n/app_language.dart';
+import '../core/l10n/language_section.dart';
 
 typedef SendCodeFn = Future<bool> Function(String phone);
 typedef VerifyCodeFn =
@@ -772,6 +774,9 @@ class AuthScreenState extends State<AuthScreen> {
             ),
           ],
         ),
+
+        // Hidden until the whole app is translated (plan §1.6).
+        if (kAppLanguageVisible) const LanguageSection(),
 
         // Debug builds only. There is no player-facing guide switch.
         if (AppConfig.guideRehearsal) ...[

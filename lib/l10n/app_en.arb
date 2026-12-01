@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "languageSectionTitle": "Language",
+  "@languageSectionTitle": {
+    "description": "Profile section holding the two language rows."
+  },
+  "appLanguageLabel": "App language",
+  "@appLanguageLabel": {
+    "description": "Row that picks the language of menus and buttons."
+  },
+  "storyLanguageLabel": "Story language",
+  "@storyLanguageLabel": {
+    "description": "Row that picks the language stories are written in."
+  },
+  "settingsMatureTitle": "Allow mature themes",
+  "@settingsMatureTitle": {
+    "description": "Settings switch title."
+  },
+  "settingsMatureSubtitle": "Needed before a world with mature themes will open.",
+  "@settingsMatureSubtitle": {
+    "description": "Settings switch subtitle under the mature themes title."
+  }
+}

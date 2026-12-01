@@ -7,6 +7,7 @@ import '../core/auth/auth_service.dart';
 import '../core/auth/google_auth_service.dart';
 import '../core/auth/group_notifications.dart';
 import '../core/errors/user_message.dart';
+import '../core/l10n/l10n.dart';
 import '../core/push/push_service.dart';
 import '../core/reminders/reminder_service.dart';
 import '../core/telemetry/telemetry.dart';
@@ -212,8 +213,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             SettingsSwitchRow(
               icon: Icons.local_fire_department_outlined,
-              title: 'Allow mature themes',
-              subtitle: 'Needed before a world with mature themes will open.',
+              title: context.l10n.settingsMatureTitle,
+              subtitle: context.l10n.settingsMatureSubtitle,
               value: user?.preferences.nsfwEnabled ?? false,
               onChanged: (user == null || _isUpdatingPreferences)
                   ? null

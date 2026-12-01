@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 /// A language the server can write a story in, as it lists them.
 class StoryLanguage {
   final String code;
@@ -65,3 +67,11 @@ const Map<String, StoryLanguageOfferText> _offerTexts = {
 /// never offered.
 StoryLanguageOfferText? storyLanguageOfferText(String code) =>
     _offerTexts[code];
+
+/// The phone's first language code, lowercase, or empty when it reports none.
+/// The one reading for the app-language default; the story offers keep their
+/// own copies in the play and group cubits.
+String devicePrimaryLanguage([List<ui.Locale>? locales]) {
+  final list = locales ?? ui.PlatformDispatcher.instance.locales;
+  return list.isEmpty ? '' : list.first.languageCode.toLowerCase();
+}

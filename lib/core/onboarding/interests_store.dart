@@ -17,6 +17,18 @@ class InterestsStore {
   static const _interestsPassedKey = 'onboarding_interests_step_passed';
   static const _matureStepKey = 'onboarding_mature_done';
   static const _flowDoneKey = 'onboarding_flow_done';
+  static const _appLanguageKey = 'app_language';
+
+  /// The App language the player picked on this device (`en`, `pt`, `es`), or
+  /// null before any pick. A device setting, not an account one; sign-out's
+  /// wipe of secure storage resets it to the phone's language.
+  static Future<String?> getAppLanguage() async {
+    final raw = await _storage.read(key: _appLanguageKey);
+    return raw == null || raw.isEmpty ? null : raw;
+  }
+
+  static Future<void> saveAppLanguage(String code) =>
+      _storage.write(key: _appLanguageKey, value: code);
 
   /// Saved interest style keys (e.g. `['noir', 'kdrama']`). Empty if unset.
   static Future<List<String>> getInterests() async {

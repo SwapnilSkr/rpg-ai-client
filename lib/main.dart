@@ -29,6 +29,8 @@ import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
 import 'features/notifications/state/notifications_cubit.dart';
 import 'core/rating/rating_prompt.dart';
+import 'core/l10n/app_language.dart';
+import 'core/l10n/l10n.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -88,6 +90,8 @@ Future<void> main() async {
   await telemetryReady;
   await remindersReady;
   await pushReady;
+  // The stored App language (or the phone's); never throws.
+  await appLanguage.load();
   // Cinzel and EB Garamond ship in assets/google_fonts. With fetching off, a
   // weight someone forgot to bundle fails loudly in debug instead of quietly
   // downloading (and, offline, falling back to a system font on every title).
@@ -275,10 +279,21 @@ class _EverloreAppState extends State<EverloreApp> {
 
   @override
   Widget build(BuildContext context) {
+    // English for everyone while the switch is off (see app_language.dart).
+    return ListenableBuilder(
+      listenable: appLanguage,
+      builder: (context, _) => _app(appLanguage.locale),
+    );
+  }
+
+  Widget _app(Locale locale) {
     return MaterialApp.router(
       title: 'Everlore',
       debugShowCheckedModeBanner: false,
       theme: NexusTheme.dark,
+      locale: locale,
+      supportedLocales: kAppLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: router,
       // GuideHost sits above the Navigator so the Chronicler can point at
       // controls inside modal sheets and dialogs, not just plain routes.

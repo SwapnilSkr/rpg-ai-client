@@ -1,0 +1,8 @@
+{
+  "@@locale": "es",
+  "languageSectionTitle": "Idioma",
+  "appLanguageLabel": "Idioma de la app",
+  "storyLanguageLabel": "Idioma de las historias",
+  "settingsMatureTitle": "Permitir temas para adultos",
+  "settingsMatureSubtitle": "Necesario para abrir un mundo con temas para adultos."
+}
