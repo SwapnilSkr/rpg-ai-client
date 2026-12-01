@@ -23,4 +23,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsMatureSubtitle =>
       'Needed before a world with mature themes will open.';
+
+  @override
+  String bondDraftApproach(String name) {
+    return '*I approach $name.* ';
+  }
+
+  @override
+  String bondDraftCheckIn(String name) {
+    return '*I turn to $name.* \"How are you feeling?\" ';
+  }
+
+  @override
+  String bondDraftSeekOut(String name) {
+    return '*I set out to find $name.* ';
+  }
+
+  @override
+  String get relationMother => 'Mother';
+
+  @override
+  String get relationFather => 'Father';
+
+  @override
+  String get relationSister => 'Sister';
+
+  @override
+  String get relationBrother => 'Brother';
+
+  @override
+  String get relationDaughter => 'Daughter';
+
+  @override
+  String get relationSon => 'Son';
+
+  @override
+  String get relationAunt => 'Aunt';
+
+  @override
+  String get relationUncle => 'Uncle';
+
+  @override
+  String get relationGrandmother => 'Grandmother';
+
+  @override
+  String get relationGrandfather => 'Grandfather';
+
+  @override
+  String get relationNiece => 'Niece';
+
+  @override
+  String get relationNephew => 'Nephew';
+
+  @override
+  String get relationCousin => 'Cousin';
+
+  @override
+  String get relationWife => 'Wife';
+
+  @override
+  String get relationHusband => 'Husband';
+
+  @override
+  String get relationFiance => 'Fiancé';
+
+  @override
+  String get relationFiancee => 'Fiancée';
+
+  @override
+  String get relationPartner => 'Partner';
 }

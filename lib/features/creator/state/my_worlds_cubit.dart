@@ -5,6 +5,7 @@ import 'package:equatable/equatable.dart';
 import '../../../shared/models/world_template.dart';
 import '../../../core/network/api_client.dart';
 import '../data/creator_repository.dart';
+import 'forge_world_cubit.dart' show kForgeRateLimitedCode;
 
 class MyWorldsState extends Equatable {
   final List<WorldTemplate> worlds;
@@ -214,8 +215,19 @@ class MyWorldsCubit extends Cubit<MyWorldsState> {
 
   void clearError() => emit(state.copyWith(clearError: true));
 
+  @visibleForTesting
+  String friendlyError(Object e) => _friendly(e);
+
   String _friendly(Object e) {
     if (e is ApiException) {
+      // The server's `code` decides when it sends one; the English match is
+      // only for a server that predates codes.
+      final code = e.code;
+      if (code != null && code.isNotEmpty) {
+        return code == kForgeRateLimitedCode
+            ? 'The forge needs rest — only 5 worlds may be crafted per day.'
+            : e.message;
+      }
       if (e.statusCode == 429 &&
           e.message.toLowerCase().contains('template creation rate')) {
         return 'The forge needs rest — only 5 worlds may be crafted per day.';

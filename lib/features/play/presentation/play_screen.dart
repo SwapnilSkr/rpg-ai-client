@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../core/l10n/story_strings.dart';
 import 'package:flutter/material.dart';
 import '../../../core/guest/guest_limit.dart';
 import '../../../core/notifications/on_screen.dart';
@@ -624,6 +625,8 @@ class _PlayViewState extends State<_PlayView> {
     // in it is "elsewhere" — you seek them out rather than turning to thin air.
     final presence = _presentNames(cubit.state);
     final isPresent = _scenePresent(character, presence);
+    // What the player sends is in the story's language, not the app's.
+    final storyCode = cubit.state.instance?.replyLanguage;
     Telemetry.instance.sheet('bond_actions');
     showModalBottomSheet<void>(
       useRootNavigator: true,
@@ -687,7 +690,7 @@ class _PlayViewState extends State<_PlayView> {
                   label: 'Approach $name',
                   onTap: () {
                     Navigator.pop(sheetCtx);
-                    _composerDraft.value = '*I approach $name.* ';
+                    _composerDraft.value = bondDraft(BondDraft.approach, name, storyCode: storyCode);
                   },
                 ),
                 // These are server-authored and validated alongside the
@@ -703,8 +706,7 @@ class _PlayViewState extends State<_PlayView> {
                         label: 'Check in with $name',
                         onTap: () {
                           Navigator.pop(sheetCtx);
-                          _composerDraft.value =
-                              '*I turn to $name.* "How are you feeling?" ';
+                          _composerDraft.value = bondDraft(BondDraft.checkIn, name, storyCode: storyCode);
                         },
                       ),
                     ];
@@ -728,7 +730,7 @@ class _PlayViewState extends State<_PlayView> {
                   label: 'Seek out $name',
                   onTap: () {
                     Navigator.pop(sheetCtx);
-                    _composerDraft.value = '*I set out to find $name.* ';
+                    _composerDraft.value = bondDraft(BondDraft.seekOut, name, storyCode: storyCode);
                   },
                 ),
               _BondActionTile(

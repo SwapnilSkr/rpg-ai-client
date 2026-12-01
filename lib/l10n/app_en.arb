@@ -19,5 +19,104 @@
   "settingsMatureSubtitle": "Needed before a world with mature themes will open.",
   "@settingsMatureSubtitle": {
     "description": "Settings switch subtitle under the mature themes title."
+  },
+  "bondDraftApproach": "*I approach {name}.* ",
+  "@bondDraftApproach": {
+    "description": "Text put in the message box when the player picks a bond action; written in the story's language, not the app's.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bondDraftCheckIn": "*I turn to {name}.* \"How are you feeling?\" ",
+  "@bondDraftCheckIn": {
+    "description": "Text put in the message box when the player picks a bond action; written in the story's language, not the app's.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bondDraftSeekOut": "*I set out to find {name}.* ",
+  "@bondDraftSeekOut": {
+    "description": "Text put in the message box when the player picks a bond action; written in the story's language, not the app's.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "relationMother": "Mother",
+  "@relationMother": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationFather": "Father",
+  "@relationFather": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationSister": "Sister",
+  "@relationSister": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationBrother": "Brother",
+  "@relationBrother": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationDaughter": "Daughter",
+  "@relationDaughter": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationSon": "Son",
+  "@relationSon": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationAunt": "Aunt",
+  "@relationAunt": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationUncle": "Uncle",
+  "@relationUncle": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationGrandmother": "Grandmother",
+  "@relationGrandmother": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationGrandfather": "Grandfather",
+  "@relationGrandfather": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationNiece": "Niece",
+  "@relationNiece": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationNephew": "Nephew",
+  "@relationNephew": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationCousin": "Cousin",
+  "@relationCousin": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationWife": "Wife",
+  "@relationWife": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationHusband": "Husband",
+  "@relationHusband": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationFiance": "Fiancé",
+  "@relationFiance": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationFiancee": "Fiancée",
+  "@relationFiancee": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "relationPartner": "Partner",
+  "@relationPartner": {
+    "description": "A family relationship as the player picks it; the value sent to the server stays English."
   }
 }

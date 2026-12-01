@@ -12,11 +12,10 @@ import '../../../../shared/motion.dart';
 /// the same pipeline as typed input, so the ledger, memory extraction, and
 /// rewind/replay all treat it identically. Free text always remains.
 ///
-/// A destination in a chip label is a player-facing promise. Older generated
-/// choices occasionally made that promise in the label but used vague prose in
-/// `send` ("Head for the cafe" → "the one place that feels neutral"). Keep the
-/// exact destination in the dispatched turn so the server can anchor it rather
-/// than asking the narrator to infer it.
+/// A tap sends the choice's own [Choice.send], whatever language the story is
+/// in. The app never rewrites it by reading the label's words (that was an
+/// English-only verb list). A label and a payload that name different places
+/// is the server's choice check to catch, structurally.
 class ChoiceChips extends StatelessWidget {
   final List<Choice> choices;
   final bool enabled;
@@ -46,7 +45,7 @@ class ChoiceChips extends StatelessWidget {
         enabled: enabled,
         onTap: () {
           HapticFeedback.lightImpact();
-          onChoose(_payloadForChoice(choice));
+          onChoose(choice.send);
         },
       );
       if (reduce) return built;
@@ -72,26 +71,6 @@ class ChoiceChips extends StatelessWidget {
         children: [for (var i = 0; i < choices.length; i++) chip(i)],
       ),
     );
-  }
-
-  String _payloadForChoice(Choice choice) {
-    if (choice.kind != 'act') return choice.send;
-
-    final match = RegExp(
-      r'^\s*(?:head|go|travel|walk|run|return|make\s+(?:my\s+)?way)\s+(?:to|for)\s+(.+?)\s*[.!?]*\s*$',
-      caseSensitive: false,
-    ).firstMatch(choice.label);
-    final destination = match?.group(1)?.trim();
-    if (destination == null || destination.isEmpty) return choice.send;
-
-    final normalizedDestination = destination.toLowerCase();
-    if (choice.send.toLowerCase().contains(normalizedDestination)) {
-      return choice.send;
-    }
-
-    // The label and payload disagree. The visible label is the explicit player
-    // choice, so prefer its destination over an ambiguous generated flourish.
-    return '*I head for $destination.*';
   }
 }
 

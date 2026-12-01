@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/l10n/relation_labels.dart';
 import '../../../../core/telemetry/telemetry.dart';
 import 'package:flutter/services.dart';
 import '../../../../../app/theme/nexus_theme.dart';
@@ -162,7 +164,7 @@ class WorldActionsButton extends StatelessWidget {
                         title:
                             'Review story detail${candidates.length > 1 ? 's' : ''}',
                         subtitle: candidates.length == 1
-                            ? _candidateSummary(candidates.first)
+                            ? _candidateSummary(context, candidates.first)
                             : '${candidates.length} details await your decision',
                         onTap: () {
                           Navigator.of(sheetContext).pop();
@@ -231,7 +233,7 @@ class WorldActionsButton extends StatelessWidget {
                 ...candidates.map(
                   (candidate) => _ActionTile(
                     icon: Icons.account_tree_outlined,
-                    title: _candidateTitle(candidate),
+                    title: _candidateTitle(context, candidate),
                     subtitle: candidate.evidence,
                     onTap: () {
                       Navigator.of(sheetContext).pop();
@@ -300,7 +302,7 @@ class WorldActionsButton extends StatelessWidget {
                 icon: Icons.account_tree_outlined,
                 title: 'POSSIBLE RELATIONSHIP',
                 subtitle:
-                    '${candidate.characterName} may be your ${_relationLabel(relation)}.',
+                    '${candidate.characterName} may be your ${_relationLabel(context, relation)}.',
                 onBack: () {
                   Navigator.of(sheetContext).pop();
                   _showRelationCandidates(context, [candidate]);
@@ -324,7 +326,7 @@ class WorldActionsButton extends StatelessWidget {
                     .map(
                       (item) => DropdownMenuItem(
                         value: item,
-                        child: Text(_relationLabel(item)),
+                        child: Text(_relationLabel(context, item)),
                       ),
                     )
                     .toList(),
@@ -553,7 +555,7 @@ class WorldActionsButton extends StatelessWidget {
                 },
               ),
               Text(
-                'Mark ${candidate.characterName} as not your ${_relationLabel(relation).toLowerCase()}?',
+                'Mark ${candidate.characterName} as not your ${_relationLabel(context, relation).toLowerCase()}?',
                 style: EverloreTheme.ui(
                   size: 15,
                   color: EverloreTheme.parchment,
@@ -580,7 +582,7 @@ class WorldActionsButton extends StatelessWidget {
                   if (context.mounted) {
                     showEverloreNotice(
                       context,
-                      'Family canon updated — ${candidate.characterName} is no longer your ${_relationLabel(relation).toLowerCase()}.',
+                      'Family canon updated — ${candidate.characterName} is no longer your ${_relationLabel(context, relation).toLowerCase()}.',
                       tone: NoticeTone.success,
                       icon: Icons.history_toggle_off_outlined,
                     );
@@ -1092,7 +1094,7 @@ class WorldActionsButton extends StatelessWidget {
                         children: relations
                             .map(
                               (item) => ChoiceChip(
-                                label: Text(_relationLabel(item)),
+                                label: Text(_relationLabel(context, item)),
                                 selected: relation == item,
                                 onSelected: (_) => setSheetState(() {
                                   relation = item;
@@ -1162,7 +1164,7 @@ class WorldActionsButton extends StatelessWidget {
                               .map(
                                 (item) => DropdownMenuItem(
                                   value: item,
-                                  child: Text(_relationLabel(item)),
+                                  child: Text(_relationLabel(context, item)),
                                 ),
                               )
                               .toList(),
@@ -1227,27 +1229,26 @@ class WorldActionsButton extends StatelessWidget {
     );
   }
 
-  String _candidateTitle(RelationCandidate candidate) {
+  String _candidateTitle(BuildContext context, RelationCandidate candidate) {
     switch (candidate.kind) {
       case 'identity_rename':
         return '${candidate.characterName} may actually be ${candidate.proposedName ?? 'someone else'}';
       case 'identity_merge':
         return '${candidate.characterName} and ${candidate.counterpartCharacterName ?? candidate.proposedName ?? 'another character'} may be the same person';
       case 'kinship_revision':
-        return '${candidate.characterName} may not be your ${_relationLabel(candidate.replacesRelation ?? candidate.relation).toLowerCase()}';
+        return '${candidate.characterName} may not be your ${_relationLabel(context, candidate.replacesRelation ?? candidate.relation).toLowerCase()}';
       default:
-        return '${candidate.characterName} may be your ${_relationLabel(candidate.relation)}';
+        return '${candidate.characterName} may be your ${_relationLabel(context, candidate.relation)}';
     }
   }
 
-  String _candidateSummary(RelationCandidate candidate) =>
-      _candidateTitle(candidate);
+  String _candidateSummary(BuildContext context, RelationCandidate candidate) =>
+      _candidateTitle(context, candidate);
 
-  String _relationLabel(String relation) {
-    const labels = {'fiance': 'Fiancé', 'fiancee': 'Fiancée'};
-    return labels[relation] ??
-        (relation[0].toUpperCase() + relation.substring(1));
-  }
+  /// The shown label for a relationship key, in the App language. The key is
+  /// what is sent; see [relationLabel].
+  String _relationLabel(BuildContext context, String relation) =>
+      relationLabel(context.l10n, relation);
 
   /// A short, top-aligned acknowledgement that leaves the composer and its
   /// actions unobscured. Both relationship confirmation paths use this rather
@@ -1258,7 +1259,7 @@ class WorldActionsButton extends StatelessWidget {
     required String relation,
     bool correction = false,
   }) {
-    final relationLabel = _relationLabel(relation).toLowerCase();
+    final relationLabel = _relationLabel(context, relation).toLowerCase();
     final action = correction ? 'updated' : 'confirmed';
     showEverloreNotice(
       context,

@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 
 import '../../../core/telemetry/telemetry.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +6,17 @@ import 'package:equatable/equatable.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/models/world_template.dart';
 import '../data/creator_repository.dart';
+
+/// Error codes the server is to send for the two forge refusals the app words
+/// itself (the daily limit; Premium or Creator only). Until it does, the
+/// English-message match in `_friendly` keeps an older server working.
+const String kForgeRateLimitedCode = 'forge_rate_limited';
+const String kForgeMembershipCode = 'forge_needs_membership';
+
+const String _kForgeRestMessage =
+    'The forge needs rest — only 5 worlds may be crafted per day.';
+const String _kForgeMembershipMessage =
+    'Only Premium and Creator wielders may forge worlds.';
 
 class StatEntry extends Equatable {
   final String name;
@@ -635,17 +646,28 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
     };
   }
 
+  @visibleForTesting
+  String friendlyError(Object e) => _friendly(e);
+
   String _friendly(Object e) {
     if (e is ApiException) {
       final m = e.message;
+      // The server's `code` decides when it sends one; the English match below
+      // is only for a server that predates codes, and goes once step 5 lands.
+      final code = e.code;
+      if (code != null && code.isNotEmpty) {
+        if (code == kForgeRateLimitedCode) return _kForgeRestMessage;
+        if (code == kForgeMembershipCode) return _kForgeMembershipMessage;
+        return m;
+      }
       if (e.statusCode == 429 &&
           m.toLowerCase().contains('template creation rate')) {
-        return 'The forge needs rest — only 5 worlds may be crafted per day.';
+        return _kForgeRestMessage;
       }
       if (e.statusCode == 403 &&
           m.toLowerCase().contains('premium') &&
           m.toLowerCase().contains('creator')) {
-        return 'Only Premium and Creator wielders may forge worlds.';
+        return _kForgeMembershipMessage;
       }
       return m;
     }

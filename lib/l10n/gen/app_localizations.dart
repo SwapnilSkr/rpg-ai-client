@@ -129,6 +129,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Needed before a world with mature themes will open.'**
   String get settingsMatureSubtitle;
+
+  /// Text put in the message box when the player picks a bond action; written in the story's language, not the app's.
+  ///
+  /// In en, this message translates to:
+  /// **'*I approach {name}.* '**
+  String bondDraftApproach(String name);
+
+  /// Text put in the message box when the player picks a bond action; written in the story's language, not the app's.
+  ///
+  /// In en, this message translates to:
+  /// **'*I turn to {name}.* \"How are you feeling?\" '**
+  String bondDraftCheckIn(String name);
+
+  /// Text put in the message box when the player picks a bond action; written in the story's language, not the app's.
+  ///
+  /// In en, this message translates to:
+  /// **'*I set out to find {name}.* '**
+  String bondDraftSeekOut(String name);
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother'**
+  String get relationMother;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Father'**
+  String get relationFather;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Sister'**
+  String get relationSister;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Brother'**
+  String get relationBrother;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Daughter'**
+  String get relationDaughter;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Son'**
+  String get relationSon;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Aunt'**
+  String get relationAunt;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncle'**
+  String get relationUncle;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandmother'**
+  String get relationGrandmother;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Grandfather'**
+  String get relationGrandfather;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Niece'**
+  String get relationNiece;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Nephew'**
+  String get relationNephew;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Cousin'**
+  String get relationCousin;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Wife'**
+  String get relationWife;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Husband'**
+  String get relationHusband;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiancé'**
+  String get relationFiance;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiancée'**
+  String get relationFiancee;
+
+  /// A family relationship as the player picks it; the value sent to the server stays English.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get relationPartner;
 }
 
 class _AppLocalizationsDelegate
