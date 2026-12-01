@@ -144,12 +144,14 @@ class ReminderService {
   Future<void> onAnchor({
     required String instanceId,
     required String worldTitle,
+    String? storyLanguage,
   }) => _serial(() async {
     if (!_ready || instanceId.isEmpty) return;
     final anchor = ReminderAnchor(
       instanceId: instanceId,
       worldTitle: worldTitle,
       at: _now(),
+      storyLanguage: storyLanguage,
     );
     _record = _record.copyWith(anchor: anchor);
     await _store.save(_record);
@@ -255,7 +257,7 @@ class ReminderService {
         await _plugin.zonedSchedule(
           id: _idBase + r.nth,
           title: title,
-          body: r.body,
+          body: r.bodyIn(anchor.storyLanguage),
           // An instant, so the device's own clock decides the wall time even
           // when the zone lookup above fell back to UTC.
           scheduledDate: tz.TZDateTime.from(r.at, tz.local),

@@ -1606,5 +1606,14 @@
   "notificationStoryGone": "Esa historia ya no está.",
   "playTravelFromTo": "Viajó de {origin} a {destination}",
   "playTravelTo": "Viajó a {destination}",
-  "playTravelDeparted": "Partió de {origin}"
+  "playTravelDeparted": "Partió de {origin}",
+  "reminderBody1": "Tu historia te espera donde la dejaste.",
+  "reminderBody2": "La historia no ha avanzado sin ti.",
+  "reminderBody3": "Tu lugar en la historia sigue guardado.",
+  "membershipStoreUnreachable": "No se pudo conectar con la tienda. Inténtalo de nuevo en un momento.",
+  "membershipStoreCouldNotFinish": "La tienda no pudo completar esta compra.",
+  "membershipStoreCouldNotConfirm": "Aún no pudimos confirmar esta compra. Se restaurará de forma segura cuando vuelvas a abrir Everlore.",
+  "membershipStoreCouldNotStart": "La tienda no pudo iniciar esta compra.",
+  "moderationUnknownCreator": "Cuenta desconocida",
+  "moderationUntitledWorld": "Mundo sin título"
 }

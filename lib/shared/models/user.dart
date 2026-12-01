@@ -111,6 +111,10 @@ class User {
   /// Turns a guest has used of their allowance. Only meaningful when [guest].
   final int? guestTurns;
 
+  /// Story languages the server offers, English first. Empty until the server
+  /// sends them (an older cached user).
+  final List<String> replyLanguages;
+
   const User({
     required this.id,
     required this.email,
@@ -123,6 +127,7 @@ class User {
     this.ageConfirmedAt,
     this.guest = false,
     this.guestTurns,
+    this.replyLanguages = const [],
   });
 
   bool get canAccessForge =>
@@ -140,6 +145,7 @@ class User {
     DateTime? ageConfirmedAt,
     bool? guest,
     int? guestTurns,
+    List<String>? replyLanguages,
   }) {
     return User(
       id: id ?? this.id,
@@ -153,6 +159,7 @@ class User {
       ageConfirmedAt: ageConfirmedAt ?? this.ageConfirmedAt,
       guest: guest ?? this.guest,
       guestTurns: guestTurns ?? this.guestTurns,
+      replyLanguages: replyLanguages ?? this.replyLanguages,
     );
   }
 
@@ -172,7 +179,12 @@ class User {
           ? DateTime.tryParse(json['age_confirmed_at'] as String)
           : null,
       guest: json['guest'] == true,
-      guestTurns: json['guest_turns'] is int ? json['guest_turns'] as int : null,
+      guestTurns: json['guest_turns'] is int
+          ? json['guest_turns'] as int
+          : null,
+      replyLanguages: json['reply_languages'] is List
+          ? (json['reply_languages'] as List).whereType<String>().toList()
+          : const [],
     );
   }
 
@@ -189,5 +201,6 @@ class User {
       'age_confirmed_at': ageConfirmedAt!.toIso8601String(),
     if (guest) 'guest': true,
     if (guestTurns != null) 'guest_turns': guestTurns,
+    if (replyLanguages.isNotEmpty) 'reply_languages': replyLanguages,
   };
 }

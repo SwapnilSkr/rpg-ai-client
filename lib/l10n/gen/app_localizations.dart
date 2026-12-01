@@ -9746,6 +9746,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Departed {origin}'**
   String playTravelDeparted(String origin);
+
+  /// First reminder line shown on the lock screen, one day after the last turn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is waiting where you left it.'**
+  String get reminderBody1;
+
+  /// Second reminder line shown on the lock screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The story hasn\'t moved on without you.'**
+  String get reminderBody2;
+
+  /// Third reminder line shown on the lock screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place in the story is still held.'**
+  String get reminderBody3;
+
+  /// Notice when the app store connection fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The store could not be reached. Try again in a moment.'**
+  String get membershipStoreUnreachable;
+
+  /// Notice when the store reports an error on a purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'The store could not finish this purchase.'**
+  String get membershipStoreCouldNotFinish;
+
+  /// Notice when server verification of a purchase failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not confirm this purchase yet. It will be restored safely when you reopen Everlore.'**
+  String get membershipStoreCouldNotConfirm;
+
+  /// Error when the store refuses to open a purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'The store could not start this purchase.'**
+  String get membershipStoreCouldNotStart;
+
+  /// Fallback name for a blocked creator whose username is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get moderationUnknownCreator;
+
+  /// Fallback title for a hidden world whose title is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled world'**
+  String get moderationUntitledWorld;
 }
 
 class _AppLocalizationsDelegate

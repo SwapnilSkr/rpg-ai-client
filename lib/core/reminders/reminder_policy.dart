@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../l10n/story_strings.dart';
+
 /// Pure rules for story reminders: when they fire, what they say, and when the
 /// player is asked. No platform calls here, so every rule is unit-testable.
 
@@ -65,6 +67,17 @@ class PlannedReminder {
   final DateTime at;
 
   String get body => reminderBodies[nth - 1];
+
+  /// The line in the story's language. No language (or one the app has no file
+  /// for) reads English, the same text as [body].
+  String bodyIn(String? storyLanguage) {
+    final s = storyStrings(storyLanguage);
+    return switch (nth) {
+      1 => s.reminderBody1,
+      2 => s.reminderBody2,
+      _ => s.reminderBody3,
+    };
+  }
 
   @override
   String toString() => 'PlannedReminder($nth, $at)';

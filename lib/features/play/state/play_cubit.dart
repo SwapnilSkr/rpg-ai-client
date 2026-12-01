@@ -2930,6 +2930,7 @@ class PlayCubit extends Cubit<PlayState> {
       ReminderService.instance.onAnchor(
         instanceId: instanceId,
         worldTitle: title,
+        storyLanguage: state.instance?.replyLanguage,
       ),
     );
   }

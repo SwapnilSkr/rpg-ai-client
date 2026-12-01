@@ -5662,4 +5662,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String playTravelDeparted(String origin) {
     return 'Departed $origin';
   }
+
+  @override
+  String get reminderBody1 => 'Your story is waiting where you left it.';
+
+  @override
+  String get reminderBody2 => 'The story hasn\'t moved on without you.';
+
+  @override
+  String get reminderBody3 => 'Your place in the story is still held.';
+
+  @override
+  String get membershipStoreUnreachable =>
+      'The store could not be reached. Try again in a moment.';
+
+  @override
+  String get membershipStoreCouldNotFinish =>
+      'The store could not finish this purchase.';
+
+  @override
+  String get membershipStoreCouldNotConfirm =>
+      'We could not confirm this purchase yet. It will be restored safely when you reopen Everlore.';
+
+  @override
+  String get membershipStoreCouldNotStart =>
+      'The store could not start this purchase.';
+
+  @override
+  String get moderationUnknownCreator => 'Unknown';
+
+  @override
+  String get moderationUntitledWorld => 'Untitled world';
 }

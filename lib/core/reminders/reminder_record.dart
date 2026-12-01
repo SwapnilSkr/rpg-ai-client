@@ -6,16 +6,22 @@ class ReminderAnchor {
     required this.instanceId,
     required this.worldTitle,
     required this.at,
+    this.storyLanguage,
   });
 
   final String instanceId;
   final String worldTitle;
   final DateTime at;
 
+  /// The story's `reply_language`, so the reminder speaks it. Null for an
+  /// anchor saved before this existed: its lines are English, as they were.
+  final String? storyLanguage;
+
   Map<String, Object?> toJson() => {
     'instanceId': instanceId,
     'worldTitle': worldTitle,
     'at': at.toIso8601String(),
+    if (storyLanguage != null) 'storyLanguage': storyLanguage,
   };
 
   static ReminderAnchor? fromJson(Object? raw) {
@@ -29,6 +35,9 @@ class ReminderAnchor {
           ? raw['worldTitle'] as String
           : '',
       at: at,
+      storyLanguage: raw['storyLanguage'] is String
+          ? raw['storyLanguage'] as String
+          : null,
     );
   }
 }

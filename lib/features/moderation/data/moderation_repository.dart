@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 
 /// Why a player is reporting something.
@@ -61,7 +62,7 @@ class BlockedCreator {
 
   factory BlockedCreator.fromJson(Map<String, dynamic> json) => BlockedCreator(
     id: json['id'] as String? ?? '',
-    username: json['username'] as String? ?? 'Unknown',
+    username: json['username'] as String? ?? appL10n().moderationUnknownCreator,
   );
 }
 
@@ -79,7 +80,7 @@ class BlockedWorld {
 
   factory BlockedWorld.fromJson(Map<String, dynamic> json) => BlockedWorld(
     id: json['id'] as String? ?? '',
-    title: json['title'] as String? ?? 'Untitled world',
+    title: json['title'] as String? ?? appL10n().moderationUntitledWorld,
     imageUrl: json['image_url'] as String? ?? '',
   );
 }
@@ -115,7 +116,8 @@ class ModerationRepository {
 
   /// Worlds hidden locally this session, so list screens can filter optimistically.
   static bool isHidden({required String worldId, required String creatorId}) =>
-      _blockedWorldIds.contains(worldId) || _blockedCreatorIds.contains(creatorId);
+      _blockedWorldIds.contains(worldId) ||
+      _blockedCreatorIds.contains(creatorId);
 
   static void clearLocalBlocks() {
     _blockedWorldIds.clear();
@@ -139,8 +141,7 @@ class ModerationRepository {
         'reason': reason.wire,
         if (characterId != null && targetType != 'chat_line')
           'character_id': characterId,
-        if (text != null && targetType != 'chat_line')
-          'text': text,
+        if (text != null && targetType != 'chat_line') 'text': text,
         if (details != null && details.trim().isNotEmpty)
           'details': details.trim(),
       },

@@ -5,6 +5,7 @@ import '../../../core/telemetry/telemetry.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 import '../../../core/auth/auth_service.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 
 class BillingWallet {
@@ -186,9 +187,7 @@ class BillingRepository {
     _started = true;
     _purchaseSub = _play.purchaseStream.listen(
       _handlePurchases,
-      onError: (Object _) => _errors.add(
-        'The store could not be reached. Try again in a moment.',
-      ),
+      onError: (Object _) => _errors.add(appL10n().membershipStoreUnreachable),
     );
     return _play.isAvailable();
   }
@@ -213,7 +212,7 @@ class BillingRepository {
     if (!started) {
       throw ApiException(
         statusCode: 503,
-        message: 'The store could not start this purchase.',
+        message: appL10n().membershipStoreCouldNotStart,
       );
     }
   }
@@ -225,8 +224,7 @@ class BillingRepository {
       try {
         if (purchase.status == PurchaseStatus.error) {
           _errors.add(
-            purchase.error?.message ??
-                'The store could not finish this purchase.',
+            purchase.error?.message ?? appL10n().membershipStoreCouldNotFinish,
           );
         } else if (purchase.status == PurchaseStatus.purchased ||
             purchase.status == PurchaseStatus.restored) {
@@ -249,9 +247,7 @@ class BillingRepository {
           });
         }
       } catch (error) {
-        _errors.add(
-          'We could not confirm this purchase yet. It will be restored safely when you reopen Everlore.',
-        );
+        _errors.add(appL10n().membershipStoreCouldNotConfirm);
       } finally {
         // Do not acknowledge before server-side verification. Leaving an
         // unverified purchase pending lets Play deliver it again after a

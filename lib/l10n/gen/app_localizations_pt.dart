@@ -5745,4 +5745,35 @@ class AppLocalizationsPt extends AppLocalizations {
   String playTravelDeparted(String origin) {
     return 'Partiu de $origin';
   }
+
+  @override
+  String get reminderBody1 => 'Sua história está esperando onde você parou.';
+
+  @override
+  String get reminderBody2 => 'A história não seguiu em frente sem você.';
+
+  @override
+  String get reminderBody3 => 'Seu lugar na história continua guardado.';
+
+  @override
+  String get membershipStoreUnreachable =>
+      'Não foi possível conectar à loja. Tente de novo em instantes.';
+
+  @override
+  String get membershipStoreCouldNotFinish =>
+      'A loja não conseguiu concluir esta compra.';
+
+  @override
+  String get membershipStoreCouldNotConfirm =>
+      'Ainda não conseguimos confirmar esta compra. Ela será restaurada com segurança quando você reabrir o Everlore.';
+
+  @override
+  String get membershipStoreCouldNotStart =>
+      'A loja não conseguiu iniciar esta compra.';
+
+  @override
+  String get moderationUnknownCreator => 'Conta desconhecida';
+
+  @override
+  String get moderationUntitledWorld => 'Mundo sem título';
 }
