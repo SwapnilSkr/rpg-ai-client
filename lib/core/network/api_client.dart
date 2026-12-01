@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../config/env.dart';
 import '../guest/sign_in_required.dart';
 import '../storage/secure_storage.dart';
+import '../app_version_headers.dart';
 
 class ApiClient {
   static final _client = http.Client();
@@ -13,6 +14,7 @@ class ApiClient {
     return {
       if (json) 'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
+      ...AppVersionHeaders.current,
     };
   }
 

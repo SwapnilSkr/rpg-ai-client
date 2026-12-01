@@ -15,6 +15,7 @@ import '../notifications/on_screen.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage.dart';
 import '../telemetry/telemetry.dart';
+import '../app_version_headers.dart';
 
 /// The one Android channel a character's message arrives on. The manifest
 /// names it as the default; the server's payload doesn't name a channel.
@@ -339,6 +340,7 @@ class PushService {
       Uri.parse('${AppConfig.apiBaseUrl}/auth/push-token'),
     );
     request.headers['Content-Type'] = 'application/json';
+    request.headers.addAll(AppVersionHeaders.current);
     if (session != null) request.headers['Authorization'] = 'Bearer $session';
     request.body = jsonEncode({'token': token});
     final response = await http.Response.fromStream(await request.send());

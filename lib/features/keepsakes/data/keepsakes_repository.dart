@@ -5,6 +5,7 @@ import '../../../core/config/env.dart';
 import '../../../core/storage/secure_storage.dart';
 import '../../home/data/home_repository.dart';
 import '../models/keepsake_item.dart';
+import '../../../core/app_version_headers.dart';
 
 abstract class KeepsakesRepository {
   Future<KeepsakesPage> getKeepsakes({
@@ -41,6 +42,7 @@ class HttpKeepsakesRepository implements KeepsakesRepository {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
       if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+      ...AppVersionHeaders.current,
     };
   }
 

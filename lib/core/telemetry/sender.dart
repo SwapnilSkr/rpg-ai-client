@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 
 import '../config/env.dart';
 import 'queue.dart';
+import '../app_version_headers.dart';
 
 const int maxEventsPerBatch = 100;
 const int maxErrorsPerBatch = 10;
@@ -208,6 +209,7 @@ class HttpTelemetryTransport implements TelemetryTransport {
             headers: {
               'Content-Type': 'application/json',
               if (token != null) 'Authorization': 'Bearer $token',
+              ...AppVersionHeaders.current,
             },
             body: body,
           )

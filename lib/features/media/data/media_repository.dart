@@ -4,6 +4,7 @@ import '../../../core/config/env.dart';
 import '../../../core/storage/secure_storage.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../models/media_usage.dart';
+import '../../../core/app_version_headers.dart';
 
 class MediaUnvoiceableException implements Exception {
   final String message;
@@ -104,6 +105,7 @@ class MediaRepository {
     return {
       'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
+      ...AppVersionHeaders.current,
     };
   }
 

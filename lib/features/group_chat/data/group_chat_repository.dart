@@ -7,6 +7,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/storage/secure_storage.dart';
 import '../../chronicle/data/chronicle_repository.dart';
 import '../models/group_chat_models.dart';
+import '../../../core/app_version_headers.dart';
 
 /// The HTTP side of a group chat: thread list, bonds, actions, and opening a
 /// thread that has a message waiting.
@@ -147,6 +148,7 @@ class HttpGroupChatRepository implements GroupChatRepository {
         headers: {
           'Content-Type': 'application/json',
           if (token != null) 'Authorization': 'Bearer $token',
+          ...AppVersionHeaders.current,
         },
         body: jsonEncode({'character_id': characterId, 'text': text}),
       );

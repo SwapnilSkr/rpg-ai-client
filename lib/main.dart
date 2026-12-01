@@ -29,6 +29,7 @@ import 'features/group_chat/state/chats_cubit.dart';
 import 'features/notifications/presentation/widgets/notification_banner.dart';
 import 'features/notifications/state/notifications_cubit.dart';
 import 'core/rating/rating_prompt.dart';
+import 'core/app_version_headers.dart';
 import 'core/l10n/app_language.dart';
 import 'core/l10n/l10n.dart';
 
@@ -36,6 +37,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // The review prompt's quiet period counts from here.
   RatingPrompt.instance.attachLifecycle();
+  // The version headers every API request carries; read once, never awaited.
+  AppVersionHeaders.warm();
   // Started first and awaited just before runApp: its disk and device reads
   // overlap the startup work below instead of adding to the first frame, and
   // the error handlers still exist before the app runs. It never throws: a
