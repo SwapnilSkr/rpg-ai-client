@@ -74,6 +74,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _slideDir = 1;
   bool _bootstrapping = true;
 
+  /// The server's story languages: the widget's (tests) or the cached account's.
+  List<String> _serverCodes = const [];
+
   late final GuideFigureController _guideCtrl = GuideFigureController();
   late final StarterChoices _starterChoices = StarterChoices(
     loader: widget.starterChoicesLoader,
@@ -124,6 +127,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _bootstrap() async {
     final user = await AuthService.getCachedUser();
+    _serverCodes = widget.serverCodes.isNotEmpty
+        ? widget.serverCodes
+        : (user?.replyLanguages ?? const []);
     final start = await resolveStartStepV2(user: user);
     if (!mounted) return;
 
@@ -172,7 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       final hint = noaLanguageLine(
         visible: kAppLanguageVisible,
         phone: devicePrimaryLanguage(),
-        serverCodes: widget.serverCodes,
+        serverCodes: _serverCodes,
       );
       if (hint != null) return '$base $hint';
     }
