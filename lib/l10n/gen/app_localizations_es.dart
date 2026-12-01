@@ -5471,4 +5471,247 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get moderationReasonOtherBlurb =>
       'Cuéntanos qué ocurre con tus propias palabras.';
+
+  @override
+  String get homeLoadRealmsError => 'No se pudieron cargar tus reinos.';
+
+  @override
+  String get homeLoadMoreRealmsError => 'No se pudieron cargar más reinos.';
+
+  @override
+  String get homeOpenRealmError => 'No se pudo abrir ese reino.';
+
+  @override
+  String get homeArchiveRealmError => 'No se pudo archivar ese reino.';
+
+  @override
+  String get homeDeleteRealmError => 'No se pudo eliminar ese reino.';
+
+  @override
+  String get playQueuedRewindSettling =>
+      'La historia aún está retrocediendo — tu mensaje está en cola.';
+
+  @override
+  String get playQueuedPreviousTurn =>
+      'Terminando el turno anterior — tu mensaje está en cola.';
+
+  @override
+  String get playGatheringScene => 'Reuniendo la escena…';
+
+  @override
+  String get playWorldStumbled => 'El mundo tropezó — intentándolo de nuevo…';
+
+  @override
+  String get playReconnectingScene => 'Reconectando esta escena…';
+
+  @override
+  String get playReplayFailed => 'No se pudo repetir esta respuesta.';
+
+  @override
+  String get playSceneNotSaved =>
+      'No se pudo guardar esta escena. Inténtalo de nuevo.';
+
+  @override
+  String get playSceneNotStarted =>
+      'No se pudo iniciar la escena. Inténtalo de nuevo.';
+
+  @override
+  String get playMomentUnseen => 'Este momento se queda sin imagen.';
+
+  @override
+  String get playMediaPictureFailed => 'No se pudo crear esta imagen.';
+
+  @override
+  String get playMediaFilmFailed => 'No se pudo crear esta película.';
+
+  @override
+  String get playMediaVoiceFailed => 'No se pudo reproducir esta voz.';
+
+  @override
+  String get playSignInToLoad => 'Inicia sesión para cargar este mundo.';
+
+  @override
+  String get playSaveRelationshipError => 'No se pudo guardar la relación.';
+
+  @override
+  String get playSaveCharacterError =>
+      'No se pudieron guardar los cambios del personaje.';
+
+  @override
+  String get playUpdateDetailError =>
+      'No se pudo actualizar el detalle de la historia.';
+
+  @override
+  String get playReuseProtagonistError =>
+      'No se pudo reutilizar ese protagonista.';
+
+  @override
+  String get playTrackCharacterError =>
+      'No se pudo seguir a este personaje. Inténtalo de nuevo.';
+
+  @override
+  String get playUpdateSettingsError =>
+      'No se pudieron actualizar los ajustes. Inténtalo de nuevo.';
+
+  @override
+  String get playResetError =>
+      'No se pudo reiniciar esta historia. Inténtalo de nuevo.';
+
+  @override
+  String get playRewindConfirmError =>
+      'No se pudo confirmar el retroceso. Reconectando con tu historia…';
+
+  @override
+  String get playSaveEditError =>
+      'No se pudo guardar la edición. Inténtalo de nuevo.';
+
+  @override
+  String get playReplayTimedOut =>
+      'La repetición tardó demasiado. Inténtalo de nuevo.';
+
+  @override
+  String get playLostConnectionUnsaved =>
+      'Se perdió la conexión antes de guardar esta escena. Inténtalo de nuevo.';
+
+  @override
+  String get playQueuedUntilReconnect =>
+      'Tu mensaje está en cola hasta que la historia se reconecte.';
+
+  @override
+  String get playSendingWhenSettles => 'Enviando cuando esta escena termine…';
+
+  @override
+  String get forgeRestMessage =>
+      'La forja necesita descansar — solo se pueden crear 5 mundos al día.';
+
+  @override
+  String get forgeMembershipMessage =>
+      'Solo quienes tienen el plan Premium o Creador pueden forjar mundos.';
+
+  @override
+  String get forgeSessionFadedContinue =>
+      'Tu sesión expiró. Inicia sesión para continuar.';
+
+  @override
+  String get forgeSessionFadedAgain =>
+      'Tu sesión expiró. Inicia sesión de nuevo para continuar.';
+
+  @override
+  String get forgeAlreadyReleased => 'Este mundo ya fue liberado al reino.';
+
+  @override
+  String get forgeFlickered => 'La forja arcana titubeó. Inténtalo de nuevo.';
+
+  @override
+  String get forgeDraftNeedsPremium =>
+      'Crear un borrador de mundo para ti requiere el plan Premium o Creador.';
+
+  @override
+  String get creatorTooManyDrafts =>
+      'Demasiados borradores — inténtalo de nuevo en un momento.';
+
+  @override
+  String get forgeDraftFailed =>
+      'No se pudo crear el borrador del mundo. Inténtalo de nuevo.';
+
+  @override
+  String get creatorImageNeedsPremium =>
+      'Subir y generar imágenes requiere el plan Premium o Creador.';
+
+  @override
+  String get creatorTooManyImages =>
+      'Demasiadas solicitudes de imagen — inténtalo de nuevo en un momento.';
+
+  @override
+  String get creatorImageFailed =>
+      'No se pudo procesar la imagen. Inténtalo de nuevo.';
+
+  @override
+  String get forgeNeedsVitalForce =>
+      'Define al menos una Fuerza Vital — quien aventura necesita atributos medibles.';
+
+  @override
+  String get forgeVitalForceNeedsDescription =>
+      'Cada Fuerza Vital necesita una descripción.';
+
+  @override
+  String get characterDraftNeedsPremium =>
+      'Crear un borrador de personaje para ti requiere el plan Premium o Creador.';
+
+  @override
+  String get characterDraftFailed =>
+      'No se pudo crear el borrador del personaje. Inténtalo de nuevo.';
+
+  @override
+  String get characterNeedsBasics =>
+      'Dale a tu personaje un nombre, una frase de presentación y una personalidad.';
+
+  @override
+  String get characterCreateNeedsPremium =>
+      'Crear personajes requiere una cuenta Premium o Creador.';
+
+  @override
+  String get characterCreateTooMany =>
+      'Demasiadas creaciones por ahora — inténtalo de nuevo más tarde.';
+
+  @override
+  String get characterCreateFailed =>
+      'Algo salió mal al crear tu personaje. Inténtalo de nuevo.';
+
+  @override
+  String get forgePresetHealthDescription =>
+      'Cuánto daño puedes aguantar antes de caer.';
+
+  @override
+  String get forgePresetManaDescription =>
+      'La magia que aún te queda por usar.';
+
+  @override
+  String get forgePresetSanityDescription =>
+      'Qué tan firme se mantiene tu mente.';
+
+  @override
+  String get forgePresetHonourDescription =>
+      'Cómo juzgan los demás tu palabra y tus actos.';
+
+  @override
+  String get forgePresetGoldDescription => 'Las monedas que llevas.';
+
+  @override
+  String get forgePresetStrengthDescription => 'Tu fuerza física bruta.';
+
+  @override
+  String get errorConnectivity =>
+      'No se pudo conectar con Everlore. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get pushChannelName => 'Mensajes';
+
+  @override
+  String get pushChannelDescription => 'Mensajes de las personas de tus chats.';
+
+  @override
+  String get reminderChannelDescription =>
+      'Un recordatorio amable cuando tu historia te esté esperando.';
+
+  @override
+  String get notificationFilmGone => 'Esa película ya no está.';
+
+  @override
+  String get notificationStoryGone => 'Esa historia ya no está.';
+
+  @override
+  String playTravelFromTo(String origin, String destination) {
+    return 'Viajó de $origin a $destination';
+  }
+
+  @override
+  String playTravelTo(String destination) {
+    return 'Viajó a $destination';
+  }
+
+  @override
+  String playTravelDeparted(String origin) {
+    return 'Partió de $origin';
+  }
 }

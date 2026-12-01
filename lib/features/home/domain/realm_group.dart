@@ -1,3 +1,4 @@
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/models/world_instance.dart';
 
 /// One published world the player has entered — may have several stories in progress.
@@ -21,7 +22,7 @@ class RealmGroup {
   String get title =>
       template?['title'] as String? ??
       latest.template?['title'] as String? ??
-      'Untitled Realm';
+      appL10n().realmUntitled;
 }
 
 RealmGroup realmGroupFromJson(Map<String, dynamic> json) {

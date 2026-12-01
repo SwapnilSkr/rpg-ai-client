@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import '../network/api_client.dart';
 import '../telemetry/telemetry.dart';
 
@@ -41,8 +42,7 @@ bool isConnectivityError(Object error) {
 
 /// What to show a player when the network is the problem. Deliberately names
 /// no host, no route, and no OS error code.
-const String connectivityMessage =
-    'Could not reach Everlore. Check your connection and try again.';
+String get connectivityMessage => appL10n().errorConnectivity;
 
 /// Counts the failure a player is about to be shown. Sends the kind of error
 /// and the HTTP status, never the text: an ApiException's message is written

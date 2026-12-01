@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../core/l10n/l10n.dart';
 import '../../features/media/models/spoken_line.dart';
 import '../../features/media/models/turn_media.dart';
 
@@ -462,11 +463,11 @@ class TravelMove {
     final f = from?.trim();
     final t = to?.trim();
     if (f != null && f.isNotEmpty && t != null && t.isNotEmpty) {
-      return 'Traveled from $f to $t';
+      return appL10n().playTravelFromTo(f, t);
     }
-    if (t != null && t.isNotEmpty) return 'Traveled to $t';
-    if (f != null && f.isNotEmpty) return 'Departed $f';
-    return 'Traveled';
+    if (t != null && t.isNotEmpty) return appL10n().playTravelTo(t);
+    if (f != null && f.isNotEmpty) return appL10n().playTravelDeparted(f);
+    return appL10n().playTraveledFallback;
   }
 
   static TravelMove? fromAny(dynamic raw) {

@@ -9350,6 +9350,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tell us what is wrong in your own words.'**
   String get moderationReasonOtherBlurb;
+
+  /// Home notice when the realm list fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your realms.'**
+  String get homeLoadRealmsError;
+
+  /// Home notice when the next page of realms fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more realms.'**
+  String get homeLoadMoreRealmsError;
+
+  /// Home notice when opening a realm fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open that realm.'**
+  String get homeOpenRealmError;
+
+  /// Home notice when archiving a realm fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not archive that realm.'**
+  String get homeArchiveRealmError;
+
+  /// Home notice when deleting a realm fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that realm.'**
+  String get homeDeleteRealmError;
+
+  /// Notice while a rewind finishes and the player's message waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewind still settling — your message is queued.'**
+  String get playQueuedRewindSettling;
+
+  /// Notice while the previous turn finishes and the player's message waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing the previous turn — your message is queued.'**
+  String get playQueuedPreviousTurn;
+
+  /// Notice while the scene starts to generate.
+  ///
+  /// In en, this message translates to:
+  /// **'Gathering the scene…'**
+  String get playGatheringScene;
+
+  /// Notice while a turn is retried after a hiccup.
+  ///
+  /// In en, this message translates to:
+  /// **'The world stumbled — trying again…'**
+  String get playWorldStumbled;
+
+  /// Notice while a streaming scene reconnects.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting this scene…'**
+  String get playReconnectingScene;
+
+  /// Error when replaying a turn's response fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not replay this response.'**
+  String get playReplayFailed;
+
+  /// Error when a scene could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'This scene could not be saved. Please try again.'**
+  String get playSceneNotSaved;
+
+  /// Error when a scene could not start.
+  ///
+  /// In en, this message translates to:
+  /// **'The scene could not start. Please try again.'**
+  String get playSceneNotStarted;
+
+  /// Notice when a picture or film for a moment is not made.
+  ///
+  /// In en, this message translates to:
+  /// **'This moment stays unseen.'**
+  String get playMomentUnseen;
+
+  /// Notice when a picture fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create this picture.'**
+  String get playMediaPictureFailed;
+
+  /// Notice when a film fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create this film.'**
+  String get playMediaFilmFailed;
+
+  /// Notice when a voice line fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not play this voice.'**
+  String get playMediaVoiceFailed;
+
+  /// Error when a world is opened while signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to load this world.'**
+  String get playSignInToLoad;
+
+  /// Error when saving a relationship fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the relationship.'**
+  String get playSaveRelationshipError;
+
+  /// Error when saving character changes fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save character changes.'**
+  String get playSaveCharacterError;
+
+  /// Error when updating a story detail fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the story detail.'**
+  String get playUpdateDetailError;
+
+  /// Error when reusing a protagonist fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reuse that protagonist.'**
+  String get playReuseProtagonistError;
+
+  /// Error when tracking a character fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not track this character. Please try again.'**
+  String get playTrackCharacterError;
+
+  /// Error when story settings fail to update.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update settings. Please try again.'**
+  String get playUpdateSettingsError;
+
+  /// Error when resetting a playthrough fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reset this playthrough. Please try again.'**
+  String get playResetError;
+
+  /// Error when a rewind could not be confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not confirm the rewind. Reconnecting to your story…'**
+  String get playRewindConfirmError;
+
+  /// Error when saving an edited turn fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save edit. Please try again.'**
+  String get playSaveEditError;
+
+  /// Error when a replay times out.
+  ///
+  /// In en, this message translates to:
+  /// **'The replay timed out. Please try again.'**
+  String get playReplayTimedOut;
+
+  /// Error when the connection dropped before a scene was saved.
+  ///
+  /// In en, this message translates to:
+  /// **'We lost the connection before this scene could be saved. Please try again.'**
+  String get playLostConnectionUnsaved;
+
+  /// Notice while offline with a message waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message is queued until the story reconnects.'**
+  String get playQueuedUntilReconnect;
+
+  /// Notice while a message waits for the current scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending when this scene settles…'**
+  String get playSendingWhenSettles;
+
+  /// Forge notice when the daily world limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'The forge needs rest — only 5 worlds may be crafted per day.'**
+  String get forgeRestMessage;
+
+  /// Forge notice when the account has no creator plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Only Premium and Creator wielders may forge worlds.'**
+  String get forgeMembershipMessage;
+
+  /// Forge notice when the session has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has faded. Sign in to continue.'**
+  String get forgeSessionFadedContinue;
+
+  /// My worlds notice when the session has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has faded. Sign in again to continue.'**
+  String get forgeSessionFadedAgain;
+
+  /// My worlds notice when a world is already published.
+  ///
+  /// In en, this message translates to:
+  /// **'This world has already been released to the realm.'**
+  String get forgeAlreadyReleased;
+
+  /// Generic forge failure notice.
+  ///
+  /// In en, this message translates to:
+  /// **'The arcane forge flickered. Please try again.'**
+  String get forgeFlickered;
+
+  /// Forge notice when a draft is refused for the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting a world for you needs Premium or Creator.'**
+  String get forgeDraftNeedsPremium;
+
+  /// Notice when draft requests are rate limited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many drafts — try again shortly.'**
+  String get creatorTooManyDrafts;
+
+  /// Forge notice when a world draft fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not draft the world. Please try again.'**
+  String get forgeDraftFailed;
+
+  /// Notice when images are refused for the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Image uploads and generation need Premium or Creator.'**
+  String get creatorImageNeedsPremium;
+
+  /// Notice when image requests are rate limited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many image requests — try again shortly.'**
+  String get creatorTooManyImages;
+
+  /// Notice when an image fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not process the image. Please try again.'**
+  String get creatorImageFailed;
+
+  /// Forge notice when no Vital Force is defined.
+  ///
+  /// In en, this message translates to:
+  /// **'Define at least one Vital Force — adventurers need measurable attributes.'**
+  String get forgeNeedsVitalForce;
+
+  /// Forge notice when a Vital Force has no description.
+  ///
+  /// In en, this message translates to:
+  /// **'Each Vital Force needs a description.'**
+  String get forgeVitalForceNeedsDescription;
+
+  /// Create character notice when a draft is refused for the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting a character for you needs Premium or Creator.'**
+  String get characterDraftNeedsPremium;
+
+  /// Create character notice when a draft fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not draft the character. Please try again.'**
+  String get characterDraftFailed;
+
+  /// Create character notice when required fields are empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your character a name, a tagline, and a personality.'**
+  String get characterNeedsBasics;
+
+  /// Create character notice when the plan is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Character creation needs a Premium or Creator account.'**
+  String get characterCreateNeedsPremium;
+
+  /// Create character notice when rate limited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many creations for now — please try again later.'**
+  String get characterCreateTooMany;
+
+  /// Create character notice for any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong creating your character. Please try again.'**
+  String get characterCreateFailed;
+
+  /// Description saved with the quick-add Health stat; written into the world, so it follows the creator's language.
+  ///
+  /// In en, this message translates to:
+  /// **'How much harm you can take before you fall.'**
+  String get forgePresetHealthDescription;
+
+  /// Description saved with the quick-add Mana stat; written into the world, so it follows the creator's language.
+  ///
+  /// In en, this message translates to:
+  /// **'The magic you can still draw on.'**
+  String get forgePresetManaDescription;
+
+  /// Description saved with the quick-add Sanity stat; written into the world, so it follows the creator's language.
+  ///
+  /// In en, this message translates to:
+  /// **'How firmly your mind holds together.'**
+  String get forgePresetSanityDescription;
+
+  /// Description saved with the quick-add Honour stat; written into the world, so it follows the creator's language.
+  ///
+  /// In en, this message translates to:
+  /// **'How others judge your word and deeds.'**
+  String get forgePresetHonourDescription;
+
+  /// Description saved with the quick-add Gold stat; written into the world, so it follows the creator's language.
+  ///
+  /// In en, this message translates to:
+  /// **'The coin you carry.'**
+  String get forgePresetGoldDescription;
+
+  /// Description saved with the quick-add Strength stat; written into the world, so it follows the creator's language.
+  ///
+  /// In en, this message translates to:
+  /// **'Your raw physical might.'**
+  String get forgePresetStrengthDescription;
+
+  /// Shown when the network is the problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach Everlore. Check your connection and try again.'**
+  String get errorConnectivity;
+
+  /// Android notification channel name for chat messages (system settings).
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get pushChannelName;
+
+  /// Android notification channel description for chat messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from the people in your chats.'**
+  String get pushChannelDescription;
+
+  /// Android notification channel description for story reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle nudge when your story is waiting.'**
+  String get reminderChannelDescription;
+
+  /// Notice when a tapped notification points at a deleted film.
+  ///
+  /// In en, this message translates to:
+  /// **'That film is no longer there.'**
+  String get notificationFilmGone;
+
+  /// Notice when a tapped notification points at a deleted story.
+  ///
+  /// In en, this message translates to:
+  /// **'That story is no longer there.'**
+  String get notificationStoryGone;
+
+  /// Travel caption with both places.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveled from {origin} to {destination}'**
+  String playTravelFromTo(String origin, String destination);
+
+  /// Travel caption with only the destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveled to {destination}'**
+  String playTravelTo(String destination);
+
+  /// Travel caption with only the origin.
+  ///
+  /// In en, this message translates to:
+  /// **'Departed {origin}'**
+  String playTravelDeparted(String origin);
 }
 
 class _AppLocalizationsDelegate

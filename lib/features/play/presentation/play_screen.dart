@@ -514,12 +514,6 @@ class _PlayViewState extends State<_PlayView> {
     cubit.loadOlderEvents();
   }
 
-  bool _isInkLimitMessage(String? message) {
-    final normalized = message?.toLowerCase() ?? '';
-    return normalized.contains('story ink') ||
-        normalized.contains('not enough ink');
-  }
-
   void _showInkReserve(BuildContext context) {
     if (_inkModalVisible || !mounted) return;
     _inkModalVisible = true;
@@ -1965,7 +1959,7 @@ class _PlayViewState extends State<_PlayView> {
         _lastSeenTemplate = state.template;
         if (state.restingResetAt != null) {
           _showTheInkRests(ctx, state.restingResetAt);
-        } else if (_isInkLimitMessage(state.error)) {
+        } else if (isInkLimitError(state.error, code: state.errorCode)) {
           _showInkReserve(ctx);
         }
         // An authored failure told the player what to change. Give their words

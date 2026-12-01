@@ -6,6 +6,7 @@ import '../../features/keepsakes/models/keepsake_item.dart';
 import '../../features/keepsakes/presentation/widgets/keepsakes_viewer_screen.dart';
 import '../../features/notifications/models/app_notification.dart';
 import '../../shared/widgets/everlore_notice.dart';
+import '../l10n/l10n.dart';
 import '../network/api_client.dart';
 import 'on_screen.dart';
 
@@ -187,13 +188,13 @@ class NotificationOpener {
     }
     if (tap.opensFilm) {
       if (await _openFilm(tap.mediaId!)) return OpenResult.opened;
-      _notice('That film is no longer there.');
+      _notice(appL10n().notificationFilmGone);
       return OpenResult.gone;
     }
     final place = tap.place;
     if (place == null) return OpenResult.nothing;
     if (!await _saveExists(tap.instanceId)) {
-      _notice('That story is no longer there.');
+      _notice(appL10n().notificationStoryGone);
       onGone?.call(tap.instanceId);
       return OpenResult.gone;
     }

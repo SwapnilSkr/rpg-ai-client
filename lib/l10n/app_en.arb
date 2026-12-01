@@ -6496,5 +6496,287 @@
   "moderationReasonOtherBlurb": "Tell us what is wrong in your own words.",
   "@moderationReasonOtherBlurb": {
     "description": "Report reason blurb for other."
+  },
+  "homeLoadRealmsError": "Could not load your realms.",
+  "@homeLoadRealmsError": {
+    "description": "Home notice when the realm list fails to load."
+  },
+  "homeLoadMoreRealmsError": "Could not load more realms.",
+  "@homeLoadMoreRealmsError": {
+    "description": "Home notice when the next page of realms fails to load."
+  },
+  "homeOpenRealmError": "Could not open that realm.",
+  "@homeOpenRealmError": {
+    "description": "Home notice when opening a realm fails."
+  },
+  "homeArchiveRealmError": "Could not archive that realm.",
+  "@homeArchiveRealmError": {
+    "description": "Home notice when archiving a realm fails."
+  },
+  "homeDeleteRealmError": "Could not delete that realm.",
+  "@homeDeleteRealmError": {
+    "description": "Home notice when deleting a realm fails."
+  },
+  "playQueuedRewindSettling": "Rewind still settling — your message is queued.",
+  "@playQueuedRewindSettling": {
+    "description": "Notice while a rewind finishes and the player's message waits."
+  },
+  "playQueuedPreviousTurn": "Finishing the previous turn — your message is queued.",
+  "@playQueuedPreviousTurn": {
+    "description": "Notice while the previous turn finishes and the player's message waits."
+  },
+  "playGatheringScene": "Gathering the scene…",
+  "@playGatheringScene": {
+    "description": "Notice while the scene starts to generate."
+  },
+  "playWorldStumbled": "The world stumbled — trying again…",
+  "@playWorldStumbled": {
+    "description": "Notice while a turn is retried after a hiccup."
+  },
+  "playReconnectingScene": "Reconnecting this scene…",
+  "@playReconnectingScene": {
+    "description": "Notice while a streaming scene reconnects."
+  },
+  "playReplayFailed": "Could not replay this response.",
+  "@playReplayFailed": {
+    "description": "Error when replaying a turn's response fails."
+  },
+  "playSceneNotSaved": "This scene could not be saved. Please try again.",
+  "@playSceneNotSaved": {
+    "description": "Error when a scene could not be saved."
+  },
+  "playSceneNotStarted": "The scene could not start. Please try again.",
+  "@playSceneNotStarted": {
+    "description": "Error when a scene could not start."
+  },
+  "playMomentUnseen": "This moment stays unseen.",
+  "@playMomentUnseen": {
+    "description": "Notice when a picture or film for a moment is not made."
+  },
+  "playMediaPictureFailed": "Could not create this picture.",
+  "@playMediaPictureFailed": {
+    "description": "Notice when a picture fails."
+  },
+  "playMediaFilmFailed": "Could not create this film.",
+  "@playMediaFilmFailed": {
+    "description": "Notice when a film fails."
+  },
+  "playMediaVoiceFailed": "Could not play this voice.",
+  "@playMediaVoiceFailed": {
+    "description": "Notice when a voice line fails."
+  },
+  "playSignInToLoad": "Please sign in to load this world.",
+  "@playSignInToLoad": {
+    "description": "Error when a world is opened while signed out."
+  },
+  "playSaveRelationshipError": "Could not save the relationship.",
+  "@playSaveRelationshipError": {
+    "description": "Error when saving a relationship fails."
+  },
+  "playSaveCharacterError": "Could not save character changes.",
+  "@playSaveCharacterError": {
+    "description": "Error when saving character changes fails."
+  },
+  "playUpdateDetailError": "Could not update the story detail.",
+  "@playUpdateDetailError": {
+    "description": "Error when updating a story detail fails."
+  },
+  "playReuseProtagonistError": "Could not reuse that protagonist.",
+  "@playReuseProtagonistError": {
+    "description": "Error when reusing a protagonist fails."
+  },
+  "playTrackCharacterError": "Could not track this character. Please try again.",
+  "@playTrackCharacterError": {
+    "description": "Error when tracking a character fails."
+  },
+  "playUpdateSettingsError": "Could not update settings. Please try again.",
+  "@playUpdateSettingsError": {
+    "description": "Error when story settings fail to update."
+  },
+  "playResetError": "Could not reset this playthrough. Please try again.",
+  "@playResetError": {
+    "description": "Error when resetting a playthrough fails."
+  },
+  "playRewindConfirmError": "Could not confirm the rewind. Reconnecting to your story…",
+  "@playRewindConfirmError": {
+    "description": "Error when a rewind could not be confirmed."
+  },
+  "playSaveEditError": "Could not save edit. Please try again.",
+  "@playSaveEditError": {
+    "description": "Error when saving an edited turn fails."
+  },
+  "playReplayTimedOut": "The replay timed out. Please try again.",
+  "@playReplayTimedOut": {
+    "description": "Error when a replay times out."
+  },
+  "playLostConnectionUnsaved": "We lost the connection before this scene could be saved. Please try again.",
+  "@playLostConnectionUnsaved": {
+    "description": "Error when the connection dropped before a scene was saved."
+  },
+  "playQueuedUntilReconnect": "Your message is queued until the story reconnects.",
+  "@playQueuedUntilReconnect": {
+    "description": "Notice while offline with a message waiting."
+  },
+  "playSendingWhenSettles": "Sending when this scene settles…",
+  "@playSendingWhenSettles": {
+    "description": "Notice while a message waits for the current scene."
+  },
+  "forgeRestMessage": "The forge needs rest — only 5 worlds may be crafted per day.",
+  "@forgeRestMessage": {
+    "description": "Forge notice when the daily world limit is reached."
+  },
+  "forgeMembershipMessage": "Only Premium and Creator wielders may forge worlds.",
+  "@forgeMembershipMessage": {
+    "description": "Forge notice when the account has no creator plan."
+  },
+  "forgeSessionFadedContinue": "Your session has faded. Sign in to continue.",
+  "@forgeSessionFadedContinue": {
+    "description": "Forge notice when the session has expired."
+  },
+  "forgeSessionFadedAgain": "Your session has faded. Sign in again to continue.",
+  "@forgeSessionFadedAgain": {
+    "description": "My worlds notice when the session has expired."
+  },
+  "forgeAlreadyReleased": "This world has already been released to the realm.",
+  "@forgeAlreadyReleased": {
+    "description": "My worlds notice when a world is already published."
+  },
+  "forgeFlickered": "The arcane forge flickered. Please try again.",
+  "@forgeFlickered": {
+    "description": "Generic forge failure notice."
+  },
+  "forgeDraftNeedsPremium": "Drafting a world for you needs Premium or Creator.",
+  "@forgeDraftNeedsPremium": {
+    "description": "Forge notice when a draft is refused for the plan."
+  },
+  "creatorTooManyDrafts": "Too many drafts — try again shortly.",
+  "@creatorTooManyDrafts": {
+    "description": "Notice when draft requests are rate limited."
+  },
+  "forgeDraftFailed": "Could not draft the world. Please try again.",
+  "@forgeDraftFailed": {
+    "description": "Forge notice when a world draft fails."
+  },
+  "creatorImageNeedsPremium": "Image uploads and generation need Premium or Creator.",
+  "@creatorImageNeedsPremium": {
+    "description": "Notice when images are refused for the plan."
+  },
+  "creatorTooManyImages": "Too many image requests — try again shortly.",
+  "@creatorTooManyImages": {
+    "description": "Notice when image requests are rate limited."
+  },
+  "creatorImageFailed": "Could not process the image. Please try again.",
+  "@creatorImageFailed": {
+    "description": "Notice when an image fails."
+  },
+  "forgeNeedsVitalForce": "Define at least one Vital Force — adventurers need measurable attributes.",
+  "@forgeNeedsVitalForce": {
+    "description": "Forge notice when no Vital Force is defined."
+  },
+  "forgeVitalForceNeedsDescription": "Each Vital Force needs a description.",
+  "@forgeVitalForceNeedsDescription": {
+    "description": "Forge notice when a Vital Force has no description."
+  },
+  "characterDraftNeedsPremium": "Drafting a character for you needs Premium or Creator.",
+  "@characterDraftNeedsPremium": {
+    "description": "Create character notice when a draft is refused for the plan."
+  },
+  "characterDraftFailed": "Could not draft the character. Please try again.",
+  "@characterDraftFailed": {
+    "description": "Create character notice when a draft fails."
+  },
+  "characterNeedsBasics": "Give your character a name, a tagline, and a personality.",
+  "@characterNeedsBasics": {
+    "description": "Create character notice when required fields are empty."
+  },
+  "characterCreateNeedsPremium": "Character creation needs a Premium or Creator account.",
+  "@characterCreateNeedsPremium": {
+    "description": "Create character notice when the plan is missing."
+  },
+  "characterCreateTooMany": "Too many creations for now — please try again later.",
+  "@characterCreateTooMany": {
+    "description": "Create character notice when rate limited."
+  },
+  "characterCreateFailed": "Something went wrong creating your character. Please try again.",
+  "@characterCreateFailed": {
+    "description": "Create character notice for any other failure."
+  },
+  "forgePresetHealthDescription": "How much harm you can take before you fall.",
+  "@forgePresetHealthDescription": {
+    "description": "Description saved with the quick-add Health stat; written into the world, so it follows the creator's language."
+  },
+  "forgePresetManaDescription": "The magic you can still draw on.",
+  "@forgePresetManaDescription": {
+    "description": "Description saved with the quick-add Mana stat; written into the world, so it follows the creator's language."
+  },
+  "forgePresetSanityDescription": "How firmly your mind holds together.",
+  "@forgePresetSanityDescription": {
+    "description": "Description saved with the quick-add Sanity stat; written into the world, so it follows the creator's language."
+  },
+  "forgePresetHonourDescription": "How others judge your word and deeds.",
+  "@forgePresetHonourDescription": {
+    "description": "Description saved with the quick-add Honour stat; written into the world, so it follows the creator's language."
+  },
+  "forgePresetGoldDescription": "The coin you carry.",
+  "@forgePresetGoldDescription": {
+    "description": "Description saved with the quick-add Gold stat; written into the world, so it follows the creator's language."
+  },
+  "forgePresetStrengthDescription": "Your raw physical might.",
+  "@forgePresetStrengthDescription": {
+    "description": "Description saved with the quick-add Strength stat; written into the world, so it follows the creator's language."
+  },
+  "errorConnectivity": "Could not reach Everlore. Check your connection and try again.",
+  "@errorConnectivity": {
+    "description": "Shown when the network is the problem."
+  },
+  "pushChannelName": "Messages",
+  "@pushChannelName": {
+    "description": "Android notification channel name for chat messages (system settings)."
+  },
+  "pushChannelDescription": "Messages from the people in your chats.",
+  "@pushChannelDescription": {
+    "description": "Android notification channel description for chat messages."
+  },
+  "reminderChannelDescription": "A gentle nudge when your story is waiting.",
+  "@reminderChannelDescription": {
+    "description": "Android notification channel description for story reminders."
+  },
+  "notificationFilmGone": "That film is no longer there.",
+  "@notificationFilmGone": {
+    "description": "Notice when a tapped notification points at a deleted film."
+  },
+  "notificationStoryGone": "That story is no longer there.",
+  "@notificationStoryGone": {
+    "description": "Notice when a tapped notification points at a deleted story."
+  },
+  "playTravelFromTo": "Traveled from {origin} to {destination}",
+  "@playTravelFromTo": {
+    "description": "Travel caption with both places.",
+    "placeholders": {
+      "origin": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "playTravelTo": "Traveled to {destination}",
+  "@playTravelTo": {
+    "description": "Travel caption with only the destination.",
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "playTravelDeparted": "Departed {origin}",
+  "@playTravelDeparted": {
+    "description": "Travel caption with only the origin.",
+    "placeholders": {
+      "origin": {
+        "type": "String"
+      }
+    }
   }
 }

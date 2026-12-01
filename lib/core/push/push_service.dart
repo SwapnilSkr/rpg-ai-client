@@ -12,6 +12,7 @@ import '../auth/auth_service.dart';
 import '../config/env.dart';
 import '../notifications/notification_opener.dart';
 import '../notifications/on_screen.dart';
+import '../l10n/l10n.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage.dart';
 import '../telemetry/telemetry.dart';
@@ -71,10 +72,10 @@ class _FirebaseGateway implements PushGateway {
   @override
   Future<void> createChannel() async {
     await _android?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         pushChannelId,
-        'Messages',
-        description: 'Messages from the people in your chats.',
+        appL10n().pushChannelName,
+        description: appL10n().pushChannelDescription,
         importance: Importance.high,
       ),
     );

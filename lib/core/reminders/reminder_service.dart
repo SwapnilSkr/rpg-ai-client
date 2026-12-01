@@ -9,6 +9,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../app_routes.dart';
+import '../l10n/l10n.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage.dart';
 import '../telemetry/telemetry.dart';
@@ -258,11 +259,11 @@ class ReminderService {
           // An instant, so the device's own clock decides the wall time even
           // when the zone lookup above fell back to UTC.
           scheduledDate: tz.TZDateTime.from(r.at, tz.local),
-          notificationDetails: const NotificationDetails(
+          notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               _channelId,
-              'Story reminders',
-              channelDescription: 'A gentle nudge when your story is waiting.',
+              appL10n().settingsStoryRemindersTitle,
+              channelDescription: appL10n().reminderChannelDescription,
               icon: _smallIcon,
             ),
           ),

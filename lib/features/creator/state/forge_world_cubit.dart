@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../core/telemetry/telemetry.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/models/world_template.dart';
 import '../data/creator_repository.dart';
@@ -13,10 +14,8 @@ import '../data/creator_repository.dart';
 const String kForgeRateLimitedCode = 'forge_rate_limited';
 const String kForgeMembershipCode = 'forge_needs_membership';
 
-const String _kForgeRestMessage =
-    'The forge needs rest — only 5 worlds may be crafted per day.';
-const String _kForgeMembershipMessage =
-    'Only Premium and Creator wielders may forge worlds.';
+String get _kForgeRestMessage => appL10n().forgeRestMessage;
+String get _kForgeMembershipMessage => appL10n().forgeMembershipMessage;
 
 class StatEntry extends Equatable {
   final String name;
@@ -470,13 +469,13 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
 
   String _autofillErr(Object e) {
     if (e is ApiException) {
-      if (e.statusCode == 403) return 'Drafting a world for you needs Premium or Creator.';
+      if (e.statusCode == 403) return appL10n().forgeDraftNeedsPremium;
       if (e.statusCode == 429) {
-        return 'Too many drafts — try again shortly.';
+        return appL10n().creatorTooManyDrafts;
       }
       return e.message;
     }
-    return 'Could not draft the world. Please try again.';
+    return appL10n().forgeDraftFailed;
   }
 
   /// Render (or re-roll) the world image from the current visual prompt. The
@@ -514,14 +513,14 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
   String _imageErr(Object e) {
     if (e is ApiException) {
       if (e.statusCode == 403) {
-        return 'Image uploads and generation need Premium or Creator.';
+        return appL10n().creatorImageNeedsPremium;
       }
       if (e.statusCode == 429) {
-        return 'Too many image requests — try again shortly.';
+        return appL10n().creatorTooManyImages;
       }
       return e.message;
     }
-    return 'Could not process the image. Please try again.';
+    return appL10n().creatorImageFailed;
   }
 
   void setOpeningLine(String v) => emit(state.copyWith(openingLine: v));
@@ -579,13 +578,13 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
       emit(
         state.copyWith(
           error:
-              'Define at least one Vital Force — adventurers need measurable attributes.',
+              appL10n().forgeNeedsVitalForce,
         ),
       );
       return;
     }
     if (state.stats.any((s) => s.description.trim().isEmpty)) {
-      emit(state.copyWith(error: 'Each Vital Force needs a description.'));
+      emit(state.copyWith(error: appL10n().forgeVitalForceNeedsDescription));
       return;
     }
     emit(state.copyWith(isSubmitting: true, clearError: true));
@@ -673,14 +672,14 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
     }
     final s = e.toString().toLowerCase();
     if (s.contains('rate limit')) {
-      return 'The forge needs rest — only 5 worlds may be crafted per day.';
+      return _kForgeRestMessage;
     }
     if (s.contains('401') || s.contains('unauthorized')) {
-      return 'Your session has faded. Sign in to continue.';
+      return appL10n().forgeSessionFadedContinue;
     }
     if (s.contains('403')) {
-      return 'Only Premium and Creator wielders may forge worlds.';
+      return _kForgeMembershipMessage;
     }
-    return 'The arcane forge flickered. Please try again.';
+    return appL10n().forgeFlickered;
   }
 }

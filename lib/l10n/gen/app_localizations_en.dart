@@ -5425,4 +5425,241 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get moderationReasonOtherBlurb =>
       'Tell us what is wrong in your own words.';
+
+  @override
+  String get homeLoadRealmsError => 'Could not load your realms.';
+
+  @override
+  String get homeLoadMoreRealmsError => 'Could not load more realms.';
+
+  @override
+  String get homeOpenRealmError => 'Could not open that realm.';
+
+  @override
+  String get homeArchiveRealmError => 'Could not archive that realm.';
+
+  @override
+  String get homeDeleteRealmError => 'Could not delete that realm.';
+
+  @override
+  String get playQueuedRewindSettling =>
+      'Rewind still settling — your message is queued.';
+
+  @override
+  String get playQueuedPreviousTurn =>
+      'Finishing the previous turn — your message is queued.';
+
+  @override
+  String get playGatheringScene => 'Gathering the scene…';
+
+  @override
+  String get playWorldStumbled => 'The world stumbled — trying again…';
+
+  @override
+  String get playReconnectingScene => 'Reconnecting this scene…';
+
+  @override
+  String get playReplayFailed => 'Could not replay this response.';
+
+  @override
+  String get playSceneNotSaved =>
+      'This scene could not be saved. Please try again.';
+
+  @override
+  String get playSceneNotStarted =>
+      'The scene could not start. Please try again.';
+
+  @override
+  String get playMomentUnseen => 'This moment stays unseen.';
+
+  @override
+  String get playMediaPictureFailed => 'Could not create this picture.';
+
+  @override
+  String get playMediaFilmFailed => 'Could not create this film.';
+
+  @override
+  String get playMediaVoiceFailed => 'Could not play this voice.';
+
+  @override
+  String get playSignInToLoad => 'Please sign in to load this world.';
+
+  @override
+  String get playSaveRelationshipError => 'Could not save the relationship.';
+
+  @override
+  String get playSaveCharacterError => 'Could not save character changes.';
+
+  @override
+  String get playUpdateDetailError => 'Could not update the story detail.';
+
+  @override
+  String get playReuseProtagonistError => 'Could not reuse that protagonist.';
+
+  @override
+  String get playTrackCharacterError =>
+      'Could not track this character. Please try again.';
+
+  @override
+  String get playUpdateSettingsError =>
+      'Could not update settings. Please try again.';
+
+  @override
+  String get playResetError =>
+      'Could not reset this playthrough. Please try again.';
+
+  @override
+  String get playRewindConfirmError =>
+      'Could not confirm the rewind. Reconnecting to your story…';
+
+  @override
+  String get playSaveEditError => 'Could not save edit. Please try again.';
+
+  @override
+  String get playReplayTimedOut => 'The replay timed out. Please try again.';
+
+  @override
+  String get playLostConnectionUnsaved =>
+      'We lost the connection before this scene could be saved. Please try again.';
+
+  @override
+  String get playQueuedUntilReconnect =>
+      'Your message is queued until the story reconnects.';
+
+  @override
+  String get playSendingWhenSettles => 'Sending when this scene settles…';
+
+  @override
+  String get forgeRestMessage =>
+      'The forge needs rest — only 5 worlds may be crafted per day.';
+
+  @override
+  String get forgeMembershipMessage =>
+      'Only Premium and Creator wielders may forge worlds.';
+
+  @override
+  String get forgeSessionFadedContinue =>
+      'Your session has faded. Sign in to continue.';
+
+  @override
+  String get forgeSessionFadedAgain =>
+      'Your session has faded. Sign in again to continue.';
+
+  @override
+  String get forgeAlreadyReleased =>
+      'This world has already been released to the realm.';
+
+  @override
+  String get forgeFlickered => 'The arcane forge flickered. Please try again.';
+
+  @override
+  String get forgeDraftNeedsPremium =>
+      'Drafting a world for you needs Premium or Creator.';
+
+  @override
+  String get creatorTooManyDrafts => 'Too many drafts — try again shortly.';
+
+  @override
+  String get forgeDraftFailed => 'Could not draft the world. Please try again.';
+
+  @override
+  String get creatorImageNeedsPremium =>
+      'Image uploads and generation need Premium or Creator.';
+
+  @override
+  String get creatorTooManyImages =>
+      'Too many image requests — try again shortly.';
+
+  @override
+  String get creatorImageFailed =>
+      'Could not process the image. Please try again.';
+
+  @override
+  String get forgeNeedsVitalForce =>
+      'Define at least one Vital Force — adventurers need measurable attributes.';
+
+  @override
+  String get forgeVitalForceNeedsDescription =>
+      'Each Vital Force needs a description.';
+
+  @override
+  String get characterDraftNeedsPremium =>
+      'Drafting a character for you needs Premium or Creator.';
+
+  @override
+  String get characterDraftFailed =>
+      'Could not draft the character. Please try again.';
+
+  @override
+  String get characterNeedsBasics =>
+      'Give your character a name, a tagline, and a personality.';
+
+  @override
+  String get characterCreateNeedsPremium =>
+      'Character creation needs a Premium or Creator account.';
+
+  @override
+  String get characterCreateTooMany =>
+      'Too many creations for now — please try again later.';
+
+  @override
+  String get characterCreateFailed =>
+      'Something went wrong creating your character. Please try again.';
+
+  @override
+  String get forgePresetHealthDescription =>
+      'How much harm you can take before you fall.';
+
+  @override
+  String get forgePresetManaDescription => 'The magic you can still draw on.';
+
+  @override
+  String get forgePresetSanityDescription =>
+      'How firmly your mind holds together.';
+
+  @override
+  String get forgePresetHonourDescription =>
+      'How others judge your word and deeds.';
+
+  @override
+  String get forgePresetGoldDescription => 'The coin you carry.';
+
+  @override
+  String get forgePresetStrengthDescription => 'Your raw physical might.';
+
+  @override
+  String get errorConnectivity =>
+      'Could not reach Everlore. Check your connection and try again.';
+
+  @override
+  String get pushChannelName => 'Messages';
+
+  @override
+  String get pushChannelDescription =>
+      'Messages from the people in your chats.';
+
+  @override
+  String get reminderChannelDescription =>
+      'A gentle nudge when your story is waiting.';
+
+  @override
+  String get notificationFilmGone => 'That film is no longer there.';
+
+  @override
+  String get notificationStoryGone => 'That story is no longer there.';
+
+  @override
+  String playTravelFromTo(String origin, String destination) {
+    return 'Traveled from $origin to $destination';
+  }
+
+  @override
+  String playTravelTo(String destination) {
+    return 'Traveled to $destination';
+  }
+
+  @override
+  String playTravelDeparted(String origin) {
+    return 'Departed $origin';
+  }
 }

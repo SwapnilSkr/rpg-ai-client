@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import '../../../core/telemetry/telemetry.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 import '../data/creator_repository.dart';
 import '../../home/data/home_repository.dart';
@@ -196,11 +197,11 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
 
   String _autofillErr(Object e) {
     if (e is ApiException) {
-      if (e.statusCode == 403) return 'Drafting a character for you needs Premium or Creator.';
-      if (e.statusCode == 429) return 'Too many drafts — try again shortly.';
+      if (e.statusCode == 403) return appL10n().characterDraftNeedsPremium;
+      if (e.statusCode == 429) return appL10n().creatorTooManyDrafts;
       return e.message;
     }
-    return 'Could not draft the character. Please try again.';
+    return appL10n().characterDraftFailed;
   }
 
   /// Render (or re-roll) the avatar from the current visual prompt. The prompt
@@ -238,14 +239,14 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
   String _imageErr(Object e) {
     if (e is ApiException) {
       if (e.statusCode == 403) {
-        return 'Image uploads and generation need Premium or Creator.';
+        return appL10n().creatorImageNeedsPremium;
       }
       if (e.statusCode == 429) {
-        return 'Too many image requests — try again shortly.';
+        return appL10n().creatorTooManyImages;
       }
       return e.message;
     }
-    return 'Could not process the image. Please try again.';
+    return appL10n().creatorImageFailed;
   }
 
   /// Builds the character template, publishes it, spins up an instance, and
@@ -254,7 +255,7 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
     if (!state.canCreate) {
       emit(
         state.copyWith(
-          error: 'Give your character a name, a tagline, and a personality.',
+          error: appL10n().characterNeedsBasics,
         ),
       );
       return;
@@ -300,13 +301,13 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
   String _friendly(Object e) {
     if (e is ApiException) {
       if (e.statusCode == 403) {
-        return 'Character creation needs a Premium or Creator account.';
+        return appL10n().characterCreateNeedsPremium;
       }
       if (e.statusCode == 429) {
-        return 'Too many creations for now — please try again later.';
+        return appL10n().characterCreateTooMany;
       }
       return e.message;
     }
-    return 'Something went wrong creating your character. Please try again.';
+    return appL10n().characterCreateFailed;
   }
 }

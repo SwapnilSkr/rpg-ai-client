@@ -3,6 +3,7 @@ import '../../../core/telemetry/telemetry.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../shared/models/world_template.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 import '../data/creator_repository.dart';
 import 'forge_world_cubit.dart' show kForgeRateLimitedCode;
@@ -225,28 +226,28 @@ class MyWorldsCubit extends Cubit<MyWorldsState> {
       final code = e.code;
       if (code != null && code.isNotEmpty) {
         return code == kForgeRateLimitedCode
-            ? 'The forge needs rest — only 5 worlds may be crafted per day.'
+            ? appL10n().forgeRestMessage
             : e.message;
       }
       if (e.statusCode == 429 &&
           e.message.toLowerCase().contains('template creation rate')) {
-        return 'The forge needs rest — only 5 worlds may be crafted per day.';
+        return appL10n().forgeRestMessage;
       }
       return e.message;
     }
     final s = e.toString().toLowerCase();
     if (s.contains('rate limit')) {
-      return 'The forge needs rest — only 5 worlds may be crafted per day.';
+      return appL10n().forgeRestMessage;
     }
     if (s.contains('401') || s.contains('unauthorized')) {
-      return 'Your session has faded. Sign in again to continue.';
+      return appL10n().forgeSessionFadedAgain;
     }
     if (s.contains('403')) {
-      return 'Only Premium and Creator wielders may forge worlds.';
+      return appL10n().forgeMembershipMessage;
     }
     if (s.contains('already published')) {
-      return 'This world has already been released to the realm.';
+      return appL10n().forgeAlreadyReleased;
     }
-    return 'The arcane forge flickered. Please try again.';
+    return appL10n().forgeFlickered;
   }
 }

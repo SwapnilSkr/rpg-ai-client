@@ -8,6 +8,7 @@ import '../../../shared/models/world_instance.dart';
 import '../data/home_repository.dart';
 import '../domain/realm_group.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 
 class HomeState extends Equatable {
@@ -126,7 +127,7 @@ class HomeCubit extends Cubit<HomeState> {
           state.copyWith(
             isLoading: false,
             needsSignIn: e is ApiException && e.statusCode == 401,
-            error: userFacingError(e, fallback: 'Could not load your realms.'),
+            error: userFacingError(e, fallback: appL10n().homeLoadRealmsError),
           ),
         );
       }
@@ -159,7 +160,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(
           isLoadingMore: false,
-          error: userFacingError(e, fallback: 'Could not load more realms.'),
+          error: userFacingError(e, fallback: appL10n().homeLoadMoreRealmsError),
         ),
       );
     }
@@ -172,7 +173,7 @@ class HomeCubit extends Cubit<HomeState> {
     } catch (e) {
       emit(
         state.copyWith(
-          error: userFacingError(e, fallback: 'Could not open that realm.'),
+          error: userFacingError(e, fallback: appL10n().homeOpenRealmError),
         ),
       );
       return null;
@@ -193,7 +194,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(
           instances: before,
-          error: userFacingError(e, fallback: 'Could not archive that realm.'),
+          error: userFacingError(e, fallback: appL10n().homeArchiveRealmError),
         ),
       );
     }
@@ -215,7 +216,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(
           instances: before,
-          error: userFacingError(e, fallback: 'Could not delete that realm.'),
+          error: userFacingError(e, fallback: appL10n().homeDeleteRealmError),
         ),
       );
     }

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show VoidCallback, visibleForTesting;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/guest/guest_limit.dart';
 import '../../../core/guest/guest_session.dart';
@@ -57,6 +58,15 @@ bool isAuthoredSocketError(Map<String, dynamic> msg) {
   // show is the spent reserve, matched the way it always was — an app update
   // and a deploy do not land together.
   final text = (msg['message']?.toString() ?? '').toLowerCase();
+  return text.contains('story ink') || text.contains('not enough ink');
+}
+
+/// True when a failure is the spent Ink reserve: by the server's code first
+/// (`INSUFFICIENT_INK` on the socket, `insufficient_ink` on the HTTP 402), by
+/// the English text only as the fallback for a server that sent no code.
+bool isInkLimitError(String? message, {String? code}) {
+  if (code == 'INSUFFICIENT_INK' || code == 'insufficient_ink') return true;
+  final text = message?.toLowerCase() ?? '';
   return text.contains('story ink') || text.contains('not enough ink');
 }
 
@@ -152,6 +162,10 @@ class PlayState extends Equatable {
   final bool isConnected;
   final bool isLoading;
   final String? error;
+
+  /// The server's machine-readable code for [error] (`INSUFFICIENT_INK`), when
+  /// it sent one. Reset whenever [error] is set without one.
+  final String? errorCode;
   final int totalEvents;
   final bool hasOlderEvents;
   final bool isLoadingOlder;
@@ -234,6 +248,7 @@ class PlayState extends Equatable {
     this.isConnected = false,
     this.isLoading = true,
     this.error,
+    this.errorCode,
     this.totalEvents = 0,
     this.hasOlderEvents = false,
     this.isLoadingOlder = false,
@@ -273,6 +288,7 @@ class PlayState extends Equatable {
     bool? isConnected,
     bool? isLoading,
     Object? error = _kUnset,
+    Object? errorCode = _kUnset,
     int? totalEvents,
     bool? hasOlderEvents,
     bool? isLoadingOlder,
@@ -313,6 +329,9 @@ class PlayState extends Equatable {
       isConnected: isConnected ?? this.isConnected,
       isLoading: isLoading ?? this.isLoading,
       error: identical(error, _kUnset) ? this.error : error as String?,
+      errorCode: identical(errorCode, _kUnset)
+          ? (identical(error, _kUnset) ? this.errorCode : null)
+          : errorCode as String?,
       totalEvents: totalEvents ?? this.totalEvents,
       hasOlderEvents: hasOlderEvents ?? this.hasOlderEvents,
       isLoadingOlder: isLoadingOlder ?? this.isLoadingOlder,
@@ -376,6 +395,7 @@ class PlayState extends Equatable {
     isConnected,
     isLoading,
     error,
+    errorCode,
     totalEvents,
     hasOlderEvents,
     isLoadingOlder,
@@ -886,8 +906,8 @@ class PlayCubit extends Cubit<PlayState> {
           emit(
             state.copyWith(
               notice: operationKind == 'rewind'
-                  ? 'Rewind still settling — your message is queued.'
-                  : 'Finishing the previous turn — your message is queued.',
+                  ? appL10n().playQueuedRewindSettling
+                  : appL10n().playQueuedPreviousTurn,
             ),
           );
           _scheduleReconciliation();
@@ -961,7 +981,7 @@ class PlayCubit extends Cubit<PlayState> {
     _generationStartedSub = _ws.onGenerationStarted.listen((msg) {
       if (_ownerOf(msg) != _FrameOwner.active) return;
       if (!state.isGenerating || state.replayingEventId != null) return;
-      emit(state.copyWith(notice: 'Gathering the scene…'));
+      emit(state.copyWith(notice: appL10n().playGatheringScene));
     });
 
     // A turn hit a transient failure and is being retried server-side. Keep the
@@ -970,7 +990,7 @@ class PlayCubit extends Cubit<PlayState> {
       if (_ownerOf(msg) != _FrameOwner.active) return;
       if (!state.isGenerating) return;
       _armGenerationWatchdog(_generationQuietTimeout);
-      emit(state.copyWith(notice: 'The world stumbled — trying again…'));
+      emit(state.copyWith(notice: appL10n().playWorldStumbled));
     });
 
     // A provider attempt can fail after it has painted a provisional fragment.
@@ -1008,8 +1028,8 @@ class PlayCubit extends Cubit<PlayState> {
           choicesPreview: false,
           nextTurnReady: false,
           notice: visibleNarrative.trim().isEmpty
-              ? 'The world stumbled — trying again…'
-              : 'Reconnecting this scene…',
+              ? appL10n().playWorldStumbled
+              : appL10n().playReconnectingScene,
         ),
       );
       _armGenerationWatchdog(_generationFirstTokenTimeout);
@@ -1343,7 +1363,7 @@ class PlayCubit extends Cubit<PlayState> {
       // never get stranded. Restore the turn's original prose.
       if (_replayEventId != null) {
         _restoreReplayedEvent(
-          playerErrorMessage(msg, 'Could not replay this response.'),
+          playerErrorMessage(msg, appL10n().playReplayFailed),
         );
         return;
       }
@@ -1406,8 +1426,9 @@ class PlayCubit extends Cubit<PlayState> {
             notice: null,
             error: playerErrorMessage(
               msg,
-              'This scene could not be saved. Please try again.',
+              appL10n().playSceneNotSaved,
             ),
+            errorCode: msg['code']?.toString(),
             canRetry: !authored,
             lastFailedInput: failedInput,
             hasQueuedSend: false,
@@ -1437,8 +1458,9 @@ class PlayCubit extends Cubit<PlayState> {
           notice: null,
           error: playerErrorMessage(
             msg,
-            'The scene could not start. Please try again.',
+            appL10n().playSceneNotStarted,
           ),
+          errorCode: msg['code']?.toString(),
           canRetry: !authored,
           lastFailedInput: droppedInput,
           hasQueuedSend: false,
@@ -1557,7 +1579,7 @@ class PlayCubit extends Cubit<PlayState> {
       final eventId = (msg['eventId'] ?? '').toString();
       final mediaId = (msg['media_id'] ?? msg['mediaId'] ?? '').toString();
       final notice = _nextMediaNotice(
-        'This moment stays unseen.',
+        appL10n().playMomentUnseen,
         NoticeTone.info,
       );
       emit(
@@ -1622,10 +1644,10 @@ class PlayCubit extends Cubit<PlayState> {
 
   String _mediaFailureCopy(String kind) {
     return switch (kind) {
-      'picture' => 'Could not create this picture.',
-      'video' => 'Could not create this film.',
-      'voice' => 'Could not play this voice.',
-      _ => 'This moment stays unseen.',
+      'picture' => appL10n().playMediaPictureFailed,
+      'video' => appL10n().playMediaFilmFailed,
+      'voice' => appL10n().playMediaVoiceFailed,
+      _ => appL10n().playMomentUnseen,
     };
   }
 
@@ -1707,7 +1729,7 @@ class PlayCubit extends Cubit<PlayState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: 'Please sign in to load this world.',
+          error: appL10n().playSignInToLoad,
         ),
       );
       return;
@@ -1717,7 +1739,7 @@ class PlayCubit extends Cubit<PlayState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: 'Please sign in to load this world.',
+          error: appL10n().playSignInToLoad,
         ),
       );
       return;
@@ -2010,7 +2032,7 @@ class PlayCubit extends Cubit<PlayState> {
       _trackStoryAction('relationship_set');
       return true;
     } catch (_) {
-      emit(state.copyWith(error: 'Could not save the relationship.'));
+      emit(state.copyWith(error: appL10n().playSaveRelationshipError));
       return false;
     }
   }
@@ -2112,7 +2134,7 @@ class PlayCubit extends Cubit<PlayState> {
       _trackStoryAction('character_edited');
       return true;
     } catch (_) {
-      emit(state.copyWith(error: 'Could not save character changes.'));
+      emit(state.copyWith(error: appL10n().playSaveCharacterError));
       return false;
     }
   }
@@ -2137,7 +2159,7 @@ class PlayCubit extends Cubit<PlayState> {
       _trackStoryAction('relation_resolved');
       return true;
     } catch (_) {
-      emit(state.copyWith(error: 'Could not update the story detail.'));
+      emit(state.copyWith(error: appL10n().playUpdateDetailError));
       return false;
     }
   }
@@ -2194,7 +2216,7 @@ class PlayCubit extends Cubit<PlayState> {
           characters: state.characters
               .where((character) => character.id != 'pending-protagonist')
               .toList(),
-          error: 'Could not reuse that protagonist.',
+          error: appL10n().playReuseProtagonistError,
         ),
       );
       _protagonistPrompted = false;
@@ -2243,7 +2265,7 @@ class PlayCubit extends Cubit<PlayState> {
     } catch (_) {
       emit(
         state.copyWith(
-          error: 'Could not track this character. Please try again.',
+          error: appL10n().playTrackCharacterError,
         ),
       );
       return false;
@@ -2365,7 +2387,7 @@ class PlayCubit extends Cubit<PlayState> {
       emit(
         state.copyWith(
           instance: inst,
-          error: 'Could not update settings. Please try again.',
+          error: appL10n().playUpdateSettingsError,
         ),
       );
       return false;
@@ -2415,7 +2437,7 @@ class PlayCubit extends Cubit<PlayState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: 'Could not reset this playthrough. Please try again.',
+          error: appL10n().playResetError,
         ),
       );
       _ws.loadInstance(instanceId); // resync to server truth on failure
@@ -2437,7 +2459,7 @@ class PlayCubit extends Cubit<PlayState> {
       state.copyWith(
         error: null,
         isRewinding: true,
-        notice: 'Rewinding to this turn…',
+        notice: appL10n().playRewindingToTurn,
       ),
     );
     _rewindRequestCompleted = false;
@@ -2456,7 +2478,7 @@ class PlayCubit extends Cubit<PlayState> {
         state.copyWith(
           isRewinding: false,
           notice: null,
-          error: 'Could not confirm the rewind. Reconnecting to your story…',
+          error: appL10n().playRewindConfirmError,
         ),
       );
       _ws.loadInstance(instanceId); // resync to server truth on failure
@@ -2521,7 +2543,7 @@ class PlayCubit extends Cubit<PlayState> {
       emit(
         state.copyWith(
           events: reverted,
-          error: 'Could not save edit. Please try again.',
+          error: appL10n().playSaveEditError,
         ),
       );
     }
@@ -2569,7 +2591,7 @@ class PlayCubit extends Cubit<PlayState> {
     _replayWatchdog?.cancel();
     _replayWatchdog = Timer(_replayTimeout, () {
       if (_replayEventId == null) return;
-      _restoreReplayedEvent('The replay timed out. Please try again.');
+      _restoreReplayedEvent(appL10n().playReplayTimedOut);
     });
   }
 
@@ -2727,7 +2749,7 @@ class PlayCubit extends Cubit<PlayState> {
       state.copyWith(
         notice: null,
         error:
-            'We lost the connection before this scene could be saved. Please try again.',
+            appL10n().playLostConnectionUnsaved,
         canRetry: true,
         lastFailedInput: turn.input,
       ),
@@ -2750,7 +2772,7 @@ class PlayCubit extends Cubit<PlayState> {
     emit(
       state.copyWith(
         hasQueuedSend: true,
-        notice: 'Your message is queued until the story reconnects.',
+        notice: appL10n().playQueuedUntilReconnect,
         error: null,
         lastFailedInput: null,
         canRetry: false,
@@ -2952,8 +2974,9 @@ class PlayCubit extends Cubit<PlayState> {
         notice: null,
         error: playerErrorMessage(
           msg,
-          'This scene could not be saved. Please try again.',
+          appL10n().playSceneNotSaved,
         ),
+        errorCode: msg['code']?.toString(),
         canRetry: !isAuthoredSocketError(msg),
         lastFailedInput: failedInput,
         hasQueuedSend: false,
@@ -3048,7 +3071,7 @@ class PlayCubit extends Cubit<PlayState> {
         events: events,
         hasQueuedSend: true,
         choicesPreview: false,
-        notice: 'Sending when this scene settles…',
+        notice: appL10n().playSendingWhenSettles,
         error: null,
         lastFailedInput: null,
         canRetry: false,

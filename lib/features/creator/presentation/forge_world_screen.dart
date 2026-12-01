@@ -2091,12 +2091,38 @@ class ForgeStatPreset {
     required this.description,
   });
 
-  StatEntry toEntry() => StatEntry(
+  /// The picker label in [l10n]'s language; [label] stays the English source.
+  String labelIn(AppLocalizations l10n) => switch (key) {
+    'health' => l10n.forgePresetHealth,
+    'mana' => l10n.forgePresetMana,
+    'sanity' => l10n.forgePresetSanity,
+    'honour' => l10n.forgePresetHonour,
+    'gold' => l10n.forgePresetGold,
+    'strength' => l10n.forgePresetStrength,
+    _ => label,
+  };
+
+  /// The description in [l10n]'s language; [description] stays the English
+  /// source.
+  String descriptionIn(AppLocalizations l10n) => switch (key) {
+    'health' => l10n.forgePresetHealthDescription,
+    'mana' => l10n.forgePresetManaDescription,
+    'sanity' => l10n.forgePresetSanityDescription,
+    'honour' => l10n.forgePresetHonourDescription,
+    'gold' => l10n.forgePresetGoldDescription,
+    'strength' => l10n.forgePresetStrengthDescription,
+    _ => description,
+  };
+
+  /// The entry saved into the world. [name] is the stat's key (a value the
+  /// engine tracks, never a label); the description is the one thing a player
+  /// reads, so it is written in the creator's App language.
+  StatEntry toEntry({AppLocalizations? l10n}) => StatEntry(
     name: key,
     defaultValue: defaultValue,
     min: min,
     max: max,
-    description: description,
+    description: descriptionIn(l10n ?? appL10n()),
   );
 }
 
