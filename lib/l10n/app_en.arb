@@ -3264,5 +3264,902 @@
   "mediaSpokenSeeThemSayIt": "See them say it",
   "@mediaSpokenSeeThemSayIt": {
     "description": "Spoken-line menu item to generate a line film."
+  },
+  "groupChatJoinGroupTitle": "Join a group",
+  "@groupChatJoinGroupTitle": {
+    "description": "Top bar title on the All Groups screen."
+  },
+  "groupChatNoGroupsToJoin": "No groups to join right now.",
+  "@groupChatNoGroupsToJoin": {
+    "description": "Empty state text on the All Groups screen."
+  },
+  "groupChatTitle": "Chats",
+  "@groupChatTitle": {
+    "description": "Top bar title on the Chats tab."
+  },
+  "groupChatMakeYourOwn": "Make your own group",
+  "@groupChatMakeYourOwn": {
+    "description": "Banner title on Chats screen to create a new group."
+  },
+  "groupChatYourPeople": "Your people, your words.",
+  "@groupChatYourPeople": {
+    "description": "Banner subtitle on Chats screen under Make your own group."
+  },
+  "groupChatYourGroups": "Your groups",
+  "@groupChatYourGroups": {
+    "description": "Button and screen title for the player's own created groups."
+  },
+  "groupChatEmptyPrompt": "Group chats are always going. Walk in and say something.",
+  "@groupChatEmptyPrompt": {
+    "description": "Intro copy on Chats screen when the player has no active conversations."
+  },
+  "groupChatJoinGroupHeading": "JOIN A GROUP",
+  "@groupChatJoinGroupHeading": {
+    "description": "Uppercase section header above joinable groups on Chats screen."
+  },
+  "groupChatSeeAll": "See all",
+  "@groupChatSeeAll": {
+    "description": "Action link to view all joinable groups."
+  },
+  "groupChatPreviewYou": "You: {text}",
+  "@groupChatPreviewYou": {
+    "description": "Conversation preview prefix when the last message was sent by the player.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "groupChatTimeMinutes": "{count}m",
+  "@groupChatTimeMinutes": {
+    "description": "Compact relative time in minutes on the Chats list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupChatTimeHours": "{count}h",
+  "@groupChatTimeHours": {
+    "description": "Compact relative time in hours on the Chats list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupChatTimeDays": "{count}d",
+  "@groupChatTimeDays": {
+    "description": "Compact relative time in days on the Chats list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupChatTimeDate": "{month}/{day}",
+  "@groupChatTimeDate": {
+    "description": "Compact month/day date on the Chats list for messages older than a week.",
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "groupChatCreateGroup": "Create a group",
+  "@groupChatCreateGroup": {
+    "description": "Tooltip and empty-state CTA on Your groups screen."
+  },
+  "groupChatNoCreatedGroupsTitle": "You haven't made a group yet.",
+  "@groupChatNoCreatedGroupsTitle": {
+    "description": "Empty state title on Your groups screen."
+  },
+  "groupChatNoCreatedGroupsMessage": "Write a few people and they start talking.",
+  "@groupChatNoCreatedGroupsMessage": {
+    "description": "Empty state message on Your groups screen."
+  },
+  "groupChatEnteringGroup": "Entering group",
+  "@groupChatEnteringGroup": {
+    "description": "Loading message when joining a group from preview."
+  },
+  "groupChatJoinError": "Could not join that group.",
+  "@groupChatJoinError": {
+    "description": "Fallback error notice when joining a group fails."
+  },
+  "groupChatFallbackTitle": "Group Chat",
+  "@groupChatFallbackTitle": {
+    "description": "Fallback title on group preview when template title is unavailable."
+  },
+  "groupChatShowLess": "Less",
+  "@groupChatShowLess": {
+    "description": "Collapse link for an expanded group description."
+  },
+  "groupChatShowMore": "More",
+  "@groupChatShowMore": {
+    "description": "Expand link for a truncated group description."
+  },
+  "groupChatWhosInIt": "WHO'S IN IT",
+  "@groupChatWhosInIt": {
+    "description": "Uppercase section header above the cast list on preview, form, and editor."
+  },
+  "groupChatBackLabel": "Back",
+  "@groupChatBackLabel": {
+    "description": "Semantics label for the back button on group preview."
+  },
+  "groupChatOpenButton": "Open",
+  "@groupChatOpenButton": {
+    "description": "Primary button on group preview when the player already joined."
+  },
+  "groupChatJoinButton": "Join",
+  "@groupChatJoinButton": {
+    "description": "Primary button on group preview to join the group."
+  },
+  "groupRoomErrorInsufficientInk": "The story ink runs low. Restore your reserve to continue.",
+  "@groupRoomErrorInsufficientInk": {
+    "description": "Error notice when the player runs out of ink in group chat."
+  },
+  "groupRoomErrorOffline": "You are offline. Reconnecting…",
+  "@groupRoomErrorOffline": {
+    "description": "Notice when group chat is offline."
+  },
+  "groupRoomErrorBusy": "Someone is already replying. One moment…",
+  "@groupRoomErrorBusy": {
+    "description": "Notice when another reply is already in flight."
+  },
+  "groupRoomErrorRateLimited": "Slow down a moment before sending again.",
+  "@groupRoomErrorRateLimited": {
+    "description": "Notice when sending too quickly in group chat."
+  },
+  "groupRoomErrorSignInRequired": "Sign in to send messages.",
+  "@groupRoomErrorSignInRequired": {
+    "description": "Notice when sign-in is required to send messages."
+  },
+  "groupRoomErrorResting": "The ink is resting. It will return soon.",
+  "@groupRoomErrorResting": {
+    "description": "Notice when the service is temporarily resting."
+  },
+  "groupRoomErrorNotFound": "That conversation could not be found.",
+  "@groupRoomErrorNotFound": {
+    "description": "Notice when a group conversation is not found."
+  },
+  "groupRoomErrorRejected": "That message could not be sent.",
+  "@groupRoomErrorRejected": {
+    "description": "Notice when a message is rejected."
+  },
+  "groupRoomErrorFailed": "Could not complete that request.",
+  "@groupRoomErrorFailed": {
+    "description": "Generic error notice in group chat."
+  },
+  "groupRoomInkDryBody": "Your ink reserve has run dry. Restore your Story Ink to keep the words flowing.",
+  "@groupRoomInkDryBody": {
+    "description": "Body copy in the low-ink bottom sheet in group room."
+  },
+  "groupRoomEnteringChat": "Entering chat",
+  "@groupRoomEnteringChat": {
+    "description": "Loading message while opening a group chat room."
+  },
+  "groupRoomOpenErrorTitle": "Could not open chat",
+  "@groupRoomOpenErrorTitle": {
+    "description": "Error title when opening a group chat fails."
+  },
+  "groupRoomOpenErrorBody": "The connection could not be established. Check your network and try again.",
+  "@groupRoomOpenErrorBody": {
+    "description": "Error body when opening a group chat fails."
+  },
+  "groupRoomAboutTooltip": "About this group",
+  "@groupRoomAboutTooltip": {
+    "description": "Tooltip on the info button and heading inside the group intro sheet."
+  },
+  "groupRoomTabChat": "Chat",
+  "@groupRoomTabChat": {
+    "description": "Chat tab label in group room."
+  },
+  "groupRoomTabActions": "Actions",
+  "@groupRoomTabActions": {
+    "description": "Actions tab label in group room."
+  },
+  "groupRoomNoActionsTitle": "No actions yet",
+  "@groupRoomNoActionsTitle": {
+    "description": "Empty state title on the Actions tab."
+  },
+  "groupRoomNoActionsBody": "Say what you do in the chat, and they'll react.",
+  "@groupRoomNoActionsBody": {
+    "description": "Empty state body on the Actions tab."
+  },
+  "groupRoomActionBadge": "ACTION",
+  "@groupRoomActionBadge": {
+    "description": "Uppercase badge on an action card in the Actions tab."
+  },
+  "groupRoomBondHeading": "BOND",
+  "@groupRoomBondHeading": {
+    "description": "Uppercase section header in the group bond sheet."
+  },
+  "groupRoomSetBondYourself": "Set it yourself",
+  "@groupRoomSetBondYourself": {
+    "description": "Toggle label to manually adjust bond sliders."
+  },
+  "groupRoomRecentMomentsHeading": "RECENT MOMENTS",
+  "@groupRoomRecentMomentsHeading": {
+    "description": "Uppercase section header above recent bond moments."
+  },
+  "groupRoomMessageButton": "Message",
+  "@groupRoomMessageButton": {
+    "description": "Primary button in the character sheet to open a direct thread."
+  },
+  "groupRoomComposerActionHint": "Say what you do. They'll react.",
+  "@groupRoomComposerActionHint": {
+    "description": "Composer hint when action mode is enabled."
+  },
+  "groupRoomComposerMessageHint": "Type a message…",
+  "@groupRoomComposerMessageHint": {
+    "description": "Default composer hint in group and direct chats."
+  },
+  "groupRoomActionModeOnTooltip": "Action mode on",
+  "@groupRoomActionModeOnTooltip": {
+    "description": "Tooltip for the action toggle when active."
+  },
+  "groupRoomWriteActionTooltip": "Write an action",
+  "@groupRoomWriteActionTooltip": {
+    "description": "Tooltip for the action toggle when inactive."
+  },
+  "groupRoomTypingIndicator": "{name} is typing…",
+  "@groupRoomTypingIndicator": {
+    "description": "Typing bar text showing which character is typing.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRoomIntroJoinCta": "Join the chat",
+  "@groupRoomIntroJoinCta": {
+    "description": "Primary button on the group intro sheet on first visit."
+  },
+  "groupRoomIntroBackCta": "Back to the chat",
+  "@groupRoomIntroBackCta": {
+    "description": "Primary button on the group intro sheet when reopened."
+  },
+  "groupRoomIntroWhosHere": "Who's here",
+  "@groupRoomIntroWhosHere": {
+    "description": "Section heading above the member list in the group intro sheet."
+  },
+  "groupRoomChatLanguage": "Chat language",
+  "@groupRoomChatLanguage": {
+    "description": "Row label for the group's reply language in the intro sheet."
+  },
+  "groupRoomChatLanguageHeading": "CHAT LANGUAGE",
+  "@groupRoomChatLanguageHeading": {
+    "description": "Uppercase header in the chat language picker sheet."
+  },
+  "groupRoomRewindDialogTitle": "Rewind the chat?",
+  "@groupRoomRewindDialogTitle": {
+    "description": "Confirmation dialog title when rewinding a group or direct chat."
+  },
+  "groupRoomRewindDialogBody": "This turn and everything after it will be removed, including later messages in the group and in direct chats. This can't be undone.",
+  "@groupRoomRewindDialogBody": {
+    "description": "Confirmation dialog body when rewinding a group or direct chat."
+  },
+  "groupRoomSomeoneFallback": "Someone",
+  "@groupRoomSomeoneFallback": {
+    "description": "Fallback speaker name when a character name is empty."
+  },
+  "groupRoomAskForSelfie": "Ask for a selfie",
+  "@groupRoomAskForSelfie": {
+    "description": "Menu item to request a selfie for a character's line."
+  },
+  "groupRoomStatusQueued": "Queued",
+  "@groupRoomStatusQueued": {
+    "description": "Delivery status label under a queued player message."
+  },
+  "groupRoomStatusSending": "Sending…",
+  "@groupRoomStatusSending": {
+    "description": "Delivery status label under a sending player message."
+  },
+  "groupRoomEmptyList": "The conversation begins with you.",
+  "@groupRoomEmptyList": {
+    "description": "Empty message list prompt in a group room."
+  },
+  "groupRoomRewinding": "Rewinding the chat",
+  "@groupRoomRewinding": {
+    "description": "Loading overlay text while rewinding a group chat."
+  },
+  "groupRoomRewindErrorBusy": "Wait for the reply to finish, then try again.",
+  "@groupRoomRewindErrorBusy": {
+    "description": "Error notice when trying to rewind while a reply is in flight."
+  },
+  "groupRoomRewindErrorOffline": "You are offline. Try again once you are back.",
+  "@groupRoomRewindErrorOffline": {
+    "description": "Error notice when trying to rewind while offline."
+  },
+  "groupRoomRewindErrorSignIn": "Sign in to rewind this chat.",
+  "@groupRoomRewindErrorSignIn": {
+    "description": "Error notice when sign-in is required to rewind."
+  },
+  "groupRoomRewindErrorFailed": "Could not rewind the chat. Please try again.",
+  "@groupRoomRewindErrorFailed": {
+    "description": "Generic error notice when rewinding fails."
+  },
+  "groupRoomSelfieFailed": "This picture didn't come through.",
+  "@groupRoomSelfieFailed": {
+    "description": "Placeholder message when a selfie fails to generate."
+  },
+  "groupRoomSelfieRestingTomorrow": "More pictures tomorrow at {time}",
+  "@groupRoomSelfieRestingTomorrow": {
+    "description": "Resting notice on a selfie frame when the limit resets tomorrow.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRoomSelfieRestingToday": "More pictures at {time}",
+  "@groupRoomSelfieRestingToday": {
+    "description": "Resting notice on a selfie frame when the limit resets later today.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRoomSelfieTapForPicture": "Tap for the picture",
+  "@groupRoomSelfieTapForPicture": {
+    "description": "Prompt on a selfie frame once the resting window has expired."
+  },
+  "groupRoomNoDirectMessagesYet": "No direct messages yet",
+  "@groupRoomNoDirectMessagesYet": {
+    "description": "Subtitle in members sheet when no direct thread exists yet."
+  },
+  "groupRoomMembersHeading": "MEMBERS",
+  "@groupRoomMembersHeading": {
+    "description": "Uppercase header in the members sheet."
+  },
+  "groupRoomNoMembersFound": "No members found",
+  "@groupRoomNoMembersFound": {
+    "description": "Empty state text in the members sheet."
+  },
+  "groupRoomMemberWaiting": "Waiting",
+  "@groupRoomMemberWaiting": {
+    "description": "Badge on a member row who has a pending direct message."
+  },
+  "groupRoomPushAskTitle": "Hear when they write back?",
+  "@groupRoomPushAskTitle": {
+    "description": "Title of the push notification ask sheet in group chat."
+  },
+  "groupRoomPushAskBody": "We'll let you know when someone in your chats writes to you. Never at night.",
+  "@groupRoomPushAskBody": {
+    "description": "Body of the push notification ask sheet in group chat."
+  },
+  "groupRoomPushAskConfirm": "Yes, let me know",
+  "@groupRoomPushAskConfirm": {
+    "description": "Confirm button on the push notification ask sheet."
+  },
+  "groupCreateTitleNew": "New group",
+  "@groupCreateTitleNew": {
+    "description": "Top bar title when creating a new group."
+  },
+  "groupCreateTitleLoading": "Group",
+  "@groupCreateTitleLoading": {
+    "description": "Top bar title while loading a group to edit."
+  },
+  "groupCreateTitleEditing": "Your group",
+  "@groupCreateTitleEditing": {
+    "description": "Top bar title when editing a drafted or saved group."
+  },
+  "groupCreateSaved": "Saved",
+  "@groupCreateSaved": {
+    "description": "Status text in top bar when the group has no unsaved edits."
+  },
+  "groupCreateStartOver": "Start over",
+  "@groupCreateStartOver": {
+    "description": "Menu item and confirmation button to return to the group form."
+  },
+  "groupCreateDeleteGroup": "Delete group",
+  "@groupCreateDeleteGroup": {
+    "description": "Menu item to delete a saved group."
+  },
+  "groupCreateClosenessJustMet": "Just met",
+  "@groupCreateClosenessJustMet": {
+    "description": "Closeness option label for acquaintance."
+  },
+  "groupCreateClosenessFriend": "Friend",
+  "@groupCreateClosenessFriend": {
+    "description": "Closeness option label for friend."
+  },
+  "groupCreateClosenessCrush": "Has a crush on you",
+  "@groupCreateClosenessCrush": {
+    "description": "Closeness option label for unrequited attraction."
+  },
+  "groupCreateClosenessRival": "Rival",
+  "@groupCreateClosenessRival": {
+    "description": "Closeness option label for rival."
+  },
+  "groupCreateDeleteTitle": "Delete this group?",
+  "@groupCreateDeleteTitle": {
+    "description": "Confirmation sheet title before deleting a group."
+  },
+  "groupCreateDeleteBody": "Chats already started with it keep going.",
+  "@groupCreateDeleteBody": {
+    "description": "Confirmation sheet body before deleting a group."
+  },
+  "groupCreateLeaveTitle": "Leave without saving?",
+  "@groupCreateLeaveTitle": {
+    "description": "Confirmation sheet title when leaving with unsaved changes."
+  },
+  "groupCreateLeaveBody": "Your unsaved changes will be lost.",
+  "@groupCreateLeaveBody": {
+    "description": "Confirmation sheet body when leaving with unsaved changes."
+  },
+  "groupCreateLeaveConfirm": "Leave",
+  "@groupCreateLeaveConfirm": {
+    "description": "Confirm button on leave without saving sheet."
+  },
+  "groupCreateLeaveCancel": "Keep editing",
+  "@groupCreateLeaveCancel": {
+    "description": "Cancel button on leave without saving sheet."
+  },
+  "groupCreateStartOverTitle": "Start over?",
+  "@groupCreateStartOverTitle": {
+    "description": "Confirmation sheet title before starting over."
+  },
+  "groupCreateStartOverBody": "This goes back to what you typed. The writing here will be lost.",
+  "@groupCreateStartOverBody": {
+    "description": "Confirmation sheet body before starting over."
+  },
+  "groupCreateStartOverCancel": "Keep this",
+  "@groupCreateStartOverCancel": {
+    "description": "Cancel button on start over confirmation sheet."
+  },
+  "groupCreateStopDraftingTitle": "Stop writing this group?",
+  "@groupCreateStopDraftingTitle": {
+    "description": "Confirmation sheet title when backing out while drafting."
+  },
+  "groupCreateStopDraftingBody": "You can always write it again from the form.",
+  "@groupCreateStopDraftingBody": {
+    "description": "Confirmation sheet body when backing out while drafting."
+  },
+  "groupCreateStopDraftingConfirm": "Stop",
+  "@groupCreateStopDraftingConfirm": {
+    "description": "Confirm button to stop drafting a group."
+  },
+  "groupCreateStopDraftingCancel": "Keep waiting",
+  "@groupCreateStopDraftingCancel": {
+    "description": "Cancel button to keep waiting while drafting."
+  },
+  "groupCreateDraftingGenericWants": "Finding out what they want",
+  "@groupCreateDraftingGenericWants": {
+    "description": "Generic rotating drafting line 1."
+  },
+  "groupCreateDraftingGenericTalks": "Working out how they talk",
+  "@groupCreateDraftingGenericTalks": {
+    "description": "Generic rotating drafting line 2."
+  },
+  "groupCreateDraftingGenericLooks": "Deciding who they look at first",
+  "@groupCreateDraftingGenericLooks": {
+    "description": "Generic rotating drafting line 3."
+  },
+  "groupCreateDraftingArgue": "Giving them something to argue about",
+  "@groupCreateDraftingArgue": {
+    "description": "Final rotating drafting line."
+  },
+  "groupCreateDraftingPersonWants": "Finding out what {name} wants",
+  "@groupCreateDraftingPersonWants": {
+    "description": "Personalized rotating drafting line for a character's wants.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupCreateDraftingPersonTalks": "Working out how {name} talks",
+  "@groupCreateDraftingPersonTalks": {
+    "description": "Personalized rotating drafting line for a character's speech.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupCreateDraftingPersonLooks": "Deciding who {name} looks at first",
+  "@groupCreateDraftingPersonLooks": {
+    "description": "Personalized rotating drafting line for a character's first look.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupCreateDraftingTitle": "Writing your group",
+  "@groupCreateDraftingTitle": {
+    "description": "Main heading on the group drafting wait screen."
+  },
+  "groupCreateDraftingEta": "Usually under a minute.",
+  "@groupCreateDraftingEta": {
+    "description": "Duration note on the group drafting wait screen."
+  },
+  "groupCreatePersonNumber": "Person {index}",
+  "@groupCreatePersonNumber": {
+    "description": "Fallback heading for an unnamed person in the group form or editor.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "groupCreatePersonNameHint": "Their name…",
+  "@groupCreatePersonNameHint": {
+    "description": "Hint text for a person's name field."
+  },
+  "groupCreateClosenessLabel": "To you, they are",
+  "@groupCreateClosenessLabel": {
+    "description": "Label above the closeness picker."
+  },
+  "groupCreateLookLabel": "How they look",
+  "@groupCreateLookLabel": {
+    "description": "Field label for a person's appearance."
+  },
+  "groupCreateLookHint": "Tall, lean, dark curls, wireframe glasses…",
+  "@groupCreateLookHint": {
+    "description": "Hint text for a person's appearance."
+  },
+  "groupCreatePersonalityLabel": "Their personality",
+  "@groupCreatePersonalityLabel": {
+    "description": "Field label for a person's personality."
+  },
+  "groupCreatePersonalityHint": "Dry humor, warm underneath, fiercely loyal…",
+  "@groupCreatePersonalityHint": {
+    "description": "Hint text for a person's personality."
+  },
+  "groupCreateKnowsYouLabel": "How they know you",
+  "@groupCreateKnowsYouLabel": {
+    "description": "Field label for how a person knows the player."
+  },
+  "groupCreateKnowsYouHint": "Met through a climbing partner two summers ago…",
+  "@groupCreateKnowsYouHint": {
+    "description": "Hint text for how a person knows the player."
+  },
+  "groupCreateRemovePerson": "Remove this person",
+  "@groupCreateRemovePerson": {
+    "description": "Button to remove a person from the group form."
+  },
+  "groupCreateDone": "Done",
+  "@groupCreateDone": {
+    "description": "Done button on person form and editor sheets."
+  },
+  "groupCreateFormTitleHint": "Name your group",
+  "@groupCreateFormTitleHint": {
+    "description": "Title input hint on the group creation form."
+  },
+  "groupCreateFormSettingLabel": "Where do they all know each other from?",
+  "@groupCreateFormSettingLabel": {
+    "description": "Setting input label on the group creation form."
+  },
+  "groupCreateFormSettingHint": "A bouldering gym in Lisbon, old friends…",
+  "@groupCreateFormSettingHint": {
+    "description": "Setting input hint on the group creation form."
+  },
+  "groupCreateMatureTitle": "Mature conversations",
+  "@groupCreateMatureTitle": {
+    "description": "Switch title for mature group conversations."
+  },
+  "groupCreateMatureSubtitle": "Everyone in the group is an adult.",
+  "@groupCreateMatureSubtitle": {
+    "description": "Switch subtitle for mature group conversations."
+  },
+  "groupCreateWriteMyGroup": "Write my group",
+  "@groupCreateWriteMyGroup": {
+    "description": "Primary CTA on the group creation form."
+  },
+  "groupCreateNeedsNameAndLook": "Still needs a name and a look",
+  "@groupCreateNeedsNameAndLook": {
+    "description": "Person card error when both name and appearance are missing."
+  },
+  "groupCreateNeedsName": "Still needs a name",
+  "@groupCreateNeedsName": {
+    "description": "Person card error when name is missing."
+  },
+  "groupCreateNeedsLook": "Still needs a look",
+  "@groupCreateNeedsLook": {
+    "description": "Person card error when appearance is missing."
+  },
+  "groupCreateNeedsAge": "Still needs an age",
+  "@groupCreateNeedsAge": {
+    "description": "Person card error when age is missing."
+  },
+  "groupCreateNeedsMoreDetail": "Still needs more detail",
+  "@groupCreateNeedsMoreDetail": {
+    "description": "Person card error when other details are missing."
+  },
+  "groupCreateEditorNeedsLook": "Needs a look",
+  "@groupCreateEditorNeedsLook": {
+    "description": "Person card error badge in the group editor when a field has an error."
+  },
+  "groupCreateNewFaceAfterSave": "New face after you save",
+  "@groupCreateNewFaceAfterSave": {
+    "description": "Badge on a person card when appearance edits will reset the face after saving."
+  },
+  "groupCreateAddPerson": "Add a person",
+  "@groupCreateAddPerson": {
+    "description": "Label on the add-person card slot in the group form."
+  },
+  "groupCreateSomeoneNew": "Someone new",
+  "@groupCreateSomeoneNew": {
+    "description": "Fallback name on an empty person card."
+  },
+  "groupCreateTapToDescribe": "Tap to describe them",
+  "@groupCreateTapToDescribe": {
+    "description": "Subtitle on an empty person card in the group form."
+  },
+  "groupCreatePainting": "Painting…",
+  "@groupCreatePainting": {
+    "description": "Status label while painting a character's portrait."
+  },
+  "groupCreatePaintAgain": "Paint again",
+  "@groupCreatePaintAgain": {
+    "description": "Button to repaint an existing portrait."
+  },
+  "groupCreatePaintFace": "Paint a face",
+  "@groupCreatePaintFace": {
+    "description": "Button to paint a character's portrait."
+  },
+  "groupCreateRefusedLine": "This line can't be saved. Change it.",
+  "@groupCreateRefusedLine": {
+    "description": "Inline error when a field is refused by content checks."
+  },
+  "groupCreateMissingFaces": "{count, plural, =1{1 person still needs a face.} other{{count} people still need a face.}}",
+  "@groupCreateMissingFaces": {
+    "description": "Disabled reason for public publishing when portraits are missing.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupCreateWhoIsSpeaking": "Who is speaking?",
+  "@groupCreateWhoIsSpeaking": {
+    "description": "Sheet title when picking the speaker of an opening line."
+  },
+  "groupCreateEditorTitleHint": "Group title…",
+  "@groupCreateEditorTitleHint": {
+    "description": "Title input hint in the group editor."
+  },
+  "groupCreateEditorDescriptionHint": "About this group…",
+  "@groupCreateEditorDescriptionHint": {
+    "description": "Description input hint in the group editor."
+  },
+  "groupCreatePaintEveryone": "Paint everyone",
+  "@groupCreatePaintEveryone": {
+    "description": "Action link to paint portraits for all unpainted cast members."
+  },
+  "groupCreateTapAnyoneHint": "Tap anyone to read or change them.",
+  "@groupCreateTapAnyoneHint": {
+    "description": "Helper line under the cast grid when no portraits exist yet."
+  },
+  "groupCreateTheStoryHeading": "THE STORY",
+  "@groupCreateTheStoryHeading": {
+    "description": "Uppercase section header above the story folds in the group editor."
+  },
+  "groupCreateFoldHowItBegins": "How it begins",
+  "@groupCreateFoldHowItBegins": {
+    "description": "Fold section title for the group's seed prompt."
+  },
+  "groupCreateSeedPromptHint": "Direction for how the group behaves…",
+  "@groupCreateSeedPromptHint": {
+    "description": "Hint text for the seed prompt field."
+  },
+  "groupCreateFoldSetting": "The setting",
+  "@groupCreateFoldSetting": {
+    "description": "Fold section title for the group's setting / global lore."
+  },
+  "groupCreateGlobalLoreHint": "Where this group is and background lore…",
+  "@groupCreateGlobalLoreHint": {
+    "description": "Hint text for the setting / global lore field."
+  },
+  "groupCreateFoldTopics": "What they talk about",
+  "@groupCreateFoldTopics": {
+    "description": "Fold section title for the group's topics."
+  },
+  "groupCreateTopicsCount": "{count, plural, other{{count} topics}}",
+  "@groupCreateTopicsCount": {
+    "description": "Summary count on the topics fold.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupCreateFoldOpening": "The first conversation",
+  "@groupCreateFoldOpening": {
+    "description": "Fold section title for the group's opening lines."
+  },
+  "groupCreateLinesCount": "{count, plural, other{{count} lines}}",
+  "@groupCreateLinesCount": {
+    "description": "Summary count on the opening lines and sample voice lines folds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupCreateTopicHint": "A topic they talk about…",
+  "@groupCreateTopicHint": {
+    "description": "Hint text for a single topic field."
+  },
+  "groupCreateAddTopic": "Add a topic",
+  "@groupCreateAddTopic": {
+    "description": "Button to add a topic row."
+  },
+  "groupCreateAddLine": "Add a line",
+  "@groupCreateAddLine": {
+    "description": "Button to add an opening line row."
+  },
+  "groupCreateSelectSpeaker": "Select speaker",
+  "@groupCreateSelectSpeaker": {
+    "description": "Fallback label when an opening line has no speaker selected."
+  },
+  "groupCreateOpeningLineHint": "Opening line…",
+  "@groupCreateOpeningLineHint": {
+    "description": "Hint text for an opening line input."
+  },
+  "groupCreateShareButton": "Share",
+  "@groupCreateShareButton": {
+    "description": "Bottom bar button to open the share/publish sheet."
+  },
+  "groupCreateStartChatting": "Start chatting",
+  "@groupCreateStartChatting": {
+    "description": "Primary bottom bar button in the group editor."
+  },
+  "groupCreateRoleLabel": "Who they are",
+  "@groupCreateRoleLabel": {
+    "description": "Field label for a character's role."
+  },
+  "groupCreateRoleHint": "e.g. The regular, Barista, Rookie…",
+  "@groupCreateRoleHint": {
+    "description": "Hint text for a character's role."
+  },
+  "groupCreatePaintedFromLook": "Painted from how they look.",
+  "@groupCreatePaintedFromLook": {
+    "description": "Helper caption under Paint a face in the person editor."
+  },
+  "groupCreateFaceWillReset": "This face will be painted again after you save.",
+  "@groupCreateFaceWillReset": {
+    "description": "Notice in person editor header when appearance edits will reset the face."
+  },
+  "groupCreateFoldTalkAndWants": "How they talk and what they want",
+  "@groupCreateFoldTalkAndWants": {
+    "description": "Fold section title in the person editor."
+  },
+  "groupCreateSpeechLabel": "How they talk",
+  "@groupCreateSpeechLabel": {
+    "description": "Field label for speech style."
+  },
+  "groupCreateSpeechHint": "Short, punchy sentences. Often drops pronouns.",
+  "@groupCreateSpeechHint": {
+    "description": "Hint text for speech style."
+  },
+  "groupCreateWantsLabel": "What they want",
+  "@groupCreateWantsLabel": {
+    "description": "Field label for character motivation."
+  },
+  "groupCreateWantsHint": "To push everyone to beat their best times.",
+  "@groupCreateWantsHint": {
+    "description": "Hint text for character motivation."
+  },
+  "groupCreateTalkativenessLabel": "How much they talk",
+  "@groupCreateTalkativenessLabel": {
+    "description": "Label above the talkativeness segmented control."
+  },
+  "groupCreateTalkativenessQuiet": "Mostly listens",
+  "@groupCreateTalkativenessQuiet": {
+    "description": "Low talkativeness segment label."
+  },
+  "groupCreateTalkativenessBalanced": "Joins in",
+  "@groupCreateTalkativenessBalanced": {
+    "description": "Medium talkativeness segment label."
+  },
+  "groupCreateTalkativenessChatty": "Talks a lot",
+  "@groupCreateTalkativenessChatty": {
+    "description": "High talkativeness segment label."
+  },
+  "groupCreateIntimacyLabel": "When it gets intimate",
+  "@groupCreateIntimacyLabel": {
+    "description": "Field label for intimacy style on mature groups."
+  },
+  "groupCreateIntimacyHint": "Direct, attentive, forgets the competition.",
+  "@groupCreateIntimacyHint": {
+    "description": "Hint text for intimacy style."
+  },
+  "groupCreateFoldVoice": "Things they say",
+  "@groupCreateFoldVoice": {
+    "description": "Fold section title for sample voice lines."
+  },
+  "groupCreateFoldFirstTexts": "First messages to you",
+  "@groupCreateFoldFirstTexts": {
+    "description": "Fold section title for direct-thread first texts."
+  },
+  "groupCreateMessagesCount": "{count, plural, =1{1 message} other{{count} messages}}",
+  "@groupCreateMessagesCount": {
+    "description": "Summary count on the first messages fold.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupCreateFoldDay": "Their day",
+  "@groupCreateFoldDay": {
+    "description": "Fold section title for daily status slots."
+  },
+  "groupCreateDaySummary": "Morning to Night",
+  "@groupCreateDaySummary": {
+    "description": "Summary text on the daily statuses fold."
+  },
+  "groupCreateSampleLines": "Sample lines",
+  "@groupCreateSampleLines": {
+    "description": "Label above the sample voice lines list."
+  },
+  "groupCreateAddButton": "Add",
+  "@groupCreateAddButton": {
+    "description": "Short button to add a sample voice line."
+  },
+  "groupCreateVoiceLineHint": "Line they might say…",
+  "@groupCreateVoiceLineHint": {
+    "description": "Hint text for a sample voice line."
+  },
+  "groupCreateMessageNumber": "Message {index}",
+  "@groupCreateMessageNumber": {
+    "description": "Field label for a numbered first message.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "groupCreateFirstTextHint": "First text they send…",
+  "@groupCreateFirstTextHint": {
+    "description": "Hint text for a first message field."
+  },
+  "groupCreateStatusMorning": "Morning",
+  "@groupCreateStatusMorning": {
+    "description": "Morning status field label."
+  },
+  "groupCreateStatusAfternoon": "Afternoon",
+  "@groupCreateStatusAfternoon": {
+    "description": "Afternoon status field label."
+  },
+  "groupCreateStatusEvening": "Evening",
+  "@groupCreateStatusEvening": {
+    "description": "Evening status field label."
+  },
+  "groupCreateStatusNight": "Night",
+  "@groupCreateStatusNight": {
+    "description": "Night status field label."
+  },
+  "groupCreateStatusMorningHint": "What they are doing at morning…",
+  "@groupCreateStatusMorningHint": {
+    "description": "Hint text for the morning status field."
+  },
+  "groupCreateStatusAfternoonHint": "What they are doing at afternoon…",
+  "@groupCreateStatusAfternoonHint": {
+    "description": "Hint text for the afternoon status field."
+  },
+  "groupCreateStatusEveningHint": "What they are doing at evening…",
+  "@groupCreateStatusEveningHint": {
+    "description": "Hint text for the evening status field."
+  },
+  "groupCreateStatusNightHint": "What they are doing at night…",
+  "@groupCreateStatusNightHint": {
+    "description": "Hint text for the night status field."
+  },
+  "groupCreateCharsLeft": "{count} left",
+  "@groupCreateCharsLeft": {
+    "description": "Remaining character countdown under a group text field.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

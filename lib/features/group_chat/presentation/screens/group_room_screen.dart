@@ -9,6 +9,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_controller.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/notifications/on_screen.dart';
 import '../../../../core/network/ws_manager.dart';
 import '../../../../shared/widgets/everlore_notice.dart';
@@ -197,11 +198,12 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
   }
 
   void _onStateError(BuildContext context, GroupChatError error) {
+    final l10n = context.l10n;
     switch (error) {
       case GroupChatError.insufficientInk:
         showEverloreNotice(
           context,
-          'The story ink runs low. Restore your reserve to continue.',
+          l10n.groupRoomErrorInsufficientInk,
           tone: NoticeTone.error,
         );
         _showInkOptions(context);
@@ -209,56 +211,56 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
       case GroupChatError.offline:
         showEverloreNotice(
           context,
-          'You are offline. Reconnecting…',
+          l10n.groupRoomErrorOffline,
           tone: NoticeTone.info,
         );
         break;
       case GroupChatError.busy:
         showEverloreNotice(
           context,
-          'Someone is already replying. One moment…',
+          l10n.groupRoomErrorBusy,
           tone: NoticeTone.info,
         );
         break;
       case GroupChatError.rateLimited:
         showEverloreNotice(
           context,
-          'Slow down a moment before sending again.',
+          l10n.groupRoomErrorRateLimited,
           tone: NoticeTone.error,
         );
         break;
       case GroupChatError.signInRequired:
         showEverloreNotice(
           context,
-          'Sign in to send messages.',
+          l10n.groupRoomErrorSignInRequired,
           tone: NoticeTone.error,
         );
         break;
       case GroupChatError.resting:
         showEverloreNotice(
           context,
-          'The ink is resting. It will return soon.',
+          l10n.groupRoomErrorResting,
           tone: NoticeTone.info,
         );
         break;
       case GroupChatError.notFound:
         showEverloreNotice(
           context,
-          'That conversation could not be found.',
+          l10n.groupRoomErrorNotFound,
           tone: NoticeTone.error,
         );
         break;
       case GroupChatError.rejected:
         showEverloreNotice(
           context,
-          'That message could not be sent.',
+          l10n.groupRoomErrorRejected,
           tone: NoticeTone.error,
         );
         break;
       case GroupChatError.failed:
         showEverloreNotice(
           context,
-          'Could not complete that request.',
+          l10n.groupRoomErrorFailed,
           tone: NoticeTone.error,
         );
         break;
@@ -266,6 +268,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
   }
 
   void _showInkOptions(BuildContext context) {
+    final l10n = context.l10n;
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
@@ -292,7 +295,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
               ),
             ),
             Text(
-              'The Ink Runs Low',
+              l10n.inkReserveTitle,
               style: EverloreTheme.cardTitle.copyWith(
                 color: EverloreTheme.parchment,
                 fontSize: 18,
@@ -300,7 +303,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
             ),
             const SizedBox(height: 10),
             Text(
-              'Your ink reserve has run dry. Restore your Story Ink to keep the words flowing.',
+              l10n.groupRoomInkDryBody,
               textAlign: TextAlign.center,
               style: EverloreTheme.bodyDim.copyWith(fontSize: 14),
             ),
@@ -319,7 +322,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                 context.push('/membership?source=ink');
               },
               child: Text(
-                'RESTORE STORY INK',
+                l10n.inkReserveRestoreCta,
                 style: EverloreTheme.ui(
                   size: 13,
                   weight: FontWeight.w700,
@@ -402,11 +405,12 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
           }
         },
         builder: (context, state) {
+          final l10n = context.l10n;
           if (state.load == GroupChatLoad.loading) {
-            return const Scaffold(
+            return Scaffold(
               backgroundColor: EverloreTheme.void1,
               body: Center(
-                child: EverloreSessionLoader(message: 'Entering chat'),
+                child: EverloreSessionLoader(message: l10n.groupRoomEnteringChat),
               ),
             );
           }
@@ -439,7 +443,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Could not open chat',
+                        l10n.groupRoomOpenErrorTitle,
                         style: EverloreTheme.cardTitle.copyWith(
                           color: EverloreTheme.parchment,
                           fontSize: 18,
@@ -447,7 +451,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'The connection could not be established. Check your network and try again.',
+                        l10n.groupRoomOpenErrorBody,
                         textAlign: TextAlign.center,
                         style: EverloreTheme.bodyDim.copyWith(fontSize: 13),
                       ),
@@ -465,7 +469,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                           ),
                         ),
                         onPressed: _cubit.retryLoad,
-                        child: const Text('Try Again'),
+                        child: Text(l10n.homeTryAgain),
                       ),
                     ],
                   ),
@@ -552,7 +556,7 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                         color: EverloreTheme.ash,
                         size: 20,
                       ),
-                      tooltip: 'About this group',
+                      tooltip: l10n.groupRoomAboutTooltip,
                       onPressed: _cubit.openIntro,
                     ),
                     GestureDetector(
@@ -590,9 +594,9 @@ class _GroupRoomScreenState extends State<GroupRoomScreen>
                       size: 13,
                       weight: FontWeight.w500,
                     ),
-                    tabs: const [
-                      Tab(text: 'Chat'),
-                      Tab(text: 'Actions'),
+                    tabs: [
+                      Tab(text: l10n.groupRoomTabChat),
+                      Tab(text: l10n.groupRoomTabActions),
                     ],
                   ),
                 ),

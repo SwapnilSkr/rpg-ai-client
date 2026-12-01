@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 
 /// The standard text field for group creation and editing forms.
 /// Restyled per create-flow design audit: no box, underline border,
@@ -269,7 +270,7 @@ class _GroupTextFieldState extends State<GroupTextField> {
                   if (showCounter) ...[
                     if (displayError) const SizedBox(width: 8),
                     Text(
-                      '$remaining left',
+                      context.l10n.groupCreateCharsLeft(remaining),
                       style: EverloreTheme.ui(
                         size: 11,
                         color: EverloreTheme.ash,

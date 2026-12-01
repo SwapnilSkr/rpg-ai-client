@@ -7,6 +7,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
 import '../../../../core/guide/guide_trigger.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../models/group_chat_models.dart';
 import '../../state/group_chat_cubit.dart';
 import '../../state/group_chat_state.dart';
@@ -50,6 +51,7 @@ class _ActionsTabState extends State<ActionsTab> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BlocBuilder<GroupChatCubit, GroupChatState>(
       bloc: widget.cubit,
       builder: (context, state) {
@@ -82,7 +84,7 @@ class _ActionsTabState extends State<ActionsTab> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'No actions yet',
+                      l10n.groupRoomNoActionsTitle,
                       style: EverloreTheme.cardTitle.copyWith(
                         color: EverloreTheme.parchment,
                         fontSize: 18,
@@ -90,7 +92,7 @@ class _ActionsTabState extends State<ActionsTab> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      "Say what you do in the chat, and they'll react.",
+                      l10n.groupRoomNoActionsBody,
                       textAlign: TextAlign.center,
                       style: EverloreTheme.bodyDim.copyWith(fontSize: 13),
                     ),
@@ -154,6 +156,7 @@ class _ActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final timeStr = _formatDate(action.at);
 
     return Container(
@@ -178,7 +181,7 @@ class _ActionCard extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'ACTION',
+                l10n.groupRoomActionBadge,
                 style: EverloreTheme.caption.copyWith(
                   color: EverloreTheme.goldDim,
                   fontWeight: FontWeight.w700,

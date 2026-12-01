@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/group_chat/models/group_draft.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_closeness_picker.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_face_frame.dart';
@@ -155,22 +156,28 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
     }
   }
 
-  String? _errorOf(CreateGroupState state, String path) {
+  String? _errorOf(
+    AppLocalizations l10n,
+    CreateGroupState state,
+    String path,
+  ) {
     if (state.fieldErrors.containsKey(path)) {
       return state.fieldErrors[path];
     }
     if (state.refusedPaths.contains(path)) {
-      return "This line can't be saved. Change it.";
+      return l10n.groupCreateRefusedLine;
     }
     return null;
   }
 
   Color _bondTone(GroupCloseness? bond) => GroupClosenessPicker.toneOf(bond);
 
-  String _bondLabel(GroupCloseness? bond) => GroupClosenessPicker.labelOf(bond);
+  String _bondLabel(AppLocalizations l10n, GroupCloseness? bond) =>
+      GroupClosenessPicker.labelOf(l10n, bond);
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final cubit = context.read<CreateGroupCubit>();
     final state = cubit.state;
     final draft = state.draft;
@@ -196,9 +203,9 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
 
     final bond = GroupCloseness.fromWire(person.startBond);
     final bondTone = _bondTone(bond);
-    final bondText = _bondLabel(bond);
+    final bondText = _bondLabel(l10n, bond);
 
-    final ageError = _errorOf(state, '$at.group.age');
+    final ageError = _errorOf(l10n, state, '$at.group.age');
 
     return Padding(
       padding: EdgeInsets.only(bottom: viewInsets.bottom),
@@ -216,6 +223,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                     // 1. Header (inside scroll so keyboard pushes it up)
                     _buildHeader(
                       context,
+                      l10n,
                       cubit,
                       person,
                       face,
@@ -241,10 +249,10 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                                 flex: 5,
                                 child: GroupTextField(
                                   key: _keyFor('$at.name'),
-                                  label: 'Name',
-                                  hint: 'Their name…',
+                                  label: l10n.playEditFieldName,
+                                  hint: l10n.groupCreatePersonNameHint,
                                   initialValue: person.name,
-                                  errorText: _errorOf(state, '$at.name'),
+                                  errorText: _errorOf(l10n, state, '$at.name'),
                                   enabled: !isBusy,
                                   maxLength: GroupFormPerson.nameMax,
                                   wrapSingleLine: true,
@@ -257,7 +265,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                                 flex: 2,
                                 child: GroupTextField(
                                   key: _keyFor('$at.group.age'),
-                                  label: 'Age',
+                                  label: l10n.personasFieldAgeLabel,
                                   hint: '18+',
                                   initialValue: person.age > 0
                                       ? person.age.toString()
@@ -291,7 +299,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
 
                           // To you, they are
                           GroupClosenessPicker(
-                            label: 'To you, they are',
+                            label: l10n.groupCreateClosenessLabel,
                             selected: bond ?? GroupCloseness.acquaintance,
                             enabled: !isBusy,
                             onSelected: (val) =>
@@ -301,10 +309,10 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                           // Who they are
                           GroupTextField(
                             key: _keyFor('$at.role'),
-                            label: 'Who they are',
-                            hint: 'e.g. The regular, Barista, Rookie…',
+                            label: l10n.groupCreateRoleLabel,
+                            hint: l10n.groupCreateRoleHint,
                             initialValue: person.role,
-                            errorText: _errorOf(state, '$at.role'),
+                            errorText: _errorOf(l10n, state, '$at.role'),
                             enabled: !isBusy,
                             wrapSingleLine: true,
                             onChanged: (val) =>
@@ -314,10 +322,10 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                           // How they look
                           GroupTextField(
                             key: _keyFor('$at.appearance'),
-                            label: 'How they look',
-                            hint: 'Tall, lean, dark curls, wireframe glasses…',
+                            label: l10n.groupCreateLookLabel,
+                            hint: l10n.groupCreateLookHint,
                             initialValue: person.appearance,
-                            errorText: _errorOf(state, '$at.appearance'),
+                            errorText: _errorOf(l10n, state, '$at.appearance'),
                             maxLines: null,
                             minLines: 2,
                             useProseFont: true,
@@ -329,10 +337,10 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                           // Their personality
                           GroupTextField(
                             key: _keyFor('$at.persona'),
-                            label: 'Their personality',
-                            hint: 'Dry humor, warm underneath, fiercely loyal…',
+                            label: l10n.groupCreatePersonalityLabel,
+                            hint: l10n.groupCreatePersonalityHint,
                             initialValue: person.persona,
-                            errorText: _errorOf(state, '$at.persona'),
+                            errorText: _errorOf(l10n, state, '$at.persona'),
                             maxLines: null,
                             minLines: 2,
                             useProseFont: true,
@@ -346,6 +354,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                           // Fold card containing detailed sections
                           _buildFoldCard(
                             context,
+                            l10n,
                             cubit,
                             state,
                             person,
@@ -378,7 +387,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                       ),
                     ),
                     child: Text(
-                      'Done',
+                      l10n.groupCreateDone,
                       style: EverloreTheme.ui(
                         size: 15,
                         weight: FontWeight.w700,
@@ -396,6 +405,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
 
   Widget _buildHeader(
     BuildContext context,
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     GroupDraftPerson person,
     GroupFace face,
@@ -413,7 +423,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
 
     final displayName = person.name.trim().isNotEmpty
         ? person.name.trim()
-        : 'Person ${personIndex + 1}';
+        : l10n.groupCreatePersonNumber(personIndex + 1);
 
     return SizedBox(
       height: headerHeight,
@@ -497,7 +507,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'Paint again',
+                      l10n.groupCreatePaintAgain,
                       style: EverloreTheme.ui(
                         size: 12,
                         weight: FontWeight.w600,
@@ -563,7 +573,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                 if (isPainting) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Painting…',
+                    l10n.groupCreatePainting,
                     style: EverloreTheme.ui(
                       size: 12,
                       weight: FontWeight.w600,
@@ -586,7 +596,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                         ),
                       ),
                       child: Text(
-                        'Paint a face',
+                        l10n.groupCreatePaintFace,
                         style: EverloreTheme.ui(
                           size: 13,
                           weight: FontWeight.w700,
@@ -597,7 +607,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Painted from how they look.',
+                    l10n.groupCreatePaintedFromLook,
                     style: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
                   ),
                 ],
@@ -611,7 +621,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                 if (faceWillReset) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'This face will be painted again after you save.',
+                    l10n.groupCreateFaceWillReset,
                     style: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
                   ),
                 ],
@@ -625,6 +635,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
 
   Widget _buildFoldCard(
     BuildContext context,
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     CreateGroupState state,
     GroupDraftPerson person,
@@ -634,20 +645,20 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
   ) {
     // Fold 1: How they talk and what they want
     final talkError =
-        _errorOf(state, '$at.group.speech') != null ||
-        _errorOf(state, '$at.group.wants') != null ||
-        _errorOf(state, '$at.group.talkativeness') != null ||
-        (isAdult && _errorOf(state, '$at.group.intimacy') != null);
+        _errorOf(l10n, state, '$at.group.speech') != null ||
+        _errorOf(l10n, state, '$at.group.wants') != null ||
+        _errorOf(l10n, state, '$at.group.talkativeness') != null ||
+        (isAdult && _errorOf(l10n, state, '$at.group.intimacy') != null);
 
     // Fold 2: Things they say
     final voiceError =
-        _errorOf(state, '$at.group.voice') != null ||
+        _errorOf(l10n, state, '$at.group.voice') != null ||
         state.fieldErrors.keys.any((k) => k.startsWith('$at.group.voice')) ||
         state.refusedPaths.any((p) => p.startsWith('$at.group.voice'));
 
     // Fold 3: First messages to you
     final firstTextsError =
-        _errorOf(state, '$at.first_texts') != null ||
+        _errorOf(l10n, state, '$at.first_texts') != null ||
         state.fieldErrors.keys.any((k) => k.startsWith('$at.first_texts')) ||
         state.refusedPaths.any((p) => p.startsWith('$at.first_texts'));
 
@@ -660,17 +671,17 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
       sections: [
         // Fold 1: How they talk and what they want
         GroupFoldSection(
-          title: 'How they talk and what they want',
+          title: l10n.groupCreateFoldTalkAndWants,
           hasError: talkError,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               GroupTextField(
                 key: _keyFor('$at.group.speech'),
-                label: 'How they talk',
-                hint: 'Short, punchy sentences. Often drops pronouns.',
+                label: l10n.groupCreateSpeechLabel,
+                hint: l10n.groupCreateSpeechHint,
                 initialValue: person.speech,
-                errorText: _errorOf(state, '$at.group.speech'),
+                errorText: _errorOf(l10n, state, '$at.group.speech'),
                 maxLines: null,
                 minLines: 1,
                 useProseFont: true,
@@ -679,10 +690,10 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
               ),
               GroupTextField(
                 key: _keyFor('$at.group.wants'),
-                label: 'What they want',
-                hint: 'To push everyone to beat their best times.',
+                label: l10n.groupCreateWantsLabel,
+                hint: l10n.groupCreateWantsHint,
                 initialValue: person.wants,
-                errorText: _errorOf(state, '$at.group.wants'),
+                errorText: _errorOf(l10n, state, '$at.group.wants'),
                 maxLines: null,
                 minLines: 1,
                 useProseFont: true,
@@ -691,7 +702,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
               ),
               const SizedBox(height: 14),
               Text(
-                'How much they talk',
+                l10n.groupCreateTalkativenessLabel,
                 style: EverloreTheme.ui(
                   size: 12,
                   weight: FontWeight.w500,
@@ -699,14 +710,19 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                 ),
               ),
               const SizedBox(height: 8),
-              _buildTalkativenessSegments(cubit, person.talkativeness, isBusy),
+              _buildTalkativenessSegments(
+                l10n,
+                cubit,
+                person.talkativeness,
+                isBusy,
+              ),
               if (isAdult)
                 GroupTextField(
                   key: _keyFor('$at.group.intimacy'),
-                  label: 'When it gets intimate',
-                  hint: 'Direct, attentive, forgets the competition.',
+                  label: l10n.groupCreateIntimacyLabel,
+                  hint: l10n.groupCreateIntimacyHint,
                   initialValue: person.intimacy,
-                  errorText: _errorOf(state, '$at.group.intimacy'),
+                  errorText: _errorOf(l10n, state, '$at.group.intimacy'),
                   maxLines: null,
                   minLines: 2,
                   useProseFont: true,
@@ -719,32 +735,33 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
 
         // Fold 2: Things they say
         GroupFoldSection(
-          title: 'Things they say',
-          summary: '${person.voice.length} lines',
+          title: l10n.groupCreateFoldVoice,
+          summary: l10n.groupCreateLinesCount(person.voice.length),
           hasError: voiceError,
-          child: _buildVoiceSection(cubit, state, person, at, isBusy),
+          child: _buildVoiceSection(l10n, cubit, state, person, at, isBusy),
         ),
 
         // Fold 3: First messages to you
         GroupFoldSection(
-          title: 'First messages to you',
-          summary: '3 messages',
+          title: l10n.groupCreateFoldFirstTexts,
+          summary: l10n.groupCreateMessagesCount(3),
           hasError: firstTextsError,
-          child: _buildFirstTextsSection(cubit, state, person, at, isBusy),
+          child: _buildFirstTextsSection(l10n, cubit, state, person, at, isBusy),
         ),
 
         // Fold 4: Their day
         GroupFoldSection(
-          title: 'Their day',
-          summary: 'Morning to Night',
+          title: l10n.groupCreateFoldDay,
+          summary: l10n.groupCreateDaySummary,
           hasError: statusesError,
-          child: _buildStatusesSection(cubit, state, person, at, isBusy),
+          child: _buildStatusesSection(l10n, cubit, state, person, at, isBusy),
         ),
       ],
     );
   }
 
   Widget _buildTalkativenessSegments(
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     double currentVal,
     bool isBusy,
@@ -754,9 +771,9 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
     final selectedIndex = currentVal < 0.4 ? 0 : (currentVal < 0.7 ? 1 : 2);
 
     final segments = [
-      ('Mostly listens', 0.25),
-      ('Joins in', 0.55),
-      ('Talks a lot', 0.85),
+      (l10n.groupCreateTalkativenessQuiet, 0.25),
+      (l10n.groupCreateTalkativenessBalanced, 0.55),
+      (l10n.groupCreateTalkativenessChatty, 0.85),
     ];
 
     return Row(
@@ -815,6 +832,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
   }
 
   Widget _buildVoiceSection(
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     CreateGroupState state,
     GroupDraftPerson person,
@@ -822,14 +840,14 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
     bool isBusy,
   ) {
     final voiceLines = person.voice;
-    final listError = _errorOf(state, '$at.group.voice');
+    final listError = _errorOf(l10n, state, '$at.group.voice');
     final orphanedError =
         state.refusedPaths.any(
           (p) =>
               p.startsWith('$at.group.voice.') &&
               (int.tryParse(p.split('.').last) ?? 0) >= voiceLines.length,
         )
-        ? "This line can't be saved. Change it."
+        ? l10n.groupCreateRefusedLine
         : null;
     final displayedVoiceError = listError ?? orphanedError;
 
@@ -841,7 +859,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Sample lines',
+              l10n.groupCreateSampleLines,
               style: EverloreTheme.ui(
                 size: 12,
                 weight: FontWeight.w500,
@@ -854,9 +872,9 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                     ? null
                     : () => cubit.addVoiceLine(personIndex),
                 icon: const Icon(Icons.add, size: 14),
-                label: const Text(
-                  'Add',
-                  style: TextStyle(
+                label: Text(
+                  l10n.groupCreateAddButton,
+                  style: const TextStyle(
                     fontFamily: EverloreTheme.uiFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -897,9 +915,9 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
                 Expanded(
                   child: GroupTextField(
                     key: _keyFor('$at.group.voice.$j'),
-                    hint: 'Line they might say…',
+                    hint: l10n.groupCreateVoiceLineHint,
                     initialValue: voiceLines[j],
-                    errorText: _errorOf(state, '$at.group.voice.$j'),
+                    errorText: _errorOf(l10n, state, '$at.group.voice.$j'),
                     enabled: !isBusy,
                     useProseFont: true,
                     wrapSingleLine: true,
@@ -927,13 +945,14 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
   }
 
   Widget _buildFirstTextsSection(
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     CreateGroupState state,
     GroupDraftPerson person,
     String at,
     bool isBusy,
   ) {
-    final listError = _errorOf(state, '$at.first_texts');
+    final listError = _errorOf(l10n, state, '$at.first_texts');
 
     return Column(
       key: _keyFor('$at.first_texts'),
@@ -949,12 +968,12 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
         for (var j = 0; j < 3; j++) ...[
           GroupTextField(
             key: _keyFor('$at.first_texts.$j'),
-            label: 'Message ${j + 1}',
-            hint: 'First text they send…',
+            label: l10n.groupCreateMessageNumber(j + 1),
+            hint: l10n.groupCreateFirstTextHint,
             initialValue: j < person.firstTexts.length
                 ? person.firstTexts[j]
                 : '',
-            errorText: _errorOf(state, '$at.first_texts.$j'),
+            errorText: _errorOf(l10n, state, '$at.first_texts.$j'),
             enabled: !isBusy,
             useProseFont: true,
             wrapSingleLine: true,
@@ -966,6 +985,7 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
   }
 
   Widget _buildStatusesSection(
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     CreateGroupState state,
     GroupDraftPerson person,
@@ -973,22 +993,22 @@ class _GroupPersonEditorSheetState extends State<GroupPersonEditorSheet> {
     bool isBusy,
   ) {
     final periods = [
-      ('morning', 'Morning'),
-      ('afternoon', 'Afternoon'),
-      ('evening', 'Evening'),
-      ('night', 'Night'),
+      ('morning', l10n.groupCreateStatusMorning, l10n.groupCreateStatusMorningHint),
+      ('afternoon', l10n.groupCreateStatusAfternoon, l10n.groupCreateStatusAfternoonHint),
+      ('evening', l10n.groupCreateStatusEvening, l10n.groupCreateStatusEveningHint),
+      ('night', l10n.groupCreateStatusNight, l10n.groupCreateStatusNightHint),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final (period, label) in periods) ...[
+        for (final (period, label, hint) in periods) ...[
           GroupTextField(
             key: _keyFor('$at.statuses.$period'),
             label: label,
-            hint: 'What they are doing at $period…',
+            hint: hint,
             initialValue: person.statuses[period] ?? '',
-            errorText: _errorOf(state, '$at.statuses.$period'),
+            errorText: _errorOf(l10n, state, '$at.statuses.$period'),
             enabled: !isBusy,
             useProseFont: true,
             wrapSingleLine: true,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/reminders/push_ask.dart';
 import '../../../../shared/widgets/everlore_sheet.dart';
 
@@ -36,6 +37,7 @@ class _PushAskSheetState extends State<PushAskSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       top: false,
       child: Padding(
@@ -47,7 +49,7 @@ class _PushAskSheetState extends State<PushAskSheet> {
             const SheetGrabHandle(),
             const SizedBox(height: 16),
             Text(
-              'Hear when they write back?',
+              l10n.groupRoomPushAskTitle,
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 20,
                 color: EverloreTheme.parchment,
@@ -57,7 +59,7 @@ class _PushAskSheetState extends State<PushAskSheet> {
             ),
             const SizedBox(height: 8),
             Text(
-              "We'll let you know when someone in your chats writes to you. Never at night.",
+              l10n.groupRoomPushAskBody,
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 15,
                 color: EverloreTheme.ash,
@@ -79,7 +81,7 @@ class _PushAskSheetState extends State<PushAskSheet> {
                   ),
                 ),
                 child: Text(
-                  'Yes, let me know',
+                  l10n.groupRoomPushAskConfirm,
                   style: EverloreTheme.ui(
                     size: 15,
                     weight: FontWeight.w700,
@@ -101,7 +103,7 @@ class _PushAskSheetState extends State<PushAskSheet> {
                   ),
                 ),
                 child: Text(
-                  'Not now',
+                  l10n.playReminderDecline,
                   style: EverloreTheme.ui(
                     size: 14,
                     weight: FontWeight.w600,

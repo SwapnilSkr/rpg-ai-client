@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../models/group_chat_models.dart';
 import 'member_avatar.dart';
 
@@ -43,6 +44,7 @@ class CharacterSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: const BoxDecoration(
         color: EverloreTheme.void1,
@@ -104,7 +106,7 @@ class CharacterSheet extends StatelessWidget {
                       ),
                       icon: const Icon(Icons.favorite_outline_rounded, size: 18),
                       label: Text(
-                        'Bond',
+                        l10n.echoesTypeBond,
                         style: EverloreTheme.ui(
                           size: 14,
                           weight: FontWeight.w600,
@@ -127,7 +129,7 @@ class CharacterSheet extends StatelessWidget {
                       ),
                       icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
                       label: Text(
-                        'Message',
+                        l10n.groupRoomMessageButton,
                         style: EverloreTheme.ui(
                           size: 14,
                           weight: FontWeight.w700,

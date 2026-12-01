@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_notice.dart';
 import '../../../moderation/presentation/report_sheet.dart';
 import '../../../play/presentation/widgets/anchored_menu_popup.dart';
@@ -11,20 +12,20 @@ import 'member_avatar.dart';
 
 /// Asks whether to rewind the chat. True only when the player confirms.
 Future<bool> confirmGroupRewind(BuildContext context) async {
+  final l10n = context.l10n;
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogCtx) => AlertDialog(
       backgroundColor: EverloreTheme.void2,
       title: Text(
-        'Rewind the chat?',
+        l10n.groupRoomRewindDialogTitle,
         style: EverloreTheme.serifDisplay(
           size: 18,
           color: EverloreTheme.parchment,
         ),
       ),
       content: Text(
-        'This turn and everything after it will be removed, including later '
-        "messages in the group and in direct chats. This can't be undone.",
+        l10n.groupRoomRewindDialogBody,
         style: EverloreTheme.ui(
           size: 14,
           color: EverloreTheme.ash,
@@ -35,14 +36,14 @@ Future<bool> confirmGroupRewind(BuildContext context) async {
         TextButton(
           onPressed: () => Navigator.pop(dialogCtx, false),
           child: Text(
-            'Cancel',
+            l10n.playCancel,
             style: EverloreTheme.ui(color: EverloreTheme.ash),
           ),
         ),
         TextButton(
           onPressed: () => Navigator.pop(dialogCtx, true),
           child: Text(
-            'Rewind',
+            l10n.playRewindConfirm,
             style: EverloreTheme.ui(
               color: EverloreTheme.crimson,
               weight: FontWeight.w700,
@@ -93,21 +94,23 @@ class GroupMessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (line.isAction) {
       return _buildActionLine();
     }
     if (line.isPlayer) {
-      return _buildPlayerBubble();
+      return _buildPlayerBubble(l10n);
     }
-    return _buildCharacterBubble(context);
+    return _buildCharacterBubble(context, l10n);
   }
 
   void _openMenu(BuildContext bubbleContext) {
     HapticFeedback.lightImpact();
+    final l10n = bubbleContext.l10n;
 
     final displayName = line.name.isNotEmpty
         ? line.name
-        : (member?.name ?? 'Someone');
+        : (member?.name ?? l10n.groupRoomSomeoneFallback);
 
     final canReport = !line.isPlayer &&
         !line.isAction &&
@@ -152,7 +155,7 @@ class GroupMessageBubble extends StatelessWidget {
             color: EverloreTheme.ash,
             size: 16,
           ),
-          label: 'Copy',
+          label: l10n.playCopyButton,
           onTap: () {
             Clipboard.setData(
               ClipboardData(text: line.text.trim()),
@@ -160,7 +163,7 @@ class GroupMessageBubble extends StatelessWidget {
             if (!bubbleContext.mounted) return;
             showEverloreNotice(
               bubbleContext,
-              'Copied',
+              l10n.playCopiedNotice,
               tone: NoticeTone.info,
             );
           },
@@ -172,7 +175,7 @@ class GroupMessageBubble extends StatelessWidget {
               color: EverloreTheme.ash,
               size: 16,
             ),
-            label: 'Ask for a selfie',
+            label: l10n.groupRoomAskForSelfie,
             onTap: () {
               if (!bubbleContext.mounted) return;
               onRequestSelfie?.call(line);
@@ -185,7 +188,7 @@ class GroupMessageBubble extends StatelessWidget {
               color: EverloreTheme.crimson,
               size: 16,
             ),
-            label: 'Report',
+            label: l10n.playTurnMenuReport,
             onTap: () {
               if (!bubbleContext.mounted) return;
               if (onReportLine != null) {
@@ -208,7 +211,7 @@ class GroupMessageBubble extends StatelessWidget {
               color: EverloreTheme.crimson,
               size: 16,
             ),
-            label: 'Rewind to here',
+            label: l10n.playTurnMenuRewind,
             onTap: () async {
               if (!bubbleContext.mounted) return;
               if (await confirmGroupRewind(bubbleContext)) {
@@ -255,12 +258,12 @@ class GroupMessageBubble extends StatelessWidget {
     );
   }
 
-  Widget _buildPlayerBubble() {
+  Widget _buildPlayerBubble(AppLocalizations l10n) {
     String? statusNote;
     if (line.status == GroupLineStatus.queued) {
-      statusNote = 'Queued';
+      statusNote = l10n.groupRoomStatusQueued;
     } else if (line.status == GroupLineStatus.sending) {
-      statusNote = 'Sending…';
+      statusNote = l10n.groupRoomStatusSending;
     }
 
     final topPadding = isFirstInGroup ? 8.0 : 2.0;
@@ -318,12 +321,12 @@ class GroupMessageBubble extends StatelessWidget {
     );
   }
 
-  Widget _buildCharacterBubble(BuildContext context) {
+  Widget _buildCharacterBubble(BuildContext context, AppLocalizations l10n) {
     final topPadding = isFirstInGroup ? 8.0 : 2.0;
     final bottomPadding = isLastInGroup ? 8.0 : 2.0;
     final displayName = line.name.isNotEmpty
         ? line.name
-        : (member?.name ?? 'Someone');
+        : (member?.name ?? l10n.groupRoomSomeoneFallback);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(16, topPadding, 54, bottomPadding),

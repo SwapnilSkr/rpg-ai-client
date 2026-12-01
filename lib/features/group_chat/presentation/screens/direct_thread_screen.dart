@@ -8,6 +8,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
 import '../../../../core/guide/guide_trigger.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/notifications/on_screen.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../play/presentation/widgets/anchored_menu_popup.dart';
@@ -300,7 +301,7 @@ class _DirectThreadScreenState extends State<DirectThreadScreen> {
                           Icons.favorite_outline_rounded,
                           color: EverloreTheme.gold,
                         ),
-                        tooltip: 'Bond',
+                        tooltip: context.l10n.echoesTypeBond,
                         onPressed: () => BondSheet.show(
                           context,
                           cubit: widget.cubit,

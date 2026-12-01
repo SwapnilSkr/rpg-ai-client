@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/creator/presentation/widgets/publish_world_sheet.dart';
 import 'package:everlore/features/group_chat/models/group_draft.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_fold_section.dart';
@@ -159,12 +160,12 @@ class _GroupEditorViewState extends State<GroupEditorView> {
     });
   }
 
-  String? _errorOf(String path) {
+  String? _errorOf(AppLocalizations l10n, String path) {
     if (widget.state.fieldErrors.containsKey(path)) {
       return widget.state.fieldErrors[path];
     }
     if (widget.state.refusedPaths.contains(path)) {
-      return "This line can't be saved. Change it.";
+      return l10n.groupCreateRefusedLine;
     }
     return null;
   }
@@ -222,6 +223,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
   Future<void> _openPublishSheet(BuildContext context) async {
     final draft = widget.state.draft;
     if (draft == null) return;
+    final l10n = context.l10n;
     final cubit = context.read<CreateGroupCubit>();
     final allowPublic = widget.state.everyoneHasFace;
 
@@ -231,9 +233,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
     ].where((i) => !widget.state.hasFace(i)).length;
     final disabledReason = allowPublic
         ? null
-        : (missingCount == 1
-              ? '1 person still needs a face.'
-              : '$missingCount people still need a face.');
+        : l10n.groupCreateMissingFaces(missingCount);
 
     var refused = false;
     await PublishWorldSheet.show(
@@ -285,6 +285,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
   void _openSpeakerPicker(BuildContext context, int lineIndex) {
     final draft = widget.state.draft;
     if (draft == null) return;
+    final l10n = context.l10n;
     showEverloreSheet(
       context: context,
       backgroundColor: EverloreTheme.void1,
@@ -299,7 +300,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                 const SheetGrabHandle(),
                 const SizedBox(height: 16),
                 Text(
-                  'Who is speaking?',
+                  l10n.groupCreateWhoIsSpeaking,
                   style: EverloreTheme.serifDisplay(
                     size: 18,
                     color: EverloreTheme.parchment,
@@ -336,7 +337,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                               Text(
                                 person.name.isNotEmpty
                                     ? person.name
-                                    : 'Someone',
+                                    : l10n.groupRoomSomeoneFallback,
                                 style: EverloreTheme.ui(
                                   size: 12,
                                   weight: FontWeight.w600,
@@ -362,6 +363,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
     final draft = widget.state.draft;
     if (draft == null) return const SizedBox.shrink();
 
+    final l10n = context.l10n;
     final cubit = context.read<CreateGroupCubit>();
     final isBusy = widget.state.isBusy;
     final viewInsets = MediaQuery.viewInsetsOf(context);
@@ -386,9 +388,9 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
                 // 2. Title field: aiText 30
                 GroupTextField(
-                  hint: 'Group title…',
+                  hint: l10n.groupCreateEditorTitleHint,
                   initialValue: draft.title,
-                  errorText: _errorOf('title'),
+                  errorText: _errorOf(l10n, 'title'),
                   enabled: !isBusy,
                   wrapSingleLine: true,
                   style: EverloreTheme.aiText.copyWith(
@@ -406,9 +408,9 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
                 // 3. Description field at 16, no label, full text
                 GroupTextField(
-                  hint: 'About this group…',
+                  hint: l10n.groupCreateEditorDescriptionHint,
                   initialValue: draft.description,
-                  errorText: _errorOf('description'),
+                  errorText: _errorOf(l10n, 'description'),
                   enabled: !isBusy,
                   useProseFont: true,
                   maxLines: null,
@@ -426,7 +428,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                     children: [
                       Flexible(
                         child: Text(
-                          "WHO'S IN IT",
+                          l10n.groupChatWhosInIt,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: EverloreTheme.ui(
@@ -447,7 +449,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                             alignment: Alignment.center,
                             padding: const EdgeInsets.symmetric(horizontal: 4),
                             child: Text(
-                              'Paint everyone',
+                              l10n.groupCreatePaintEveryone,
                               maxLines: 1,
                               style: EverloreTheme.ui(
                                 size: 13,
@@ -461,10 +463,10 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                     ],
                   ),
                 ),
-                if (_errorOf('seed_cast') != null) ...[
+                if (_errorOf(l10n, 'seed_cast') != null) ...[
                   const SizedBox(height: 4),
                   Text(
-                    _errorOf('seed_cast')!,
+                    _errorOf(l10n, 'seed_cast')!,
                     style: EverloreTheme.ui(
                       size: 12,
                       color: EverloreTheme.crimson,
@@ -503,7 +505,9 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                       face: widget.state.faceOf(i),
                       faceWillReset: widget.state.faceWillReset(i),
                       hasError: hasPersonError,
-                      errorMessage: hasPersonError ? 'Needs a look' : null,
+                      errorMessage: hasPersonError
+                          ? l10n.groupCreateEditorNeedsLook
+                          : null,
                       onTap: () => _openPersonEditorSheet(context, i),
                       onPaintFace: () => _paintFaceForPerson(i),
                     );
@@ -514,7 +518,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      'Tap anyone to read or change them.',
+                      l10n.groupCreateTapAnyoneHint,
                       style: EverloreTheme.aiText.copyWith(
                         fontSize: 14,
                         color: EverloreTheme.ash,
@@ -526,7 +530,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
                 // 5. "THE STORY" head and fold card
                 Text(
-                  'THE STORY',
+                  l10n.groupCreateTheStoryHeading,
                   style: EverloreTheme.ui(
                     size: 11,
                     weight: FontWeight.w700,
@@ -542,13 +546,13 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                     sections: [
                       // Fold 1: How it begins (seedPrompt)
                       GroupFoldSection(
-                        title: 'How it begins',
+                        title: l10n.groupCreateFoldHowItBegins,
                         summary: _firstTwoLines(draft.seedPrompt),
-                        hasError: _errorOf('seed_prompt') != null,
+                        hasError: _errorOf(l10n, 'seed_prompt') != null,
                         child: GroupTextField(
-                          hint: 'Direction for how the group behaves…',
+                          hint: l10n.groupCreateSeedPromptHint,
                           initialValue: draft.seedPrompt,
-                          errorText: _errorOf('seed_prompt'),
+                          errorText: _errorOf(l10n, 'seed_prompt'),
                           maxLines: null,
                           minLines: 2,
                           useProseFont: true,
@@ -559,13 +563,13 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
                       // Fold 2: The setting (globalLore)
                       GroupFoldSection(
-                        title: 'The setting',
+                        title: l10n.groupCreateFoldSetting,
                         summary: _firstTwoLines(draft.globalLore),
-                        hasError: _errorOf('global_lore') != null,
+                        hasError: _errorOf(l10n, 'global_lore') != null,
                         child: GroupTextField(
-                          hint: 'Where this group is and background lore…',
+                          hint: l10n.groupCreateGlobalLoreHint,
                           initialValue: draft.globalLore,
-                          errorText: _errorOf('global_lore'),
+                          errorText: _errorOf(l10n, 'global_lore'),
                           maxLines: null,
                           minLines: 2,
                           useProseFont: true,
@@ -576,29 +580,36 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
                       // Fold 3: What they talk about (topics)
                       GroupFoldSection(
-                        title: 'What they talk about',
-                        summary: '${draft.topics.length} topics',
+                        title: l10n.groupCreateFoldTopics,
+                        summary: l10n.groupCreateTopicsCount(
+                          draft.topics.length,
+                        ),
                         hasError:
-                            _errorOf('topics') != null ||
+                            _errorOf(l10n, 'topics') != null ||
                             draft.topics.asMap().keys.any(
-                              (j) => _errorOf('topics.$j') != null,
+                              (j) => _errorOf(l10n, 'topics.$j') != null,
                             ),
-                        child: _buildTopicsFold(cubit, draft, isBusy),
+                        child: _buildTopicsFold(l10n, cubit, draft, isBusy),
                       ),
 
                       // Fold 4: The first conversation (openingLines)
                       GroupFoldSection(
-                        title: 'The first conversation',
-                        summary: '${draft.openingLines.length} lines',
+                        title: l10n.groupCreateFoldOpening,
+                        summary: l10n.groupCreateLinesCount(
+                          draft.openingLines.length,
+                        ),
                         hasError:
-                            _errorOf('opening_lines') != null ||
+                            _errorOf(l10n, 'opening_lines') != null ||
                             draft.openingLines.asMap().keys.any(
                               (j) =>
-                                  _errorOf('opening_lines.$j.name') != null ||
-                                  _errorOf('opening_lines.$j.text') != null,
+                                  _errorOf(l10n, 'opening_lines.$j.name') !=
+                                      null ||
+                                  _errorOf(l10n, 'opening_lines.$j.text') !=
+                                      null,
                             ),
                         child: _buildOpeningConversationFold(
                           context,
+                          l10n,
                           cubit,
                           draft,
                           isBusy,
@@ -613,17 +624,18 @@ class _GroupEditorViewState extends State<GroupEditorView> {
         ),
 
         // Bottom bar: hidden when keyboard is up
-        if (!keyboardUp) _buildBottomBar(context, draft, cubit),
+        if (!keyboardUp) _buildBottomBar(context, l10n, draft, cubit),
       ],
     );
   }
 
   Widget _buildTopicsFold(
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     GroupDraft draft,
     bool isBusy,
   ) {
-    final listError = _errorOf('topics');
+    final listError = _errorOf(l10n, 'topics');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -643,9 +655,9 @@ class _GroupEditorViewState extends State<GroupEditorView> {
               children: [
                 Expanded(
                   child: GroupTextField(
-                    hint: 'A topic they talk about…',
+                    hint: l10n.groupCreateTopicHint,
                     initialValue: draft.topics[j],
-                    errorText: _errorOf('topics.$j'),
+                    errorText: _errorOf(l10n, 'topics.$j'),
                     enabled: !isBusy,
                     useProseFont: true,
                     wrapSingleLine: true,
@@ -673,9 +685,9 @@ class _GroupEditorViewState extends State<GroupEditorView> {
         TextButton.icon(
           onPressed: isBusy ? null : cubit.addTopic,
           icon: const Icon(Icons.add, size: 14),
-          label: const Text(
-            'Add a topic',
-            style: TextStyle(
+          label: Text(
+            l10n.groupCreateAddTopic,
+            style: const TextStyle(
               fontFamily: EverloreTheme.uiFamily,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -692,11 +704,12 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
   Widget _buildOpeningConversationFold(
     BuildContext context,
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     GroupDraft draft,
     bool isBusy,
   ) {
-    final listError = _errorOf('opening_lines');
+    final listError = _errorOf(l10n, 'opening_lines');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -709,15 +722,15 @@ class _GroupEditorViewState extends State<GroupEditorView> {
           const SizedBox(height: 4),
         ],
         for (var j = 0; j < draft.openingLines.length; j++) ...[
-          _buildOpeningLineBubble(context, cubit, draft, j, isBusy),
+          _buildOpeningLineBubble(context, l10n, cubit, draft, j, isBusy),
         ],
         const SizedBox(height: 8),
         TextButton.icon(
           onPressed: isBusy ? null : cubit.addOpeningLine,
           icon: const Icon(Icons.add, size: 14),
-          label: const Text(
-            'Add a line',
-            style: TextStyle(
+          label: Text(
+            l10n.groupCreateAddLine,
+            style: const TextStyle(
               fontFamily: EverloreTheme.uiFamily,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -734,6 +747,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
   Widget _buildOpeningLineBubble(
     BuildContext context,
+    AppLocalizations l10n,
     CreateGroupCubit cubit,
     GroupDraft draft,
     int lineIndex,
@@ -744,8 +758,8 @@ class _GroupEditorViewState extends State<GroupEditorView> {
       (p) => p?.name == line.name,
       orElse: () => null,
     );
-    final speakerError = _errorOf('opening_lines.$lineIndex.name');
-    final textError = _errorOf('opening_lines.$lineIndex.text');
+    final speakerError = _errorOf(l10n, 'opening_lines.$lineIndex.name');
+    final textError = _errorOf(l10n, 'opening_lines.$lineIndex.text');
 
     return Padding(
       padding: const EdgeInsets.only(top: 8),
@@ -775,7 +789,9 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        line.name.isNotEmpty ? line.name : 'Select speaker',
+                        line.name.isNotEmpty
+                            ? line.name
+                            : l10n.groupCreateSelectSpeaker,
                         style: EverloreTheme.ui(
                           size: 12,
                           weight: FontWeight.w700,
@@ -817,7 +833,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
               borderRadius: BorderRadius.circular(14),
             ),
             child: GroupTextField(
-              hint: 'Opening line…',
+              hint: l10n.groupCreateOpeningLineHint,
               initialValue: line.text,
               errorText: textError,
               enabled: !isBusy,
@@ -842,6 +858,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
 
   Widget _buildBottomBar(
     BuildContext context,
+    AppLocalizations l10n,
     GroupDraft draft,
     CreateGroupCubit cubit,
   ) {
@@ -878,7 +895,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                   const Icon(Icons.ios_share, size: 16),
                   const SizedBox(width: 6),
                   Text(
-                    'Share',
+                    l10n.groupCreateShareButton,
                     style: EverloreTheme.ui(
                       size: 14,
                       weight: FontWeight.w600,
@@ -921,7 +938,7 @@ class _GroupEditorViewState extends State<GroupEditorView> {
                   ),
                 ),
                 child: Text(
-                  'Start chatting',
+                  l10n.groupCreateStartChatting,
                   style: EverloreTheme.ui(
                     size: 14,
                     weight: FontWeight.w700,

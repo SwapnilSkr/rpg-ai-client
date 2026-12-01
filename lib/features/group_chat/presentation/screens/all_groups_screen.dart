@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_top_bar.dart';
 import '../../../../shared/widgets/loading_shimmer.dart';
 import '../../state/chats_cubit.dart';
@@ -14,12 +15,13 @@ class AllGroupsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
       body: Column(
         children: [
-          const EverloreTopBar(
-            title: 'Join a group',
+          EverloreTopBar(
+            title: l10n.groupChatJoinGroupTitle,
             showBack: true,
           ),
           Expanded(
@@ -65,7 +67,7 @@ class AllGroupsScreen extends StatelessWidget {
                                 horizontal: 24,
                               ),
                               child: Text(
-                                'No groups to join right now.',
+                                l10n.groupChatNoGroupsToJoin,
                                 textAlign: TextAlign.center,
                                 style: EverloreTheme.aiText.copyWith(
                                   fontSize: 16,

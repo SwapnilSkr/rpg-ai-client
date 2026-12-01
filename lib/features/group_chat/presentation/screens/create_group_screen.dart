@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/group_chat/state/create_group_cubit.dart';
 import 'package:everlore/features/group_chat/state/create_group_state.dart';
 import 'package:everlore/shared/widgets/everlore_notice.dart';
@@ -100,15 +101,16 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
         }
       },
       builder: (context, state) {
+        final l10n = context.l10n;
         final canPopDirectly =
             state.phase != CreateGroupPhase.drafting &&
             !(state.phase == CreateGroupPhase.editing && state.needsSave);
 
         final title = switch (state.phase) {
-          CreateGroupPhase.form => 'New group',
+          CreateGroupPhase.form => l10n.groupCreateTitleNew,
           CreateGroupPhase.drafting => '',
-          CreateGroupPhase.loading => 'Group',
-          CreateGroupPhase.editing => 'Your group',
+          CreateGroupPhase.loading => l10n.groupCreateTitleLoading,
+          CreateGroupPhase.editing => l10n.groupCreateTitleEditing,
         };
 
         return PopScope(
@@ -151,7 +153,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                                                 .save()
                                           : null,
                                       child: Text(
-                                        'Save',
+                                        l10n.playSave,
                                         style: EverloreTheme.ui(
                                           size: 14,
                                           weight: FontWeight.w700,
@@ -160,7 +162,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                                       ),
                                     )
                                   : Text(
-                                      'Saved',
+                                      l10n.groupCreateSaved,
                                       style: EverloreTheme.ui(
                                         size: 13,
                                         color: EverloreTheme.ash,
@@ -193,7 +195,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
-                                        'Start over',
+                                        l10n.groupCreateStartOver,
                                         style: EverloreTheme.ui(
                                           size: 14,
                                           color: EverloreTheme.parchment,
@@ -215,7 +217,7 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
-                                        'Delete group',
+                                        l10n.groupCreateDeleteGroup,
                                         style: EverloreTheme.ui(
                                           size: 14,
                                           color: EverloreTheme.crimson,
@@ -281,9 +283,9 @@ class _CreateGroupScreenState extends State<CreateGroupScreen> {
                   ),
                   foregroundColor: EverloreTheme.parchment,
                 ),
-                child: const Text(
-                  'Retry',
-                  style: TextStyle(
+                child: Text(
+                  context.l10n.playRetry,
+                  style: const TextStyle(
                     fontFamily: EverloreTheme.uiFamily,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

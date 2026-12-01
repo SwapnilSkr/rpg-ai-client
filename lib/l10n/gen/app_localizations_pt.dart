@@ -2571,4 +2571,707 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mediaSpokenSeeThemSayIt => 'Ver a fala em vídeo';
+
+  @override
+  String get groupChatJoinGroupTitle => 'Entrar em um grupo';
+
+  @override
+  String get groupChatNoGroupsToJoin => 'Nenhum grupo disponível no momento.';
+
+  @override
+  String get groupChatTitle => 'Chats';
+
+  @override
+  String get groupChatMakeYourOwn => 'Crie seu próprio grupo';
+
+  @override
+  String get groupChatYourPeople => 'Suas pessoas, suas palavras.';
+
+  @override
+  String get groupChatYourGroups => 'Seus grupos';
+
+  @override
+  String get groupChatEmptyPrompt =>
+      'Os chats em grupo estão sempre acontecendo. Entre e diga algo.';
+
+  @override
+  String get groupChatJoinGroupHeading => 'ENTRE EM UM GRUPO';
+
+  @override
+  String get groupChatSeeAll => 'Ver tudo';
+
+  @override
+  String groupChatPreviewYou(String text) {
+    return 'Você: $text';
+  }
+
+  @override
+  String groupChatTimeMinutes(int count) {
+    return '${count}m';
+  }
+
+  @override
+  String groupChatTimeHours(int count) {
+    return '${count}h';
+  }
+
+  @override
+  String groupChatTimeDays(int count) {
+    return '${count}d';
+  }
+
+  @override
+  String groupChatTimeDate(int month, int day) {
+    return '$day/$month';
+  }
+
+  @override
+  String get groupChatCreateGroup => 'Criar um grupo';
+
+  @override
+  String get groupChatNoCreatedGroupsTitle =>
+      'Você ainda não criou nenhum grupo.';
+
+  @override
+  String get groupChatNoCreatedGroupsMessage =>
+      'Crie algumas pessoas e elas começam a conversar.';
+
+  @override
+  String get groupChatEnteringGroup => 'Entrando no grupo';
+
+  @override
+  String get groupChatJoinError => 'Não foi possível entrar nesse grupo.';
+
+  @override
+  String get groupChatFallbackTitle => 'Chat em grupo';
+
+  @override
+  String get groupChatShowLess => 'Menos';
+
+  @override
+  String get groupChatShowMore => 'Mais';
+
+  @override
+  String get groupChatWhosInIt => 'QUEM ESTÁ NO GRUPO';
+
+  @override
+  String get groupChatBackLabel => 'Voltar';
+
+  @override
+  String get groupChatOpenButton => 'Abrir';
+
+  @override
+  String get groupChatJoinButton => 'Entrar';
+
+  @override
+  String get groupRoomErrorInsufficientInk =>
+      'A tinta da história está acabando. Recarregue sua reserva para continuar.';
+
+  @override
+  String get groupRoomErrorOffline => 'Você está sem conexão. Reconectando…';
+
+  @override
+  String get groupRoomErrorBusy => 'Alguém já está respondendo. Um momento…';
+
+  @override
+  String get groupRoomErrorRateLimited =>
+      'Espere um instante antes de enviar de novo.';
+
+  @override
+  String get groupRoomErrorSignInRequired =>
+      'Entre na sua conta para enviar mensagens.';
+
+  @override
+  String get groupRoomErrorResting =>
+      'A tinta está descansando. Ela voltará em breve.';
+
+  @override
+  String get groupRoomErrorNotFound =>
+      'Não foi possível encontrar essa conversa.';
+
+  @override
+  String get groupRoomErrorRejected => 'Não foi possível enviar essa mensagem.';
+
+  @override
+  String get groupRoomErrorFailed => 'Não foi possível concluir o pedido.';
+
+  @override
+  String get groupRoomInkDryBody =>
+      'Sua reserva de tinta acabou. Recarregue sua Tinta para manter as palavras fluindo.';
+
+  @override
+  String get groupRoomEnteringChat => 'Entrando no chat';
+
+  @override
+  String get groupRoomOpenErrorTitle => 'Não foi possível abrir o chat';
+
+  @override
+  String get groupRoomOpenErrorBody =>
+      'Não foi possível estabelecer a conexão. Verifique sua rede e tente de novo.';
+
+  @override
+  String get groupRoomAboutTooltip => 'Sobre este grupo';
+
+  @override
+  String get groupRoomTabChat => 'Chat';
+
+  @override
+  String get groupRoomTabActions => 'Ações';
+
+  @override
+  String get groupRoomNoActionsTitle => 'Nenhuma ação ainda';
+
+  @override
+  String get groupRoomNoActionsBody =>
+      'Diga o que você faz no chat e o grupo vai reagir.';
+
+  @override
+  String get groupRoomActionBadge => 'AÇÃO';
+
+  @override
+  String get groupRoomBondHeading => 'LAÇO';
+
+  @override
+  String get groupRoomSetBondYourself => 'Ajustar por conta própria';
+
+  @override
+  String get groupRoomRecentMomentsHeading => 'MOMENTOS RECENTES';
+
+  @override
+  String get groupRoomMessageButton => 'Mensagem';
+
+  @override
+  String get groupRoomComposerActionHint =>
+      'Diga o que você faz. O grupo vai reagir.';
+
+  @override
+  String get groupRoomComposerMessageHint => 'Digite uma mensagem…';
+
+  @override
+  String get groupRoomActionModeOnTooltip => 'Modo ação ativado';
+
+  @override
+  String get groupRoomWriteActionTooltip => 'Escrever uma ação';
+
+  @override
+  String groupRoomTypingIndicator(String name) {
+    return '$name está digitando…';
+  }
+
+  @override
+  String get groupRoomIntroJoinCta => 'Entrar no chat';
+
+  @override
+  String get groupRoomIntroBackCta => 'Voltar ao chat';
+
+  @override
+  String get groupRoomIntroWhosHere => 'Quem está aqui';
+
+  @override
+  String get groupRoomChatLanguage => 'Idioma do chat';
+
+  @override
+  String get groupRoomChatLanguageHeading => 'IDIOMA DO CHAT';
+
+  @override
+  String get groupRoomRewindDialogTitle => 'Voltar o chat?';
+
+  @override
+  String get groupRoomRewindDialogBody =>
+      'Este turno e tudo o que veio depois serão removidos, incluindo mensagens posteriores no grupo e nos chats diretos. Isso não pode ser desfeito.';
+
+  @override
+  String get groupRoomSomeoneFallback => 'Alguém';
+
+  @override
+  String get groupRoomAskForSelfie => 'Pedir uma selfie';
+
+  @override
+  String get groupRoomStatusQueued => 'Na fila';
+
+  @override
+  String get groupRoomStatusSending => 'Enviando…';
+
+  @override
+  String get groupRoomEmptyList => 'A conversa começa com você.';
+
+  @override
+  String get groupRoomRewinding => 'Voltando o chat';
+
+  @override
+  String get groupRoomRewindErrorBusy =>
+      'Espere a resposta terminar e tente de novo.';
+
+  @override
+  String get groupRoomRewindErrorOffline =>
+      'Você está sem conexão. Tente de novo quando voltar.';
+
+  @override
+  String get groupRoomRewindErrorSignIn =>
+      'Entre na sua conta para voltar este chat.';
+
+  @override
+  String get groupRoomRewindErrorFailed =>
+      'Não foi possível voltar o chat. Tente de novo.';
+
+  @override
+  String get groupRoomSelfieFailed => 'Esta foto não chegou.';
+
+  @override
+  String groupRoomSelfieRestingTomorrow(String time) {
+    return 'Mais fotos amanhã às $time';
+  }
+
+  @override
+  String groupRoomSelfieRestingToday(String time) {
+    return 'Mais fotos às $time';
+  }
+
+  @override
+  String get groupRoomSelfieTapForPicture => 'Toque para ver a foto';
+
+  @override
+  String get groupRoomNoDirectMessagesYet => 'Sem mensagens diretas ainda';
+
+  @override
+  String get groupRoomMembersHeading => 'MEMBROS';
+
+  @override
+  String get groupRoomNoMembersFound => 'Nenhum membro encontrado';
+
+  @override
+  String get groupRoomMemberWaiting => 'Aguardando';
+
+  @override
+  String get groupRoomPushAskTitle => 'Quer saber quando responderem?';
+
+  @override
+  String get groupRoomPushAskBody =>
+      'Avisaremos quando alguém dos seus chats escrever para você. Nunca à noite.';
+
+  @override
+  String get groupRoomPushAskConfirm => 'Sim, me avise';
+
+  @override
+  String get groupCreateTitleNew => 'Novo grupo';
+
+  @override
+  String get groupCreateTitleLoading => 'Grupo';
+
+  @override
+  String get groupCreateTitleEditing => 'Seu grupo';
+
+  @override
+  String get groupCreateSaved => 'Salvo';
+
+  @override
+  String get groupCreateStartOver => 'Recomeçar';
+
+  @override
+  String get groupCreateDeleteGroup => 'Excluir grupo';
+
+  @override
+  String get groupCreateClosenessJustMet => 'Mal se conhecem';
+
+  @override
+  String get groupCreateClosenessFriend => 'Amizade';
+
+  @override
+  String get groupCreateClosenessCrush => 'Tem uma queda por você';
+
+  @override
+  String get groupCreateClosenessRival => 'Rival';
+
+  @override
+  String get groupCreateDeleteTitle => 'Excluir este grupo?';
+
+  @override
+  String get groupCreateDeleteBody =>
+      'Os chats já iniciados com ele continuam normalmente.';
+
+  @override
+  String get groupCreateLeaveTitle => 'Sair sem salvar?';
+
+  @override
+  String get groupCreateLeaveBody =>
+      'Suas alterações não salvas serão perdidas.';
+
+  @override
+  String get groupCreateLeaveConfirm => 'Sair';
+
+  @override
+  String get groupCreateLeaveCancel => 'Continuar editando';
+
+  @override
+  String get groupCreateStartOverTitle => 'Recomeçar?';
+
+  @override
+  String get groupCreateStartOverBody =>
+      'Isso volta para o que você digitou. O que foi escrito aqui será perdido.';
+
+  @override
+  String get groupCreateStartOverCancel => 'Manter assim';
+
+  @override
+  String get groupCreateStopDraftingTitle => 'Parar de criar este grupo?';
+
+  @override
+  String get groupCreateStopDraftingBody =>
+      'Você sempre pode escrever de novo a partir do formulário.';
+
+  @override
+  String get groupCreateStopDraftingConfirm => 'Parar';
+
+  @override
+  String get groupCreateStopDraftingCancel => 'Continuar esperando';
+
+  @override
+  String get groupCreateDraftingGenericWants => 'Descobrindo o que querem';
+
+  @override
+  String get groupCreateDraftingGenericTalks => 'Definindo como conversam';
+
+  @override
+  String get groupCreateDraftingGenericLooks =>
+      'Decidindo para quem olham primeiro';
+
+  @override
+  String get groupCreateDraftingArgue => 'Dando ao grupo algo para discutir';
+
+  @override
+  String groupCreateDraftingPersonWants(String name) {
+    return 'Descobrindo o que $name quer';
+  }
+
+  @override
+  String groupCreateDraftingPersonTalks(String name) {
+    return 'Definindo como $name fala';
+  }
+
+  @override
+  String groupCreateDraftingPersonLooks(String name) {
+    return 'Decidindo para quem $name olha primeiro';
+  }
+
+  @override
+  String get groupCreateDraftingTitle => 'Escrevendo seu grupo';
+
+  @override
+  String get groupCreateDraftingEta => 'Geralmente leva menos de um minuto.';
+
+  @override
+  String groupCreatePersonNumber(int index) {
+    return 'Pessoa $index';
+  }
+
+  @override
+  String get groupCreatePersonNameHint => 'Nome…';
+
+  @override
+  String get groupCreateClosenessLabel => 'Relação com você';
+
+  @override
+  String get groupCreateLookLabel => 'Aparência';
+
+  @override
+  String get groupCreateLookHint =>
+      'Cachos escuros, óculos de armação fina, olhar marcante…';
+
+  @override
+  String get groupCreatePersonalityLabel => 'Personalidade';
+
+  @override
+  String get groupCreatePersonalityHint =>
+      'Humor seco, coração quente, lealdade inabalável…';
+
+  @override
+  String get groupCreateKnowsYouLabel => 'Como conhece você';
+
+  @override
+  String get groupCreateKnowsYouHint =>
+      'Vocês se conheceram por uma amizade em comum há dois verões…';
+
+  @override
+  String get groupCreateRemovePerson => 'Remover esta pessoa';
+
+  @override
+  String get groupCreateDone => 'Pronto';
+
+  @override
+  String get groupCreateFormTitleHint => 'Dê um nome ao grupo';
+
+  @override
+  String get groupCreateFormSettingLabel => 'De onde todo mundo se conhece?';
+
+  @override
+  String get groupCreateFormSettingHint =>
+      'Uma academia de escalada em Lisboa, velhas amizades…';
+
+  @override
+  String get groupCreateMatureTitle => 'Conversas adultas';
+
+  @override
+  String get groupCreateMatureSubtitle =>
+      'Todas as pessoas do grupo são maiores de idade.';
+
+  @override
+  String get groupCreateWriteMyGroup => 'Escrever meu grupo';
+
+  @override
+  String get groupCreateNeedsNameAndLook => 'Falta nome e aparência';
+
+  @override
+  String get groupCreateNeedsName => 'Falta um nome';
+
+  @override
+  String get groupCreateNeedsLook => 'Falta a aparência';
+
+  @override
+  String get groupCreateNeedsAge => 'Falta a idade';
+
+  @override
+  String get groupCreateNeedsMoreDetail => 'Faltam mais detalhes';
+
+  @override
+  String get groupCreateEditorNeedsLook => 'Falta a aparência';
+
+  @override
+  String get groupCreateNewFaceAfterSave => 'Novo rosto ao salvar';
+
+  @override
+  String get groupCreateAddPerson => 'Adicionar pessoa';
+
+  @override
+  String get groupCreateSomeoneNew => 'Nova pessoa';
+
+  @override
+  String get groupCreateTapToDescribe => 'Toque para descrever';
+
+  @override
+  String get groupCreatePainting => 'Pintando…';
+
+  @override
+  String get groupCreatePaintAgain => 'Pintar de novo';
+
+  @override
+  String get groupCreatePaintFace => 'Pintar um rosto';
+
+  @override
+  String get groupCreateRefusedLine =>
+      'Esta linha não pode ser salva. Altere-a.';
+
+  @override
+  String groupCreateMissingFaces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pessoas ainda precisam de um rosto.',
+      one: '1 pessoa ainda precisa de um rosto.',
+      zero: '0 pessoas ainda precisam de um rosto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupCreateWhoIsSpeaking => 'Quem está falando?';
+
+  @override
+  String get groupCreateEditorTitleHint => 'Título do grupo…';
+
+  @override
+  String get groupCreateEditorDescriptionHint => 'Sobre este grupo…';
+
+  @override
+  String get groupCreatePaintEveryone => 'Pintar todos';
+
+  @override
+  String get groupCreateTapAnyoneHint =>
+      'Toque em qualquer pessoa para ler ou editar.';
+
+  @override
+  String get groupCreateTheStoryHeading => 'A HISTÓRIA';
+
+  @override
+  String get groupCreateFoldHowItBegins => 'Como começa';
+
+  @override
+  String get groupCreateSeedPromptHint =>
+      'Direção de como o grupo se comporta…';
+
+  @override
+  String get groupCreateFoldSetting => 'O cenário';
+
+  @override
+  String get groupCreateGlobalLoreHint =>
+      'Onde este grupo está e a história de fundo…';
+
+  @override
+  String get groupCreateFoldTopics => 'Sobre o que conversam';
+
+  @override
+  String groupCreateTopicsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assuntos',
+      one: '1 assunto',
+      zero: '0 assuntos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupCreateFoldOpening => 'A primeira conversa';
+
+  @override
+  String groupCreateLinesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count falas',
+      one: '1 fala',
+      zero: '0 falas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupCreateTopicHint => 'Um assunto sobre o qual conversam…';
+
+  @override
+  String get groupCreateAddTopic => 'Adicionar assunto';
+
+  @override
+  String get groupCreateAddLine => 'Adicionar fala';
+
+  @override
+  String get groupCreateSelectSpeaker => 'Escolher quem fala';
+
+  @override
+  String get groupCreateOpeningLineHint => 'Fala de abertura…';
+
+  @override
+  String get groupCreateShareButton => 'Compartilhar';
+
+  @override
+  String get groupCreateStartChatting => 'Começar a conversar';
+
+  @override
+  String get groupCreateRoleLabel => 'Quem é';
+
+  @override
+  String get groupCreateRoleHint => 'Ex.: Cliente fiel, barista, principiante…';
+
+  @override
+  String get groupCreatePaintedFromLook => 'Pintado a partir da aparência.';
+
+  @override
+  String get groupCreateFaceWillReset =>
+      'Este rosto será pintado de novo depois que você salvar.';
+
+  @override
+  String get groupCreateFoldTalkAndWants => 'Como fala e o que quer';
+
+  @override
+  String get groupCreateSpeechLabel => 'Como fala';
+
+  @override
+  String get groupCreateSpeechHint =>
+      'Frases curtas e diretas. Costuma omitir pronomes.';
+
+  @override
+  String get groupCreateWantsLabel => 'O que quer';
+
+  @override
+  String get groupCreateWantsHint =>
+      'Incentivar todo mundo a superar seus melhores tempos.';
+
+  @override
+  String get groupCreateTalkativenessLabel => 'Quanto fala';
+
+  @override
+  String get groupCreateTalkativenessQuiet => 'Mais ouve';
+
+  @override
+  String get groupCreateTalkativenessBalanced => 'Participa';
+
+  @override
+  String get groupCreateTalkativenessChatty => 'Fala bastante';
+
+  @override
+  String get groupCreateIntimacyLabel => 'Quando fica íntimo';
+
+  @override
+  String get groupCreateIntimacyHint =>
+      'Vai direto ao ponto, presta atenção e esquece a competição.';
+
+  @override
+  String get groupCreateFoldVoice => 'Coisas que diz';
+
+  @override
+  String get groupCreateFoldFirstTexts => 'Primeiras mensagens para você';
+
+  @override
+  String groupCreateMessagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mensagens',
+      one: '1 mensagem',
+      zero: '0 mensagens',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupCreateFoldDay => 'O dia a dia';
+
+  @override
+  String get groupCreateDaySummary => 'Da manhã à noite';
+
+  @override
+  String get groupCreateSampleLines => 'Falas de exemplo';
+
+  @override
+  String get groupCreateAddButton => 'Adicionar';
+
+  @override
+  String get groupCreateVoiceLineHint => 'Algo que diria…';
+
+  @override
+  String groupCreateMessageNumber(int index) {
+    return 'Mensagem $index';
+  }
+
+  @override
+  String get groupCreateFirstTextHint => 'Primeira mensagem que envia…';
+
+  @override
+  String get groupCreateStatusMorning => 'Manhã';
+
+  @override
+  String get groupCreateStatusAfternoon => 'Tarde';
+
+  @override
+  String get groupCreateStatusEvening => 'Entardecer';
+
+  @override
+  String get groupCreateStatusNight => 'Noite';
+
+  @override
+  String get groupCreateStatusMorningHint => 'O que faz pela manhã…';
+
+  @override
+  String get groupCreateStatusAfternoonHint => 'O que faz à tarde…';
+
+  @override
+  String get groupCreateStatusEveningHint => 'O que faz ao entardecer…';
+
+  @override
+  String get groupCreateStatusNightHint => 'O que faz à noite…';
+
+  @override
+  String groupCreateCharsLeft(int count) {
+    return '$count restantes';
+  }
 }

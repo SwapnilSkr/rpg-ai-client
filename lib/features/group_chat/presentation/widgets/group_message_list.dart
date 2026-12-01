@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_ids.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../play/presentation/widgets/anchored_menu_popup.dart';
 import '../../models/group_chat_models.dart';
 import 'group_message_bubble.dart';
@@ -112,7 +113,7 @@ class _GroupMessageListState extends State<GroupMessageList> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40),
           child: Text(
-            'The conversation begins with you.',
+            context.l10n.groupRoomEmptyList,
             textAlign: TextAlign.center,
             style: EverloreTheme.aiText.copyWith(
               fontSize: 16,

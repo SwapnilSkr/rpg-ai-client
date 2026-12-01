@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/layout/responsive.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../models/group_chat_models.dart';
 import '../../state/group_chat_cubit.dart';
 import '../../state/group_chat_state.dart';
@@ -39,17 +40,18 @@ class MembersSheet extends StatelessWidget {
     );
   }
 
-  String _lastDirectLine(String memberId) {
+  String? _lastDirectLine(String memberId) {
     for (final summary in state.threadSummaries) {
       if (summary.memberId == memberId) {
         if (summary.lastLine.trim().isNotEmpty) return summary.lastLine;
       }
     }
-    return 'No direct messages yet';
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final maxHeight = context.layout.sheetBodyMaxHeight(chrome: 70);
 
     return Container(
@@ -82,7 +84,10 @@ class MembersSheet extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: Row(
                 children: [
-                  Text('MEMBERS', style: EverloreTheme.sectionHeader),
+                  Text(
+                    l10n.groupRoomMembersHeading,
+                    style: EverloreTheme.sectionHeader,
+                  ),
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.close_rounded, color: EverloreTheme.ash),
@@ -99,12 +104,14 @@ class MembersSheet extends StatelessWidget {
                       padding: const EdgeInsets.all(32),
                       child: Center(
                         child: Text(
-                          'No members found',
+                          l10n.groupRoomNoMembersFound,
                           style: EverloreTheme.bodyDim,
                         ),
                       ),
                     )
-                  : ListView.separated(
+                  : Material(
+                      type: MaterialType.transparency,
+                      child: ListView.separated(
                       shrinkWrap: true,
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       itemCount: state.members.length,
@@ -153,7 +160,7 @@ class MembersSheet extends StatelessWidget {
                                     ),
                                   ),
                                   child: Text(
-                                    'Waiting',
+                                    l10n.groupRoomMemberWaiting,
                                     style: EverloreTheme.caption.copyWith(
                                       color: EverloreTheme.aetherBright,
                                       fontWeight: FontWeight.w700,
@@ -164,14 +171,14 @@ class MembersSheet extends StatelessWidget {
                             ],
                           ),
                           subtitle: Text(
-                            lastLine,
+                            lastLine ?? l10n.groupRoomNoDirectMessagesYet,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: EverloreTheme.caption.copyWith(
                               color: hasPending
                                   ? EverloreTheme.parchment
                                   : EverloreTheme.ash,
-                              fontStyle: lastLine == 'No direct messages yet'
+                              fontStyle: lastLine == null
                                   ? FontStyle.italic
                                   : FontStyle.normal,
                             ),
@@ -187,6 +194,7 @@ class MembersSheet extends StatelessWidget {
                           },
                         );
                       },
+                      ),
                     ),
             ),
           ],

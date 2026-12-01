@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/group_chat/models/group_draft.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_closeness_picker.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_face_frame.dart';
 import 'package:everlore/features/group_chat/state/create_group_state.dart';
 import 'package:everlore/shared/widgets/everlore_network_image.dart';
+
+enum _PersonCardErrorKind {
+  nameAndLook,
+  name,
+  look,
+  age,
+  moreDetail,
+  editorNeedsLook,
+}
 
 /// Person card for group creation form and editor views.
 /// Radius 16, border goldDim at 0.28, clip antiAlias.
@@ -23,6 +33,7 @@ class GroupPersonCard extends StatelessWidget {
   final bool faceWillReset;
   final bool hasError;
   final String? errorMessage;
+  final _PersonCardErrorKind? _errorKind;
   final bool isAddSlot;
   final bool isFormMode;
   final bool isEmpty;
@@ -47,7 +58,28 @@ class GroupPersonCard extends StatelessWidget {
     this.isEmpty = false,
     this.onTap,
     this.onPaintFace,
-  });
+  }) : _errorKind = null;
+
+  const GroupPersonCard._({
+    super.key,
+    this.name = '',
+    this.age,
+    this.bond,
+    this.look,
+    this.portraitUrl,
+    this.portraitThumbUrl,
+    this.faceStatus = GroupFaceStatus.idle,
+    this.faceMessage,
+    this.faceWillReset = false,
+    this.hasError = false,
+    this.errorMessage,
+    _PersonCardErrorKind? errorKind,
+    this.isFormMode = false,
+    this.isEmpty = false,
+    this.onTap,
+    this.onPaintFace,
+  }) : isAddSlot = false,
+       _errorKind = errorKind;
 
   /// Factory for the "Add a person" card slot in the form.
   factory GroupPersonCard.addSlot({Key? key, required VoidCallback onTap}) =>
@@ -79,22 +111,22 @@ class GroupPersonCard extends StatelessWidget {
 
     final isEmpty = !hasName && !hasLook && person.age == null;
 
-    String? errorMessage;
+    _PersonCardErrorKind? errorKind;
     if (hasError) {
       if (nameError != null && lookError != null) {
-        errorMessage = 'Still needs a name and a look';
+        errorKind = _PersonCardErrorKind.nameAndLook;
       } else if (nameError != null) {
-        errorMessage = 'Still needs a name';
+        errorKind = _PersonCardErrorKind.name;
       } else if (lookError != null) {
-        errorMessage = 'Still needs a look';
+        errorKind = _PersonCardErrorKind.look;
       } else if (ageError != null) {
-        errorMessage = 'Still needs an age';
+        errorKind = _PersonCardErrorKind.age;
       } else {
-        errorMessage = 'Still needs more detail';
+        errorKind = _PersonCardErrorKind.moreDetail;
       }
     }
 
-    return GroupPersonCard(
+    return GroupPersonCard._(
       key: key,
       isFormMode: true,
       isEmpty: isEmpty,
@@ -103,7 +135,7 @@ class GroupPersonCard extends StatelessWidget {
       bond: person.closeness,
       look: person.look,
       hasError: hasError,
-      errorMessage: errorMessage,
+      errorKind: errorKind,
       onTap: onTap,
     );
   }
@@ -120,7 +152,7 @@ class GroupPersonCard extends StatelessWidget {
     bool hasError = false,
     String? errorMessage,
   }) {
-    return GroupPersonCard(
+    return GroupPersonCard._(
       key: key,
       isFormMode: false,
       name: person.name,
@@ -133,16 +165,33 @@ class GroupPersonCard extends StatelessWidget {
       faceMessage: face.message,
       faceWillReset: faceWillReset,
       hasError: hasError,
-      errorMessage: errorMessage ?? (hasError ? 'Needs a look' : null),
+      errorMessage: errorMessage,
+      errorKind: errorMessage == null && hasError
+          ? _PersonCardErrorKind.editorNeedsLook
+          : null,
       onTap: onTap,
       onPaintFace: onPaintFace,
     );
   }
 
+  String? _resolvedErrorMessage(AppLocalizations l10n) {
+    if (errorMessage != null) return errorMessage;
+    return switch (_errorKind) {
+      _PersonCardErrorKind.nameAndLook => l10n.groupCreateNeedsNameAndLook,
+      _PersonCardErrorKind.name => l10n.groupCreateNeedsName,
+      _PersonCardErrorKind.look => l10n.groupCreateNeedsLook,
+      _PersonCardErrorKind.age => l10n.groupCreateNeedsAge,
+      _PersonCardErrorKind.moreDetail => l10n.groupCreateNeedsMoreDetail,
+      _PersonCardErrorKind.editorNeedsLook => l10n.groupCreateEditorNeedsLook,
+      null => null,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (isAddSlot) {
-      return _buildAddSlot();
+      return _buildAddSlot(l10n);
     }
 
     final hasPortrait =
@@ -193,7 +242,7 @@ class GroupPersonCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'New face after you save',
+                          l10n.groupCreateNewFaceAfterSave,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: EverloreTheme.ui(
@@ -234,8 +283,8 @@ class GroupPersonCard extends StatelessWidget {
                   right: 10,
                   bottom: 8,
                   child: isFormMode
-                      ? _buildFormBottom()
-                      : _buildEditorBottom(hasPortrait),
+                      ? _buildFormBottom(l10n)
+                      : _buildEditorBottom(l10n, hasPortrait),
                 ),
               ],
             ),
@@ -245,7 +294,7 @@ class GroupPersonCard extends StatelessWidget {
     );
   }
 
-  Widget _buildAddSlot() {
+  Widget _buildAddSlot(AppLocalizations l10n) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -267,7 +316,7 @@ class GroupPersonCard extends StatelessWidget {
                 const Icon(Icons.add, size: 28, color: EverloreTheme.gold),
                 const SizedBox(height: 8),
                 Text(
-                  'Add a person',
+                  l10n.groupCreateAddPerson,
                   style: EverloreTheme.ui(
                     size: 13,
                     color: EverloreTheme.gold,
@@ -339,15 +388,16 @@ class GroupPersonCard extends StatelessWidget {
     );
   }
 
-  Widget _buildFormBottom() {
+  Widget _buildFormBottom(AppLocalizations l10n) {
+    final resolvedError = _resolvedErrorMessage(l10n);
     if (isEmpty || name.trim().isEmpty) {
-      final showErr = hasError && errorMessage != null;
+      final showErr = hasError && resolvedError != null;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Someone new',
+            l10n.groupCreateSomeoneNew,
             style: EverloreTheme.aiText.copyWith(
               fontSize: 16,
               color: EverloreTheme.parchment,
@@ -356,7 +406,7 @@ class GroupPersonCard extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            showErr ? errorMessage! : 'Tap to describe them',
+            showErr ? resolvedError : l10n.groupCreateTapToDescribe,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: EverloreTheme.ui(
@@ -376,7 +426,7 @@ class GroupPersonCard extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                name.isNotEmpty ? name : 'Someone new',
+                name.isNotEmpty ? name : l10n.groupCreateSomeoneNew,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: EverloreTheme.ui(
@@ -409,7 +459,7 @@ class GroupPersonCard extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                _bondLabel(bond),
+                _bondLabel(l10n, bond),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: EverloreTheme.ui(
@@ -421,10 +471,10 @@ class GroupPersonCard extends StatelessWidget {
             ),
           ],
         ),
-        if (hasError && errorMessage != null) ...[
+        if (hasError && resolvedError != null) ...[
           const SizedBox(height: 2),
           Text(
-            errorMessage!,
+            resolvedError,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: EverloreTheme.ui(size: 11, color: EverloreTheme.crimson),
@@ -446,7 +496,8 @@ class GroupPersonCard extends StatelessWidget {
     );
   }
 
-  Widget _buildEditorBottom(bool hasPortrait) {
+  Widget _buildEditorBottom(AppLocalizations l10n, bool hasPortrait) {
+    final resolvedError = _resolvedErrorMessage(l10n);
     final showRestingMessage =
         (faceStatus == GroupFaceStatus.resting ||
             faceStatus == GroupFaceStatus.unseen) &&
@@ -477,7 +528,7 @@ class GroupPersonCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
             child: Text(
-              'Painting…',
+              l10n.groupCreatePainting,
               style: EverloreTheme.ui(
                 size: 12,
                 weight: FontWeight.w600,
@@ -489,7 +540,9 @@ class GroupPersonCard extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: _buildPaintPill(
-              hasPortrait ? 'Paint again' : 'Paint a face',
+              hasPortrait
+                  ? l10n.groupCreatePaintAgain
+                  : l10n.groupCreatePaintFace,
             ),
           ),
           const SizedBox(height: 6),
@@ -498,7 +551,7 @@ class GroupPersonCard extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                name.isNotEmpty ? name : 'Someone new',
+                name.isNotEmpty ? name : l10n.groupCreateSomeoneNew,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: EverloreTheme.ui(
@@ -518,9 +571,9 @@ class GroupPersonCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 2),
-        if (hasError && errorMessage != null) ...[
+        if (hasError && resolvedError != null) ...[
           Text(
-            errorMessage!,
+            resolvedError,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: EverloreTheme.ui(size: 11, color: EverloreTheme.crimson),
@@ -539,7 +592,7 @@ class GroupPersonCard extends StatelessWidget {
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  _bondLabel(bond),
+                  _bondLabel(l10n, bond),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: EverloreTheme.ui(
@@ -595,6 +648,6 @@ class GroupPersonCard extends StatelessWidget {
   static Color _bondTone(GroupCloseness? bond) =>
       GroupClosenessPicker.toneOf(bond);
 
-  static String _bondLabel(GroupCloseness? bond) =>
-      GroupClosenessPicker.labelOf(bond);
+  static String _bondLabel(AppLocalizations l10n, GroupCloseness? bond) =>
+      GroupClosenessPicker.labelOf(l10n, bond);
 }

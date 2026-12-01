@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../media/models/turn_media.dart';
 import '../../../media/presentation/media_viewer_sheet.dart';
@@ -43,9 +44,9 @@ class GroupSelfieFrame extends StatelessWidget {
     this.now,
   });
 
-  String get _displayName => line.name.isNotEmpty
+  String _displayName(AppLocalizations l10n) => line.name.isNotEmpty
       ? line.name
-      : (member?.name ?? 'Someone');
+      : (member?.name ?? l10n.groupRoomSomeoneFallback);
 
   void _openViewer(BuildContext context, GroupSelfie selfie) {
     if (selfie.url == null || selfie.url!.isEmpty) return;
@@ -65,6 +66,8 @@ class GroupSelfieFrame extends StatelessWidget {
     if (mediaId == null || mediaId.isEmpty) return;
 
     HapticFeedback.lightImpact();
+    final l10n = frameContext.l10n;
+    final speaker = _displayName(l10n);
     final rect = globalRectOf(frameContext);
 
     showAnchoredMenu<void>(
@@ -78,16 +81,16 @@ class GroupSelfieFrame extends StatelessWidget {
             color: EverloreTheme.crimson,
             size: 16,
           ),
-          label: 'Report',
+          label: l10n.playTurnMenuReport,
           onTap: () {
             if (!frameContext.mounted) return;
             if (onReportSelfie != null) {
-              onReportSelfie!(line, mediaId, _displayName);
+              onReportSelfie!(line, mediaId, speaker);
             } else {
               showReportSelfieSheet(
                 frameContext,
                 mediaId: mediaId,
-                speakerName: _displayName,
+                speakerName: speaker,
               );
             }
           },
@@ -101,16 +104,17 @@ class GroupSelfieFrame extends StatelessWidget {
     final selfie = line.selfie;
     if (selfie == null) return const SizedBox.shrink();
 
+    final l10n = context.l10n;
     final currentTime = now ?? DateTime.now();
 
     return switch (selfie.status) {
       SelfieStatus.queued || SelfieStatus.processing => const _ShimmerFrame(),
       SelfieStatus.ready => _buildReadyFrame(context, selfie),
-      SelfieStatus.failed || SelfieStatus.unseen => _buildFailedFrame(),
+      SelfieStatus.failed || SelfieStatus.unseen => _buildFailedFrame(l10n),
       SelfieStatus.resting =>
         selfie.isRestingAt(currentTime)
-            ? _buildRestingActiveFrame(context, selfie, currentTime)
-            : _buildRestingExpiredFrame(),
+            ? _buildRestingActiveFrame(context, l10n, selfie, currentTime)
+            : _buildRestingExpiredFrame(l10n),
     };
   }
 
@@ -142,7 +146,7 @@ class GroupSelfieFrame extends StatelessWidget {
     );
   }
 
-  Widget _buildFailedFrame() {
+  Widget _buildFailedFrame(AppLocalizations l10n) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onRequestSelfie,
@@ -163,7 +167,7 @@ class GroupSelfieFrame extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                "This picture didn't come through.",
+                l10n.groupRoomSelfieFailed,
                 textAlign: TextAlign.center,
                 style: EverloreTheme.aiText.copyWith(
                   fontSize: 14,
@@ -173,7 +177,7 @@ class GroupSelfieFrame extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                'Tap to try again',
+                l10n.mediaTapToTryAgain,
                 textAlign: TextAlign.center,
                 style: EverloreTheme.caption.copyWith(
                   fontSize: 12,
@@ -190,6 +194,7 @@ class GroupSelfieFrame extends StatelessWidget {
 
   Widget _buildRestingActiveFrame(
     BuildContext context,
+    AppLocalizations l10n,
     GroupSelfie selfie,
     DateTime currentTime,
   ) {
@@ -204,8 +209,8 @@ class GroupSelfieFrame extends StatelessWidget {
             resetsAtLocal.day != localNow.day);
 
     final restingText = isDifferentDay
-        ? 'More pictures tomorrow at $timeStr'
-        : 'More pictures at $timeStr';
+        ? l10n.groupRoomSelfieRestingTomorrow(timeStr)
+        : l10n.groupRoomSelfieRestingToday(timeStr);
 
     return Container(
       width: frameWidth,
@@ -238,7 +243,7 @@ class GroupSelfieFrame extends StatelessWidget {
     );
   }
 
-  Widget _buildRestingExpiredFrame() {
+  Widget _buildRestingExpiredFrame(AppLocalizations l10n) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onRequestSelfie,
@@ -259,7 +264,7 @@ class GroupSelfieFrame extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Tap for the picture',
+                l10n.groupRoomSelfieTapForPicture,
                 textAlign: TextAlign.center,
                 style: EverloreTheme.aiText.copyWith(
                   fontSize: 14,

@@ -4406,6 +4406,1212 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See them say it'**
   String get mediaSpokenSeeThemSayIt;
+
+  /// Top bar title on the All Groups screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a group'**
+  String get groupChatJoinGroupTitle;
+
+  /// Empty state text on the All Groups screen.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups to join right now.'**
+  String get groupChatNoGroupsToJoin;
+
+  /// Top bar title on the Chats tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get groupChatTitle;
+
+  /// Banner title on Chats screen to create a new group.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your own group'**
+  String get groupChatMakeYourOwn;
+
+  /// Banner subtitle on Chats screen under Make your own group.
+  ///
+  /// In en, this message translates to:
+  /// **'Your people, your words.'**
+  String get groupChatYourPeople;
+
+  /// Button and screen title for the player's own created groups.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get groupChatYourGroups;
+
+  /// Intro copy on Chats screen when the player has no active conversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Group chats are always going. Walk in and say something.'**
+  String get groupChatEmptyPrompt;
+
+  /// Uppercase section header above joinable groups on Chats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'JOIN A GROUP'**
+  String get groupChatJoinGroupHeading;
+
+  /// Action link to view all joinable groups.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get groupChatSeeAll;
+
+  /// Conversation preview prefix when the last message was sent by the player.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {text}'**
+  String groupChatPreviewYou(String text);
+
+  /// Compact relative time in minutes on the Chats list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}m'**
+  String groupChatTimeMinutes(int count);
+
+  /// Compact relative time in hours on the Chats list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}h'**
+  String groupChatTimeHours(int count);
+
+  /// Compact relative time in days on the Chats list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d'**
+  String groupChatTimeDays(int count);
+
+  /// Compact month/day date on the Chats list for messages older than a week.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}/{day}'**
+  String groupChatTimeDate(int month, int day);
+
+  /// Tooltip and empty-state CTA on Your groups screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a group'**
+  String get groupChatCreateGroup;
+
+  /// Empty state title on Your groups screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t made a group yet.'**
+  String get groupChatNoCreatedGroupsTitle;
+
+  /// Empty state message on Your groups screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a few people and they start talking.'**
+  String get groupChatNoCreatedGroupsMessage;
+
+  /// Loading message when joining a group from preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Entering group'**
+  String get groupChatEnteringGroup;
+
+  /// Fallback error notice when joining a group fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not join that group.'**
+  String get groupChatJoinError;
+
+  /// Fallback title on group preview when template title is unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Group Chat'**
+  String get groupChatFallbackTitle;
+
+  /// Collapse link for an expanded group description.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get groupChatShowLess;
+
+  /// Expand link for a truncated group description.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get groupChatShowMore;
+
+  /// Uppercase section header above the cast list on preview, form, and editor.
+  ///
+  /// In en, this message translates to:
+  /// **'WHO\'S IN IT'**
+  String get groupChatWhosInIt;
+
+  /// Semantics label for the back button on group preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get groupChatBackLabel;
+
+  /// Primary button on group preview when the player already joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get groupChatOpenButton;
+
+  /// Primary button on group preview to join the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get groupChatJoinButton;
+
+  /// Error notice when the player runs out of ink in group chat.
+  ///
+  /// In en, this message translates to:
+  /// **'The story ink runs low. Restore your reserve to continue.'**
+  String get groupRoomErrorInsufficientInk;
+
+  /// Notice when group chat is offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Reconnecting…'**
+  String get groupRoomErrorOffline;
+
+  /// Notice when another reply is already in flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone is already replying. One moment…'**
+  String get groupRoomErrorBusy;
+
+  /// Notice when sending too quickly in group chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow down a moment before sending again.'**
+  String get groupRoomErrorRateLimited;
+
+  /// Notice when sign-in is required to send messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to send messages.'**
+  String get groupRoomErrorSignInRequired;
+
+  /// Notice when the service is temporarily resting.
+  ///
+  /// In en, this message translates to:
+  /// **'The ink is resting. It will return soon.'**
+  String get groupRoomErrorResting;
+
+  /// Notice when a group conversation is not found.
+  ///
+  /// In en, this message translates to:
+  /// **'That conversation could not be found.'**
+  String get groupRoomErrorNotFound;
+
+  /// Notice when a message is rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That message could not be sent.'**
+  String get groupRoomErrorRejected;
+
+  /// Generic error notice in group chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not complete that request.'**
+  String get groupRoomErrorFailed;
+
+  /// Body copy in the low-ink bottom sheet in group room.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ink reserve has run dry. Restore your Story Ink to keep the words flowing.'**
+  String get groupRoomInkDryBody;
+
+  /// Loading message while opening a group chat room.
+  ///
+  /// In en, this message translates to:
+  /// **'Entering chat'**
+  String get groupRoomEnteringChat;
+
+  /// Error title when opening a group chat fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open chat'**
+  String get groupRoomOpenErrorTitle;
+
+  /// Error body when opening a group chat fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection could not be established. Check your network and try again.'**
+  String get groupRoomOpenErrorBody;
+
+  /// Tooltip on the info button and heading inside the group intro sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'About this group'**
+  String get groupRoomAboutTooltip;
+
+  /// Chat tab label in group room.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get groupRoomTabChat;
+
+  /// Actions tab label in group room.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get groupRoomTabActions;
+
+  /// Empty state title on the Actions tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No actions yet'**
+  String get groupRoomNoActionsTitle;
+
+  /// Empty state body on the Actions tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you do in the chat, and they\'ll react.'**
+  String get groupRoomNoActionsBody;
+
+  /// Uppercase badge on an action card in the Actions tab.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTION'**
+  String get groupRoomActionBadge;
+
+  /// Uppercase section header in the group bond sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'BOND'**
+  String get groupRoomBondHeading;
+
+  /// Toggle label to manually adjust bond sliders.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it yourself'**
+  String get groupRoomSetBondYourself;
+
+  /// Uppercase section header above recent bond moments.
+  ///
+  /// In en, this message translates to:
+  /// **'RECENT MOMENTS'**
+  String get groupRoomRecentMomentsHeading;
+
+  /// Primary button in the character sheet to open a direct thread.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get groupRoomMessageButton;
+
+  /// Composer hint when action mode is enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you do. They\'ll react.'**
+  String get groupRoomComposerActionHint;
+
+  /// Default composer hint in group and direct chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message…'**
+  String get groupRoomComposerMessageHint;
+
+  /// Tooltip for the action toggle when active.
+  ///
+  /// In en, this message translates to:
+  /// **'Action mode on'**
+  String get groupRoomActionModeOnTooltip;
+
+  /// Tooltip for the action toggle when inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an action'**
+  String get groupRoomWriteActionTooltip;
+
+  /// Typing bar text showing which character is typing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is typing…'**
+  String groupRoomTypingIndicator(String name);
+
+  /// Primary button on the group intro sheet on first visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the chat'**
+  String get groupRoomIntroJoinCta;
+
+  /// Primary button on the group intro sheet when reopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the chat'**
+  String get groupRoomIntroBackCta;
+
+  /// Section heading above the member list in the group intro sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s here'**
+  String get groupRoomIntroWhosHere;
+
+  /// Row label for the group's reply language in the intro sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat language'**
+  String get groupRoomChatLanguage;
+
+  /// Uppercase header in the chat language picker sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'CHAT LANGUAGE'**
+  String get groupRoomChatLanguageHeading;
+
+  /// Confirmation dialog title when rewinding a group or direct chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewind the chat?'**
+  String get groupRoomRewindDialogTitle;
+
+  /// Confirmation dialog body when rewinding a group or direct chat.
+  ///
+  /// In en, this message translates to:
+  /// **'This turn and everything after it will be removed, including later messages in the group and in direct chats. This can\'t be undone.'**
+  String get groupRoomRewindDialogBody;
+
+  /// Fallback speaker name when a character name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get groupRoomSomeoneFallback;
+
+  /// Menu item to request a selfie for a character's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a selfie'**
+  String get groupRoomAskForSelfie;
+
+  /// Delivery status label under a queued player message.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get groupRoomStatusQueued;
+
+  /// Delivery status label under a sending player message.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get groupRoomStatusSending;
+
+  /// Empty message list prompt in a group room.
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation begins with you.'**
+  String get groupRoomEmptyList;
+
+  /// Loading overlay text while rewinding a group chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewinding the chat'**
+  String get groupRoomRewinding;
+
+  /// Error notice when trying to rewind while a reply is in flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the reply to finish, then try again.'**
+  String get groupRoomRewindErrorBusy;
+
+  /// Error notice when trying to rewind while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Try again once you are back.'**
+  String get groupRoomRewindErrorOffline;
+
+  /// Error notice when sign-in is required to rewind.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to rewind this chat.'**
+  String get groupRoomRewindErrorSignIn;
+
+  /// Generic error notice when rewinding fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not rewind the chat. Please try again.'**
+  String get groupRoomRewindErrorFailed;
+
+  /// Placeholder message when a selfie fails to generate.
+  ///
+  /// In en, this message translates to:
+  /// **'This picture didn\'t come through.'**
+  String get groupRoomSelfieFailed;
+
+  /// Resting notice on a selfie frame when the limit resets tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'More pictures tomorrow at {time}'**
+  String groupRoomSelfieRestingTomorrow(String time);
+
+  /// Resting notice on a selfie frame when the limit resets later today.
+  ///
+  /// In en, this message translates to:
+  /// **'More pictures at {time}'**
+  String groupRoomSelfieRestingToday(String time);
+
+  /// Prompt on a selfie frame once the resting window has expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for the picture'**
+  String get groupRoomSelfieTapForPicture;
+
+  /// Subtitle in members sheet when no direct thread exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No direct messages yet'**
+  String get groupRoomNoDirectMessagesYet;
+
+  /// Uppercase header in the members sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'MEMBERS'**
+  String get groupRoomMembersHeading;
+
+  /// Empty state text in the members sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'No members found'**
+  String get groupRoomNoMembersFound;
+
+  /// Badge on a member row who has a pending direct message.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get groupRoomMemberWaiting;
+
+  /// Title of the push notification ask sheet in group chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear when they write back?'**
+  String get groupRoomPushAskTitle;
+
+  /// Body of the push notification ask sheet in group chat.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll let you know when someone in your chats writes to you. Never at night.'**
+  String get groupRoomPushAskBody;
+
+  /// Confirm button on the push notification ask sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, let me know'**
+  String get groupRoomPushAskConfirm;
+
+  /// Top bar title when creating a new group.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get groupCreateTitleNew;
+
+  /// Top bar title while loading a group to edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get groupCreateTitleLoading;
+
+  /// Top bar title when editing a drafted or saved group.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group'**
+  String get groupCreateTitleEditing;
+
+  /// Status text in top bar when the group has no unsaved edits.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get groupCreateSaved;
+
+  /// Menu item and confirmation button to return to the group form.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get groupCreateStartOver;
+
+  /// Menu item to delete a saved group.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get groupCreateDeleteGroup;
+
+  /// Closeness option label for acquaintance.
+  ///
+  /// In en, this message translates to:
+  /// **'Just met'**
+  String get groupCreateClosenessJustMet;
+
+  /// Closeness option label for friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get groupCreateClosenessFriend;
+
+  /// Closeness option label for unrequited attraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a crush on you'**
+  String get groupCreateClosenessCrush;
+
+  /// Closeness option label for rival.
+  ///
+  /// In en, this message translates to:
+  /// **'Rival'**
+  String get groupCreateClosenessRival;
+
+  /// Confirmation sheet title before deleting a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this group?'**
+  String get groupCreateDeleteTitle;
+
+  /// Confirmation sheet body before deleting a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats already started with it keep going.'**
+  String get groupCreateDeleteBody;
+
+  /// Confirmation sheet title when leaving with unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get groupCreateLeaveTitle;
+
+  /// Confirmation sheet body when leaving with unsaved changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved changes will be lost.'**
+  String get groupCreateLeaveBody;
+
+  /// Confirm button on leave without saving sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get groupCreateLeaveConfirm;
+
+  /// Cancel button on leave without saving sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get groupCreateLeaveCancel;
+
+  /// Confirmation sheet title before starting over.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over?'**
+  String get groupCreateStartOverTitle;
+
+  /// Confirmation sheet body before starting over.
+  ///
+  /// In en, this message translates to:
+  /// **'This goes back to what you typed. The writing here will be lost.'**
+  String get groupCreateStartOverBody;
+
+  /// Cancel button on start over confirmation sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this'**
+  String get groupCreateStartOverCancel;
+
+  /// Confirmation sheet title when backing out while drafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop writing this group?'**
+  String get groupCreateStopDraftingTitle;
+
+  /// Confirmation sheet body when backing out while drafting.
+  ///
+  /// In en, this message translates to:
+  /// **'You can always write it again from the form.'**
+  String get groupCreateStopDraftingBody;
+
+  /// Confirm button to stop drafting a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get groupCreateStopDraftingConfirm;
+
+  /// Cancel button to keep waiting while drafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get groupCreateStopDraftingCancel;
+
+  /// Generic rotating drafting line 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding out what they want'**
+  String get groupCreateDraftingGenericWants;
+
+  /// Generic rotating drafting line 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out how they talk'**
+  String get groupCreateDraftingGenericTalks;
+
+  /// Generic rotating drafting line 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Deciding who they look at first'**
+  String get groupCreateDraftingGenericLooks;
+
+  /// Final rotating drafting line.
+  ///
+  /// In en, this message translates to:
+  /// **'Giving them something to argue about'**
+  String get groupCreateDraftingArgue;
+
+  /// Personalized rotating drafting line for a character's wants.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding out what {name} wants'**
+  String groupCreateDraftingPersonWants(String name);
+
+  /// Personalized rotating drafting line for a character's speech.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out how {name} talks'**
+  String groupCreateDraftingPersonTalks(String name);
+
+  /// Personalized rotating drafting line for a character's first look.
+  ///
+  /// In en, this message translates to:
+  /// **'Deciding who {name} looks at first'**
+  String groupCreateDraftingPersonLooks(String name);
+
+  /// Main heading on the group drafting wait screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your group'**
+  String get groupCreateDraftingTitle;
+
+  /// Duration note on the group drafting wait screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually under a minute.'**
+  String get groupCreateDraftingEta;
+
+  /// Fallback heading for an unnamed person in the group form or editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Person {index}'**
+  String groupCreatePersonNumber(int index);
+
+  /// Hint text for a person's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name…'**
+  String get groupCreatePersonNameHint;
+
+  /// Label above the closeness picker.
+  ///
+  /// In en, this message translates to:
+  /// **'To you, they are'**
+  String get groupCreateClosenessLabel;
+
+  /// Field label for a person's appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'How they look'**
+  String get groupCreateLookLabel;
+
+  /// Hint text for a person's appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Tall, lean, dark curls, wireframe glasses…'**
+  String get groupCreateLookHint;
+
+  /// Field label for a person's personality.
+  ///
+  /// In en, this message translates to:
+  /// **'Their personality'**
+  String get groupCreatePersonalityLabel;
+
+  /// Hint text for a person's personality.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry humor, warm underneath, fiercely loyal…'**
+  String get groupCreatePersonalityHint;
+
+  /// Field label for how a person knows the player.
+  ///
+  /// In en, this message translates to:
+  /// **'How they know you'**
+  String get groupCreateKnowsYouLabel;
+
+  /// Hint text for how a person knows the player.
+  ///
+  /// In en, this message translates to:
+  /// **'Met through a climbing partner two summers ago…'**
+  String get groupCreateKnowsYouHint;
+
+  /// Button to remove a person from the group form.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this person'**
+  String get groupCreateRemovePerson;
+
+  /// Done button on person form and editor sheets.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get groupCreateDone;
+
+  /// Title input hint on the group creation form.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your group'**
+  String get groupCreateFormTitleHint;
+
+  /// Setting input label on the group creation form.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do they all know each other from?'**
+  String get groupCreateFormSettingLabel;
+
+  /// Setting input hint on the group creation form.
+  ///
+  /// In en, this message translates to:
+  /// **'A bouldering gym in Lisbon, old friends…'**
+  String get groupCreateFormSettingHint;
+
+  /// Switch title for mature group conversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature conversations'**
+  String get groupCreateMatureTitle;
+
+  /// Switch subtitle for mature group conversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group is an adult.'**
+  String get groupCreateMatureSubtitle;
+
+  /// Primary CTA on the group creation form.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my group'**
+  String get groupCreateWriteMyGroup;
+
+  /// Person card error when both name and appearance are missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs a name and a look'**
+  String get groupCreateNeedsNameAndLook;
+
+  /// Person card error when name is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs a name'**
+  String get groupCreateNeedsName;
+
+  /// Person card error when appearance is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs a look'**
+  String get groupCreateNeedsLook;
+
+  /// Person card error when age is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs an age'**
+  String get groupCreateNeedsAge;
+
+  /// Person card error when other details are missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needs more detail'**
+  String get groupCreateNeedsMoreDetail;
+
+  /// Person card error badge in the group editor when a field has an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a look'**
+  String get groupCreateEditorNeedsLook;
+
+  /// Badge on a person card when appearance edits will reset the face after saving.
+  ///
+  /// In en, this message translates to:
+  /// **'New face after you save'**
+  String get groupCreateNewFaceAfterSave;
+
+  /// Label on the add-person card slot in the group form.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a person'**
+  String get groupCreateAddPerson;
+
+  /// Fallback name on an empty person card.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone new'**
+  String get groupCreateSomeoneNew;
+
+  /// Subtitle on an empty person card in the group form.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to describe them'**
+  String get groupCreateTapToDescribe;
+
+  /// Status label while painting a character's portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Painting…'**
+  String get groupCreatePainting;
+
+  /// Button to repaint an existing portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint again'**
+  String get groupCreatePaintAgain;
+
+  /// Button to paint a character's portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint a face'**
+  String get groupCreatePaintFace;
+
+  /// Inline error when a field is refused by content checks.
+  ///
+  /// In en, this message translates to:
+  /// **'This line can\'t be saved. Change it.'**
+  String get groupCreateRefusedLine;
+
+  /// Disabled reason for public publishing when portraits are missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person still needs a face.} other{{count} people still need a face.}}'**
+  String groupCreateMissingFaces(int count);
+
+  /// Sheet title when picking the speaker of an opening line.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is speaking?'**
+  String get groupCreateWhoIsSpeaking;
+
+  /// Title input hint in the group editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Group title…'**
+  String get groupCreateEditorTitleHint;
+
+  /// Description input hint in the group editor.
+  ///
+  /// In en, this message translates to:
+  /// **'About this group…'**
+  String get groupCreateEditorDescriptionHint;
+
+  /// Action link to paint portraits for all unpainted cast members.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint everyone'**
+  String get groupCreatePaintEveryone;
+
+  /// Helper line under the cast grid when no portraits exist yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anyone to read or change them.'**
+  String get groupCreateTapAnyoneHint;
+
+  /// Uppercase section header above the story folds in the group editor.
+  ///
+  /// In en, this message translates to:
+  /// **'THE STORY'**
+  String get groupCreateTheStoryHeading;
+
+  /// Fold section title for the group's seed prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How it begins'**
+  String get groupCreateFoldHowItBegins;
+
+  /// Hint text for the seed prompt field.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction for how the group behaves…'**
+  String get groupCreateSeedPromptHint;
+
+  /// Fold section title for the group's setting / global lore.
+  ///
+  /// In en, this message translates to:
+  /// **'The setting'**
+  String get groupCreateFoldSetting;
+
+  /// Hint text for the setting / global lore field.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this group is and background lore…'**
+  String get groupCreateGlobalLoreHint;
+
+  /// Fold section title for the group's topics.
+  ///
+  /// In en, this message translates to:
+  /// **'What they talk about'**
+  String get groupCreateFoldTopics;
+
+  /// Summary count on the topics fold.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} topics}}'**
+  String groupCreateTopicsCount(int count);
+
+  /// Fold section title for the group's opening lines.
+  ///
+  /// In en, this message translates to:
+  /// **'The first conversation'**
+  String get groupCreateFoldOpening;
+
+  /// Summary count on the opening lines and sample voice lines folds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} lines}}'**
+  String groupCreateLinesCount(int count);
+
+  /// Hint text for a single topic field.
+  ///
+  /// In en, this message translates to:
+  /// **'A topic they talk about…'**
+  String get groupCreateTopicHint;
+
+  /// Button to add a topic row.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a topic'**
+  String get groupCreateAddTopic;
+
+  /// Button to add an opening line row.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line'**
+  String get groupCreateAddLine;
+
+  /// Fallback label when an opening line has no speaker selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select speaker'**
+  String get groupCreateSelectSpeaker;
+
+  /// Hint text for an opening line input.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening line…'**
+  String get groupCreateOpeningLineHint;
+
+  /// Bottom bar button to open the share/publish sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get groupCreateShareButton;
+
+  /// Primary bottom bar button in the group editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Start chatting'**
+  String get groupCreateStartChatting;
+
+  /// Field label for a character's role.
+  ///
+  /// In en, this message translates to:
+  /// **'Who they are'**
+  String get groupCreateRoleLabel;
+
+  /// Hint text for a character's role.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. The regular, Barista, Rookie…'**
+  String get groupCreateRoleHint;
+
+  /// Helper caption under Paint a face in the person editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Painted from how they look.'**
+  String get groupCreatePaintedFromLook;
+
+  /// Notice in person editor header when appearance edits will reset the face.
+  ///
+  /// In en, this message translates to:
+  /// **'This face will be painted again after you save.'**
+  String get groupCreateFaceWillReset;
+
+  /// Fold section title in the person editor.
+  ///
+  /// In en, this message translates to:
+  /// **'How they talk and what they want'**
+  String get groupCreateFoldTalkAndWants;
+
+  /// Field label for speech style.
+  ///
+  /// In en, this message translates to:
+  /// **'How they talk'**
+  String get groupCreateSpeechLabel;
+
+  /// Hint text for speech style.
+  ///
+  /// In en, this message translates to:
+  /// **'Short, punchy sentences. Often drops pronouns.'**
+  String get groupCreateSpeechHint;
+
+  /// Field label for character motivation.
+  ///
+  /// In en, this message translates to:
+  /// **'What they want'**
+  String get groupCreateWantsLabel;
+
+  /// Hint text for character motivation.
+  ///
+  /// In en, this message translates to:
+  /// **'To push everyone to beat their best times.'**
+  String get groupCreateWantsHint;
+
+  /// Label above the talkativeness segmented control.
+  ///
+  /// In en, this message translates to:
+  /// **'How much they talk'**
+  String get groupCreateTalkativenessLabel;
+
+  /// Low talkativeness segment label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly listens'**
+  String get groupCreateTalkativenessQuiet;
+
+  /// Medium talkativeness segment label.
+  ///
+  /// In en, this message translates to:
+  /// **'Joins in'**
+  String get groupCreateTalkativenessBalanced;
+
+  /// High talkativeness segment label.
+  ///
+  /// In en, this message translates to:
+  /// **'Talks a lot'**
+  String get groupCreateTalkativenessChatty;
+
+  /// Field label for intimacy style on mature groups.
+  ///
+  /// In en, this message translates to:
+  /// **'When it gets intimate'**
+  String get groupCreateIntimacyLabel;
+
+  /// Hint text for intimacy style.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct, attentive, forgets the competition.'**
+  String get groupCreateIntimacyHint;
+
+  /// Fold section title for sample voice lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Things they say'**
+  String get groupCreateFoldVoice;
+
+  /// Fold section title for direct-thread first texts.
+  ///
+  /// In en, this message translates to:
+  /// **'First messages to you'**
+  String get groupCreateFoldFirstTexts;
+
+  /// Summary count on the first messages fold.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}}'**
+  String groupCreateMessagesCount(int count);
+
+  /// Fold section title for daily status slots.
+  ///
+  /// In en, this message translates to:
+  /// **'Their day'**
+  String get groupCreateFoldDay;
+
+  /// Summary text on the daily statuses fold.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning to Night'**
+  String get groupCreateDaySummary;
+
+  /// Label above the sample voice lines list.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample lines'**
+  String get groupCreateSampleLines;
+
+  /// Short button to add a sample voice line.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get groupCreateAddButton;
+
+  /// Hint text for a sample voice line.
+  ///
+  /// In en, this message translates to:
+  /// **'Line they might say…'**
+  String get groupCreateVoiceLineHint;
+
+  /// Field label for a numbered first message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {index}'**
+  String groupCreateMessageNumber(int index);
+
+  /// Hint text for a first message field.
+  ///
+  /// In en, this message translates to:
+  /// **'First text they send…'**
+  String get groupCreateFirstTextHint;
+
+  /// Morning status field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get groupCreateStatusMorning;
+
+  /// Afternoon status field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get groupCreateStatusAfternoon;
+
+  /// Evening status field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get groupCreateStatusEvening;
+
+  /// Night status field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get groupCreateStatusNight;
+
+  /// Hint text for the morning status field.
+  ///
+  /// In en, this message translates to:
+  /// **'What they are doing at morning…'**
+  String get groupCreateStatusMorningHint;
+
+  /// Hint text for the afternoon status field.
+  ///
+  /// In en, this message translates to:
+  /// **'What they are doing at afternoon…'**
+  String get groupCreateStatusAfternoonHint;
+
+  /// Hint text for the evening status field.
+  ///
+  /// In en, this message translates to:
+  /// **'What they are doing at evening…'**
+  String get groupCreateStatusEveningHint;
+
+  /// Hint text for the night status field.
+  ///
+  /// In en, this message translates to:
+  /// **'What they are doing at night…'**
+  String get groupCreateStatusNightHint;
+
+  /// Remaining character countdown under a group text field.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String groupCreateCharsLeft(int count);
 }
 
 class _AppLocalizationsDelegate

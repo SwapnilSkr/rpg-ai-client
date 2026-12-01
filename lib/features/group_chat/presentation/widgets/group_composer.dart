@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_ids.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/l10n/text_fold.dart';
 import '../../models/group_chat_models.dart';
 import '../../state/group_chat_state.dart';
 import 'group_chat_backdrop.dart';
@@ -115,8 +117,9 @@ class _GroupComposerState extends State<GroupComposer> {
       final query = prefix.substring(lastAt + 1);
       // Ensure there are no spaces between '@' and the cursor (active mention typing)
       if (!query.contains(' ') && (lastAt == 0 || prefix[lastAt - 1] == ' ')) {
+        final foldedQuery = foldForMatch(query);
         final matches = widget.members.where((m) {
-          return m.name.toLowerCase().contains(query.toLowerCase());
+          return foldForMatch(m.name).contains(foldedQuery);
         }).toList();
 
         setState(() {
@@ -176,9 +179,10 @@ class _GroupComposerState extends State<GroupComposer> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final hint = _isAction
-        ? "Say what you do. They'll react."
-        : 'Type a message…';
+        ? l10n.groupRoomComposerActionHint
+        : l10n.groupRoomComposerMessageHint;
 
     final isKeyboardUp =
         MediaQuery.of(context).viewInsets.bottom > 0 ||
@@ -211,11 +215,11 @@ class _GroupComposerState extends State<GroupComposer> {
               children: [
                 // Typing line
                 if (widget.typingName != null)
-                  _buildTypingBar(widget.typingName!),
+                  _buildTypingBar(l10n, widget.typingName!),
                 // Failed send bar
                 if (widget.failedSends.isNotEmpty) ...[
                   for (final failed in widget.failedSends)
-                    _buildFailedBar(failed),
+                    _buildFailedBar(l10n, failed),
                 ],
                 // Mention suggestions
                 if (_mentionSuggestions.isNotEmpty) _buildMentionSuggestions(),
@@ -238,8 +242,8 @@ class _GroupComposerState extends State<GroupComposer> {
                             size: 22,
                           ),
                           tooltip: _isAction
-                              ? 'Action mode on'
-                              : 'Write an action',
+                              ? l10n.groupRoomActionModeOnTooltip
+                              : l10n.groupRoomWriteActionTooltip,
                           onPressed: () =>
                               setState(() => _isAction = !_isAction),
                         ),
@@ -327,14 +331,14 @@ class _GroupComposerState extends State<GroupComposer> {
     );
   }
 
-  Widget _buildTypingBar(String name) {
+  Widget _buildTypingBar(AppLocalizations l10n, String name) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
       alignment: Alignment.centerLeft,
       color: EverloreTheme.void2.withValues(alpha: 0.5),
       child: Text(
-        '$name is typing…',
+        l10n.groupRoomTypingIndicator(name),
         style: EverloreTheme.caption.copyWith(
           color: EverloreTheme.goldDim,
           fontStyle: FontStyle.italic,
@@ -344,7 +348,7 @@ class _GroupComposerState extends State<GroupComposer> {
     );
   }
 
-  Widget _buildFailedBar(FailedSend failed) {
+  Widget _buildFailedBar(AppLocalizations l10n, FailedSend failed) {
     return Container(
       margin: const EdgeInsets.fromLTRB(14, 6, 14, 2),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -384,7 +388,7 @@ class _GroupComposerState extends State<GroupComposer> {
             ),
             onPressed: () => widget.onRetryFailed(failed.id),
             child: Text(
-              'Retry',
+              l10n.playRetry,
               style: EverloreTheme.caption.copyWith(
                 color: EverloreTheme.gold,
                 fontWeight: FontWeight.w700,

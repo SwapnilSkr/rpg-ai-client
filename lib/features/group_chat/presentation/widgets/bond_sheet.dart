@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/layout/responsive.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../models/group_chat_models.dart';
 import '../../state/group_chat_cubit.dart';
 import '../../state/group_chat_state.dart';
@@ -60,6 +61,7 @@ class _BondSheetState extends State<BondSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BlocBuilder<GroupChatCubit, GroupChatState>(
       bloc: widget.cubit,
       builder: (context, state) {
@@ -143,20 +145,31 @@ class _BondSheetState extends State<BondSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('BOND', style: EverloreTheme.sectionHeader),
+                        Text(
+                          l10n.groupRoomBondHeading,
+                          style: EverloreTheme.sectionHeader,
+                        ),
                         const SizedBox(height: 14),
-                        _buildMeterRow('Trust', trustVal, EverloreTheme.aether),
+                        _buildMeterRow(
+                          l10n.playBondTrust,
+                          trustVal,
+                          EverloreTheme.aether,
+                        ),
                         const SizedBox(height: 10),
                         _buildMeterRow(
-                          'Affection',
+                          l10n.playBondAffection,
                           affectionVal,
                           EverloreTheme.rose,
                         ),
                         const SizedBox(height: 10),
-                        _buildMeterRow('Fear', fearVal, EverloreTheme.ash),
+                        _buildMeterRow(
+                          l10n.playBondFear,
+                          fearVal,
+                          EverloreTheme.ash,
+                        ),
                         const SizedBox(height: 10),
                         _buildMeterRow(
-                          'Rivalry',
+                          l10n.playBondRivalry,
                           rivalryVal,
                           EverloreTheme.ember,
                         ),
@@ -165,11 +178,13 @@ class _BondSheetState extends State<BondSheet> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Set it yourself',
-                              style: EverloreTheme.body.copyWith(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                            Expanded(
+                              child: Text(
+                                l10n.groupRoomSetBondYourself,
+                                style: EverloreTheme.body.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                             Switch(
@@ -194,7 +209,7 @@ class _BondSheetState extends State<BondSheet> {
                         if (_customMode) ...[
                           const SizedBox(height: 12),
                           _buildSlider(
-                            'Trust',
+                            l10n.playBondTrust,
                             trustVal,
                             EverloreTheme.aether,
                             (v) => setState(() => _trust = v.round()),
@@ -209,7 +224,7 @@ class _BondSheetState extends State<BondSheet> {
                             ),
                           ),
                           _buildSlider(
-                            'Affection',
+                            l10n.playBondAffection,
                             affectionVal,
                             EverloreTheme.rose,
                             (v) => setState(() => _affection = v.round()),
@@ -224,7 +239,7 @@ class _BondSheetState extends State<BondSheet> {
                             ),
                           ),
                           _buildSlider(
-                            'Fear',
+                            l10n.playBondFear,
                             fearVal,
                             EverloreTheme.ash,
                             (v) => setState(() => _fear = v.round()),
@@ -239,7 +254,7 @@ class _BondSheetState extends State<BondSheet> {
                             ),
                           ),
                           _buildSlider(
-                            'Rivalry',
+                            l10n.playBondRivalry,
                             rivalryVal,
                             EverloreTheme.ember,
                             (v) => setState(() => _rivalry = v.round()),
@@ -256,9 +271,12 @@ class _BondSheetState extends State<BondSheet> {
                         ],
                         const SizedBox(height: 24),
                         if (bond.moments.isNotEmpty) ...[
-                          Text('RECENT MOMENTS', style: EverloreTheme.sectionHeader),
+                          Text(
+                            l10n.groupRoomRecentMomentsHeading,
+                            style: EverloreTheme.sectionHeader,
+                          ),
                           const SizedBox(height: 12),
-                          ...bond.moments.map(_buildMomentCard),
+                          ...bond.moments.map((m) => _buildMomentCard(l10n, m)),
                         ],
                       ],
                     ),
@@ -349,9 +367,22 @@ class _BondSheetState extends State<BondSheet> {
     );
   }
 
-  Widget _buildMomentCard(BondMoment moment) {
+  String _deltaKeyLabel(AppLocalizations l10n, String key) {
+    return switch (key) {
+      'trust' => l10n.playBondTrust.toLowerCase(),
+      'affection' => l10n.playBondAffection.toLowerCase(),
+      'fear' => l10n.playBondFear.toLowerCase(),
+      'rivalry' => l10n.playBondRivalry.toLowerCase(),
+      _ => key,
+    };
+  }
+
+  Widget _buildMomentCard(AppLocalizations l10n, BondMoment moment) {
     final deltas = moment.deltas.entries
-        .map((e) => '${e.key} ${e.value >= 0 ? '+${e.value}' : '${e.value}'}')
+        .map(
+          (e) =>
+              '${_deltaKeyLabel(l10n, e.key)} ${e.value >= 0 ? '+${e.value}' : '${e.value}'}',
+        )
         .join(', ');
 
     return Container(

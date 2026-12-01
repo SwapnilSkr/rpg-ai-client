@@ -10,6 +10,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
 import '../../../../core/guide/guide_trigger.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/models/user.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/everlore_top_bar.dart';
@@ -112,21 +113,21 @@ class _ChatsScreenState extends State<ChatsScreen> {
     }
   }
 
-  String _formatRelativeTime(DateTime? at) {
+  String _formatRelativeTime(AppLocalizations l10n, DateTime? at) {
     if (at == null) return '';
     final diff = DateTime.now().difference(at);
-    if (diff.isNegative || diff.inMinutes < 1) return 'now';
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m';
-    if (diff.inHours < 24) return '${diff.inHours}h';
-    if (diff.inDays < 7) return '${diff.inDays}d';
-    return '${at.month}/${at.day}';
+    if (diff.isNegative || diff.inMinutes < 1) return l10n.relativeTimeNow;
+    if (diff.inMinutes < 60) return l10n.groupChatTimeMinutes(diff.inMinutes);
+    if (diff.inHours < 24) return l10n.groupChatTimeHours(diff.inHours);
+    if (diff.inDays < 7) return l10n.groupChatTimeDays(diff.inDays);
+    return l10n.groupChatTimeDate(at.month, at.day);
   }
 
-  Widget _buildGroupActionsRow(BuildContext context) {
+  Widget _buildGroupActionsRow(BuildContext context, AppLocalizations l10n) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Container(
-        height: 72,
+        constraints: const BoxConstraints(minHeight: 72),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
@@ -135,91 +136,104 @@ class _ChatsScreenState extends State<ChatsScreen> {
           ),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(
-              'assets/art/forge-group-cover.webp',
-              fit: BoxFit.cover,
-              alignment: const Alignment(0.4, -0.2),
-              cacheWidth: 800,
-            ),
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [
-                      EverloreTheme.void0.withValues(alpha: 0.92),
-                      EverloreTheme.void0.withValues(alpha: 0.35),
-                    ],
-                  ),
+        child: IntrinsicHeight(
+          child: Stack(
+            fit: StackFit.passthrough,
+            children: [
+              Positioned.fill(
+                child: Image.asset(
+                  'assets/art/forge-group-cover.webp',
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(0.4, -0.2),
+                  cacheWidth: 800,
                 ),
               ),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => context.push('/groups/new'),
-                      child: Container(
-                        height: 72,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        alignment: Alignment.centerLeft,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Make your own group',
-                              style: EverloreTheme.ui(
-                                size: 15,
-                                weight: FontWeight.w700,
-                                color: EverloreTheme.parchment,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              'Your people, your words.',
-                              style: EverloreTheme.aiText.copyWith(
-                                fontSize: 14,
-                                color: EverloreTheme.ash,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        EverloreTheme.void0.withValues(alpha: 0.92),
+                        EverloreTheme.void0.withValues(alpha: 0.35),
+                      ],
                     ),
                   ),
                 ),
-                Container(width: 1, height: 72, color: EverloreTheme.white10),
-                SizedBox(
-                  width: 92,
-                  height: 72,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => context.push('/groups/mine'),
-                      child: Center(
-                        child: Text(
-                          'Your groups',
-                          textAlign: TextAlign.center,
-                          style: EverloreTheme.ui(
-                            size: 12,
-                            weight: FontWeight.w600,
-                            color: EverloreTheme.parchment,
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () => context.push('/groups/new'),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 72),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          alignment: Alignment.centerLeft,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.groupChatMakeYourOwn,
+                                style: EverloreTheme.ui(
+                                  size: 15,
+                                  weight: FontWeight.w700,
+                                  color: EverloreTheme.parchment,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                l10n.groupChatYourPeople,
+                                style: EverloreTheme.aiText.copyWith(
+                                  fontSize: 14,
+                                  color: EverloreTheme.ash,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  Container(width: 1, color: EverloreTheme.white10),
+                  SizedBox(
+                    width: 92,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        onTap: () => context.push('/groups/mine'),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 10,
+                          ),
+                          child: Center(
+                            child: Text(
+                              l10n.groupChatYourGroups,
+                              textAlign: TextAlign.center,
+                              style: EverloreTheme.ui(
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: EverloreTheme.parchment,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -227,12 +241,13 @@ class _ChatsScreenState extends State<ChatsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
       body: Column(
         children: [
-          const EverloreTopBar(
-            title: 'Chats',
+          EverloreTopBar(
+            title: l10n.groupChatTitle,
             backgroundOpacity: 0.68,
             showNotifications: true,
           ),
@@ -281,7 +296,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   if (AuthService.canAccessForge(_user))
-                                    _buildGroupActionsRow(context),
+                                    _buildGroupActionsRow(context, l10n),
                                   if (joinable.isEmpty)
                                     GuideAnchor(
                                       id: GuideIds.chatsFirst,
@@ -293,7 +308,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                           24,
                                         ),
                                         child: Text(
-                                          'Group chats are always going. Walk in and say something.',
+                                          l10n.groupChatEmptyPrompt,
                                           style: EverloreTheme.aiText.copyWith(
                                             fontSize: 16,
                                             color: EverloreTheme.parchment
@@ -312,7 +327,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                         24,
                                       ),
                                       child: Text(
-                                        'Group chats are always going. Walk in and say something.',
+                                        l10n.groupChatEmptyPrompt,
                                         style: EverloreTheme.aiText.copyWith(
                                           fontSize: 16,
                                           color: EverloreTheme.parchment
@@ -359,13 +374,14 @@ class _ChatsScreenState extends State<ChatsScreen> {
                             sliver: SliverList(
                               delegate: SliverChildListDelegate([
                                 if (AuthService.canAccessForge(_user))
-                                  _buildGroupActionsRow(context),
+                                  _buildGroupActionsRow(context, l10n),
                                 for (
                                   var i = 0;
                                   i < conversations.length;
                                   i++
                                 ) ...[
                                   _buildConversationRow(
+                                    l10n,
                                     conversations[i],
                                     isFirst: i == 0,
                                   ),
@@ -382,15 +398,20 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        'JOIN A GROUP',
-                                        style: EverloreTheme.ui(
-                                          size: 11,
-                                          weight: FontWeight.w700,
-                                          color: EverloreTheme.goldDim,
-                                          spacing: 1.4,
+                                      Expanded(
+                                        child: Text(
+                                          l10n.groupChatJoinGroupHeading,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: EverloreTheme.ui(
+                                            size: 11,
+                                            weight: FontWeight.w700,
+                                            color: EverloreTheme.goldDim,
+                                            spacing: 1.4,
+                                          ),
                                         ),
                                       ),
+                                      const SizedBox(width: 8),
                                       TextButton(
                                         onPressed: () =>
                                             context.push('/groups/all'),
@@ -401,7 +422,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                                               .shrinkWrap,
                                         ),
                                         child: Text(
-                                          'See all',
+                                          l10n.groupChatSeeAll,
                                           style: EverloreTheme.ui(
                                             size: 12,
                                             weight: FontWeight.w600,
@@ -449,12 +470,13 @@ class _ChatsScreenState extends State<ChatsScreen> {
   }
 
   Widget _buildConversationRow(
+    AppLocalizations l10n,
     ChatConversation conversation, {
     required bool isFirst,
   }) {
     final previewText = conversation.last != null
         ? (conversation.last!.isPlayer
-              ? 'You: ${conversation.last!.text}'
+              ? l10n.groupChatPreviewYou(conversation.last!.text)
               : (conversation.last!.name.isNotEmpty
                     ? '${conversation.last!.name}: ${conversation.last!.text}'
                     : conversation.last!.text))
@@ -568,7 +590,7 @@ class _ChatsScreenState extends State<ChatsScreen> {
                       ),
                       if (conversation.at != null)
                         Text(
-                          _formatRelativeTime(conversation.at),
+                          _formatRelativeTime(l10n, conversation.at),
                           style: EverloreTheme.caption.copyWith(
                             color: EverloreTheme.ash,
                             fontSize: 11,

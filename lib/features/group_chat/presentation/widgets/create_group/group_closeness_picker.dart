@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/group_chat/models/group_draft.dart';
 
 /// The four authored closeness tiles:
@@ -23,23 +24,20 @@ class GroupClosenessPicker extends StatelessWidget {
   static const _options = [
     (
       GroupCloseness.acquaintance,
-      'Just met',
       Icons.waving_hand_outlined,
       EverloreTheme.ash,
     ),
     (
       GroupCloseness.friend,
-      'Friend',
       Icons.handshake_outlined,
       EverloreTheme.gold,
     ),
     (
       GroupCloseness.unrequitedAttraction,
-      'Has a crush on you',
       Icons.favorite_border,
       EverloreTheme.rose,
     ),
-    (GroupCloseness.rival, 'Rival', Icons.bolt_outlined, EverloreTheme.ember),
+    (GroupCloseness.rival, Icons.bolt_outlined, EverloreTheme.ember),
   ];
 
   /// Canonical tone for each closeness level across all views.
@@ -60,23 +58,24 @@ class GroupClosenessPicker extends StatelessWidget {
   }
 
   /// Canonical player-facing label for each closeness level.
-  static String labelOf(GroupCloseness? bond) {
+  static String labelOf(AppLocalizations l10n, GroupCloseness? bond) {
     switch (bond) {
       case GroupCloseness.acquaintance:
-        return 'Just met';
+        return l10n.groupCreateClosenessJustMet;
       case GroupCloseness.friend:
-        return 'Friend';
+        return l10n.groupCreateClosenessFriend;
       case GroupCloseness.unrequitedAttraction:
-        return 'Has a crush on you';
+        return l10n.groupCreateClosenessCrush;
       case GroupCloseness.rival:
-        return 'Rival';
+        return l10n.groupCreateClosenessRival;
       case null:
-        return 'Just met';
+        return l10n.groupCreateClosenessJustMet;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -98,25 +97,29 @@ class GroupClosenessPicker extends StatelessWidget {
           const SizedBox(height: 10),
         Row(
           children: [
-            Expanded(child: _buildTile(_options[0])),
+            Expanded(child: _buildTile(l10n, _options[0])),
             const SizedBox(width: 8),
-            Expanded(child: _buildTile(_options[1])),
+            Expanded(child: _buildTile(l10n, _options[1])),
           ],
         ),
         const SizedBox(height: 8),
         Row(
           children: [
-            Expanded(child: _buildTile(_options[2])),
+            Expanded(child: _buildTile(l10n, _options[2])),
             const SizedBox(width: 8),
-            Expanded(child: _buildTile(_options[3])),
+            Expanded(child: _buildTile(l10n, _options[3])),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildTile((GroupCloseness, String, IconData, Color) option) {
-    final (closeness, labelText, icon, tone) = option;
+  Widget _buildTile(
+    AppLocalizations l10n,
+    (GroupCloseness, IconData, Color) option,
+  ) {
+    final (closeness, icon, tone) = option;
+    final labelText = labelOf(l10n, closeness);
     final isSelected = selected == closeness;
 
     return SizedBox(

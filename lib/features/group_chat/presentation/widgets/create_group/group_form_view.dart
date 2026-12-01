@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/group_chat/models/group_draft.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_closeness_picker.dart';
 import 'package:everlore/features/group_chat/presentation/widgets/create_group/group_person_card.dart';
@@ -79,6 +80,7 @@ class _GroupFormViewState extends State<GroupFormView> {
               if (personIndex < 0 || personIndex >= state.form.people.length) {
                 return const SizedBox.shrink();
               }
+              final l10n = context.l10n;
               final person = state.form.people[personIndex];
               final viewInsets = MediaQuery.viewInsetsOf(context);
               final keyboardUp = viewInsets.bottom > 0;
@@ -92,7 +94,7 @@ class _GroupFormViewState extends State<GroupFormView> {
               final canRemove = state.form.people.length > GroupForm.minPeople;
               final topTitle = person.name.trim().isNotEmpty
                   ? person.name.trim()
-                  : 'Person ${personIndex + 1}';
+                  : l10n.groupCreatePersonNumber(personIndex + 1);
               final ageError = state.formErrors['people.$personIndex.age'];
 
               return Padding(
@@ -122,8 +124,8 @@ class _GroupFormViewState extends State<GroupFormView> {
                                   Expanded(
                                     flex: 5,
                                     child: GroupTextField(
-                                      label: 'Name',
-                                      hint: 'Their name…',
+                                      label: l10n.playEditFieldName,
+                                      hint: l10n.groupCreatePersonNameHint,
                                       initialValue: person.name,
                                       errorText: state
                                           .formErrors['people.$personIndex.name'],
@@ -139,7 +141,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                                   Expanded(
                                     flex: 2,
                                     child: GroupTextField(
-                                      label: 'Age',
+                                      label: l10n.personasFieldAgeLabel,
                                       hint: '18+',
                                       initialValue: person.age != null
                                           ? person.age.toString()
@@ -174,7 +176,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                                   ),
                                 ),
                               GroupClosenessPicker(
-                                label: 'To you, they are',
+                                label: l10n.groupCreateClosenessLabel,
                                 selected: person.closeness,
                                 onSelected: (val) => cubit.updatePerson(
                                   personIndex,
@@ -182,9 +184,8 @@ class _GroupFormViewState extends State<GroupFormView> {
                                 ),
                               ),
                               GroupTextField(
-                                label: 'How they look',
-                                hint:
-                                    'Tall, lean, dark curls, wireframe glasses…',
+                                label: l10n.groupCreateLookLabel,
+                                hint: l10n.groupCreateLookHint,
                                 initialValue: person.look,
                                 errorText: state
                                     .formErrors['people.$personIndex.look'],
@@ -198,9 +199,8 @@ class _GroupFormViewState extends State<GroupFormView> {
                                 ),
                               ),
                               GroupTextField(
-                                label: 'Their personality',
-                                hint:
-                                    'Dry humor, warm underneath, fiercely loyal…',
+                                label: l10n.groupCreatePersonalityLabel,
+                                hint: l10n.groupCreatePersonalityHint,
                                 initialValue: person.personality,
                                 errorText: state
                                     .formErrors['people.$personIndex.personality'],
@@ -214,9 +214,8 @@ class _GroupFormViewState extends State<GroupFormView> {
                                 ),
                               ),
                               GroupTextField(
-                                label: 'How they know you',
-                                hint:
-                                    'Met through a climbing partner two summers ago…',
+                                label: l10n.groupCreateKnowsYouLabel,
+                                hint: l10n.groupCreateKnowsYouHint,
                                 initialValue: person.knowsPlayer,
                                 errorText: state
                                     .formErrors['people.$personIndex.knowsPlayer'],
@@ -239,7 +238,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                                       cubit.removePerson(personIndex);
                                     },
                                     child: Text(
-                                      'Remove this person',
+                                      l10n.groupCreateRemovePerson,
                                       style: EverloreTheme.ui(
                                         size: 13,
                                         color: EverloreTheme.crimson,
@@ -270,7 +269,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                                 ),
                               ),
                               child: Text(
-                                'Done',
+                                l10n.groupCreateDone,
                                 style: EverloreTheme.ui(
                                   size: 15,
                                   weight: FontWeight.w700,
@@ -293,6 +292,7 @@ class _GroupFormViewState extends State<GroupFormView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final cubit = context.read<CreateGroupCubit>();
     final form = widget.state.form;
     final people = form.people;
@@ -315,7 +315,7 @@ class _GroupFormViewState extends State<GroupFormView> {
 
                     // Title field in aiText 30
                     GroupTextField(
-                      hint: 'Name your group',
+                      hint: l10n.groupCreateFormTitleHint,
                       initialValue: form.title,
                       errorText: widget.state.formErrors['title'],
                       maxLength: GroupForm.titleMax,
@@ -335,8 +335,8 @@ class _GroupFormViewState extends State<GroupFormView> {
 
                     // Setting field
                     GroupTextField(
-                      label: 'Where do they all know each other from?',
-                      hint: 'A bouldering gym in Lisbon, old friends…',
+                      label: l10n.groupCreateFormSettingLabel,
+                      hint: l10n.groupCreateFormSettingHint,
                       initialValue: form.setting,
                       errorText: widget.state.formErrors['setting'],
                       maxLines: 4,
@@ -353,7 +353,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "WHO'S IN IT",
+                          l10n.groupChatWhosInIt,
                           style: EverloreTheme.ui(
                             size: 11,
                             weight: FontWeight.w700,
@@ -424,7 +424,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Mature conversations',
+                                l10n.groupCreateMatureTitle,
                                 style: EverloreTheme.ui(
                                   size: 14,
                                   color: EverloreTheme.parchment,
@@ -433,7 +433,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                'Everyone in the group is an adult.',
+                                l10n.groupCreateMatureSubtitle,
                                 style: EverloreTheme.ui(
                                   size: 12,
                                   color: EverloreTheme.ash,
@@ -488,7 +488,7 @@ class _GroupFormViewState extends State<GroupFormView> {
                   ),
                 ),
                 child: Text(
-                  'Write my group',
+                  l10n.groupCreateWriteMyGroup,
                   style: EverloreTheme.ui(
                     size: 15,
                     weight: FontWeight.w700,

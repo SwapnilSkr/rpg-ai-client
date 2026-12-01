@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/group_chat/state/create_group_state.dart';
 import 'package:everlore/shared/widgets/realm_backdrop.dart';
 
@@ -21,27 +22,17 @@ class GroupDraftingView extends StatefulWidget {
 class _GroupDraftingViewState extends State<GroupDraftingView> {
   Timer? _rotationTimer;
   int _lineIndex = 0;
-  late List<String> _lines;
 
   @override
   void initState() {
     super.initState();
-    _lines = _buildRotatingLines();
     _rotationTimer = Timer.periodic(const Duration(milliseconds: 2800), (_) {
-      if (mounted && _lines.isNotEmpty) {
+      if (mounted) {
         setState(() {
-          _lineIndex = (_lineIndex + 1) % _lines.length;
+          _lineIndex++;
         });
       }
     });
-  }
-
-  @override
-  void didUpdateWidget(covariant GroupDraftingView oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.state.form.people != oldWidget.state.form.people) {
-      _lines = _buildRotatingLines();
-    }
   }
 
   @override
@@ -50,37 +41,38 @@ class _GroupDraftingViewState extends State<GroupDraftingView> {
     super.dispose();
   }
 
-  List<String> _buildRotatingLines() {
+  List<String> _buildRotatingLines(AppLocalizations l10n) {
     final names = widget.state.form.people
         .map((p) => p.name.trim())
         .where((n) => n.isNotEmpty)
         .toList();
 
     if (names.isEmpty) {
-      return const [
-        'Finding out what they want',
-        'Working out how they talk',
-        'Deciding who they look at first',
-        'Giving them something to argue about',
+      return [
+        l10n.groupCreateDraftingGenericWants,
+        l10n.groupCreateDraftingGenericTalks,
+        l10n.groupCreateDraftingGenericLooks,
+        l10n.groupCreateDraftingArgue,
       ];
     }
 
     final lines = <String>[];
     for (var i = 0; i < names.length; i++) {
       final name = names[i];
-      lines.add('Finding out what $name wants');
-      lines.add('Working out how $name talks');
-      lines.add('Deciding who $name looks at first');
+      lines.add(l10n.groupCreateDraftingPersonWants(name));
+      lines.add(l10n.groupCreateDraftingPersonTalks(name));
+      lines.add(l10n.groupCreateDraftingPersonLooks(name));
     }
-    lines.add('Giving them something to argue about');
+    lines.add(l10n.groupCreateDraftingArgue);
     return lines;
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentLine = _lines.isNotEmpty
-        ? _lines[_lineIndex % _lines.length]
-        : '';
+    final l10n = context.l10n;
+    final lines = _buildRotatingLines(l10n);
+    final currentIndex = lines.isNotEmpty ? _lineIndex % lines.length : 0;
+    final currentLine = lines.isNotEmpty ? lines[currentIndex] : '';
 
     return Stack(
       fit: StackFit.expand,
@@ -126,7 +118,7 @@ class _GroupDraftingViewState extends State<GroupDraftingView> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Writing your group',
+                      l10n.groupCreateDraftingTitle,
                       textAlign: TextAlign.center,
                       style: EverloreTheme.aiText.copyWith(
                         fontSize: 28,
@@ -139,7 +131,7 @@ class _GroupDraftingViewState extends State<GroupDraftingView> {
                       duration: const Duration(milliseconds: 500),
                       child: Text(
                         currentLine,
-                        key: ValueKey('line_${_lineIndex}_$currentLine'),
+                        key: ValueKey('line_${currentIndex}_$currentLine'),
                         textAlign: TextAlign.center,
                         style: EverloreTheme.aiText.copyWith(
                           fontSize: 17,
@@ -161,7 +153,7 @@ class _GroupDraftingViewState extends State<GroupDraftingView> {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      'Usually under a minute.',
+                      l10n.groupCreateDraftingEta,
                       textAlign: TextAlign.center,
                       style: EverloreTheme.ui(
                         size: 12,

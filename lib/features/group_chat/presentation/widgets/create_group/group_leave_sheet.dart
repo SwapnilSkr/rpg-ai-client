@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/shared/widgets/everlore_sheet.dart';
 
 /// Asks if the user wants to leave with unsaved changes:
 /// "Leave without saving?" (Leave / Keep editing).
 Future<bool> showLeaveUnsavedSheet(BuildContext context) async {
+  final l10n = context.l10n;
   final result = await showEverloreSheet<bool>(
     context: context,
-    builder: (sheetContext) => const _GroupConfirmSheetContent(
-      title: 'Leave without saving?',
-      body: 'Your unsaved changes will be lost.',
-      confirmLabel: 'Leave',
-      cancelLabel: 'Keep editing',
+    builder: (sheetContext) => _GroupConfirmSheetContent(
+      title: l10n.groupCreateLeaveTitle,
+      body: l10n.groupCreateLeaveBody,
+      confirmLabel: l10n.groupCreateLeaveConfirm,
+      cancelLabel: l10n.groupCreateLeaveCancel,
     ),
   );
   return result == true;
@@ -21,13 +23,14 @@ Future<bool> showLeaveUnsavedSheet(BuildContext context) async {
 /// Asks if the user wants to start over:
 /// "Start over?" (Start over / Keep this).
 Future<bool> showStartOverSheet(BuildContext context) async {
+  final l10n = context.l10n;
   final result = await showEverloreSheet<bool>(
     context: context,
-    builder: (sheetContext) => const _GroupConfirmSheetContent(
-      title: 'Start over?',
-      body: 'This goes back to what you typed. The writing here will be lost.',
-      confirmLabel: 'Start over',
-      cancelLabel: 'Keep this',
+    builder: (sheetContext) => _GroupConfirmSheetContent(
+      title: l10n.groupCreateStartOverTitle,
+      body: l10n.groupCreateStartOverBody,
+      confirmLabel: l10n.groupCreateStartOver,
+      cancelLabel: l10n.groupCreateStartOverCancel,
     ),
   );
   return result == true;
@@ -36,13 +39,14 @@ Future<bool> showStartOverSheet(BuildContext context) async {
 /// Asks if the user wants to stop drafting:
 /// "Stop writing this group?" (Stop / Keep waiting).
 Future<bool> showStopDraftingSheet(BuildContext context) async {
+  final l10n = context.l10n;
   final result = await showEverloreSheet<bool>(
     context: context,
-    builder: (sheetContext) => const _GroupConfirmSheetContent(
-      title: 'Stop writing this group?',
-      body: 'You can always write it again from the form.',
-      confirmLabel: 'Stop',
-      cancelLabel: 'Keep waiting',
+    builder: (sheetContext) => _GroupConfirmSheetContent(
+      title: l10n.groupCreateStopDraftingTitle,
+      body: l10n.groupCreateStopDraftingBody,
+      confirmLabel: l10n.groupCreateStopDraftingConfirm,
+      cancelLabel: l10n.groupCreateStopDraftingCancel,
     ),
   );
   return result == true;

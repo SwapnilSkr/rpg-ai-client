@@ -12,6 +12,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
 import '../../../../core/guide/guide_trigger.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/models/world_instance.dart';
 import '../../../../shared/models/world_template.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
@@ -235,9 +236,10 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
       if (template == null) return;
       _joining = true;
       try {
+        final l10n = context.l10n;
         save = await showEverloreSessionLoading(
           context,
-          message: 'Entering group',
+          message: l10n.groupChatEnteringGroup,
           task: () =>
               (widget.createSave ?? HomeRepository.createInstance)(template.id),
         );
@@ -249,7 +251,7 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
         } else if (mounted) {
           showEverloreNotice(
             context,
-            userFacingError(e, fallback: 'Could not join that group.'),
+            userFacingError(e, fallback: context.l10n.groupChatJoinError),
             tone: NoticeTone.error,
           );
         }
@@ -271,6 +273,7 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final template = _template;
     final screenHeight = MediaQuery.sizeOf(context).height;
     final coverHeight = screenHeight * 0.50;
@@ -379,7 +382,7 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
                       children: [
                         // Title
                         Text(
-                          template?.title ?? 'Group Chat',
+                          template?.title ?? l10n.groupChatFallbackTitle,
                           style: EverloreTheme.serifDisplay(
                             size: 26,
                             color: EverloreTheme.parchment,
@@ -417,7 +420,9 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
                                   bottom: 4,
                                 ),
                                 child: Text(
-                                  _descriptionExpanded ? 'Less' : 'More',
+                                  _descriptionExpanded
+                                      ? l10n.groupChatShowLess
+                                      : l10n.groupChatShowMore,
                                   style: EverloreTheme.ui(
                                     size: 13,
                                     weight: FontWeight.w600,
@@ -432,7 +437,7 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
                         // Who's in it: horizontal row of 64px portraits
                         if (members.isNotEmpty) ...[
                           Text(
-                            "WHO'S IN IT",
+                            l10n.groupChatWhosInIt,
                             style: EverloreTheme.ui(
                               size: 11,
                               weight: FontWeight.w700,
@@ -528,7 +533,7 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
                   padding: const EdgeInsets.only(left: 16, top: 8),
                   child: Semantics(
                     button: true,
-                    label: 'Back',
+                    label: l10n.groupChatBackLabel,
                     child: Material(
                       color: Colors.transparent,
                       shape: const CircleBorder(),
@@ -582,7 +587,9 @@ class _GroupPreviewScreenState extends State<GroupPreviewScreen> {
                     // The existing-save check is a wait, not a refusal: the
                     // button stays lit with its ring rather than going dark.
                     child: NeuButton(
-                      label: _existingSave != null ? 'Open' : 'Join',
+                      label: _existingSave != null
+                          ? l10n.groupChatOpenButton
+                          : l10n.groupChatJoinButton,
                       loading: _isLoading,
                       onTap: _handleAction,
                     ),

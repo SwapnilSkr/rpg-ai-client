@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/shared/widgets/everlore_sheet.dart';
 
 /// Shows the confirmation sheet before deleting a group.
@@ -19,6 +20,7 @@ class _GroupDeleteSheetContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -29,7 +31,7 @@ class _GroupDeleteSheetContent extends StatelessWidget {
             const SheetGrabHandle(),
             const SizedBox(height: 16),
             Text(
-              'Delete this group?',
+              l10n.groupCreateDeleteTitle,
               style: EverloreTheme.serifDisplay(
                 size: 20,
                 color: EverloreTheme.parchment,
@@ -38,7 +40,7 @@ class _GroupDeleteSheetContent extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Chats already started with it keep going.',
+              l10n.groupCreateDeleteBody,
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 14,
                 color: EverloreTheme.ash,
@@ -61,9 +63,9 @@ class _GroupDeleteSheetContent extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
-                      'Keep',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.echoesDeleteKeep,
+                      style: const TextStyle(
                         fontFamily: EverloreTheme.uiFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -86,9 +88,9 @@ class _GroupDeleteSheetContent extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
-                      'Delete',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.playDeleteConfirm,
+                      style: const TextStyle(
                         fontFamily: EverloreTheme.uiFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

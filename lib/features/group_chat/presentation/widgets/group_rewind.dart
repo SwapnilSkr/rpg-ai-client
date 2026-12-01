@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_notice.dart';
 import '../../../../shared/widgets/everlore_session_loader.dart';
 import '../../state/group_chat_state.dart';
@@ -24,8 +25,10 @@ class GroupRewindVeil extends StatelessWidget {
       child: AbsorbPointer(
         child: ColoredBox(
           color: EverloreTheme.void0.withValues(alpha: 0.82),
-          child: const Center(
-            child: EverloreSessionLoader(message: 'Rewinding the chat'),
+          child: Center(
+            child: EverloreSessionLoader(
+              message: context.l10n.groupRoomRewinding,
+            ),
           ),
         ),
       ),
@@ -37,11 +40,12 @@ class GroupRewindVeil extends StatelessWidget {
 /// top shows it, so a room under a direct thread does not repeat it.
 void showGroupRewindError(BuildContext context, GroupChatError error) {
   if (ModalRoute.of(context)?.isCurrent == false) return;
+  final l10n = context.l10n;
   final message = switch (error) {
-    GroupChatError.busy => 'Wait for the reply to finish, then try again.',
-    GroupChatError.offline => 'You are offline. Try again once you are back.',
-    GroupChatError.signInRequired => 'Sign in to rewind this chat.',
-    _ => 'Could not rewind the chat. Please try again.',
+    GroupChatError.busy => l10n.groupRoomRewindErrorBusy,
+    GroupChatError.offline => l10n.groupRoomRewindErrorOffline,
+    GroupChatError.signInRequired => l10n.groupRoomRewindErrorSignIn,
+    _ => l10n.groupRoomRewindErrorFailed,
   };
   showEverloreNotice(context, message, tone: NoticeTone.error);
 }

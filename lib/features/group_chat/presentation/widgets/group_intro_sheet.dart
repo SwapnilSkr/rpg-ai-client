@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/layout/responsive.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/app_icons.dart';
 import '../../../../shared/story_language.dart';
 import '../../../../shared/widgets/everlore_ring.dart';
@@ -66,11 +67,12 @@ class GroupIntroSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final maxHeight = context.layout.sheetBodyMaxHeight(chrome: 104);
     final hasDescription = state.description.trim().isNotEmpty;
     final buttonLabel = state.intro == GroupIntro.first
-        ? 'Join the chat'
-        : 'Back to the chat';
+        ? l10n.groupRoomIntroJoinCta
+        : l10n.groupRoomIntroBackCta;
 
     return Container(
       decoration: const BoxDecoration(
@@ -111,7 +113,7 @@ class GroupIntroSheet extends StatelessWidget {
                     if (hasDescription) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'About this group',
+                        l10n.groupRoomAboutTooltip,
                         style: EverloreTheme.caption.copyWith(
                           color: EverloreTheme.gold,
                           fontWeight: FontWeight.w600,
@@ -138,6 +140,7 @@ class GroupIntroSheet extends StatelessWidget {
 
                         return _buildChatLanguageRow(
                           context,
+                          l10n,
                           replyLanguages: liveState.replyLanguages,
                           replyLanguage: liveState.replyLanguage,
                           changingLanguage: liveState.changingLanguage,
@@ -147,7 +150,7 @@ class GroupIntroSheet extends StatelessWidget {
                     ),
                     if (state.members.isNotEmpty) ...[
                       Text(
-                        "Who's here",
+                        l10n.groupRoomIntroWhosHere,
                         style: EverloreTheme.caption.copyWith(
                           color: EverloreTheme.gold,
                           fontWeight: FontWeight.w600,
@@ -240,7 +243,8 @@ class GroupIntroSheet extends StatelessWidget {
   }
 
   Widget _buildChatLanguageRow(
-    BuildContext context, {
+    BuildContext context,
+    AppLocalizations l10n, {
     required List<StoryLanguage> replyLanguages,
     required String replyLanguage,
     required bool changingLanguage,
@@ -273,7 +277,7 @@ class GroupIntroSheet extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Chat language',
+                        l10n.groupRoomChatLanguage,
                         style: EverloreTheme.caption.copyWith(
                           color: EverloreTheme.gold,
                           fontWeight: FontWeight.w600,
@@ -311,7 +315,7 @@ class GroupIntroSheet extends StatelessWidget {
           if (languageError != null) ...[
             const SizedBox(height: 6),
             Text(
-              _languageErrorMessage(languageError),
+              _languageErrorMessage(l10n, languageError),
               style: EverloreTheme.ui(
                 size: 12,
                 color: EverloreTheme.crimson,
@@ -330,6 +334,7 @@ class GroupIntroSheet extends StatelessWidget {
       builder: (sheetContext) => BlocBuilder<GroupChatCubit, GroupChatState>(
         bloc: cubit,
         builder: (context, liveState) {
+          final l10n = context.l10n;
           final activeLanguages = liveState.replyLanguages;
           final activeCode = liveState.replyLanguage;
           final isChanging = liveState.changingLanguage;
@@ -349,7 +354,7 @@ class GroupIntroSheet extends StatelessWidget {
                       const EvIcon(AppIcons.voice, size: 18),
                       const SizedBox(width: 7),
                       Text(
-                        'CHAT LANGUAGE',
+                        l10n.groupRoomChatLanguageHeading,
                         style: EverloreTheme.ui(
                           size: 11,
                           weight: FontWeight.w700,
@@ -384,7 +389,7 @@ class GroupIntroSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Replies from your next message are in this language.',
+                    l10n.playSettingsStoryLanguageBlurb,
                     style: EverloreTheme.ui(
                       size: 11,
                       color: EverloreTheme.ash,
@@ -394,7 +399,7 @@ class GroupIntroSheet extends StatelessWidget {
                   if (error != null) ...[
                     const SizedBox(height: 6),
                     Text(
-                      _languageErrorMessage(error),
+                      _languageErrorMessage(l10n, error),
                       style: EverloreTheme.ui(
                         size: 12,
                         color: EverloreTheme.crimson,
@@ -412,13 +417,13 @@ class GroupIntroSheet extends StatelessWidget {
   }
 }
 
-String _languageErrorMessage(GroupChatError error) {
+String _languageErrorMessage(AppLocalizations l10n, GroupChatError error) {
   return switch (error) {
-    GroupChatError.offline => 'You are offline. Reconnecting…',
-    GroupChatError.rateLimited => 'Slow down a moment before sending again.',
-    GroupChatError.signInRequired => 'Sign in to send messages.',
-    GroupChatError.busy => 'Someone is already replying. One moment…',
-    _ => 'Could not complete that request.',
+    GroupChatError.offline => l10n.groupRoomErrorOffline,
+    GroupChatError.rateLimited => l10n.groupRoomErrorRateLimited,
+    GroupChatError.signInRequired => l10n.groupRoomErrorSignInRequired,
+    GroupChatError.busy => l10n.groupRoomErrorBusy,
+    _ => l10n.groupRoomErrorFailed,
   };
 }
 

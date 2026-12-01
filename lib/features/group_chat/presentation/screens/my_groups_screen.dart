@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:everlore/app/theme/nexus_theme.dart';
+import 'package:everlore/core/l10n/l10n.dart';
 import 'package:everlore/features/creator/presentation/widgets/world_status_chip.dart';
 import 'package:everlore/features/group_chat/state/my_groups_cubit.dart';
 import 'package:everlore/shared/models/world_template.dart';
@@ -53,19 +54,20 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: Column(
         children: [
           EverloreTopBar(
-            title: 'Your groups',
+            title: l10n.groupChatYourGroups,
             showBack: true,
             showProfile: false,
             actions: [
               IconButton(
                 icon: const Icon(Icons.add, color: EverloreTheme.gold),
                 onPressed: () => context.push('/groups/new'),
-                tooltip: 'Create a group',
+                tooltip: l10n.groupChatCreateGroup,
               ),
             ],
           ),
@@ -91,9 +93,9 @@ class _MyGroupsScreenState extends State<MyGroupsScreen> {
                 if (!state.isLoading && state.groups.isEmpty) {
                   return EverloreEmptyState(
                     icon: Icons.groups_outlined,
-                    title: "You haven't made a group yet.",
-                    message: 'Write a few people and they start talking.',
-                    actionLabel: 'Create a group',
+                    title: l10n.groupChatNoCreatedGroupsTitle,
+                    message: l10n.groupChatNoCreatedGroupsMessage,
+                    actionLabel: l10n.groupChatCreateGroup,
                     onAction: () => context.push('/groups/new'),
                     artAsset: 'assets/art/forge-group-cover.webp',
                     fullBleedArt: true,
