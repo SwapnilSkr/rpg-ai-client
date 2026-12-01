@@ -5612,6 +5612,1404 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} left'**
   String groupCreateCharsLeft(int count);
+
+  /// Title on the Forge route gate when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to forge'**
+  String get forgeRouteSignInTitle;
+
+  /// Body on the Forge route gate when signed out.
+  ///
+  /// In en, this message translates to:
+  /// **'You need an account to use the arcane forge.'**
+  String get forgeRouteSignInBody;
+
+  /// Title on the Forge route gate when the player needs a higher tier.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascend to forge'**
+  String get forgeRouteUpgradeTitle;
+
+  /// Body on the Forge route gate when the player needs a higher tier.
+  ///
+  /// In en, this message translates to:
+  /// **'World creation is granted to Premium and Creator wielders. You can upgrade from your profile.'**
+  String get forgeRouteUpgradeBody;
+
+  /// Loading label while fetching an existing world for forging.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading world…'**
+  String get forgeRouteLoadingWorld;
+
+  /// Error title when fetching a world for forging fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load world'**
+  String get forgeRouteLoadErrorTitle;
+
+  /// Fallback error message when fetching a world for forging fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this world for forging.'**
+  String get forgeRouteLoadErrorFallback;
+
+  /// Subtitle under the Worlds top bar while loading or gated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your creations'**
+  String get myWorldsSubtitle;
+
+  /// Subtitle in the Worlds top bar when a search has zero results.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching worlds'**
+  String get myWorldsNoMatching;
+
+  /// Subtitle in the Worlds top bar when the player has created no worlds.
+  ///
+  /// In en, this message translates to:
+  /// **'No worlds yet'**
+  String get myWorldsNoWorldsYet;
+
+  /// Count of worlds in the My Worlds top bar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 world} other{{count} worlds}}'**
+  String myWorldsCount(int count);
+
+  /// Tooltip for the search button in the My Worlds top bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Search worlds'**
+  String get myWorldsSearchTooltip;
+
+  /// Section header above draft worlds in My Worlds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} DRAFTS}}'**
+  String myWorldsDraftsSection(int count);
+
+  /// Section header above published worlds in My Worlds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} PUBLISHED}}'**
+  String myWorldsPublishedSection(int count);
+
+  /// Title on the My Worlds unauthenticated gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to forge worlds'**
+  String get myWorldsUnauthTitle;
+
+  /// Body on the My Worlds unauthenticated gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Only authenticated creators may wield the arcane forge and breathe life into new realms.'**
+  String get myWorldsUnauthBody;
+
+  /// Heading on the My Worlds upgrade gate.
+  ///
+  /// In en, this message translates to:
+  /// **'ASCEND TO FORGE'**
+  String get myWorldsUpgradeTitle;
+
+  /// Body on the My Worlds upgrade gate.
+  ///
+  /// In en, this message translates to:
+  /// **'World creation is granted to Premium and Creator wielders. Upgrade your pact to unlock the arcane forge.'**
+  String get myWorldsUpgradeBody;
+
+  /// First upgrade feature title on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create & Publish Worlds'**
+  String get myWorldsUpgradeFeaturePublishTitle;
+
+  /// First upgrade feature subtitle on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your realms with all adventurers'**
+  String get myWorldsUpgradeFeaturePublishSubtitle;
+
+  /// Second upgrade feature title on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Voices'**
+  String get myWorldsUpgradeFeatureVoicesTitle;
+
+  /// Second upgrade feature subtitle on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Define the Oracle\'s voice and soul'**
+  String get myWorldsUpgradeFeatureVoicesSubtitle;
+
+  /// Third upgrade feature title on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape what the world measures'**
+  String get myWorldsUpgradeFeatureStatsTitle;
+
+  /// Third upgrade feature subtitle on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Health, mana, honour — your rules'**
+  String get myWorldsUpgradeFeatureStatsSubtitle;
+
+  /// Fourth upgrade feature title on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Forge Scene Threads'**
+  String get myWorldsUpgradeFeatureThreadsTitle;
+
+  /// Fourth upgrade feature subtitle on the My Worlds gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape combat, dialogue, exploration'**
+  String get myWorldsUpgradeFeatureThreadsSubtitle;
+
+  /// Footer hint on the My Worlds upgrade gate.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade available through your profile'**
+  String get myWorldsUpgradeFooter;
+
+  /// Eyebrow on the empty My Worlds screen.
+  ///
+  /// In en, this message translates to:
+  /// **'THE FORGE'**
+  String get myWorldsEmptyEyebrow;
+
+  /// Empty-state title when a My Worlds search has no results.
+  ///
+  /// In en, this message translates to:
+  /// **'No worlds found'**
+  String get myWorldsEmptySearchTitle;
+
+  /// Empty-state title when the player has not created any worlds yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your forge awaits'**
+  String get myWorldsEmptyTitle;
+
+  /// Empty-state message when a My Worlds search has no results.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another title or clear the search to see all your creations.'**
+  String get myWorldsEmptySearchMessage;
+
+  /// Empty-state message when the player has not created any worlds yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape the lore, set the rules, and release a world for adventurers to discover.'**
+  String get myWorldsEmptyMessage;
+
+  /// Primary CTA on the empty My Worlds screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Forge your first world'**
+  String get myWorldsEmptyAction;
+
+  /// Hint text in the My Worlds search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your worlds'**
+  String get myWorldsSearchHint;
+
+  /// Status chip label while a world is being published.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing…'**
+  String get myWorldsStatusPublishing;
+
+  /// Status chip label for an unpublished draft world.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get myWorldsStatusDraft;
+
+  /// Status chip and publish option label for a private world.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for you'**
+  String get myWorldsStatusPrivate;
+
+  /// Status chip label for a public world awaiting review.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting the seal'**
+  String get myWorldsStatusPending;
+
+  /// Status chip label for an approved public world.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with all'**
+  String get myWorldsStatusApproved;
+
+  /// Status chip label for a world that needs changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs changes'**
+  String get myWorldsStatusChangesRequested;
+
+  /// Notice heading when a world needs changes after review.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} needs changes'**
+  String myWorldsReviewNeedsChanges(String title);
+
+  /// Notice heading when a world is approved for public discovery.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is now shared with every traveller'**
+  String myWorldsReviewApproved(String title);
+
+  /// Button label on the review notice card to edit a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit world'**
+  String get myWorldsReviewEditWorld;
+
+  /// Label for a sentient world type.
+  ///
+  /// In en, this message translates to:
+  /// **'Conscious Soul'**
+  String get forgeWorldTypeSentient;
+
+  /// Label for a Game Master world type.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Master'**
+  String get forgeWorldTypeGameMaster;
+
+  /// Stat count chip on a world card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stat} other{{count} stats}}'**
+  String myWorldsStatCount(int count);
+
+  /// Creation timestamp line on a world card.
+  ///
+  /// In en, this message translates to:
+  /// **'Forged {timeAgo}'**
+  String myWorldsForgedAgo(String timeAgo);
+
+  /// Long-form months-ago label used on My Worlds cards.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} months ago}}'**
+  String myWorldsTimeMonthsAgo(int count);
+
+  /// Progress label on a draft world card while publishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Releasing…'**
+  String get myWorldsActionReleasing;
+
+  /// Button label to publish a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get myWorldsActionPublish;
+
+  /// Button label to preview a published world.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get myWorldsActionPreview;
+
+  /// Tooltip for the overflow menu on a published world card.
+  ///
+  /// In en, this message translates to:
+  /// **'World options'**
+  String get myWorldsOptionsTooltip;
+
+  /// Menu action to change a world to private.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it just for you'**
+  String get myWorldsOptionMakePrivate;
+
+  /// Menu action to submit a world for public discovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with every traveller'**
+  String get myWorldsOptionShareWithAll;
+
+  /// Delete confirmation dialog title for a draft world.
+  ///
+  /// In en, this message translates to:
+  /// **'Unforge This World?'**
+  String get myWorldsDeleteDraftTitle;
+
+  /// Delete confirmation dialog title for a published world.
+  ///
+  /// In en, this message translates to:
+  /// **'Destroy This World?'**
+  String get myWorldsDeletePublishedTitle;
+
+  /// Delete confirmation dialog body for a draft world.
+  ///
+  /// In en, this message translates to:
+  /// **'This draft will be permanently deleted. This action cannot be undone.'**
+  String get myWorldsDeleteDraftBody;
+
+  /// Delete confirmation dialog body for a published world.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete your world and all adventurer realms created from it. This action cannot be undone.'**
+  String get myWorldsDeletePublishedBody;
+
+  /// Cancel button in the delete world confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep World'**
+  String get myWorldsDeleteKeepButton;
+
+  /// Error shown inside the delete world dialog if deletion fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The deletion could not be completed. This world is still here — try again.'**
+  String get myWorldsDeleteError;
+
+  /// Progress label inside the delete world dialog while deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Destroying…'**
+  String get myWorldsDeleting;
+
+  /// Error message shown in the publish sheet when publishing fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not publish right now. Please try again.'**
+  String get forgePublishError;
+
+  /// Title of the publish sheet when publishing a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can join this group?'**
+  String get forgePublishGroupTitle;
+
+  /// Title of the publish sheet when publishing a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can enter this world?'**
+  String get forgePublishWorldTitle;
+
+  /// Description for the private option when publishing a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to chat now. Only you will see it.'**
+  String get forgePublishGroupPrivateDesc;
+
+  /// Description for the private option when publishing a world.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to play now. Only you will see it.'**
+  String get forgePublishWorldPrivateDesc;
+
+  /// Title for the public option when publishing a group.
+  ///
+  /// In en, this message translates to:
+  /// **'For everyone'**
+  String get forgePublishGroupPublicTitle;
+
+  /// Title for the public option when publishing a world.
+  ///
+  /// In en, this message translates to:
+  /// **'For every traveller'**
+  String get forgePublishWorldPublicTitle;
+
+  /// Description for the public option when publishing a group.
+  ///
+  /// In en, this message translates to:
+  /// **'We read every shared group first, usually within a day. You can chat in it while you wait.'**
+  String get forgePublishGroupPublicDesc;
+
+  /// Description for the public option when publishing a world.
+  ///
+  /// In en, this message translates to:
+  /// **'We read every shared world first, usually within a day. You can play it while you wait.'**
+  String get forgePublishWorldPublicDesc;
+
+  /// Submit button label on the publish sheet when choiceButtonLabels is true and public is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with everyone'**
+  String get forgePublishActionShareEveryone;
+
+  /// Submit button label on the publish sheet when choiceButtonLabels is true and private is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it just for me'**
+  String get forgePublishActionKeepPrivate;
+
+  /// Subtitle under the publish sheet heading.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later.'**
+  String get forgePublishChangeLater;
+
+  /// Default disabled reason on the public option when allowPublic is false.
+  ///
+  /// In en, this message translates to:
+  /// **'Every person needs a face first.'**
+  String get forgePublishNeedsFacesFallback;
+
+  /// Title on the autofill launcher card while a draft is in flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafting…'**
+  String get forgeAutofillDrafting;
+
+  /// Title on the autofill launcher card when idle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summon a draft'**
+  String get forgeAutofillSummon;
+
+  /// Busy subtitle on the autofill launcher card for a world or character.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, character{Conjuring your character — one moment.} other{Conjuring your world — one moment.}}'**
+  String forgeAutofillConjuring(String kind);
+
+  /// Idle subtitle on the autofill launcher card.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your idea and set the tone — everything is drafted for you to edit.'**
+  String get forgeAutofillSubtitle;
+
+  /// Example prompt hint in the autofill sheet for a character.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. a tsundere childhood friend who is secretly an idol'**
+  String get forgeAutofillCharacterHint;
+
+  /// Example prompt hint in the autofill sheet for a world.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. a cozy magical coffee shop in a floating sky-city'**
+  String get forgeAutofillWorldHint;
+
+  /// Eyebrow heading at the top of the autofill modal sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'GENERATE WITH AI'**
+  String get forgeAutofillSheetEyebrow;
+
+  /// Prompt instruction inside the autofill modal sheet for a world or character.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, character{What should this character be? Describe it however you like — a few words is plenty. The draft fills in every detail (including the image prompt), and you can edit all of it afterward.} other{What should this world be? Describe it however you like — a few words is plenty. The draft fills in every detail (including the image prompt), and you can edit all of it afterward.}}'**
+  String forgeAutofillSheetPrompt(String kind);
+
+  /// Primary button label in the autofill modal sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft it'**
+  String get forgeAutofillDraftButton;
+
+  /// Heading above the steering controls in the autofill sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'STEERS THIS DRAFT'**
+  String get forgeAutofillSteersHeading;
+
+  /// Label for the world type segmented control in the autofill sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'World Type'**
+  String get forgeAutofillWorldTypeLabel;
+
+  /// Label for mature content toggle and summary value.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature'**
+  String get forgeMatureLabel;
+
+  /// Subtitle when mature toggle is on in the autofill sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, character{The draft may explore mature themes for this character.} other{The draft may explore mature themes for this world.}}'**
+  String forgeAutofillMatureOn(String kind);
+
+  /// Subtitle when mature toggle is off in the autofill sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft stays within safe-for-all themes.'**
+  String get forgeAutofillMatureOff;
+
+  /// Default heading label for the VoicePicker widget.
+  ///
+  /// In en, this message translates to:
+  /// **'VOICE & STYLE'**
+  String get forgeVoicePickerDefaultLabel;
+
+  /// Helper text under the VoicePicker heading.
+  ///
+  /// In en, this message translates to:
+  /// **'How it should read — diction, energy, and rhythm. This is locked to your world; players can\'t change it.'**
+  String get forgeVoicePickerSubtitle;
+
+  /// Label above the custom voice notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOM NOTES (OPTIONAL)'**
+  String get forgeVoicePickerNotesLabel;
+
+  /// Hint text inside the custom voice notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine the voice — e.g. \"she swears when flustered; dry, deadpan humor\".'**
+  String get forgeVoicePickerNotesHint;
+
+  /// Heading of the ImageForge widget.
+  ///
+  /// In en, this message translates to:
+  /// **'AVATAR & BACKGROUND'**
+  String get forgeImageHeading;
+
+  /// Helper text under the ImageForge heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Summon a portrait or upload your own. One image appears on the card and as the scene background; uploads are preserved and optimized for fast loading. PNG, JPEG, WebP, and HEIC are supported.'**
+  String get forgeImageSubtitle;
+
+  /// Spinner label while loading an existing portrait preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get forgeImageLoading;
+
+  /// Fallback label when the portrait preview fails to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Image failed to load'**
+  String get forgeImageLoadFailed;
+
+  /// Semantic label for the world artwork image preview.
+  ///
+  /// In en, this message translates to:
+  /// **'World artwork'**
+  String get forgeImageSemanticLabel;
+
+  /// Spinner label while conjuring a replacement portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Conjuring a new take…'**
+  String get forgeImageConjuringNew;
+
+  /// Spinner label while conjuring the first portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Conjuring your image…'**
+  String get forgeImageConjuring;
+
+  /// Placeholder label when no portrait image exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No image yet'**
+  String get forgeImageEmpty;
+
+  /// Label for the portrait visual description field.
+  ///
+  /// In en, this message translates to:
+  /// **'How it should look'**
+  String get forgeImagePromptLabel;
+
+  /// Hint text for the portrait visual description field.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the look, or use “Summon a draft” to fill it in.'**
+  String get forgeImagePromptHint;
+
+  /// Button label to conjure a new portrait when one already exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Regenerate'**
+  String get forgeImageRegenerate;
+
+  /// Button label to conjure a portrait from the description.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate image'**
+  String get forgeImageGenerate;
+
+  /// Button label to replace an existing portrait with an uploaded image.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace with upload'**
+  String get forgeImageReplaceUpload;
+
+  /// Button label to upload an image from the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload your own'**
+  String get forgeImageUploadOwn;
+
+  /// Step heading for the portrait step in Forge and Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'PORTRAIT'**
+  String get forgeStepPortrait;
+
+  /// Body of the leave-without-saving confirmation dialog in Forge and Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing you have written here has been saved yet. Leaving now discards it.'**
+  String get forgeDiscardBody;
+
+  /// Cancel button in the leave-without-saving confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep forging'**
+  String get forgeDiscardKeepButton;
+
+  /// Confirm button in the leave-without-saving confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get forgeDiscardConfirmButton;
+
+  /// Step 1 heading in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'WHO THEY ARE'**
+  String get createCharacterStepWho;
+
+  /// Step 2 heading in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'VOICE & STORY'**
+  String get createCharacterStepVoice;
+
+  /// Discard dialog title in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this character unfinished?'**
+  String get createCharacterDiscardTitle;
+
+  /// Intro text on step 1 of Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'Create someone to talk to. They\'ll remember your conversations and grow with them. Their backstory can bring a supporting cast into play — no world systems are required.'**
+  String get createCharacterWhoIntro;
+
+  /// Hint for the character name field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Mira, Captain Vale, Aria…'**
+  String get createCharacterNameHint;
+
+  /// Label for the character tagline field.
+  ///
+  /// In en, this message translates to:
+  /// **'Tagline'**
+  String get createCharacterTaglineLabel;
+
+  /// Hint for the character tagline field.
+  ///
+  /// In en, this message translates to:
+  /// **'A short line — who are they at a glance?'**
+  String get createCharacterTaglineHint;
+
+  /// Label for the character personality field.
+  ///
+  /// In en, this message translates to:
+  /// **'Personality'**
+  String get createCharacterPersonalityLabel;
+
+  /// Hint for the character personality field.
+  ///
+  /// In en, this message translates to:
+  /// **'How do they think, talk, and treat you? Their mood, quirks, and relationship to you.'**
+  String get createCharacterPersonalityHint;
+
+  /// Intro text on step 2 of Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'How they sound, and what they always know. All optional — skip and they\'ll still come alive.'**
+  String get createCharacterVoiceIntro;
+
+  /// Label for the character greeting field.
+  ///
+  /// In en, this message translates to:
+  /// **'Greeting'**
+  String get createCharacterGreetingLabel;
+
+  /// Hint for the character greeting field.
+  ///
+  /// In en, this message translates to:
+  /// **'The first thing they say when the story opens.'**
+  String get createCharacterGreetingHint;
+
+  /// Label for the character backstory field.
+  ///
+  /// In en, this message translates to:
+  /// **'Backstory & world'**
+  String get createCharacterBackstoryLabel;
+
+  /// Hint for the character backstory field.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything they should always know — their past, setting, relationships.'**
+  String get createCharacterBackstoryHint;
+
+  /// Intro text on step 3 of Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'An optional portrait — shown on their card and as the scene background. Drafted by “Summon a draft”, or write your own.'**
+  String get createCharacterPortraitIntro;
+
+  /// Header eyebrow in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW CHARACTER'**
+  String get createCharacterHeaderTitle;
+
+  /// Title of the mature toggle card in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature character'**
+  String get createCharacterMatureTitle;
+
+  /// Subtitle of the mature toggle card in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'Allows mature themes if you enable them in preferences. Also steers “Summon a draft”.'**
+  String get createCharacterMatureSubtitle;
+
+  /// Final CTA button in Create Character.
+  ///
+  /// In en, this message translates to:
+  /// **'Create & Chat'**
+  String get createCharacterSubmitButton;
+
+  /// Dialog title when saving meaningful edits to a shared world.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to be read again?'**
+  String get forgeResubmitTitle;
+
+  /// Dialog body when saving meaningful edits to a shared world.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to a shared world are read again before it returns to Discover. You can keep playing it meanwhile.'**
+  String get forgeResubmitBody;
+
+  /// Confirm button in the resubmit confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and resubmit'**
+  String get forgeResubmitConfirm;
+
+  /// Discard dialog title in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this world unfinished?'**
+  String get forgeDiscardWorldTitle;
+
+  /// Step 1 heading in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'THE ESSENCE'**
+  String get forgeStepEssence;
+
+  /// Step 2 heading in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'ORACLE\'S VOICE'**
+  String get forgeStepVoice;
+
+  /// Step 3 heading in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'ANCIENT LORE'**
+  String get forgeStepLore;
+
+  /// Step 4 heading in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'VITAL FORCES'**
+  String get forgeStepForces;
+
+  /// Header eyebrow in Forge World when editing an existing world.
+  ///
+  /// In en, this message translates to:
+  /// **'EDIT WORLD'**
+  String get forgeHeaderEditWorld;
+
+  /// Header eyebrow in Forge World when creating a new world.
+  ///
+  /// In en, this message translates to:
+  /// **'FORGE WORLD'**
+  String get forgeHeaderForgeWorld;
+
+  /// Final CTA button in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'FORGE THIS WORLD'**
+  String get forgeSubmitButton;
+
+  /// Intro card text on step 0 (Essence) of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Define a full RPG setting. You\'ll shape its lore, scene threads, cast, and systems in the steps ahead.'**
+  String get forgeEssenceIntro;
+
+  /// Label for the world name field.
+  ///
+  /// In en, this message translates to:
+  /// **'World Name'**
+  String get forgeWorldNameLabel;
+
+  /// Helper hint under the world name field.
+  ///
+  /// In en, this message translates to:
+  /// **'The name adventurers will know it by'**
+  String get forgeWorldNameHint;
+
+  /// Placeholder inside the world name field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. The Shattered Kingdoms, Veilborn...'**
+  String get forgeWorldNamePlaceholder;
+
+  /// Label for the world description field.
+  ///
+  /// In en, this message translates to:
+  /// **'World Description'**
+  String get forgeWorldDescLabel;
+
+  /// Helper hint under the world description field.
+  ///
+  /// In en, this message translates to:
+  /// **'A compelling summary shown to adventurers in the world browser'**
+  String get forgeWorldDescHint;
+
+  /// Placeholder inside the world description field.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the world, its tone, and what kind of adventure awaits...'**
+  String get forgeWorldDescPlaceholder;
+
+  /// Section heading for World Type on step 0 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'WORLD TYPE'**
+  String get forgeWorldTypeHeading;
+
+  /// Subtitle for the Conscious Soul option in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'A lead character with a mind of their own — the lore, scenes, cast, and systems still belong to the setting'**
+  String get forgeWorldTypeSentientSubtitle;
+
+  /// Subtitle for the Game Master option in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'A neutral narrator who orchestrates the world and answers what players choose'**
+  String get forgeWorldTypeGameMasterSubtitle;
+
+  /// Section heading for Content on step 0 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTENT'**
+  String get forgeContentHeading;
+
+  /// Title of the mature realm toggle card in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Mature Realm'**
+  String get forgeMatureRealmTitle;
+
+  /// Subtitle of the mature realm toggle card in Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Enables mature themes and content for players who have enabled it in their preferences'**
+  String get forgeMatureRealmSubtitle;
+
+  /// Intro card text on step 4 (Portrait) of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'An optional portrait for your world — shown on its card and as the scene background. Drafted by “Summon a draft”, or write your own.'**
+  String get forgePortraitIntro;
+
+  /// Intro card text on step 1 (Voice) of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'The Oracle\'s Voice is how your world speaks — the narrator\'s personality, tone, rules, and the soul of the place.'**
+  String get forgeVoiceIntro;
+
+  /// Title of the tips box on step 1 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips for a powerful voice'**
+  String get forgeVoiceTipsTitle;
+
+  /// First voice tip on step 1 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the narrator\'s tone (grim, whimsical, epic...)'**
+  String get forgeVoiceTipTone;
+
+  /// Second voice tip on step 1 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'State the genre and setting explicitly'**
+  String get forgeVoiceTipGenre;
+
+  /// Third voice tip on step 1 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what this voice lingers on, and what it refuses'**
+  String get forgeVoiceTipFocus;
+
+  /// Fourth voice tip on step 1 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Name any law of the land the voice must keep'**
+  String get forgeVoiceTipLaw;
+
+  /// Field label for the Oracle's Voice prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Oracle\'s Voice'**
+  String get forgeOracleVoiceLabel;
+
+  /// Helper hint for the Oracle's Voice field.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice they keep, from the first line to the last'**
+  String get forgeOracleVoiceHint;
+
+  /// Placeholder inside the Oracle's Voice field.
+  ///
+  /// In en, this message translates to:
+  /// **'Grim, sparing, and never cruel for sport. The land is old and the fires are low.'**
+  String get forgeOracleVoicePlaceholder;
+
+  /// Field label for the optional opening line.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Line'**
+  String get forgeOpeningLineLabel;
+
+  /// Helper hint for the opening line field.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — the first thing said when a player enters. A greeting, or a scene that sets the stage. Leave blank to start on a clean slate.'**
+  String get forgeOpeningLineHint;
+
+  /// Placeholder inside the opening line field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. \"You stand at the gates of Eldrath as rain begins to fall...\"'**
+  String get forgeOpeningLinePlaceholder;
+
+  /// Intro card text on step 2 (Lore) of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'The Ancient Lore is your world\'s foundational knowledge — history, geography, factions, mythology. Your narrator draws on it as an encyclopedia.'**
+  String get forgeLoreIntro;
+
+  /// Field label for Ancient Lore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancient Lore'**
+  String get forgeLoreLabel;
+
+  /// Helper hint for Ancient Lore.
+  ///
+  /// In en, this message translates to:
+  /// **'World history, lore, geography, factions, rules of magic...'**
+  String get forgeLoreHint;
+
+  /// Placeholder inside the Ancient Lore field.
+  ///
+  /// In en, this message translates to:
+  /// **'In the age before the Sundering, the realm of Eldrath was unified under...\n\nThe five great factions are...\n\nMagic in this world works by...'**
+  String get forgeLorePlaceholder;
+
+  /// Section heading for Story Threads on step 2 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'STORY THREADS'**
+  String get forgeStoryThreadsHeading;
+
+  /// Subtitle under Story Threads.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags that describe the kinds of scenes adventurers will encounter'**
+  String get forgeStoryThreadsSubtitle;
+
+  /// Placeholder for the custom scene tag input.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a thread (e.g. combat)'**
+  String get forgeAddThreadPlaceholder;
+
+  /// Suggested scene thread tag: combat.
+  ///
+  /// In en, this message translates to:
+  /// **'combat'**
+  String get forgeTagCombat;
+
+  /// Suggested scene thread tag: dialogue.
+  ///
+  /// In en, this message translates to:
+  /// **'dialogue'**
+  String get forgeTagDialogue;
+
+  /// Suggested scene thread tag: exploration.
+  ///
+  /// In en, this message translates to:
+  /// **'exploration'**
+  String get forgeTagExploration;
+
+  /// Suggested scene thread tag: mystery.
+  ///
+  /// In en, this message translates to:
+  /// **'mystery'**
+  String get forgeTagMystery;
+
+  /// Suggested scene thread tag: romance.
+  ///
+  /// In en, this message translates to:
+  /// **'romance'**
+  String get forgeTagRomance;
+
+  /// Suggested scene thread tag: horror.
+  ///
+  /// In en, this message translates to:
+  /// **'horror'**
+  String get forgeTagHorror;
+
+  /// Suggested scene thread tag: politics.
+  ///
+  /// In en, this message translates to:
+  /// **'politics'**
+  String get forgeTagPolitics;
+
+  /// Suggested scene thread tag: magic.
+  ///
+  /// In en, this message translates to:
+  /// **'magic'**
+  String get forgeTagMagic;
+
+  /// Suggested scene thread tag: survival.
+  ///
+  /// In en, this message translates to:
+  /// **'survival'**
+  String get forgeTagSurvival;
+
+  /// Suggested scene thread tag: stealth.
+  ///
+  /// In en, this message translates to:
+  /// **'stealth'**
+  String get forgeTagStealth;
+
+  /// Intro card text on step 3 (Vital Forces) of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'Vital Forces are the measurable attributes that track adventurer progress. Health, mana, honour — define any stats your world tracks.'**
+  String get forgeForcesIntro;
+
+  /// Notice explaining that at least one Vital Force is required.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one Vital Force is required — define health, mana, or any tracked stat before continuing.'**
+  String get forgeForcesRequiredNotice;
+
+  /// Heading above quick-add stat preset chips.
+  ///
+  /// In en, this message translates to:
+  /// **'QUICK ADD'**
+  String get forgeQuickAddHeading;
+
+  /// Quick-add stat preset label: Health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get forgePresetHealth;
+
+  /// Quick-add stat preset label: Mana.
+  ///
+  /// In en, this message translates to:
+  /// **'Mana'**
+  String get forgePresetMana;
+
+  /// Quick-add stat preset label: Sanity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanity'**
+  String get forgePresetSanity;
+
+  /// Quick-add stat preset label: Honour.
+  ///
+  /// In en, this message translates to:
+  /// **'Honour'**
+  String get forgePresetHonour;
+
+  /// Quick-add stat preset label: Gold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get forgePresetGold;
+
+  /// Quick-add stat preset label: Strength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get forgePresetStrength;
+
+  /// Count heading above the list of added Vital Forces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 VITAL FORCE} other{{count} VITAL FORCES}}'**
+  String forgeVitalForcesCount(int count);
+
+  /// Button label to add a custom Vital Force.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Custom Force'**
+  String get forgeAddCustomForce;
+
+  /// Section heading for story flags on step 3 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'THINGS REMEMBERED'**
+  String get forgeFlagsHeading;
+
+  /// Subtitle under Things Remembered.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional marks the story can set and later ask about — a door opened, a debt owed, a name learned.'**
+  String get forgeFlagsSubtitle;
+
+  /// Button label to add a new story flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something to remember'**
+  String get forgeAddFlagButton;
+
+  /// Short type label for boolean flag.
+  ///
+  /// In en, this message translates to:
+  /// **'bool'**
+  String get forgeFlagKindBoolShort;
+
+  /// Short type label for integer flag.
+  ///
+  /// In en, this message translates to:
+  /// **'int'**
+  String get forgeFlagKindIntShort;
+
+  /// Short type label for string flag.
+  ///
+  /// In en, this message translates to:
+  /// **'text'**
+  String get forgeFlagKindTextShort;
+
+  /// Metadata line under a flag name showing its type and default value.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · default: {value}'**
+  String forgeFlagMeta(String type, String value);
+
+  /// Title of the flag editor bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Something to remember'**
+  String get forgeFlagSheetTitle;
+
+  /// Label for the flag name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (a short phrase is enough)'**
+  String get forgeFlagNameLabel;
+
+  /// Dropdown option for boolean flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes or no'**
+  String get forgeFlagTypeBool;
+
+  /// Dropdown option for integer flag.
+  ///
+  /// In en, this message translates to:
+  /// **'A number'**
+  String get forgeFlagTypeInt;
+
+  /// Dropdown option for string flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get forgeFlagTypeString;
+
+  /// Label for the default value field of a boolean flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts as yes or no'**
+  String get forgeFlagDefaultBoolLabel;
+
+  /// Label for the default value field of a non-boolean flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Default value'**
+  String get forgeFlagDefaultLabel;
+
+  /// Label for a description field in the stat and flag editors.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get forgeFieldDescriptionLabel;
+
+  /// Save button label in the flag editor bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this'**
+  String get forgeFlagKeepButton;
+
+  /// Range and default line on a Vital Force card.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} – {max}  ·  default: {value}'**
+  String forgeStatRangeMeta(String min, String max, String value);
+
+  /// Warning text on a Vital Force card when its description is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a description'**
+  String get forgeStatAddDescription;
+
+  /// Validation error in the Vital Force editor when name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get forgeStatNameRequired;
+
+  /// Title of the Vital Force editor when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Vital Force'**
+  String get forgeStatSheetEditTitle;
+
+  /// Title of the Vital Force editor when creating.
+  ///
+  /// In en, this message translates to:
+  /// **'New Vital Force'**
+  String get forgeStatSheetNewTitle;
+
+  /// Placeholder inside the Vital Force name field.
+  ///
+  /// In en, this message translates to:
+  /// **'health, mana, honour...'**
+  String get forgeStatNamePlaceholder;
+
+  /// Label for the minimum stat value.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get forgeStatMinLabel;
+
+  /// Label for the maximum stat value.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get forgeStatMaxLabel;
+
+  /// Label for the default stat value.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get forgeStatDefaultLabel;
+
+  /// Placeholder inside the Vital Force description field.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. The life force of the adventurer'**
+  String get forgeStatDescPlaceholder;
+
+  /// Submit button in the Vital Force editor when updating.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Force'**
+  String get forgeStatUpdateButton;
+
+  /// Submit button in the Vital Force editor when adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Force'**
+  String get forgeStatAddButton;
+
+  /// Heading of the review summary card on step 3 of Forge World.
+  ///
+  /// In en, this message translates to:
+  /// **'READY TO FORGE'**
+  String get forgeSummaryHeading;
+
+  /// Status row label in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get forgeSummaryStatusLabel;
+
+  /// Content row label in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get forgeSummaryContentLabel;
+
+  /// Value for standard (non-mature) content in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get forgeSummaryContentStandard;
+
+  /// Stats row label in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get forgeSummaryStatsLabel;
+
+  /// Value when no stats are defined in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'None (narrative only)'**
+  String get forgeSummaryStatsNone;
+
+  /// Value showing how many stats are defined in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} defined}}'**
+  String forgeSummaryStatsDefined(int count);
+
+  /// Scene Threads row label in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'Scene Threads'**
+  String get forgeSummaryThreadsLabel;
+
+  /// Value when no scene threads are set in the Forge summary card.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get forgeSummaryNone;
+
+  /// Footer note in the Forge summary card when creating a new world.
+  ///
+  /// In en, this message translates to:
+  /// **'Your world will be saved as a draft. You can review and publish it from My Worlds.'**
+  String get forgeSummaryFooterNew;
+
+  /// Footer note in the Forge summary card when editing an existing world.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes will be saved to your world.'**
+  String get forgeSummaryFooterEdit;
 }
 
 class _AppLocalizationsDelegate

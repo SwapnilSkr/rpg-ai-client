@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../../app/theme/nexus_theme.dart';
-import '../../../../../shared/models/world_template.dart';
+import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../shared/models/world_template.dart';
 
 /// In-page notice card for Your Worlds screen.
 ///
@@ -21,6 +22,7 @@ class WorldReviewNoticeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isChangesRequested =
         template.reviewStatus == 'changes_requested';
     final accentColor =
@@ -54,8 +56,8 @@ class WorldReviewNoticeCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   isChangesRequested
-                      ? '${template.title} needs changes'
-                      : '${template.title} is now shared with every traveller',
+                      ? l10n.myWorldsReviewNeedsChanges(template.title)
+                      : l10n.myWorldsReviewApproved(template.title),
                   style: EverloreTheme.ui(
                     size: 14,
                     weight: FontWeight.w700,
@@ -112,7 +114,7 @@ class WorldReviewNoticeCard extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  'Edit world',
+                  l10n.myWorldsReviewEditWorld,
                   style: EverloreTheme.ui(
                     size: 12,
                     weight: FontWeight.w600,

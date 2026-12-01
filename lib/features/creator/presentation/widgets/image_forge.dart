@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/everlore_ring.dart';
 
@@ -47,13 +48,14 @@ class ImageForge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final hasImage = imageUrl.isNotEmpty;
     final hasPrompt = prompt.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'AVATAR & BACKGROUND',
+          l10n.forgeImageHeading,
           style: EverloreTheme.ui(
             size: 13,
             color: EverloreTheme.parchment,
@@ -62,9 +64,7 @@ class ImageForge extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Summon a portrait or upload your own. One image appears on the card and '
-          'as the scene background; uploads are preserved and optimized for fast '
-          'loading. PNG, JPEG, WebP, and HEIC are supported.',
+          l10n.forgeImageSubtitle,
           style: EverloreTheme.ui(
             size: 12,
             color: EverloreTheme.ash,
@@ -88,25 +88,25 @@ class ImageForge extends StatelessWidget {
                           imageUrl: imageUrl,
                           fit: BoxFit.cover,
                           memCacheWidth: 720,
-                          placeholder: const _Spinner(label: 'Loading…'),
-                          errorWidget: const _Placeholder(
+                          placeholder: _Spinner(label: l10n.forgeImageLoading),
+                          errorWidget: _Placeholder(
                             icon: Icons.broken_image_outlined,
-                            label: 'Image failed to load',
+                            label: l10n.forgeImageLoadFailed,
                           ),
-                          semanticLabel: 'World artwork',
+                          semanticLabel: l10n.forgeImageSemanticLabel,
                         ),
                         if (busy)
-                          const _Spinner(
-                            label: 'Conjuring a new take…',
+                          _Spinner(
+                            label: l10n.forgeImageConjuringNew,
                             dim: true,
                           ),
                       ],
                     )
                   : busy
-                  ? const _Spinner(label: 'Conjuring your image…')
-                  : const _Placeholder(
+                  ? _Spinner(label: l10n.forgeImageConjuring)
+                  : _Placeholder(
                       icon: Icons.auto_awesome_outlined,
-                      label: 'No image yet',
+                      label: l10n.forgeImageEmpty,
                     ),
             ),
           ),
@@ -130,10 +130,9 @@ class ImageForge extends StatelessWidget {
             height: 1.5,
           ),
           decoration: InputDecoration(
-            labelText: 'How it should look',
+            labelText: l10n.forgeImagePromptLabel,
             labelStyle: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
-            hintText:
-                'Describe the look, or use “Summon a draft” to fill it in.',
+            hintText: l10n.forgeImagePromptHint,
             hintStyle: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
             counterText: '',
             filled: true,
@@ -185,7 +184,9 @@ class ImageForge extends StatelessWidget {
                 hasImage ? Icons.refresh_rounded : Icons.auto_awesome,
                 size: 18,
               ),
-              label: Text(hasImage ? 'Regenerate' : 'Generate image'),
+              label: Text(
+                hasImage ? l10n.forgeImageRegenerate : l10n.forgeImageGenerate,
+              ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: EverloreTheme.gold,
                 disabledForegroundColor: EverloreTheme.ash,
@@ -201,7 +202,11 @@ class ImageForge extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: busy ? null : _pickAndUpload,
               icon: const Icon(Icons.upload_rounded, size: 18),
-              label: Text(hasImage ? 'Replace with upload' : 'Upload your own'),
+              label: Text(
+                hasImage
+                    ? l10n.forgeImageReplaceUpload
+                    : l10n.forgeImageUploadOwn,
+              ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: EverloreTheme.parchment,
                 disabledForegroundColor: EverloreTheme.ash,

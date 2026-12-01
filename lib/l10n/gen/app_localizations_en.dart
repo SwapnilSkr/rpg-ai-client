@@ -3225,4 +3225,849 @@ class AppLocalizationsEn extends AppLocalizations {
   String groupCreateCharsLeft(int count) {
     return '$count left';
   }
+
+  @override
+  String get forgeRouteSignInTitle => 'Sign in to forge';
+
+  @override
+  String get forgeRouteSignInBody =>
+      'You need an account to use the arcane forge.';
+
+  @override
+  String get forgeRouteUpgradeTitle => 'Ascend to forge';
+
+  @override
+  String get forgeRouteUpgradeBody =>
+      'World creation is granted to Premium and Creator wielders. You can upgrade from your profile.';
+
+  @override
+  String get forgeRouteLoadingWorld => 'Loading world…';
+
+  @override
+  String get forgeRouteLoadErrorTitle => 'Could not load world';
+
+  @override
+  String get forgeRouteLoadErrorFallback =>
+      'Could not open this world for forging.';
+
+  @override
+  String get myWorldsSubtitle => 'Your creations';
+
+  @override
+  String get myWorldsNoMatching => 'No matching worlds';
+
+  @override
+  String get myWorldsNoWorldsYet => 'No worlds yet';
+
+  @override
+  String myWorldsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count worlds',
+      one: '1 world',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myWorldsSearchTooltip => 'Search worlds';
+
+  @override
+  String myWorldsDraftsSection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count DRAFTS',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String myWorldsPublishedSection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count PUBLISHED',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myWorldsUnauthTitle => 'Sign in to forge worlds';
+
+  @override
+  String get myWorldsUnauthBody =>
+      'Only authenticated creators may wield the arcane forge and breathe life into new realms.';
+
+  @override
+  String get myWorldsUpgradeTitle => 'ASCEND TO FORGE';
+
+  @override
+  String get myWorldsUpgradeBody =>
+      'World creation is granted to Premium and Creator wielders. Upgrade your pact to unlock the arcane forge.';
+
+  @override
+  String get myWorldsUpgradeFeaturePublishTitle => 'Create & Publish Worlds';
+
+  @override
+  String get myWorldsUpgradeFeaturePublishSubtitle =>
+      'Share your realms with all adventurers';
+
+  @override
+  String get myWorldsUpgradeFeatureVoicesTitle => 'Custom Voices';
+
+  @override
+  String get myWorldsUpgradeFeatureVoicesSubtitle =>
+      'Define the Oracle\'s voice and soul';
+
+  @override
+  String get myWorldsUpgradeFeatureStatsTitle =>
+      'Shape what the world measures';
+
+  @override
+  String get myWorldsUpgradeFeatureStatsSubtitle =>
+      'Health, mana, honour — your rules';
+
+  @override
+  String get myWorldsUpgradeFeatureThreadsTitle => 'Forge Scene Threads';
+
+  @override
+  String get myWorldsUpgradeFeatureThreadsSubtitle =>
+      'Shape combat, dialogue, exploration';
+
+  @override
+  String get myWorldsUpgradeFooter => 'Upgrade available through your profile';
+
+  @override
+  String get myWorldsEmptyEyebrow => 'THE FORGE';
+
+  @override
+  String get myWorldsEmptySearchTitle => 'No worlds found';
+
+  @override
+  String get myWorldsEmptyTitle => 'Your forge awaits';
+
+  @override
+  String get myWorldsEmptySearchMessage =>
+      'Try another title or clear the search to see all your creations.';
+
+  @override
+  String get myWorldsEmptyMessage =>
+      'Shape the lore, set the rules, and release a world for adventurers to discover.';
+
+  @override
+  String get myWorldsEmptyAction => 'Forge your first world';
+
+  @override
+  String get myWorldsSearchHint => 'Search your worlds';
+
+  @override
+  String get myWorldsStatusPublishing => 'Publishing…';
+
+  @override
+  String get myWorldsStatusDraft => 'Draft';
+
+  @override
+  String get myWorldsStatusPrivate => 'Just for you';
+
+  @override
+  String get myWorldsStatusPending => 'Awaiting the seal';
+
+  @override
+  String get myWorldsStatusApproved => 'Shared with all';
+
+  @override
+  String get myWorldsStatusChangesRequested => 'Needs changes';
+
+  @override
+  String myWorldsReviewNeedsChanges(String title) {
+    return '$title needs changes';
+  }
+
+  @override
+  String myWorldsReviewApproved(String title) {
+    return '$title is now shared with every traveller';
+  }
+
+  @override
+  String get myWorldsReviewEditWorld => 'Edit world';
+
+  @override
+  String get forgeWorldTypeSentient => 'Conscious Soul';
+
+  @override
+  String get forgeWorldTypeGameMaster => 'Game Master';
+
+  @override
+  String myWorldsStatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stats',
+      one: '1 stat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String myWorldsForgedAgo(String timeAgo) {
+    return 'Forged $timeAgo';
+  }
+
+  @override
+  String myWorldsTimeMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myWorldsActionReleasing => 'Releasing…';
+
+  @override
+  String get myWorldsActionPublish => 'Publish';
+
+  @override
+  String get myWorldsActionPreview => 'Preview';
+
+  @override
+  String get myWorldsOptionsTooltip => 'World options';
+
+  @override
+  String get myWorldsOptionMakePrivate => 'Make it just for you';
+
+  @override
+  String get myWorldsOptionShareWithAll => 'Share with every traveller';
+
+  @override
+  String get myWorldsDeleteDraftTitle => 'Unforge This World?';
+
+  @override
+  String get myWorldsDeletePublishedTitle => 'Destroy This World?';
+
+  @override
+  String get myWorldsDeleteDraftBody =>
+      'This draft will be permanently deleted. This action cannot be undone.';
+
+  @override
+  String get myWorldsDeletePublishedBody =>
+      'This will permanently delete your world and all adventurer realms created from it. This action cannot be undone.';
+
+  @override
+  String get myWorldsDeleteKeepButton => 'Keep World';
+
+  @override
+  String get myWorldsDeleteError =>
+      'The deletion could not be completed. This world is still here — try again.';
+
+  @override
+  String get myWorldsDeleting => 'Destroying…';
+
+  @override
+  String get forgePublishError =>
+      'Could not publish right now. Please try again.';
+
+  @override
+  String get forgePublishGroupTitle => 'Who can join this group?';
+
+  @override
+  String get forgePublishWorldTitle => 'Who can enter this world?';
+
+  @override
+  String get forgePublishGroupPrivateDesc =>
+      'Ready to chat now. Only you will see it.';
+
+  @override
+  String get forgePublishWorldPrivateDesc =>
+      'Ready to play now. Only you will see it.';
+
+  @override
+  String get forgePublishGroupPublicTitle => 'For everyone';
+
+  @override
+  String get forgePublishWorldPublicTitle => 'For every traveller';
+
+  @override
+  String get forgePublishGroupPublicDesc =>
+      'We read every shared group first, usually within a day. You can chat in it while you wait.';
+
+  @override
+  String get forgePublishWorldPublicDesc =>
+      'We read every shared world first, usually within a day. You can play it while you wait.';
+
+  @override
+  String get forgePublishActionShareEveryone => 'Share with everyone';
+
+  @override
+  String get forgePublishActionKeepPrivate => 'Keep it just for me';
+
+  @override
+  String get forgePublishChangeLater => 'You can change this later.';
+
+  @override
+  String get forgePublishNeedsFacesFallback =>
+      'Every person needs a face first.';
+
+  @override
+  String get forgeAutofillDrafting => 'Drafting…';
+
+  @override
+  String get forgeAutofillSummon => 'Summon a draft';
+
+  @override
+  String forgeAutofillConjuring(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'character': 'Conjuring your character — one moment.',
+      'other': 'Conjuring your world — one moment.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get forgeAutofillSubtitle =>
+      'Describe your idea and set the tone — everything is drafted for you to edit.';
+
+  @override
+  String get forgeAutofillCharacterHint =>
+      'e.g. a tsundere childhood friend who is secretly an idol';
+
+  @override
+  String get forgeAutofillWorldHint =>
+      'e.g. a cozy magical coffee shop in a floating sky-city';
+
+  @override
+  String get forgeAutofillSheetEyebrow => 'GENERATE WITH AI';
+
+  @override
+  String forgeAutofillSheetPrompt(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'character':
+          'What should this character be? Describe it however you like — a few words is plenty. The draft fills in every detail (including the image prompt), and you can edit all of it afterward.',
+      'other':
+          'What should this world be? Describe it however you like — a few words is plenty. The draft fills in every detail (including the image prompt), and you can edit all of it afterward.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get forgeAutofillDraftButton => 'Draft it';
+
+  @override
+  String get forgeAutofillSteersHeading => 'STEERS THIS DRAFT';
+
+  @override
+  String get forgeAutofillWorldTypeLabel => 'World Type';
+
+  @override
+  String get forgeMatureLabel => 'Mature';
+
+  @override
+  String forgeAutofillMatureOn(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'character': 'The draft may explore mature themes for this character.',
+      'other': 'The draft may explore mature themes for this world.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get forgeAutofillMatureOff =>
+      'The draft stays within safe-for-all themes.';
+
+  @override
+  String get forgeVoicePickerDefaultLabel => 'VOICE & STYLE';
+
+  @override
+  String get forgeVoicePickerSubtitle =>
+      'How it should read — diction, energy, and rhythm. This is locked to your world; players can\'t change it.';
+
+  @override
+  String get forgeVoicePickerNotesLabel => 'CUSTOM NOTES (OPTIONAL)';
+
+  @override
+  String get forgeVoicePickerNotesHint =>
+      'Refine the voice — e.g. \"she swears when flustered; dry, deadpan humor\".';
+
+  @override
+  String get forgeImageHeading => 'AVATAR & BACKGROUND';
+
+  @override
+  String get forgeImageSubtitle =>
+      'Summon a portrait or upload your own. One image appears on the card and as the scene background; uploads are preserved and optimized for fast loading. PNG, JPEG, WebP, and HEIC are supported.';
+
+  @override
+  String get forgeImageLoading => 'Loading…';
+
+  @override
+  String get forgeImageLoadFailed => 'Image failed to load';
+
+  @override
+  String get forgeImageSemanticLabel => 'World artwork';
+
+  @override
+  String get forgeImageConjuringNew => 'Conjuring a new take…';
+
+  @override
+  String get forgeImageConjuring => 'Conjuring your image…';
+
+  @override
+  String get forgeImageEmpty => 'No image yet';
+
+  @override
+  String get forgeImagePromptLabel => 'How it should look';
+
+  @override
+  String get forgeImagePromptHint =>
+      'Describe the look, or use “Summon a draft” to fill it in.';
+
+  @override
+  String get forgeImageRegenerate => 'Regenerate';
+
+  @override
+  String get forgeImageGenerate => 'Generate image';
+
+  @override
+  String get forgeImageReplaceUpload => 'Replace with upload';
+
+  @override
+  String get forgeImageUploadOwn => 'Upload your own';
+
+  @override
+  String get forgeStepPortrait => 'PORTRAIT';
+
+  @override
+  String get forgeDiscardBody =>
+      'Nothing you have written here has been saved yet. Leaving now discards it.';
+
+  @override
+  String get forgeDiscardKeepButton => 'Keep forging';
+
+  @override
+  String get forgeDiscardConfirmButton => 'Discard';
+
+  @override
+  String get createCharacterStepWho => 'WHO THEY ARE';
+
+  @override
+  String get createCharacterStepVoice => 'VOICE & STORY';
+
+  @override
+  String get createCharacterDiscardTitle => 'Leave this character unfinished?';
+
+  @override
+  String get createCharacterWhoIntro =>
+      'Create someone to talk to. They\'ll remember your conversations and grow with them. Their backstory can bring a supporting cast into play — no world systems are required.';
+
+  @override
+  String get createCharacterNameHint => 'e.g. Mira, Captain Vale, Aria…';
+
+  @override
+  String get createCharacterTaglineLabel => 'Tagline';
+
+  @override
+  String get createCharacterTaglineHint =>
+      'A short line — who are they at a glance?';
+
+  @override
+  String get createCharacterPersonalityLabel => 'Personality';
+
+  @override
+  String get createCharacterPersonalityHint =>
+      'How do they think, talk, and treat you? Their mood, quirks, and relationship to you.';
+
+  @override
+  String get createCharacterVoiceIntro =>
+      'How they sound, and what they always know. All optional — skip and they\'ll still come alive.';
+
+  @override
+  String get createCharacterGreetingLabel => 'Greeting';
+
+  @override
+  String get createCharacterGreetingHint =>
+      'The first thing they say when the story opens.';
+
+  @override
+  String get createCharacterBackstoryLabel => 'Backstory & world';
+
+  @override
+  String get createCharacterBackstoryHint =>
+      'Anything they should always know — their past, setting, relationships.';
+
+  @override
+  String get createCharacterPortraitIntro =>
+      'An optional portrait — shown on their card and as the scene background. Drafted by “Summon a draft”, or write your own.';
+
+  @override
+  String get createCharacterHeaderTitle => 'NEW CHARACTER';
+
+  @override
+  String get createCharacterMatureTitle => 'Mature character';
+
+  @override
+  String get createCharacterMatureSubtitle =>
+      'Allows mature themes if you enable them in preferences. Also steers “Summon a draft”.';
+
+  @override
+  String get createCharacterSubmitButton => 'Create & Chat';
+
+  @override
+  String get forgeResubmitTitle => 'Send it to be read again?';
+
+  @override
+  String get forgeResubmitBody =>
+      'Changes to a shared world are read again before it returns to Discover. You can keep playing it meanwhile.';
+
+  @override
+  String get forgeResubmitConfirm => 'Save and resubmit';
+
+  @override
+  String get forgeDiscardWorldTitle => 'Leave this world unfinished?';
+
+  @override
+  String get forgeStepEssence => 'THE ESSENCE';
+
+  @override
+  String get forgeStepVoice => 'ORACLE\'S VOICE';
+
+  @override
+  String get forgeStepLore => 'ANCIENT LORE';
+
+  @override
+  String get forgeStepForces => 'VITAL FORCES';
+
+  @override
+  String get forgeHeaderEditWorld => 'EDIT WORLD';
+
+  @override
+  String get forgeHeaderForgeWorld => 'FORGE WORLD';
+
+  @override
+  String get forgeSubmitButton => 'FORGE THIS WORLD';
+
+  @override
+  String get forgeEssenceIntro =>
+      'Define a full RPG setting. You\'ll shape its lore, scene threads, cast, and systems in the steps ahead.';
+
+  @override
+  String get forgeWorldNameLabel => 'World Name';
+
+  @override
+  String get forgeWorldNameHint => 'The name adventurers will know it by';
+
+  @override
+  String get forgeWorldNamePlaceholder =>
+      'e.g. The Shattered Kingdoms, Veilborn...';
+
+  @override
+  String get forgeWorldDescLabel => 'World Description';
+
+  @override
+  String get forgeWorldDescHint =>
+      'A compelling summary shown to adventurers in the world browser';
+
+  @override
+  String get forgeWorldDescPlaceholder =>
+      'Describe the world, its tone, and what kind of adventure awaits...';
+
+  @override
+  String get forgeWorldTypeHeading => 'WORLD TYPE';
+
+  @override
+  String get forgeWorldTypeSentientSubtitle =>
+      'A lead character with a mind of their own — the lore, scenes, cast, and systems still belong to the setting';
+
+  @override
+  String get forgeWorldTypeGameMasterSubtitle =>
+      'A neutral narrator who orchestrates the world and answers what players choose';
+
+  @override
+  String get forgeContentHeading => 'CONTENT';
+
+  @override
+  String get forgeMatureRealmTitle => 'Mature Realm';
+
+  @override
+  String get forgeMatureRealmSubtitle =>
+      'Enables mature themes and content for players who have enabled it in their preferences';
+
+  @override
+  String get forgePortraitIntro =>
+      'An optional portrait for your world — shown on its card and as the scene background. Drafted by “Summon a draft”, or write your own.';
+
+  @override
+  String get forgeVoiceIntro =>
+      'The Oracle\'s Voice is how your world speaks — the narrator\'s personality, tone, rules, and the soul of the place.';
+
+  @override
+  String get forgeVoiceTipsTitle => 'Tips for a powerful voice';
+
+  @override
+  String get forgeVoiceTipTone =>
+      'Describe the narrator\'s tone (grim, whimsical, epic...)';
+
+  @override
+  String get forgeVoiceTipGenre => 'State the genre and setting explicitly';
+
+  @override
+  String get forgeVoiceTipFocus =>
+      'Say what this voice lingers on, and what it refuses';
+
+  @override
+  String get forgeVoiceTipLaw => 'Name any law of the land the voice must keep';
+
+  @override
+  String get forgeOracleVoiceLabel => 'Oracle\'s Voice';
+
+  @override
+  String get forgeOracleVoiceHint =>
+      'The voice they keep, from the first line to the last';
+
+  @override
+  String get forgeOracleVoicePlaceholder =>
+      'Grim, sparing, and never cruel for sport. The land is old and the fires are low.';
+
+  @override
+  String get forgeOpeningLineLabel => 'Opening Line';
+
+  @override
+  String get forgeOpeningLineHint =>
+      'Optional — the first thing said when a player enters. A greeting, or a scene that sets the stage. Leave blank to start on a clean slate.';
+
+  @override
+  String get forgeOpeningLinePlaceholder =>
+      'e.g. \"You stand at the gates of Eldrath as rain begins to fall...\"';
+
+  @override
+  String get forgeLoreIntro =>
+      'The Ancient Lore is your world\'s foundational knowledge — history, geography, factions, mythology. Your narrator draws on it as an encyclopedia.';
+
+  @override
+  String get forgeLoreLabel => 'Ancient Lore';
+
+  @override
+  String get forgeLoreHint =>
+      'World history, lore, geography, factions, rules of magic...';
+
+  @override
+  String get forgeLorePlaceholder =>
+      'In the age before the Sundering, the realm of Eldrath was unified under...\n\nThe five great factions are...\n\nMagic in this world works by...';
+
+  @override
+  String get forgeStoryThreadsHeading => 'STORY THREADS';
+
+  @override
+  String get forgeStoryThreadsSubtitle =>
+      'Tags that describe the kinds of scenes adventurers will encounter';
+
+  @override
+  String get forgeAddThreadPlaceholder => 'Add a thread (e.g. combat)';
+
+  @override
+  String get forgeTagCombat => 'combat';
+
+  @override
+  String get forgeTagDialogue => 'dialogue';
+
+  @override
+  String get forgeTagExploration => 'exploration';
+
+  @override
+  String get forgeTagMystery => 'mystery';
+
+  @override
+  String get forgeTagRomance => 'romance';
+
+  @override
+  String get forgeTagHorror => 'horror';
+
+  @override
+  String get forgeTagPolitics => 'politics';
+
+  @override
+  String get forgeTagMagic => 'magic';
+
+  @override
+  String get forgeTagSurvival => 'survival';
+
+  @override
+  String get forgeTagStealth => 'stealth';
+
+  @override
+  String get forgeForcesIntro =>
+      'Vital Forces are the measurable attributes that track adventurer progress. Health, mana, honour — define any stats your world tracks.';
+
+  @override
+  String get forgeForcesRequiredNotice =>
+      'At least one Vital Force is required — define health, mana, or any tracked stat before continuing.';
+
+  @override
+  String get forgeQuickAddHeading => 'QUICK ADD';
+
+  @override
+  String get forgePresetHealth => 'Health';
+
+  @override
+  String get forgePresetMana => 'Mana';
+
+  @override
+  String get forgePresetSanity => 'Sanity';
+
+  @override
+  String get forgePresetHonour => 'Honour';
+
+  @override
+  String get forgePresetGold => 'Gold';
+
+  @override
+  String get forgePresetStrength => 'Strength';
+
+  @override
+  String forgeVitalForcesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count VITAL FORCES',
+      one: '1 VITAL FORCE',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get forgeAddCustomForce => 'Add Custom Force';
+
+  @override
+  String get forgeFlagsHeading => 'THINGS REMEMBERED';
+
+  @override
+  String get forgeFlagsSubtitle =>
+      'Optional marks the story can set and later ask about — a door opened, a debt owed, a name learned.';
+
+  @override
+  String get forgeAddFlagButton => 'Add something to remember';
+
+  @override
+  String get forgeFlagKindBoolShort => 'bool';
+
+  @override
+  String get forgeFlagKindIntShort => 'int';
+
+  @override
+  String get forgeFlagKindTextShort => 'text';
+
+  @override
+  String forgeFlagMeta(String type, String value) {
+    return '$type · default: $value';
+  }
+
+  @override
+  String get forgeFlagSheetTitle => 'Something to remember';
+
+  @override
+  String get forgeFlagNameLabel => 'Name (a short phrase is enough)';
+
+  @override
+  String get forgeFlagTypeBool => 'Yes or no';
+
+  @override
+  String get forgeFlagTypeInt => 'A number';
+
+  @override
+  String get forgeFlagTypeString => 'Words';
+
+  @override
+  String get forgeFlagDefaultBoolLabel => 'Starts as yes or no';
+
+  @override
+  String get forgeFlagDefaultLabel => 'Default value';
+
+  @override
+  String get forgeFieldDescriptionLabel => 'Description';
+
+  @override
+  String get forgeFlagKeepButton => 'Keep this';
+
+  @override
+  String forgeStatRangeMeta(String min, String max, String value) {
+    return '$min – $max  ·  default: $value';
+  }
+
+  @override
+  String get forgeStatAddDescription => 'Add a description';
+
+  @override
+  String get forgeStatNameRequired => 'Name is required';
+
+  @override
+  String get forgeStatSheetEditTitle => 'Edit Vital Force';
+
+  @override
+  String get forgeStatSheetNewTitle => 'New Vital Force';
+
+  @override
+  String get forgeStatNamePlaceholder => 'health, mana, honour...';
+
+  @override
+  String get forgeStatMinLabel => 'Min';
+
+  @override
+  String get forgeStatMaxLabel => 'Max';
+
+  @override
+  String get forgeStatDefaultLabel => 'Default';
+
+  @override
+  String get forgeStatDescPlaceholder =>
+      'e.g. The life force of the adventurer';
+
+  @override
+  String get forgeStatUpdateButton => 'Update Force';
+
+  @override
+  String get forgeStatAddButton => 'Add Force';
+
+  @override
+  String get forgeSummaryHeading => 'READY TO FORGE';
+
+  @override
+  String get forgeSummaryStatusLabel => 'Status';
+
+  @override
+  String get forgeSummaryContentLabel => 'Content';
+
+  @override
+  String get forgeSummaryContentStandard => 'Standard';
+
+  @override
+  String get forgeSummaryStatsLabel => 'Stats';
+
+  @override
+  String get forgeSummaryStatsNone => 'None (narrative only)';
+
+  @override
+  String forgeSummaryStatsDefined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count defined',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get forgeSummaryThreadsLabel => 'Scene Threads';
+
+  @override
+  String get forgeSummaryNone => 'None';
+
+  @override
+  String get forgeSummaryFooterNew =>
+      'Your world will be saved as a draft. You can review and publish it from My Worlds.';
+
+  @override
+  String get forgeSummaryFooterEdit =>
+      'Your changes will be saved to your world.';
 }

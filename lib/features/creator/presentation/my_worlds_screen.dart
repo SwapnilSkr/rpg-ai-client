@@ -9,6 +9,7 @@ import '../state/my_worlds_cubit.dart';
 import 'widgets/my_world_card.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/auth/auth_service.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/app_icons.dart';
 import '../../../shared/models/user.dart';
 import '../../../shared/models/world_template.dart';
@@ -138,45 +139,50 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return FutureBuilder<User?>(
       future: _sessionUser,
       builder: (context, snapshot) {
         final user = snapshot.data;
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
+          return Scaffold(
             backgroundColor: EverloreTheme.void1,
             body: Column(
               children: [
                 EverloreTopBar(
-                  title: 'Worlds',
-                  subtitle: 'Your creations',
+                  title: l10n.exploreFilterWorlds,
+                  subtitle: l10n.myWorldsSubtitle,
                   showBack: true,
                 ),
-                Expanded(
+                const Expanded(
                   child: ListRowSkeleton(count: 6),
                 ),
               ],
             ),
           );
         }
-        if (user == null) return _buildGate(context, _GateType.unauth);
+        if (user == null) return _buildGate(context, l10n, _GateType.unauth);
         if (!AuthService.canAccessForge(user)) {
-          return _buildGate(context, _GateType.upgrade);
+          return _buildGate(context, l10n, _GateType.upgrade);
         }
-        return _buildCreatorView(context);
+        return _buildCreatorView(context, l10n);
       },
     );
   }
 
-  Widget _buildGate(BuildContext context, _GateType type) {
+  Widget _buildGate(
+    BuildContext context,
+    AppLocalizations l10n,
+    _GateType type,
+  ) {
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const EverloreTopBar(
-            title: 'Worlds',
-            subtitle: 'Your creations',
+          EverloreTopBar(
+            title: l10n.exploreFilterWorlds,
+            subtitle: l10n.myWorldsSubtitle,
             showBack: true,
           ),
           Expanded(
@@ -187,7 +193,7 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
     );
   }
 
-  Widget _buildCreatorView(BuildContext context) {
+  Widget _buildCreatorView(BuildContext context, AppLocalizations l10n) {
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: Stack(
@@ -231,12 +237,12 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                 child: Column(
                   children: [
                     EverloreTopBar(
-                      title: 'Worlds',
+                      title: l10n.exploreFilterWorlds,
                       subtitle: state.total == 0
                           ? (_searchController.text.isNotEmpty
-                                ? 'No matching worlds'
-                                : 'No worlds yet')
-                          : '${state.total} ${state.total == 1 ? 'world' : 'worlds'}',
+                                ? l10n.myWorldsNoMatching
+                                : l10n.myWorldsNoWorldsYet)
+                          : l10n.myWorldsCount(state.total),
                       backgroundOpacity: 0.68,
                       showBack: true,
                       actions: [
@@ -245,8 +251,8 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                               ? Icons.close_rounded
                               : Icons.search_rounded,
                           tooltip: _searchOpen
-                              ? 'Close search'
-                              : 'Search worlds',
+                              ? l10n.homeCloseSearchTooltip
+                              : l10n.myWorldsSearchTooltip,
                           onTap: _toggleSearch,
                         ),
                       ],
@@ -266,7 +272,9 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                                   size: 14,
                                   color: EverloreTheme.parchment,
                                 ),
-                                decoration: _creatorSearchDecoration(),
+                                decoration: _creatorSearchDecoration(
+                                  l10n.myWorldsSearchHint,
+                                ),
                               ),
                             )
                           : const SizedBox.shrink(),
@@ -350,7 +358,9 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                                 ),
                               if (state.drafts.isNotEmpty) ...[
                                 _sectionHeader(
-                                  '${state.drafts.length} DRAFTS',
+                                  l10n.myWorldsDraftsSection(
+                                    state.drafts.length,
+                                  ),
                                   Icons.edit_note,
                                   EverloreTheme.ember,
                                 ),
@@ -387,7 +397,9 @@ class _MyWorldsViewState extends State<_MyWorldsView> {
                               ],
                               if (state.published.isNotEmpty) ...[
                                 _sectionHeader(
-                                  '${state.published.length} PUBLISHED',
+                                  l10n.myWorldsPublishedSection(
+                                    state.published.length,
+                                  ),
                                   Icons.public,
                                   EverloreTheme.verdant,
                                 ),
@@ -502,6 +514,7 @@ enum _GateType { unauth, upgrade }
 class _UnauthGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 40),
@@ -521,29 +534,32 @@ class _UnauthGate extends StatelessWidget {
               child: const EvIcon(AppIcons.lockedGate, size: 68),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Sign in to forge worlds',
-              style: TextStyle(
+            Text(
+              l10n.myWorldsUnauthTitle,
+              style: const TextStyle(
                 color: EverloreTheme.parchment,
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Only authenticated creators may wield the arcane forge and breathe life into new realms.',
+            Text(
+              l10n.myWorldsUnauthBody,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 color: EverloreTheme.ash,
                 fontSize: 14,
                 height: 1.5,
               ),
             ),
             const SizedBox(height: 28),
-            NeuButton(
-              label: 'Sign In',
-              icon: Icons.login,
-              onTap: () => context.push('/auth'),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: NeuButton(
+                label: l10n.homeSignIn,
+                icon: Icons.login,
+                onTap: () => context.push('/auth'),
+              ),
             ),
           ],
         ),
@@ -555,6 +571,7 @@ class _UnauthGate extends StatelessWidget {
 class _UpgradeGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     // Centred when the screen can hold it, scrolled when it cannot: this
     // used to be a plain centred column and ran 68pt off the bottom of a
     // small phone.
@@ -591,9 +608,9 @@ class _UpgradeGate extends StatelessWidget {
             child: const EvIcon(AppIcons.lockedGate, size: 58),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'ASCEND TO FORGE',
-            style: TextStyle(
+          Text(
+            l10n.myWorldsUpgradeTitle,
+            style: const TextStyle(
               color: EverloreTheme.gold,
               fontSize: 19,
               fontWeight: FontWeight.w800,
@@ -601,10 +618,10 @@ class _UpgradeGate extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const Text(
-            'World creation is granted to Premium and Creator wielders. Upgrade your pact to unlock the arcane forge.',
+          Text(
+            l10n.myWorldsUpgradeBody,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               color: EverloreTheme.ash,
               fontSize: 13.5,
               height: 1.5,
@@ -628,35 +645,35 @@ class _UpgradeGate extends StatelessWidget {
               ],
             ),
             child: Column(
-              children: const [
+              children: [
                 _UpgradeFeature(
                   icon: Icons.public,
-                  title: 'Create & Publish Worlds',
-                  subtitle: 'Share your realms with all adventurers',
+                  title: l10n.myWorldsUpgradeFeaturePublishTitle,
+                  subtitle: l10n.myWorldsUpgradeFeaturePublishSubtitle,
                 ),
                 _UpgradeFeature(
                   icon: Icons.psychology_alt,
-                  title: 'Custom Voices',
-                  subtitle: 'Define the Oracle\'s voice and soul',
+                  title: l10n.myWorldsUpgradeFeatureVoicesTitle,
+                  subtitle: l10n.myWorldsUpgradeFeatureVoicesSubtitle,
                 ),
                 _UpgradeFeature(
                   icon: Icons.bar_chart,
-                  title: 'Shape what the world measures',
-                  subtitle: 'Health, mana, honour — your rules',
+                  title: l10n.myWorldsUpgradeFeatureStatsTitle,
+                  subtitle: l10n.myWorldsUpgradeFeatureStatsSubtitle,
                 ),
                 _UpgradeFeature(
                   icon: Icons.auto_stories,
-                  title: 'Forge Scene Threads',
-                  subtitle: 'Shape combat, dialogue, exploration',
+                  title: l10n.myWorldsUpgradeFeatureThreadsTitle,
+                  subtitle: l10n.myWorldsUpgradeFeatureThreadsSubtitle,
                   isLast: true,
                 ),
               ],
             ),
           ),
           const SizedBox(height: 14),
-          const Text(
-            'Upgrade available through your profile',
-            style: TextStyle(color: EverloreTheme.goldDim, fontSize: 12.5),
+          Text(
+            l10n.myWorldsUpgradeFooter,
+            style: const TextStyle(color: EverloreTheme.goldDim, fontSize: 12.5),
           ),
         ],
       ),
@@ -735,16 +752,23 @@ class _EmptyForgeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return EverloreEmptyState(
       icon: isSearchEmpty
           ? Icons.search_off_rounded
           : Icons.auto_awesome_rounded,
-      eyebrow: isSearchEmpty ? 'NO MATCHES' : 'THE FORGE',
-      title: isSearchEmpty ? 'No worlds found' : 'Your forge awaits',
+      eyebrow: isSearchEmpty
+          ? l10n.homeEmptySearchEyebrow
+          : l10n.myWorldsEmptyEyebrow,
+      title: isSearchEmpty
+          ? l10n.myWorldsEmptySearchTitle
+          : l10n.myWorldsEmptyTitle,
       message: isSearchEmpty
-          ? 'Try another title or clear the search to see all your creations.'
-          : 'Shape the lore, set the rules, and release a world for adventurers to discover.',
-      actionLabel: isSearchEmpty ? 'Clear search' : 'Forge your first world',
+          ? l10n.myWorldsEmptySearchMessage
+          : l10n.myWorldsEmptyMessage,
+      actionLabel: isSearchEmpty
+          ? l10n.homeClearSearch
+          : l10n.myWorldsEmptyAction,
       actionIcon: isSearchEmpty ? Icons.close_rounded : Icons.add_rounded,
       accent: EverloreTheme.gold,
       onAction: onForge,
@@ -753,8 +777,8 @@ class _EmptyForgeView extends StatelessWidget {
 }
 
 
-InputDecoration _creatorSearchDecoration() => InputDecoration(
-  hintText: 'Search your worlds',
+InputDecoration _creatorSearchDecoration(String hintText) => InputDecoration(
+  hintText: hintText,
   hintStyle: EverloreTheme.ui(size: 14, color: EverloreTheme.ash),
   prefixIcon: const Icon(Icons.search_rounded, color: EverloreTheme.goldDim),
   filled: true,

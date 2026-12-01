@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/telemetry/telemetry.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../core/telemetry/telemetry.dart';
 import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/widgets/everlore_sheet.dart';
 
@@ -71,7 +72,8 @@ class AutofillLauncher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subject = _isChar ? 'character' : 'world';
+    final l10n = context.l10n;
+    final kind = _isChar ? 'character' : 'world';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -118,7 +120,9 @@ class AutofillLauncher extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        busy ? 'Drafting…' : 'Summon a draft',
+                        busy
+                            ? l10n.forgeAutofillDrafting
+                            : l10n.forgeAutofillSummon,
                         style: EverloreTheme.ui(
                           size: 14,
                           color: EverloreTheme.parchment,
@@ -128,8 +132,8 @@ class AutofillLauncher extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         busy
-                            ? 'Conjuring your $subject — one moment.'
-                            : 'Describe your idea and set the tone — everything is drafted for you to edit.',
+                            ? l10n.forgeAutofillConjuring(kind)
+                            : l10n.forgeAutofillSubtitle,
                         style: EverloreTheme.ui(
                           size: 12,
                           color: EverloreTheme.ash,
@@ -215,10 +219,11 @@ class _AutofillSheetState extends State<_AutofillSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final subject = widget.isChar ? 'character' : 'world';
+    final l10n = context.l10n;
+    final kind = widget.isChar ? 'character' : 'world';
     final hint = widget.isChar
-        ? 'e.g. a tsundere childhood friend who is secretly an idol'
-        : 'e.g. a cozy magical coffee shop in a floating sky-city';
+        ? l10n.forgeAutofillCharacterHint
+        : l10n.forgeAutofillWorldHint;
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -257,7 +262,7 @@ class _AutofillSheetState extends State<_AutofillSheet> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'GENERATE WITH AI',
+                          l10n.forgeAutofillSheetEyebrow,
                           style: EverloreTheme.ui(
                             size: 13,
                             color: EverloreTheme.violetBright,
@@ -269,9 +274,7 @@ class _AutofillSheetState extends State<_AutofillSheet> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'What should this $subject be? Describe it however you like — a few '
-                      'words is plenty. The draft fills in every detail (including the image '
-                      'prompt), and you can edit all of it afterward.',
+                      l10n.forgeAutofillSheetPrompt(kind),
                       style: EverloreTheme.ui(
                         size: 13,
                         color: EverloreTheme.ash,
@@ -346,7 +349,7 @@ class _AutofillSheetState extends State<_AutofillSheet> {
                         onPressed: () =>
                             Navigator.of(context).pop(_ctrl.text.trim()),
                         icon: const Icon(Icons.auto_fix_high, size: 18),
-                        label: const Text('Draft it'),
+                        label: Text(l10n.forgeAutofillDraftButton),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: EverloreTheme.violet,
                           foregroundColor: EverloreTheme.parchment,
@@ -362,7 +365,7 @@ class _AutofillSheetState extends State<_AutofillSheet> {
                       child: TextButton(
                         onPressed: () => Navigator.of(context).pop(''),
                         child: Text(
-                          'Surprise me',
+                          l10n.onboardingInterestsSurprise,
                           style: EverloreTheme.ui(
                             size: 13,
                             color: EverloreTheme.ash,
@@ -403,6 +406,7 @@ class _SteerControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(
@@ -420,7 +424,7 @@ class _SteerControls extends StatelessWidget {
               const Icon(Icons.tune, size: 14, color: EverloreTheme.gold),
               const SizedBox(width: 6),
               Text(
-                'STEERS THIS DRAFT',
+                l10n.forgeAutofillSteersHeading,
                 style: EverloreTheme.ui(
                   size: 10.5,
                   color: EverloreTheme.gold,
@@ -433,13 +437,13 @@ class _SteerControls extends StatelessWidget {
           if (showWorldType) ...[
             const SizedBox(height: 12),
             _Segmented(
-              label: 'World Type',
+              label: l10n.forgeAutofillWorldTypeLabel,
               valueIsLeft: sentient,
               leftIcon: Icons.psychology_alt,
-              leftLabel: 'Conscious Soul',
+              leftLabel: l10n.forgeWorldTypeSentient,
               leftColor: EverloreTheme.violet,
               rightIcon: Icons.auto_stories,
-              rightLabel: 'Game Master',
+              rightLabel: l10n.forgeWorldTypeGameMaster,
               rightColor: EverloreTheme.cyan,
               onLeft: () => onSentient(true),
               onRight: () => onSentient(false),
@@ -580,7 +584,8 @@ class _MatureRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subject = isChar ? 'character' : 'world';
+    final l10n = context.l10n;
+    final kind = isChar ? 'character' : 'world';
     return Row(
       children: [
         Icon(
@@ -594,7 +599,7 @@ class _MatureRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Mature',
+                l10n.forgeMatureLabel,
                 style: EverloreTheme.ui(
                   size: 13,
                   color: EverloreTheme.parchment,
@@ -604,8 +609,8 @@ class _MatureRow extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 value
-                    ? 'The draft may explore mature themes for this $subject.'
-                    : 'The draft stays within safe-for-all themes.',
+                    ? l10n.forgeAutofillMatureOn(kind)
+                    : l10n.forgeAutofillMatureOff,
                 style: EverloreTheme.ui(
                   size: 11.5,
                   color: EverloreTheme.ash,

@@ -1,7 +1,22 @@
 import 'package:flutter/material.dart';
-import '../../../../../app/theme/nexus_theme.dart';
-import '../../../../../shared/models/world_template.dart';
-import '../../../../../shared/widgets/everlore_ring.dart';
+import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../shared/models/world_template.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
+
+/// Localized label for a [WorldReviewState].
+String localizedWorldReviewStateLabel(
+  WorldReviewState state,
+  AppLocalizations l10n,
+) {
+  return switch (state) {
+    WorldReviewState.unpublished => l10n.myWorldsStatusDraft,
+    WorldReviewState.private => l10n.myWorldsStatusPrivate,
+    WorldReviewState.pending => l10n.myWorldsStatusPending,
+    WorldReviewState.approved => l10n.myWorldsStatusApproved,
+    WorldReviewState.changesRequested => l10n.myWorldsStatusChangesRequested,
+  };
+}
 
 /// Renders the review and visibility status of a world template.
 ///
@@ -48,9 +63,12 @@ class WorldStatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final state = template.reviewState;
     final color = _statusColor(state);
-    final label = isWorking ? 'Publishing…' : template.reviewStateLabel;
+    final label = isWorking
+        ? l10n.myWorldsStatusPublishing
+        : localizedWorldReviewStateLabel(state, l10n);
     final note = template.reviewNote?.trim();
     final hasNote = showNote &&
         state == WorldReviewState.changesRequested &&
@@ -79,13 +97,17 @@ class WorldStatusChip extends StatelessWidget {
               else
                 Icon(_statusIcon(state), size: 11, color: color),
               const SizedBox(width: 4),
-              Text(
-                label,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: color,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.8,
+                  ),
                 ),
               ),
             ],

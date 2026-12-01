@@ -1,14 +1,33 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import '../../../../../app/theme/nexus_theme.dart';
-import '../../../../../shared/app_icons.dart';
-import '../../../../../shared/models/world_template.dart';
-import '../../../../../shared/widgets/mature_content_chip.dart';
-import '../../../../../shared/widgets/everlore_network_image.dart';
-import '../../../../../shared/widgets/everlore_ring.dart';
+import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
+import '../../../../shared/app_icons.dart';
+import '../../../../shared/models/world_template.dart';
+import '../../../../shared/widgets/mature_content_chip.dart';
+import '../../../../shared/widgets/everlore_network_image.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/text_format.dart';
 import 'world_status_chip.dart';
+
+/// Formats a world's creation timestamp using My Worlds' thresholds:
+/// `> 30` days -> long months ago; then days, hours, minutes, else just now.
+@visibleForTesting
+String formatMyWorldTimeAgo(
+  DateTime dt,
+  AppLocalizations l10n, {
+  DateTime? now,
+}) {
+  final diff = (now ?? DateTime.now()).difference(dt);
+  if (diff.inDays > 30) {
+    return l10n.myWorldsTimeMonthsAgo((diff.inDays / 30).floor());
+  }
+  if (diff.inDays > 0) return l10n.relativeTimeDaysAgo(diff.inDays);
+  if (diff.inHours > 0) return l10n.relativeTimeHoursAgo(diff.inHours);
+  if (diff.inMinutes > 0) return l10n.relativeTimeMinutesAgo(diff.inMinutes);
+  return l10n.relativeTimeJustNow;
+}
 
 class MyWorldCard extends StatelessWidget {
   final WorldTemplate template;
@@ -34,6 +53,7 @@ class MyWorldCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isDraft = !template.isPublished;
     final accent = template.isSentient
         ? EverloreTheme.violet
@@ -142,7 +162,10 @@ class MyWorldCard extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: 3),
-                              Row(
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 4,
+                                crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Container(
                                     padding: const EdgeInsets.symmetric(
@@ -158,8 +181,10 @@ class MyWorldCard extends StatelessWidget {
                                     ),
                                     child: Text(
                                       template.isSentient
-                                          ? 'Conscious Soul'
-                                          : 'Game Master',
+                                          ? l10n.forgeWorldTypeSentient
+                                          : l10n.forgeWorldTypeGameMaster,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         color: accent,
                                         fontSize: 10,
@@ -167,7 +192,6 @@ class MyWorldCard extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 6),
                                   if (template.isNsfwCapable)
                                     const MatureContentChip(
                                       density: MatureChipDensity.compact,
@@ -179,10 +203,16 @@ class MyWorldCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         // Status badge
-                        WorldStatusChip(
-                          template: template,
-                          isWorking: isWorking,
-                          showNote: true,
+                        Flexible(
+                          flex: 0,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 160),
+                            child: WorldStatusChip(
+                              template: template,
+                              isWorking: isWorking,
+                              showNote: true,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -209,8 +239,9 @@ class MyWorldCard extends StatelessWidget {
                           if (template.baseStatsTemplate.isNotEmpty)
                             _InfoChip(
                               icon: Icons.bar_chart,
-                              label:
-                                  countLabel(template.baseStatsTemplate.length, 'stat'),
+                              label: l10n.myWorldsStatCount(
+                                template.baseStatsTemplate.length,
+                              ),
                               color: EverloreTheme.ash,
                             ),
                           ...template.sceneTags
@@ -235,7 +266,9 @@ class MyWorldCard extends StatelessWidget {
                     if (template.createdAt != null) ...[
                       const SizedBox(height: 8),
                       Text(
-                        'Forged ${_timeAgo(template.createdAt!)}',
+                        l10n.myWorldsForgedAgo(
+                          formatMyWorldTimeAgo(template.createdAt!, l10n),
+                        ),
                         style: const TextStyle(
                           color: EverloreTheme.ash,
                           fontSize: 11,
@@ -251,7 +284,7 @@ class MyWorldCard extends StatelessWidget {
                           if (onEdit != null)
                             _ActionButton(
                               icon: Icons.edit_outlined,
-                              label: 'Edit',
+                              label: l10n.playThoughtsEditTooltip,
                               color: EverloreTheme.ash,
                               onTap: isWorking ? null : onEdit!,
                             ),
@@ -259,7 +292,7 @@ class MyWorldCard extends StatelessWidget {
                             const SizedBox(width: 16),
                             _ActionButton(
                               assetIcon: AppIcons.destroy,
-                              label: 'Delete',
+                              label: l10n.playDeleteConfirm,
                               color: EverloreTheme.crimson,
                               onTap: isWorking
                                   ? null
@@ -269,13 +302,13 @@ class MyWorldCard extends StatelessWidget {
                           const Spacer(),
                           if (isWorking)
                             _ActionProgress(
-                              label: 'Releasing…',
+                              label: l10n.myWorldsActionReleasing,
                               color: statusColor,
                             )
                           else if (onPublish != null)
                             _ActionButton(
                               assetIcon: AppIcons.publish,
-                              label: 'Publish',
+                              label: l10n.myWorldsActionPublish,
                               color: EverloreTheme.gold,
                               onTap: onPublish!,
                             ),
@@ -294,96 +327,111 @@ class MyWorldCard extends StatelessWidget {
                           if (onEdit != null)
                             _ActionButton(
                               icon: Icons.edit_outlined,
-                              label: 'Edit',
+                              label: l10n.playThoughtsEditTooltip,
                               color: EverloreTheme.ash,
                               onTap: isWorking ? null : onEdit!,
                             ),
-                          const Spacer(),
-                          if (onDelete != null)
-                            _ActionButton(
-                              assetIcon: AppIcons.destroy,
-                              label: 'Delete',
-                              color: EverloreTheme.crimson,
-                              onTap: () => _confirmDelete(context),
-                            ),
-                          if (onDelete != null && onTap != null)
-                            const SizedBox(width: 16),
-                          if (onTap != null)
-                            _ActionButton(
-                              icon: Icons.visibility_outlined,
-                              label: 'Preview',
-                              color: EverloreTheme.verdant,
-                              onTap: onTap!,
-                            ),
-                          if (onMakePrivate != null || onShareWithAll != null) ...[
-                            const SizedBox(width: 6),
-                            PopupMenuButton<String>(
-                              tooltip: 'World options',
-                              color: EverloreTheme.void2,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                                side: BorderSide(
-                                  color: EverloreTheme.goldDim.withValues(alpha: 0.3),
+                          // Edit stays left and the rest right, as before; the
+                          // group only shrinks when a longer language or large
+                          // text would push it past the card.
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                  if (onDelete != null)
+                                    _ActionButton(
+                                      assetIcon: AppIcons.destroy,
+                                      label: l10n.playDeleteConfirm,
+                                      color: EverloreTheme.crimson,
+                                      onTap: () => _confirmDelete(context),
+                                    ),
+                                  if (onDelete != null && onTap != null)
+                                    const SizedBox(width: 16),
+                                  if (onTap != null)
+                                    _ActionButton(
+                                      icon: Icons.visibility_outlined,
+                                      label: l10n.myWorldsActionPreview,
+                                      color: EverloreTheme.verdant,
+                                      onTap: onTap!,
+                                    ),
+                                  if (onMakePrivate != null || onShareWithAll != null) ...[
+                                    const SizedBox(width: 6),
+                                    PopupMenuButton<String>(
+                                      tooltip: l10n.myWorldsOptionsTooltip,
+                                      color: EverloreTheme.void2,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                        side: BorderSide(
+                                          color: EverloreTheme.goldDim.withValues(alpha: 0.3),
+                                        ),
+                                      ),
+                                      icon: const Icon(
+                                        Icons.more_horiz,
+                                        size: 18,
+                                        color: EverloreTheme.ash,
+                                      ),
+                                      onSelected: (action) {
+                                        if (action == 'make_private') {
+                                          onMakePrivate?.call();
+                                        } else if (action == 'share_with_all') {
+                                          onShareWithAll?.call();
+                                        }
+                                      },
+                                      itemBuilder: (context) => [
+                                        if (onMakePrivate != null)
+                                          PopupMenuItem(
+                                            value: 'make_private',
+                                            child: Row(
+                                              children: [
+                                                const Icon(
+                                                  Icons.lock_outline,
+                                                  size: 16,
+                                                  color: EverloreTheme.ash,
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Text(
+                                                  l10n.myWorldsOptionMakePrivate,
+                                                  style: EverloreTheme.ui(
+                                                    size: 13,
+                                                    color: EverloreTheme.parchment,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        if (onShareWithAll != null)
+                                          PopupMenuItem(
+                                            value: 'share_with_all',
+                                            child: Row(
+                                              children: [
+                                                const Icon(
+                                                  Icons.public,
+                                                  size: 16,
+                                                  color: EverloreTheme.gold,
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Text(
+                                                  l10n.myWorldsOptionShareWithAll,
+                                                  style: EverloreTheme.ui(
+                                                    size: 13,
+                                                    color: EverloreTheme.parchment,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                  ],
                                 ),
                               ),
-                              icon: const Icon(
-                                Icons.more_horiz,
-                                size: 18,
-                                color: EverloreTheme.ash,
-                              ),
-                              onSelected: (action) {
-                                if (action == 'make_private') {
-                                  onMakePrivate?.call();
-                                } else if (action == 'share_with_all') {
-                                  onShareWithAll?.call();
-                                }
-                              },
-                              itemBuilder: (context) => [
-                                if (onMakePrivate != null)
-                                  PopupMenuItem(
-                                    value: 'make_private',
-                                    child: Row(
-                                      children: [
-                                        const Icon(
-                                          Icons.lock_outline,
-                                          size: 16,
-                                          color: EverloreTheme.ash,
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          'Make it just for you',
-                                          style: EverloreTheme.ui(
-                                            size: 13,
-                                            color: EverloreTheme.parchment,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                if (onShareWithAll != null)
-                                  PopupMenuItem(
-                                    value: 'share_with_all',
-                                    child: Row(
-                                      children: [
-                                        const Icon(
-                                          Icons.public,
-                                          size: 16,
-                                          color: EverloreTheme.gold,
-                                        ),
-                                        const SizedBox(width: 8),
-                                        Text(
-                                          'Share with every traveller',
-                                          style: EverloreTheme.ui(
-                                            size: 13,
-                                            color: EverloreTheme.parchment,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                              ],
                             ),
-                          ],
+                          ),
                         ],
                       ),
                     ],
@@ -398,6 +446,7 @@ class MyWorldCard extends StatelessWidget {
   }
 
   void _confirmDelete(BuildContext context) {
+    final l10n = context.l10n;
     final isDraft = !template.isPublished;
     showDialog(
       context: context,
@@ -424,7 +473,9 @@ class MyWorldCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    isDraft ? 'Unforge This World?' : 'Destroy This World?',
+                    isDraft
+                        ? l10n.myWorldsDeleteDraftTitle
+                        : l10n.myWorldsDeletePublishedTitle,
                     style: const TextStyle(
                       color: EverloreTheme.parchment,
                       fontSize: 18,
@@ -436,8 +487,8 @@ class MyWorldCard extends StatelessWidget {
             content: Text(
               deleteError ??
                   (isDraft
-                      ? 'This draft will be permanently deleted. This action cannot be undone.'
-                      : 'This will permanently delete your world and all adventurer realms created from it. This action cannot be undone.'),
+                      ? l10n.myWorldsDeleteDraftBody
+                      : l10n.myWorldsDeletePublishedBody),
               style: TextStyle(
                 color: deleteError == null
                     ? EverloreTheme.ash
@@ -449,9 +500,9 @@ class MyWorldCard extends StatelessWidget {
             actions: [
               TextButton(
                 onPressed: isDestroying ? null : () => Navigator.pop(ctx),
-                child: const Text(
-                  'Keep World',
-                  style: TextStyle(color: EverloreTheme.ash),
+                child: Text(
+                  l10n.myWorldsDeleteKeepButton,
+                  style: const TextStyle(color: EverloreTheme.ash),
                 ),
               ),
               TextButton(
@@ -466,29 +517,30 @@ class MyWorldCard extends StatelessWidget {
                         } else {
                           setDialogState(() {
                             isDestroying = false;
-                            deleteError =
-                                'The deletion could not be completed. This world is still here — try again.';
+                            deleteError = l10n.myWorldsDeleteError;
                           });
                         }
                       },
                 child: isDestroying
-                    ? const Row(
+                    ? Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          EverloreRing(
+                          const EverloreRing(
                             size: 16,
                             color: EverloreTheme.crimson,
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Text(
-                            'Destroying…',
-                            style: TextStyle(color: EverloreTheme.crimson),
+                            l10n.myWorldsDeleting,
+                            style: const TextStyle(
+                              color: EverloreTheme.crimson,
+                            ),
                           ),
                         ],
                       )
-                    : const Text(
-                        'Destroy Forever',
-                        style: TextStyle(color: EverloreTheme.crimson),
+                    : Text(
+                        l10n.realmDestroyDialogConfirm,
+                        style: const TextStyle(color: EverloreTheme.crimson),
                       ),
               ),
             ],
@@ -496,15 +548,6 @@ class MyWorldCard extends StatelessWidget {
         );
       },
     );
-  }
-
-  String _timeAgo(DateTime dt) {
-    final diff = DateTime.now().difference(dt);
-    if (diff.inDays > 30) return '${(diff.inDays / 30).floor()} months ago';
-    if (diff.inDays > 0) return '${diff.inDays}d ago';
-    if (diff.inHours > 0) return '${diff.inHours}h ago';
-    if (diff.inMinutes > 0) return '${diff.inMinutes}m ago';
-    return 'just now';
   }
 }
 

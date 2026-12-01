@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/everlore_ring.dart';
 import '../state/create_character_cubit.dart';
 import '../../home/presentation/realm_entry_flow.dart';
@@ -23,8 +24,15 @@ class CreateCharacterScreen extends StatelessWidget {
   }
 }
 
-const _charStepNames = ['WHO THEY ARE', 'VOICE & STORY', 'PORTRAIT'];
-final _charStepCount = _charStepNames.length;
+const _charStepCount = 3;
+
+String _charStepName(int step, AppLocalizations l10n) {
+  return switch (step) {
+    0 => l10n.createCharacterStepWho,
+    1 => l10n.createCharacterStepVoice,
+    _ => l10n.forgeStepPortrait,
+  };
+}
 
 class _CreateCharacterView extends StatefulWidget {
   const _CreateCharacterView();
@@ -82,6 +90,7 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
   /// out of a half-built character behave the same way.
   Future<bool> _confirmDiscard(BuildContext context) async {
     if (!context.read<CreateCharacterCubit>().state.hasUnsavedWork) return true;
+    final l10n = context.l10n;
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -91,30 +100,33 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
           side: BorderSide(color: EverloreTheme.goldDim.withValues(alpha: 0.3)),
         ),
         title: Text(
-          'Leave this character unfinished?',
+          l10n.createCharacterDiscardTitle,
           style: EverloreTheme.serifDisplay(
             size: 18,
             color: EverloreTheme.parchment,
           ),
         ),
-        content: const Text(
-          'Nothing you have written here has been saved yet. Leaving now '
-          'discards it.',
-          style: TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
+        content: Text(
+          l10n.forgeDiscardBody,
+          style: const TextStyle(
+            color: EverloreTheme.ash,
+            fontSize: 14,
+            height: 1.5,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(
-              'Keep forging',
-              style: TextStyle(color: EverloreTheme.ash),
+            child: Text(
+              l10n.forgeDiscardKeepButton,
+              style: const TextStyle(color: EverloreTheme.ash),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(
-              'Discard',
-              style: TextStyle(color: EverloreTheme.crimson),
+            child: Text(
+              l10n.forgeDiscardConfirmButton,
+              style: const TextStyle(color: EverloreTheme.crimson),
             ),
           ),
         ],
@@ -224,17 +236,19 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
     CreateCharacterCubit cubit,
     CreateCharacterState state,
   ) {
+    final l10n = context.l10n;
     switch (_step) {
       case 0:
-        return _stepWhoTheyAre(cubit, state);
+        return _stepWhoTheyAre(l10n, cubit, state);
       case 1:
-        return _stepVoiceStory(cubit, state);
+        return _stepVoiceStory(l10n, cubit, state);
       default:
-        return _stepPortrait(cubit, state);
+        return _stepPortrait(l10n, cubit, state);
     }
   }
 
   Widget _stepWhoTheyAre(
+    AppLocalizations l10n,
     CreateCharacterCubit cubit,
     CreateCharacterState state,
   ) {
@@ -245,9 +259,7 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Create someone to talk to. They\'ll remember your conversations and '
-            'grow with them. Their backstory can bring a supporting cast into play — '
-            'no world systems are required.',
+            l10n.createCharacterWhoIntro,
             style: EverloreTheme.ui(
               size: 13,
               color: EverloreTheme.ash,
@@ -264,8 +276,8 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
             onGenerate: (brief) => cubit.autofillAll(brief: brief),
           ),
           _field(
-            label: 'Name',
-            hint: 'e.g. Mira, Captain Vale, Aria…',
+            label: l10n.playEditFieldName,
+            hint: l10n.createCharacterNameHint,
             controller: _nameCtrl,
             required: true,
             maxLength: 60,
@@ -273,8 +285,8 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
             textCapitalization: TextCapitalization.words,
           ),
           _field(
-            label: 'Tagline',
-            hint: 'A short line — who are they at a glance?',
+            label: l10n.createCharacterTaglineLabel,
+            hint: l10n.createCharacterTaglineHint,
             controller: _taglineCtrl,
             required: true,
             maxLength: 120,
@@ -282,9 +294,8 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
             textCapitalization: TextCapitalization.sentences,
           ),
           _field(
-            label: 'Personality',
-            hint:
-                'How do they think, talk, and treat you? Their mood, quirks, and relationship to you.',
+            label: l10n.createCharacterPersonalityLabel,
+            hint: l10n.createCharacterPersonalityHint,
             controller: _personaCtrl,
             required: true,
             maxLines: 6,
@@ -301,6 +312,7 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
   }
 
   Widget _stepVoiceStory(
+    AppLocalizations l10n,
     CreateCharacterCubit cubit,
     CreateCharacterState state,
   ) {
@@ -311,8 +323,7 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'How they sound, and what they always know. All optional — skip and '
-            'they\'ll still come alive.',
+            l10n.createCharacterVoiceIntro,
             style: EverloreTheme.ui(
               size: 13,
               color: EverloreTheme.ash,
@@ -327,8 +338,8 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
             onNotesChanged: cubit.setStyleNotes,
           ),
           _field(
-            label: 'Greeting',
-            hint: 'The first thing they say when the story opens.',
+            label: l10n.createCharacterGreetingLabel,
+            hint: l10n.createCharacterGreetingHint,
             controller: _greetingCtrl,
             onChanged: cubit.setGreeting,
             maxLines: 3,
@@ -337,9 +348,8 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
             textCapitalization: TextCapitalization.sentences,
           ),
           _field(
-            label: 'Backstory & world',
-            hint:
-                'Anything they should always know — their past, setting, relationships.',
+            label: l10n.createCharacterBackstoryLabel,
+            hint: l10n.createCharacterBackstoryHint,
             controller: _backstoryCtrl,
             onChanged: cubit.setBackstory,
             maxLines: 5,
@@ -352,7 +362,11 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
     );
   }
 
-  Widget _stepPortrait(CreateCharacterCubit cubit, CreateCharacterState state) {
+  Widget _stepPortrait(
+    AppLocalizations l10n,
+    CreateCharacterCubit cubit,
+    CreateCharacterState state,
+  ) {
     return SingleChildScrollView(
       key: const ValueKey(2),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -360,8 +374,7 @@ class _CreateCharacterViewState extends State<_CreateCharacterView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'An optional portrait — shown on their card and as the scene '
-            'background. Drafted by “Summon a draft”, or write your own.',
+            l10n.createCharacterPortraitIntro,
             style: EverloreTheme.ui(
               size: 13,
               color: EverloreTheme.ash,
@@ -514,6 +527,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 20, 12),
       child: Row(
@@ -534,7 +548,7 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           Text(
-            'NEW CHARACTER',
+            l10n.createCharacterHeaderTitle,
             style: EverloreTheme.ui(
               size: 12,
               color: EverloreTheme.violetBright,
@@ -554,13 +568,14 @@ class _CharStepProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _charStepNames[step],
+            _charStepName(step, l10n),
             style: EverloreTheme.ui(
               size: 18,
               color: EverloreTheme.parchment,
@@ -605,6 +620,7 @@ class _MatureToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () => onChanged(!value),
       child: Container(
@@ -634,7 +650,7 @@ class _MatureToggle extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Mature character',
+                    l10n.createCharacterMatureTitle,
                     style: EverloreTheme.ui(
                       size: 14,
                       color: EverloreTheme.parchment,
@@ -642,7 +658,7 @@ class _MatureToggle extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Allows mature themes if you enable them in preferences. Also steers “Summon a draft”.',
+                    l10n.createCharacterMatureSubtitle,
                     style: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
                   ),
                 ],
@@ -699,6 +715,7 @@ class _CharNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isLast = step == _charStepCount - 1;
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
@@ -725,7 +742,7 @@ class _CharNavBar extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    'Back',
+                    l10n.groupChatBackLabel,
                     style: EverloreTheme.ui(
                       size: 14,
                       color: EverloreTheme.ash,
@@ -743,14 +760,14 @@ class _CharNavBar extends StatelessWidget {
                     enabled: canCreate && !busy,
                     busy: busy,
                     icon: Icons.chat_bubble_outline,
-                    label: 'Create & Chat',
+                    label: l10n.createCharacterSubmitButton,
                     onTap: onCreate,
                   )
                 : _PrimaryBtn(
                     enabled: canProceed,
                     busy: false,
                     icon: Icons.arrow_forward,
-                    label: 'Continue',
+                    label: l10n.onboardingContinue,
                     onTap: onNext,
                   ),
           ),
@@ -796,28 +813,35 @@ class _PrimaryBtn extends StatelessWidget {
                   size: 20,
                   color: EverloreTheme.parchment,
                 )
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: EverloreTheme.ui(
-                        size: 15,
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: EverloreTheme.ui(
+                            size: 15,
+                            color: enabled
+                                ? EverloreTheme.parchment
+                                : EverloreTheme.ash,
+                            weight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Icon(
+                        icon,
+                        size: 18,
                         color: enabled
                             ? EverloreTheme.parchment
                             : EverloreTheme.ash,
-                        weight: FontWeight.w700,
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Icon(
-                      icon,
-                      size: 18,
-                      color: enabled
-                          ? EverloreTheme.parchment
-                          : EverloreTheme.ash,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
         ),
       ),

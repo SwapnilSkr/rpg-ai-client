@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/models/user.dart';
 import '../../../shared/models/world_template.dart';
 import '../../../shared/widgets/everlore_ring.dart';
@@ -18,6 +19,7 @@ class ForgeWorldRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return FutureBuilder<User?>(
       future: AuthService.resolveSessionUser(),
       builder: (context, snap) {
@@ -33,22 +35,18 @@ class ForgeWorldRoute extends StatelessWidget {
         if (user == null) {
           return _gateScaffold(
             context,
-            title: 'Sign in to forge',
-            body: 'You need an account to use the arcane forge.',
-            buttonLabel: 'Sign In',
+            title: l10n.forgeRouteSignInTitle,
+            body: l10n.forgeRouteSignInBody,
+            buttonLabel: l10n.homeSignIn,
             onPressed: () => context.push('/auth'),
           );
         }
         if (!AuthService.canAccessForge(user)) {
           return _gateScaffold(
             context,
-            title: 'Ascend to forge',
-            body:
-                // The tab is "Worlds" and upgrading happens in the profile;
-                // "Upgrade from My Worlds" named neither.
-                'World creation is granted to Premium and Creator wielders. '
-                'You can upgrade from your profile.',
-            buttonLabel: 'Back',
+            title: l10n.forgeRouteUpgradeTitle,
+            body: l10n.forgeRouteUpgradeBody,
+            buttonLabel: l10n.groupChatBackLabel,
             onPressed: () => context.go('/my-worlds'),
           );
         }
@@ -66,17 +64,17 @@ class ForgeWorldRoute extends StatelessWidget {
           future: CreatorRepository.getById(id),
           builder: (context, templateSnap) {
             if (templateSnap.connectionState == ConnectionState.waiting) {
-              return const Scaffold(
+              return Scaffold(
                 backgroundColor: EverloreTheme.void1,
                 body: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      EverloreRing(size: 28),
-                      SizedBox(height: 14),
+                      const EverloreRing(size: 28),
+                      const SizedBox(height: 14),
                       Text(
-                        'Loading world…',
-                        style: TextStyle(
+                        l10n.forgeRouteLoadingWorld,
+                        style: const TextStyle(
                           color: EverloreTheme.ash,
                           fontSize: 14,
                         ),
@@ -89,12 +87,12 @@ class ForgeWorldRoute extends StatelessWidget {
             if (templateSnap.hasError) {
               return _gateScaffold(
                 context,
-                title: 'Could not load world',
+                title: l10n.forgeRouteLoadErrorTitle,
                 body: userFacingError(
                   templateSnap.error,
-                  fallback: 'Could not open this world for forging.',
+                  fallback: l10n.forgeRouteLoadErrorFallback,
                 ),
-                buttonLabel: 'Back',
+                buttonLabel: l10n.groupChatBackLabel,
                 onPressed: () => context.go('/my-worlds'),
               );
             }

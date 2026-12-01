@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/narrative_styles.dart';
 
 /// Reusable narrative-voice picker: a labelled grid of preset chips with a
@@ -10,7 +11,7 @@ import '../../../../shared/narrative_styles.dart';
 class VoicePicker extends StatelessWidget {
   final String selected;
   final ValueChanged<String> onSelect;
-  final String label;
+  final String? label;
 
   /// Optional free-text refinements layered ON TOP of the chosen preset. When
   /// [onNotesChanged] is null the notes field is hidden (e.g. in-chat sheet).
@@ -21,13 +22,14 @@ class VoicePicker extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onSelect,
-    this.label = 'VOICE & STYLE',
+    this.label,
     this.notes = '',
     this.onNotesChanged,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final current = kNarrativeStyles.firstWhere(
       (s) => s.key == selected,
       orElse: () => kNarrativeStyles.first,
@@ -38,7 +40,7 @@ class VoicePicker extends StatelessWidget {
         Row(
           children: [
             Text(
-              label,
+              label ?? l10n.forgeVoicePickerDefaultLabel,
               style: EverloreTheme.ui(
                 size: 13,
                 color: EverloreTheme.parchment,
@@ -49,7 +51,7 @@ class VoicePicker extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'How it should read — diction, energy, and rhythm. This is locked to your world; players can\'t change it.',
+          l10n.forgeVoicePickerSubtitle,
           style: EverloreTheme.ui(
             size: 12,
             color: EverloreTheme.ash,
@@ -61,7 +63,7 @@ class VoicePicker extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _surpriseChip(),
+            _surpriseChip(l10n),
             ...kNarrativeStyles.map((s) {
               final isSel = s.key == selected;
               return GestureDetector(
@@ -109,7 +111,7 @@ class VoicePicker extends StatelessWidget {
         if (onNotesChanged != null) ...[
           const SizedBox(height: 14),
           Text(
-            'CUSTOM NOTES (OPTIONAL)',
+            l10n.forgeVoicePickerNotesLabel,
             style: EverloreTheme.ui(
               size: 11,
               color: EverloreTheme.ash,
@@ -133,8 +135,7 @@ class VoicePicker extends StatelessWidget {
               height: 1.5,
             ),
             decoration: InputDecoration(
-              hintText:
-                  'Refine the voice — e.g. "she swears when flustered; dry, deadpan humor".',
+              hintText: l10n.forgeVoicePickerNotesHint,
               hintStyle: EverloreTheme.ui(size: 12, color: EverloreTheme.ash),
               counterText: '',
               filled: true,
@@ -171,7 +172,7 @@ class VoicePicker extends StatelessWidget {
 
   /// "Surprise me" chip: picks a random preset (excluding Default and whatever
   /// is already selected) and applies it via [onSelect].
-  Widget _surpriseChip() {
+  Widget _surpriseChip(AppLocalizations l10n) {
     return GestureDetector(
       onTap: () {
         final pool = kNarrativeStyles
@@ -199,7 +200,7 @@ class VoicePicker extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              'Surprise me',
+              l10n.onboardingInterestsSurprise,
               style: EverloreTheme.ui(
                 size: 13,
                 color: EverloreTheme.violetBright,

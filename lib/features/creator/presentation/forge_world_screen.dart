@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../state/forge_world_cubit.dart';
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/models/world_template.dart';
 import '../data/meaningful_edit_detector.dart';
 import 'widgets/voice_picker.dart';
@@ -201,6 +202,7 @@ class _ForgeWorldScreenState extends State<ForgeWorldScreen> {
           existing,
           _cubit.buildPayload(),
         )) {
+      final l10n = context.l10n;
       final confirm = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -212,15 +214,15 @@ class _ForgeWorldScreenState extends State<ForgeWorldScreen> {
             ),
           ),
           title: Text(
-            'Send it to be read again?',
+            l10n.forgeResubmitTitle,
             style: EverloreTheme.serifDisplay(
               size: 18,
               color: EverloreTheme.parchment,
             ),
           ),
-          content: const Text(
-            'Changes to a shared world are read again before it returns to Discover. You can keep playing it meanwhile.',
-            style: TextStyle(
+          content: Text(
+            l10n.forgeResubmitBody,
+            style: const TextStyle(
               color: EverloreTheme.ash,
               fontSize: 14,
               height: 1.5,
@@ -229,16 +231,16 @@ class _ForgeWorldScreenState extends State<ForgeWorldScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text(
-                'Keep editing',
-                style: TextStyle(color: EverloreTheme.ash),
+              child: Text(
+                l10n.groupCreateLeaveCancel,
+                style: const TextStyle(color: EverloreTheme.ash),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text(
-                'Save and resubmit',
-                style: TextStyle(color: EverloreTheme.gold),
+              child: Text(
+                l10n.forgeResubmitConfirm,
+                style: const TextStyle(color: EverloreTheme.gold),
               ),
             ),
           ],
@@ -253,6 +255,7 @@ class _ForgeWorldScreenState extends State<ForgeWorldScreen> {
   /// out of a half-built world behave the same way.
   Future<bool> _confirmDiscard(BuildContext context) async {
     if (!_cubit.state.hasUnsavedWork) return true;
+    final l10n = context.l10n;
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -262,30 +265,33 @@ class _ForgeWorldScreenState extends State<ForgeWorldScreen> {
           side: BorderSide(color: EverloreTheme.goldDim.withValues(alpha: 0.3)),
         ),
         title: Text(
-          'Leave this world unfinished?',
+          l10n.forgeDiscardWorldTitle,
           style: EverloreTheme.serifDisplay(
             size: 18,
             color: EverloreTheme.parchment,
           ),
         ),
-        content: const Text(
-          'Nothing you have written here has been saved yet. Leaving now '
-          'discards it.',
-          style: TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
+        content: Text(
+          l10n.forgeDiscardBody,
+          style: const TextStyle(
+            color: EverloreTheme.ash,
+            fontSize: 14,
+            height: 1.5,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text(
-              'Keep forging',
-              style: TextStyle(color: EverloreTheme.ash),
+            child: Text(
+              l10n.forgeDiscardKeepButton,
+              style: const TextStyle(color: EverloreTheme.ash),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text(
-              'Discard',
-              style: TextStyle(color: EverloreTheme.crimson),
+            child: Text(
+              l10n.forgeDiscardConfirmButton,
+              style: const TextStyle(color: EverloreTheme.crimson),
             ),
           ),
         ],
@@ -338,14 +344,17 @@ class _ForgeWorldScreenState extends State<ForgeWorldScreen> {
 // Header
 // ─────────────────────────────────────────────
 
-const _stepNames = [
-  'THE ESSENCE',
-  "ORACLE'S VOICE",
-  'ANCIENT LORE',
-  'VITAL FORCES',
-  'PORTRAIT',
-];
-final _stepCount = _stepNames.length;
+const _stepCount = 5;
+
+String _forgeStepName(int step, AppLocalizations l10n) {
+  return switch (step) {
+    0 => l10n.forgeStepEssence,
+    1 => l10n.forgeStepVoice,
+    2 => l10n.forgeStepLore,
+    3 => l10n.forgeStepForces,
+    _ => l10n.forgeStepPortrait,
+  };
+}
 
 class _ForgeHeader extends StatelessWidget {
   final int step;
@@ -362,6 +371,7 @@ class _ForgeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       child: Row(
@@ -385,7 +395,9 @@ class _ForgeHeader extends StatelessWidget {
               children: [
                 Flexible(
                   child: Text(
-                    isEditing ? 'EDIT WORLD' : 'FORGE WORLD',
+                    isEditing
+                        ? l10n.forgeHeaderEditWorld
+                        : l10n.forgeHeaderForgeWorld,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -398,7 +410,9 @@ class _ForgeHeader extends StatelessWidget {
                 ),
                 if (isEditing && existing != null) ...[
                   const SizedBox(width: 8),
-                  WorldStatusChip(template: existing!, showNote: false),
+                  Flexible(
+                    child: WorldStatusChip(template: existing!, showNote: false),
+                  ),
                 ],
               ],
             ),
@@ -424,13 +438,14 @@ class _StepProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _stepNames[step],
+            _forgeStepName(step, l10n),
             style: const TextStyle(
               color: EverloreTheme.parchment,
               fontSize: 18,
@@ -493,6 +508,7 @@ class _ForgeNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isLast = step == _stepCount - 1;
 
     return Container(
@@ -507,7 +523,7 @@ class _ForgeNavBar extends StatelessWidget {
         children: [
           if (step > 0) ...[
             _NavSecondaryBtn(
-              label: 'Back',
+              label: l10n.groupChatBackLabel,
               onTap: () => context.read<ForgeWorldCubit>().prevStep(),
             ),
             const SizedBox(width: 12),
@@ -542,10 +558,10 @@ class _NavSecondaryBtn extends StatelessWidget {
             color: EverloreTheme.goldDim.withValues(alpha: 0.2),
           ),
         ),
-        child: const Center(
+        child: Center(
           child: Text(
-            'Back',
-            style: TextStyle(
+            label,
+            style: const TextStyle(
               color: EverloreTheme.ash,
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -564,6 +580,7 @@ class _NextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: canProceed ? onNext : null,
       child: AnimatedContainer(
@@ -589,24 +606,31 @@ class _NextButton extends StatelessWidget {
               : null,
         ),
         child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Continue',
-                style: TextStyle(
-                  color: canProceed ? EverloreTheme.void1 : EverloreTheme.ash,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    l10n.onboardingContinue,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: canProceed ? EverloreTheme.void1 : EverloreTheme.ash,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              Icon(
-                Icons.arrow_forward,
-                size: 16,
-                color: canProceed ? EverloreTheme.void1 : EverloreTheme.ash,
-              ),
-            ],
+                const SizedBox(width: 6),
+                Icon(
+                  Icons.arrow_forward,
+                  size: 16,
+                  color: canProceed ? EverloreTheme.void1 : EverloreTheme.ash,
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -621,6 +645,7 @@ class _ForgeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: isSubmitting ? null : onForge,
       child: Container(
@@ -650,21 +675,21 @@ class _ForgeButton extends StatelessWidget {
               // "Back", so at large system text the last word of the whole
               // flow's CTA ran 62px past the button. Shrink it to fit rather
               // than cut it — this is the one control that finishes a world.
-              : const FittedBox(
+              : FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.auto_fix_high,
                         color: EverloreTheme.void1,
                         size: 18,
                       ),
-                      SizedBox(width: 10),
+                      const SizedBox(width: 10),
                       Text(
-                        'FORGE THIS WORLD',
+                        l10n.forgeSubmitButton,
                         maxLines: 1,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: EverloreTheme.void1,
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
@@ -973,6 +998,7 @@ class _Step0Essence extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Column(
@@ -980,8 +1006,7 @@ class _Step0Essence extends StatelessWidget {
         children: [
           _StepIntro(
             icon: Icons.auto_stories,
-            text:
-                'Define a full RPG setting. You\'ll shape its lore, scene threads, cast, and systems in the steps ahead.',
+            text: l10n.forgeEssenceIntro,
           ),
           const SizedBox(height: 16),
           AutofillLauncher(
@@ -996,8 +1021,8 @@ class _Step0Essence extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           _FormLabel(
-            label: 'World Name',
-            hint: 'The name adventurers will know it by',
+            label: l10n.forgeWorldNameLabel,
+            hint: l10n.forgeWorldNameHint,
             required: true,
             maxLength: 60,
             counterFor: titleCtrl,
@@ -1011,16 +1036,13 @@ class _Step0Essence extends StatelessWidget {
               color: EverloreTheme.parchment,
               fontSize: 15,
             ),
-            decoration: _fieldDecoration(
-              'e.g. The Shattered Kingdoms, Veilborn...',
-            ),
+            decoration: _fieldDecoration(l10n.forgeWorldNamePlaceholder),
             textCapitalization: TextCapitalization.words,
           ),
           const SizedBox(height: 20),
           _FormLabel(
-            label: 'World Description',
-            hint:
-                'A compelling summary shown to adventurers in the world browser',
+            label: l10n.forgeWorldDescLabel,
+            hint: l10n.forgeWorldDescHint,
             required: true,
             maxLength: 400,
             counterFor: descCtrl,
@@ -1035,17 +1057,15 @@ class _Step0Essence extends StatelessWidget {
               fontSize: 14,
               height: 1.5,
             ),
-            decoration: _fieldDecoration(
-              'Describe the world, its tone, and what kind of adventure awaits...',
-            ),
+            decoration: _fieldDecoration(l10n.forgeWorldDescPlaceholder),
             maxLines: 4,
             minLines: 3,
             textCapitalization: TextCapitalization.sentences,
           ),
           const SizedBox(height: 24),
-          const Text(
-            'WORLD TYPE',
-            style: TextStyle(
+          Text(
+            l10n.forgeWorldTypeHeading,
+            style: const TextStyle(
               color: EverloreTheme.gold,
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1055,9 +1075,8 @@ class _Step0Essence extends StatelessWidget {
           const SizedBox(height: 10),
           _ToggleCard(
             icon: Icons.psychology_alt,
-            title: 'Conscious Soul',
-            subtitle:
-                'A lead character with a mind of their own — the lore, scenes, cast, and systems still belong to the setting',
+            title: l10n.forgeWorldTypeSentient,
+            subtitle: l10n.forgeWorldTypeSentientSubtitle,
             value: state.isSentient,
             activeColor: EverloreTheme.violet,
             onChanged: cubit.setIsSentient,
@@ -1065,17 +1084,16 @@ class _Step0Essence extends StatelessWidget {
           const SizedBox(height: 8),
           _ToggleCard(
             icon: Icons.auto_stories,
-            title: 'Game Master',
-            subtitle:
-                'A neutral narrator who orchestrates the world and answers what players choose',
+            title: l10n.forgeWorldTypeGameMaster,
+            subtitle: l10n.forgeWorldTypeGameMasterSubtitle,
             value: !state.isSentient,
             activeColor: EverloreTheme.cyan,
             onChanged: (v) => cubit.setIsSentient(!v),
           ),
           const SizedBox(height: 24),
-          const Text(
-            'CONTENT',
-            style: TextStyle(
+          Text(
+            l10n.forgeContentHeading,
+            style: const TextStyle(
               color: EverloreTheme.gold,
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1085,9 +1103,8 @@ class _Step0Essence extends StatelessWidget {
           const SizedBox(height: 10),
           _ToggleCard(
             icon: Icons.shield_outlined,
-            title: 'Mature Realm',
-            subtitle:
-                'Enables mature themes and content for players who have enabled it in their preferences',
+            title: l10n.forgeMatureRealmTitle,
+            subtitle: l10n.forgeMatureRealmSubtitle,
             value: state.isNsfwCapable,
             activeColor: EverloreTheme.crimson,
             onChanged: cubit.setIsNsfwCapable,
@@ -1111,6 +1128,7 @@ class _Step4Portrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Column(
@@ -1118,9 +1136,7 @@ class _Step4Portrait extends StatelessWidget {
         children: [
           _StepIntro(
             icon: Icons.image_outlined,
-            text:
-                'An optional portrait for your world — shown on its card and as the '
-                'scene background. Drafted by “Summon a draft”, or write your own.',
+            text: l10n.forgePortraitIntro,
           ),
           const SizedBox(height: 24),
           ImageForge(
@@ -1160,6 +1176,7 @@ class _Step1Voice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Column(
@@ -1167,8 +1184,7 @@ class _Step1Voice extends StatelessWidget {
         children: [
           _StepIntro(
             icon: Icons.record_voice_over,
-            text:
-                "The Oracle's Voice is how your world speaks — the narrator's personality, tone, rules, and the soul of the place.",
+            text: l10n.forgeVoiceIntro,
           ),
           const SizedBox(height: 20),
           Container(
@@ -1182,42 +1198,39 @@ class _Step1Voice extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.lightbulb_outline,
                       color: EverloreTheme.violetBright,
                       size: 14,
                     ),
-                    SizedBox(width: 6),
-                    Text(
-                      'Tips for a powerful voice',
-                      style: TextStyle(
-                        color: EverloreTheme.violetBright,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        l10n.forgeVoiceTipsTitle,
+                        style: const TextStyle(
+                          color: EverloreTheme.violetBright,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 8),
-                _Tip(
-                  text:
-                      'Describe the narrator\'s tone (grim, whimsical, epic...)',
-                ),
-                _Tip(text: 'State the genre and setting explicitly'),
-                _Tip(
-                  text: 'Say what this voice lingers on, and what it refuses',
-                ),
-                _Tip(text: 'Name any law of the land the voice must keep'),
+                const SizedBox(height: 8),
+                _Tip(text: l10n.forgeVoiceTipTone),
+                _Tip(text: l10n.forgeVoiceTipGenre),
+                _Tip(text: l10n.forgeVoiceTipFocus),
+                _Tip(text: l10n.forgeVoiceTipLaw),
               ],
             ),
           ),
           const SizedBox(height: 20),
           _FormLabel(
-            label: "Oracle's Voice",
-            hint: 'The voice they keep, from the first line to the last',
+            label: l10n.forgeOracleVoiceLabel,
+            hint: l10n.forgeOracleVoiceHint,
             required: true,
             maxLength: 1500,
             counterFor: seedCtrl,
@@ -1232,16 +1245,14 @@ class _Step1Voice extends StatelessWidget {
               fontSize: 13,
               height: 1.6,
             ),
-            decoration: _fieldDecoration(
-              'Grim, sparing, and never cruel for sport. The land is old and the fires are low.',
-            ),
+            decoration: _fieldDecoration(l10n.forgeOracleVoicePlaceholder),
             maxLines: 14,
             minLines: 10,
             textCapitalization: TextCapitalization.sentences,
           ),
           const SizedBox(height: 24),
           VoicePicker(
-            label: "NARRATIVE VOICE",
+            label: l10n.playSettingsVoiceLabel,
             selected: state.narrativeStyle,
             onSelect: cubit.setNarrativeStyle,
             notes: state.styleNotes,
@@ -1249,10 +1260,8 @@ class _Step1Voice extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           _FormLabel(
-            label: 'Opening Line',
-            hint:
-                'Optional — the first thing said when a player enters. A greeting, '
-                'or a scene that sets the stage. Leave blank to start on a clean slate.',
+            label: l10n.forgeOpeningLineLabel,
+            hint: l10n.forgeOpeningLineHint,
             maxLength: 400,
             counterFor: openingCtrl,
           ),
@@ -1266,9 +1275,7 @@ class _Step1Voice extends StatelessWidget {
               fontSize: 13,
               height: 1.6,
             ),
-            decoration: _fieldDecoration(
-              'e.g. "You stand at the gates of Eldrath as rain begins to fall..."',
-            ),
+            decoration: _fieldDecoration(l10n.forgeOpeningLinePlaceholder),
             maxLines: 5,
             minLines: 3,
             textCapitalization: TextCapitalization.sentences,
@@ -1342,8 +1349,25 @@ class _Step2LoreState extends State<_Step2Lore> {
     }
   }
 
+  String _tagLabel(String tag, AppLocalizations l10n) {
+    return switch (tag) {
+      'combat' => l10n.forgeTagCombat,
+      'dialogue' => l10n.forgeTagDialogue,
+      'exploration' => l10n.forgeTagExploration,
+      'mystery' => l10n.forgeTagMystery,
+      'romance' => l10n.forgeTagRomance,
+      'horror' => l10n.forgeTagHorror,
+      'politics' => l10n.forgeTagPolitics,
+      'magic' => l10n.forgeTagMagic,
+      'survival' => l10n.forgeTagSurvival,
+      'stealth' => l10n.forgeTagStealth,
+      _ => tag,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     const suggested = [
       'combat',
       'dialogue',
@@ -1364,13 +1388,12 @@ class _Step2LoreState extends State<_Step2Lore> {
         children: [
           _StepIntro(
             icon: Icons.history_edu,
-            text:
-                'The Ancient Lore is your world\'s foundational knowledge — history, geography, factions, mythology. Your narrator draws on it as an encyclopedia.',
+            text: l10n.forgeLoreIntro,
           ),
           const SizedBox(height: 20),
           _FormLabel(
-            label: 'Ancient Lore',
-            hint: 'World history, lore, geography, factions, rules of magic...',
+            label: l10n.forgeLoreLabel,
+            hint: l10n.forgeLoreHint,
             required: true,
             maxLength: 2500,
             counterFor: widget.loreCtrl,
@@ -1385,17 +1408,15 @@ class _Step2LoreState extends State<_Step2Lore> {
               fontSize: 13,
               height: 1.6,
             ),
-            decoration: _fieldDecoration(
-              'In the age before the Sundering, the realm of Eldrath was unified under...\n\nThe five great factions are...\n\nMagic in this world works by...',
-            ),
+            decoration: _fieldDecoration(l10n.forgeLorePlaceholder),
             maxLines: 14,
             minLines: 10,
             textCapitalization: TextCapitalization.sentences,
           ),
           const SizedBox(height: 24),
-          const Text(
-            'STORY THREADS',
-            style: TextStyle(
+          Text(
+            l10n.forgeStoryThreadsHeading,
+            style: const TextStyle(
               color: EverloreTheme.gold,
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1403,9 +1424,9 @@ class _Step2LoreState extends State<_Step2Lore> {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Tags that describe the kinds of scenes adventurers will encounter',
-            style: TextStyle(color: EverloreTheme.ash, fontSize: 12),
+          Text(
+            l10n.forgeStoryThreadsSubtitle,
+            style: const TextStyle(color: EverloreTheme.ash, fontSize: 12),
           ),
           const SizedBox(height: 12),
           // Tag chips
@@ -1416,7 +1437,7 @@ class _Step2LoreState extends State<_Step2Lore> {
               children: widget.state.sceneTags
                   .map(
                     (tag) => _TagChip(
-                      label: tag,
+                      label: _tagLabel(tag, l10n),
                       onRemove: () => widget.cubit.removeTag(tag),
                     ),
                   )
@@ -1435,7 +1456,7 @@ class _Step2LoreState extends State<_Step2Lore> {
                     color: EverloreTheme.parchment,
                     fontSize: 14,
                   ),
-                  decoration: _fieldDecoration('Add a thread (e.g. combat)'),
+                  decoration: _fieldDecoration(l10n.forgeAddThreadPlaceholder),
                   onSubmitted: (_) => _addTag(),
                   textInputAction: TextInputAction.done,
                 ),
@@ -1494,7 +1515,7 @@ class _Step2LoreState extends State<_Step2Lore> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            tag,
+                            _tagLabel(tag, l10n),
                             style: const TextStyle(
                               color: EverloreTheme.ash,
                               fontSize: 12,
@@ -1562,6 +1583,7 @@ class _Step3Stats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Column(
@@ -1569,8 +1591,7 @@ class _Step3Stats extends StatelessWidget {
         children: [
           _StepIntro(
             icon: Icons.bar_chart,
-            text:
-                'Vital Forces are the measurable attributes that track adventurer progress. Health, mana, honour — define any stats your world tracks.',
+            text: l10n.forgeForcesIntro,
           ),
           const SizedBox(height: 8),
           Container(
@@ -1582,14 +1603,18 @@ class _Step3Stats extends StatelessWidget {
                 color: EverloreTheme.ember.withValues(alpha: 0.25),
               ),
             ),
-            child: const Row(
+            child: Row(
               children: [
-                Icon(Icons.priority_high, size: 14, color: EverloreTheme.ember),
-                SizedBox(width: 8),
+                const Icon(
+                  Icons.priority_high,
+                  size: 14,
+                  color: EverloreTheme.ember,
+                ),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'At least one Vital Force is required — define health, mana, or any tracked stat before continuing.',
-                    style: TextStyle(
+                    l10n.forgeForcesRequiredNotice,
+                    style: const TextStyle(
                       color: EverloreTheme.ash,
                       fontSize: 12,
                       height: 1.4,
@@ -1601,9 +1626,9 @@ class _Step3Stats extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           // Quick-add presets
-          const Text(
-            'QUICK ADD',
-            style: TextStyle(
+          Text(
+            l10n.forgeQuickAddHeading,
+            style: const TextStyle(
               color: EverloreTheme.gold,
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1618,7 +1643,7 @@ class _Step3Stats extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  '${state.stats.length} VITAL ${state.stats.length == 1 ? "FORCE" : "FORCES"}',
+                  l10n.forgeVitalForcesCount(state.stats.length),
                   style: const TextStyle(
                     color: EverloreTheme.parchment,
                     fontSize: 11,
@@ -1647,17 +1672,22 @@ class _Step3Stats extends StatelessWidget {
                 ),
                 color: EverloreTheme.void2,
               ),
-              child: const Row(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.add, color: EverloreTheme.gold, size: 18),
-                  SizedBox(width: 8),
-                  Text(
-                    'Add Custom Force',
-                    style: TextStyle(
-                      color: EverloreTheme.gold,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                  const Icon(Icons.add, color: EverloreTheme.gold, size: 18),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.forgeAddCustomForce,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: EverloreTheme.gold,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -1665,9 +1695,9 @@ class _Step3Stats extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
-          const Text(
-            'THINGS REMEMBERED',
-            style: TextStyle(
+          Text(
+            l10n.forgeFlagsHeading,
+            style: const TextStyle(
               color: EverloreTheme.gold,
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1676,7 +1706,7 @@ class _Step3Stats extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Optional marks the story can set and later ask about — a door opened, a debt owed, a name learned.',
+            l10n.forgeFlagsSubtitle,
             style: TextStyle(
               color: EverloreTheme.ash.withValues(alpha: 0.9),
               fontSize: 12,
@@ -1702,21 +1732,26 @@ class _Step3Stats extends StatelessWidget {
                 ),
                 color: EverloreTheme.void2,
               ),
-              child: const Row(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.flag_outlined,
                     color: EverloreTheme.violet,
                     size: 18,
                   ),
-                  SizedBox(width: 8),
-                  Text(
-                    'Add something to remember',
-                    style: TextStyle(
-                      color: EverloreTheme.violet,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.forgeAddFlagButton,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: EverloreTheme.violet,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -1799,10 +1834,11 @@ class _FlagRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final typeLabel = switch (entry.kind) {
-      RealmFlagKind.boolean => 'bool',
-      RealmFlagKind.integer => 'int',
-      RealmFlagKind.string => 'text',
+      RealmFlagKind.boolean => l10n.forgeFlagKindBoolShort,
+      RealmFlagKind.integer => l10n.forgeFlagKindIntShort,
+      RealmFlagKind.string => l10n.forgeFlagKindTextShort,
     };
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -1828,7 +1864,7 @@ class _FlagRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '$typeLabel · default: ${entry.defaultValue}',
+                  l10n.forgeFlagMeta(typeLabel, '${entry.defaultValue}'),
                   style: const TextStyle(
                     color: EverloreTheme.ash,
                     fontSize: 11,
@@ -1917,6 +1953,7 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: EdgeInsets.only(
         left: 20,
@@ -1928,9 +1965,9 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Something to remember',
-            style: TextStyle(
+          Text(
+            l10n.forgeFlagSheetTitle,
+            style: const TextStyle(
               color: EverloreTheme.parchment,
               fontSize: 18,
               fontWeight: FontWeight.w700,
@@ -1941,9 +1978,9 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
             controller: _nameCtrl,
             maxLength: 32,
             style: const TextStyle(color: EverloreTheme.parchment),
-            decoration: const InputDecoration(
-              labelText: 'Name (a short phrase is enough)',
-              labelStyle: TextStyle(color: EverloreTheme.ash),
+            decoration: InputDecoration(
+              labelText: l10n.forgeFlagNameLabel,
+              labelStyle: const TextStyle(color: EverloreTheme.ash),
               counterText: '',
             ),
           ),
@@ -1951,30 +1988,30 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
           DropdownButtonFormField<RealmFlagKind>(
             initialValue: _kind,
             dropdownColor: EverloreTheme.void2,
-            decoration: const InputDecoration(
-              labelText: 'Type',
-              labelStyle: TextStyle(color: EverloreTheme.ash),
+            decoration: InputDecoration(
+              labelText: l10n.echoesEditTypeLabel,
+              labelStyle: const TextStyle(color: EverloreTheme.ash),
             ),
-            items: const [
+            items: [
               DropdownMenuItem(
                 value: RealmFlagKind.boolean,
                 child: Text(
-                  'Yes or no',
-                  style: TextStyle(color: EverloreTheme.parchment),
+                  l10n.forgeFlagTypeBool,
+                  style: const TextStyle(color: EverloreTheme.parchment),
                 ),
               ),
               DropdownMenuItem(
                 value: RealmFlagKind.integer,
                 child: Text(
-                  'A number',
-                  style: TextStyle(color: EverloreTheme.parchment),
+                  l10n.forgeFlagTypeInt,
+                  style: const TextStyle(color: EverloreTheme.parchment),
                 ),
               ),
               DropdownMenuItem(
                 value: RealmFlagKind.string,
                 child: Text(
-                  'Words',
-                  style: TextStyle(color: EverloreTheme.parchment),
+                  l10n.forgeFlagTypeString,
+                  style: const TextStyle(color: EverloreTheme.parchment),
                 ),
               ),
             ],
@@ -1988,8 +2025,8 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
             style: const TextStyle(color: EverloreTheme.parchment),
             decoration: InputDecoration(
               labelText: _kind == RealmFlagKind.boolean
-                  ? 'Starts as yes or no'
-                  : 'Default value',
+                  ? l10n.forgeFlagDefaultBoolLabel
+                  : l10n.forgeFlagDefaultLabel,
               labelStyle: const TextStyle(color: EverloreTheme.ash),
               counterText: '',
             ),
@@ -2000,9 +2037,9 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
             maxLines: 2,
             maxLength: 120,
             style: const TextStyle(color: EverloreTheme.parchment),
-            decoration: const InputDecoration(
-              labelText: 'Description',
-              labelStyle: TextStyle(color: EverloreTheme.ash),
+            decoration: InputDecoration(
+              labelText: l10n.forgeFieldDescriptionLabel,
+              labelStyle: const TextStyle(color: EverloreTheme.ash),
               counterText: '',
             ),
           ),
@@ -2026,7 +2063,7 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
                 );
                 Navigator.pop(context);
               },
-              child: const Text('Keep this'),
+              child: Text(l10n.forgeFlagKeepButton),
             ),
           ),
         ],
@@ -2130,8 +2167,21 @@ class _PresetButtons extends StatelessWidget {
 
   static List<ForgeStatPreset> get presets => ForgePresets.stats;
 
+  String _presetLabel(ForgeStatPreset p, AppLocalizations l10n) {
+    return switch (p.key) {
+      'health' => l10n.forgePresetHealth,
+      'mana' => l10n.forgePresetMana,
+      'sanity' => l10n.forgePresetSanity,
+      'honour' => l10n.forgePresetHonour,
+      'gold' => l10n.forgePresetGold,
+      'strength' => l10n.forgePresetStrength,
+      _ => p.label,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final existingNames = existing.map((e) => e.name).toSet();
     return Wrap(
       spacing: 8,
@@ -2166,7 +2216,7 @@ class _PresetButtons extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  p.label,
+                  _presetLabel(p, l10n),
                   style: TextStyle(
                     color: alreadyAdded
                         ? EverloreTheme.verdant
@@ -2197,6 +2247,7 @@ class StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
@@ -2230,7 +2281,11 @@ class StatCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${entry.min} – ${entry.max}  ·  default: ${entry.defaultValue}',
+                  l10n.forgeStatRangeMeta(
+                    '${entry.min}',
+                    '${entry.max}',
+                    '${entry.defaultValue}',
+                  ),
                   style: const TextStyle(
                     color: EverloreTheme.ash,
                     fontSize: 11,
@@ -2247,9 +2302,12 @@ class StatCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   )
                 else
-                  const Text(
-                    'Add a description',
-                    style: TextStyle(color: EverloreTheme.ember, fontSize: 11),
+                  Text(
+                    l10n.forgeStatAddDescription,
+                    style: const TextStyle(
+                      color: EverloreTheme.ember,
+                      fontSize: 11,
+                    ),
                   ),
               ],
             ),
@@ -2337,7 +2395,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
   void _save() {
     final name = _nameCtrl.text.trim().toLowerCase().replaceAll(' ', '_');
     if (name.isEmpty) {
-      setState(() => _nameError = 'Name is required');
+      setState(() => _nameError = context.l10n.forgeStatNameRequired);
       return;
     }
     final desc = _descCtrl.text.trim();
@@ -2361,6 +2419,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Padding(
       padding: EdgeInsets.only(
         left: 20,
@@ -2376,7 +2435,9 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
           const SheetGrabHandle(),
           const SizedBox(height: 16),
           Text(
-            widget.existing != null ? 'Edit Vital Force' : 'New Vital Force',
+            widget.existing != null
+                ? l10n.forgeStatSheetEditTitle
+                : l10n.forgeStatSheetNewTitle,
             style: const TextStyle(
               color: EverloreTheme.parchment,
               fontSize: 17,
@@ -2386,7 +2447,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
           const SizedBox(height: 20),
           // Name
           _FormLabel(
-            label: 'Name',
+            label: l10n.playEditFieldName,
             required: true,
             maxLength: 32,
             counterFor: _nameCtrl,
@@ -2400,7 +2461,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
               color: EverloreTheme.parchment,
               fontSize: 14,
             ),
-            decoration: _fieldDecoration('health, mana, honour...').copyWith(
+            decoration: _fieldDecoration(l10n.forgeStatNamePlaceholder).copyWith(
               errorText: _nameError,
               errorStyle: const TextStyle(color: EverloreTheme.crimson),
             ),
@@ -2414,7 +2475,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const _FormLabel(label: 'Min'),
+                    _FormLabel(label: l10n.forgeStatMinLabel),
                     const SizedBox(height: 6),
                     TextField(
                       controller: _minCtrl,
@@ -2434,7 +2495,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const _FormLabel(label: 'Max'),
+                    _FormLabel(label: l10n.forgeStatMaxLabel),
                     const SizedBox(height: 6),
                     TextField(
                       controller: _maxCtrl,
@@ -2454,7 +2515,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const _FormLabel(label: 'Default'),
+                    _FormLabel(label: l10n.forgeStatDefaultLabel),
                     const SizedBox(height: 6),
                     TextField(
                       controller: _defaultCtrl,
@@ -2473,7 +2534,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
           ),
           const SizedBox(height: 16),
           _FormLabel(
-            label: 'Description',
+            label: l10n.forgeFieldDescriptionLabel,
             required: true,
             maxLength: 120,
             counterFor: _descCtrl,
@@ -2486,9 +2547,7 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
               color: EverloreTheme.parchment,
               fontSize: 14,
             ),
-            decoration: _fieldDecoration(
-              'e.g. The life force of the adventurer',
-            ),
+            decoration: _fieldDecoration(l10n.forgeStatDescPlaceholder),
             textCapitalization: TextCapitalization.sentences,
           ),
           const SizedBox(height: 20),
@@ -2497,7 +2556,9 @@ class _StatEditorSheetState extends State<StatEditorSheet> {
             child: ElevatedButton(
               onPressed: _descCtrl.text.trim().isNotEmpty ? _save : null,
               child: Text(
-                widget.existing != null ? 'Update Force' : 'Add Force',
+                widget.existing != null
+                    ? l10n.forgeStatUpdateButton
+                    : l10n.forgeStatAddButton,
               ),
             ),
           ),
@@ -2518,6 +2579,7 @@ class _ForgeSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -2541,46 +2603,62 @@ class _ForgeSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.auto_fix_high, color: EverloreTheme.gold, size: 16),
-              SizedBox(width: 8),
-              Text(
-                'READY TO FORGE',
-                style: TextStyle(
-                  color: EverloreTheme.gold,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 2,
+              const Icon(
+                Icons.auto_fix_high,
+                color: EverloreTheme.gold,
+                size: 16,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l10n.forgeSummaryHeading,
+                  style: const TextStyle(
+                    color: EverloreTheme.gold,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 2,
+                  ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           _SummaryRow(
-            label: 'World',
+            label: l10n.exploreKindWorld,
             value: state.title.isNotEmpty ? state.title : '—',
           ),
           if (existing != null)
-            _SummaryRow(label: 'Status', value: existing!.reviewStateLabel),
+            _SummaryRow(
+              label: l10n.forgeSummaryStatusLabel,
+              value: localizedWorldReviewStateLabel(
+                existing!.reviewState,
+                l10n,
+              ),
+            ),
           _SummaryRow(
-            label: 'Type',
-            value: state.isSentient ? 'Conscious Soul' : 'Game Master',
+            label: l10n.echoesEditTypeLabel,
+            value: state.isSentient
+                ? l10n.forgeWorldTypeSentient
+                : l10n.forgeWorldTypeGameMaster,
           ),
           _SummaryRow(
-            label: 'Content',
-            value: state.isNsfwCapable ? 'Mature' : 'Standard',
+            label: l10n.forgeSummaryContentLabel,
+            value: state.isNsfwCapable
+                ? l10n.forgeMatureLabel
+                : l10n.forgeSummaryContentStandard,
           ),
           _SummaryRow(
-            label: 'Stats',
+            label: l10n.forgeSummaryStatsLabel,
             value: state.stats.isEmpty
-                ? 'None (narrative only)'
-                : '${state.stats.length} defined',
+                ? l10n.forgeSummaryStatsNone
+                : l10n.forgeSummaryStatsDefined(state.stats.length),
           ),
           _SummaryRow(
-            label: 'Scene Threads',
+            label: l10n.forgeSummaryThreadsLabel,
             value: state.sceneTags.isEmpty
-                ? 'None'
+                ? l10n.forgeSummaryNone
                 : state.sceneTags.join(', '),
             isLast: true,
           ),
@@ -2589,8 +2667,8 @@ class _ForgeSummary extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             existing == null
-                ? 'Your world will be saved as a draft. You can review and publish it from My Worlds.'
-                : 'Your changes will be saved to your world.',
+                ? l10n.forgeSummaryFooterNew
+                : l10n.forgeSummaryFooterEdit,
             style: const TextStyle(
               color: EverloreTheme.ash,
               fontSize: 12,

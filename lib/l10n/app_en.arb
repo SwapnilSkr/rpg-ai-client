@@ -4161,5 +4161,1021 @@
         "type": "int"
       }
     }
+  },
+  "forgeRouteSignInTitle": "Sign in to forge",
+  "@forgeRouteSignInTitle": {
+    "description": "Title on the Forge route gate when signed out."
+  },
+  "forgeRouteSignInBody": "You need an account to use the arcane forge.",
+  "@forgeRouteSignInBody": {
+    "description": "Body on the Forge route gate when signed out."
+  },
+  "forgeRouteUpgradeTitle": "Ascend to forge",
+  "@forgeRouteUpgradeTitle": {
+    "description": "Title on the Forge route gate when the player needs a higher tier."
+  },
+  "forgeRouteUpgradeBody": "World creation is granted to Premium and Creator wielders. You can upgrade from your profile.",
+  "@forgeRouteUpgradeBody": {
+    "description": "Body on the Forge route gate when the player needs a higher tier."
+  },
+  "forgeRouteLoadingWorld": "Loading world…",
+  "@forgeRouteLoadingWorld": {
+    "description": "Loading label while fetching an existing world for forging."
+  },
+  "forgeRouteLoadErrorTitle": "Could not load world",
+  "@forgeRouteLoadErrorTitle": {
+    "description": "Error title when fetching a world for forging fails."
+  },
+  "forgeRouteLoadErrorFallback": "Could not open this world for forging.",
+  "@forgeRouteLoadErrorFallback": {
+    "description": "Fallback error message when fetching a world for forging fails."
+  },
+  "myWorldsSubtitle": "Your creations",
+  "@myWorldsSubtitle": {
+    "description": "Subtitle under the Worlds top bar while loading or gated."
+  },
+  "myWorldsNoMatching": "No matching worlds",
+  "@myWorldsNoMatching": {
+    "description": "Subtitle in the Worlds top bar when a search has zero results."
+  },
+  "myWorldsNoWorldsYet": "No worlds yet",
+  "@myWorldsNoWorldsYet": {
+    "description": "Subtitle in the Worlds top bar when the player has created no worlds."
+  },
+  "myWorldsCount": "{count, plural, =1{1 world} other{{count} worlds}}",
+  "@myWorldsCount": {
+    "description": "Count of worlds in the My Worlds top bar.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorldsSearchTooltip": "Search worlds",
+  "@myWorldsSearchTooltip": {
+    "description": "Tooltip for the search button in the My Worlds top bar."
+  },
+  "myWorldsDraftsSection": "{count, plural, other{{count} DRAFTS}}",
+  "@myWorldsDraftsSection": {
+    "description": "Section header above draft worlds in My Worlds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorldsPublishedSection": "{count, plural, other{{count} PUBLISHED}}",
+  "@myWorldsPublishedSection": {
+    "description": "Section header above published worlds in My Worlds.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorldsUnauthTitle": "Sign in to forge worlds",
+  "@myWorldsUnauthTitle": {
+    "description": "Title on the My Worlds unauthenticated gate."
+  },
+  "myWorldsUnauthBody": "Only authenticated creators may wield the arcane forge and breathe life into new realms.",
+  "@myWorldsUnauthBody": {
+    "description": "Body on the My Worlds unauthenticated gate."
+  },
+  "myWorldsUpgradeTitle": "ASCEND TO FORGE",
+  "@myWorldsUpgradeTitle": {
+    "description": "Heading on the My Worlds upgrade gate."
+  },
+  "myWorldsUpgradeBody": "World creation is granted to Premium and Creator wielders. Upgrade your pact to unlock the arcane forge.",
+  "@myWorldsUpgradeBody": {
+    "description": "Body on the My Worlds upgrade gate."
+  },
+  "myWorldsUpgradeFeaturePublishTitle": "Create & Publish Worlds",
+  "@myWorldsUpgradeFeaturePublishTitle": {
+    "description": "First upgrade feature title on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeaturePublishSubtitle": "Share your realms with all adventurers",
+  "@myWorldsUpgradeFeaturePublishSubtitle": {
+    "description": "First upgrade feature subtitle on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeatureVoicesTitle": "Custom Voices",
+  "@myWorldsUpgradeFeatureVoicesTitle": {
+    "description": "Second upgrade feature title on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeatureVoicesSubtitle": "Define the Oracle's voice and soul",
+  "@myWorldsUpgradeFeatureVoicesSubtitle": {
+    "description": "Second upgrade feature subtitle on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeatureStatsTitle": "Shape what the world measures",
+  "@myWorldsUpgradeFeatureStatsTitle": {
+    "description": "Third upgrade feature title on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeatureStatsSubtitle": "Health, mana, honour — your rules",
+  "@myWorldsUpgradeFeatureStatsSubtitle": {
+    "description": "Third upgrade feature subtitle on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeatureThreadsTitle": "Forge Scene Threads",
+  "@myWorldsUpgradeFeatureThreadsTitle": {
+    "description": "Fourth upgrade feature title on the My Worlds gate."
+  },
+  "myWorldsUpgradeFeatureThreadsSubtitle": "Shape combat, dialogue, exploration",
+  "@myWorldsUpgradeFeatureThreadsSubtitle": {
+    "description": "Fourth upgrade feature subtitle on the My Worlds gate."
+  },
+  "myWorldsUpgradeFooter": "Upgrade available through your profile",
+  "@myWorldsUpgradeFooter": {
+    "description": "Footer hint on the My Worlds upgrade gate."
+  },
+  "myWorldsEmptyEyebrow": "THE FORGE",
+  "@myWorldsEmptyEyebrow": {
+    "description": "Eyebrow on the empty My Worlds screen."
+  },
+  "myWorldsEmptySearchTitle": "No worlds found",
+  "@myWorldsEmptySearchTitle": {
+    "description": "Empty-state title when a My Worlds search has no results."
+  },
+  "myWorldsEmptyTitle": "Your forge awaits",
+  "@myWorldsEmptyTitle": {
+    "description": "Empty-state title when the player has not created any worlds yet."
+  },
+  "myWorldsEmptySearchMessage": "Try another title or clear the search to see all your creations.",
+  "@myWorldsEmptySearchMessage": {
+    "description": "Empty-state message when a My Worlds search has no results."
+  },
+  "myWorldsEmptyMessage": "Shape the lore, set the rules, and release a world for adventurers to discover.",
+  "@myWorldsEmptyMessage": {
+    "description": "Empty-state message when the player has not created any worlds yet."
+  },
+  "myWorldsEmptyAction": "Forge your first world",
+  "@myWorldsEmptyAction": {
+    "description": "Primary CTA on the empty My Worlds screen."
+  },
+  "myWorldsSearchHint": "Search your worlds",
+  "@myWorldsSearchHint": {
+    "description": "Hint text in the My Worlds search field."
+  },
+  "myWorldsStatusPublishing": "Publishing…",
+  "@myWorldsStatusPublishing": {
+    "description": "Status chip label while a world is being published."
+  },
+  "myWorldsStatusDraft": "Draft",
+  "@myWorldsStatusDraft": {
+    "description": "Status chip label for an unpublished draft world."
+  },
+  "myWorldsStatusPrivate": "Just for you",
+  "@myWorldsStatusPrivate": {
+    "description": "Status chip and publish option label for a private world."
+  },
+  "myWorldsStatusPending": "Awaiting the seal",
+  "@myWorldsStatusPending": {
+    "description": "Status chip label for a public world awaiting review."
+  },
+  "myWorldsStatusApproved": "Shared with all",
+  "@myWorldsStatusApproved": {
+    "description": "Status chip label for an approved public world."
+  },
+  "myWorldsStatusChangesRequested": "Needs changes",
+  "@myWorldsStatusChangesRequested": {
+    "description": "Status chip label for a world that needs changes."
+  },
+  "myWorldsReviewNeedsChanges": "{title} needs changes",
+  "@myWorldsReviewNeedsChanges": {
+    "description": "Notice heading when a world needs changes after review.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "myWorldsReviewApproved": "{title} is now shared with every traveller",
+  "@myWorldsReviewApproved": {
+    "description": "Notice heading when a world is approved for public discovery.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "myWorldsReviewEditWorld": "Edit world",
+  "@myWorldsReviewEditWorld": {
+    "description": "Button label on the review notice card to edit a world."
+  },
+  "forgeWorldTypeSentient": "Conscious Soul",
+  "@forgeWorldTypeSentient": {
+    "description": "Label for a sentient world type."
+  },
+  "forgeWorldTypeGameMaster": "Game Master",
+  "@forgeWorldTypeGameMaster": {
+    "description": "Label for a Game Master world type."
+  },
+  "myWorldsStatCount": "{count, plural, =1{1 stat} other{{count} stats}}",
+  "@myWorldsStatCount": {
+    "description": "Stat count chip on a world card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorldsForgedAgo": "Forged {timeAgo}",
+  "@myWorldsForgedAgo": {
+    "description": "Creation timestamp line on a world card.",
+    "placeholders": {
+      "timeAgo": {
+        "type": "String"
+      }
+    }
+  },
+  "myWorldsTimeMonthsAgo": "{count, plural, other{{count} months ago}}",
+  "@myWorldsTimeMonthsAgo": {
+    "description": "Long-form months-ago label used on My Worlds cards.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorldsActionReleasing": "Releasing…",
+  "@myWorldsActionReleasing": {
+    "description": "Progress label on a draft world card while publishing."
+  },
+  "myWorldsActionPublish": "Publish",
+  "@myWorldsActionPublish": {
+    "description": "Button label to publish a world."
+  },
+  "myWorldsActionPreview": "Preview",
+  "@myWorldsActionPreview": {
+    "description": "Button label to preview a published world."
+  },
+  "myWorldsOptionsTooltip": "World options",
+  "@myWorldsOptionsTooltip": {
+    "description": "Tooltip for the overflow menu on a published world card."
+  },
+  "myWorldsOptionMakePrivate": "Make it just for you",
+  "@myWorldsOptionMakePrivate": {
+    "description": "Menu action to change a world to private."
+  },
+  "myWorldsOptionShareWithAll": "Share with every traveller",
+  "@myWorldsOptionShareWithAll": {
+    "description": "Menu action to submit a world for public discovery."
+  },
+  "myWorldsDeleteDraftTitle": "Unforge This World?",
+  "@myWorldsDeleteDraftTitle": {
+    "description": "Delete confirmation dialog title for a draft world."
+  },
+  "myWorldsDeletePublishedTitle": "Destroy This World?",
+  "@myWorldsDeletePublishedTitle": {
+    "description": "Delete confirmation dialog title for a published world."
+  },
+  "myWorldsDeleteDraftBody": "This draft will be permanently deleted. This action cannot be undone.",
+  "@myWorldsDeleteDraftBody": {
+    "description": "Delete confirmation dialog body for a draft world."
+  },
+  "myWorldsDeletePublishedBody": "This will permanently delete your world and all adventurer realms created from it. This action cannot be undone.",
+  "@myWorldsDeletePublishedBody": {
+    "description": "Delete confirmation dialog body for a published world."
+  },
+  "myWorldsDeleteKeepButton": "Keep World",
+  "@myWorldsDeleteKeepButton": {
+    "description": "Cancel button in the delete world confirmation dialog."
+  },
+  "myWorldsDeleteError": "The deletion could not be completed. This world is still here — try again.",
+  "@myWorldsDeleteError": {
+    "description": "Error shown inside the delete world dialog if deletion fails."
+  },
+  "myWorldsDeleting": "Destroying…",
+  "@myWorldsDeleting": {
+    "description": "Progress label inside the delete world dialog while deleting."
+  },
+  "forgePublishError": "Could not publish right now. Please try again.",
+  "@forgePublishError": {
+    "description": "Error message shown in the publish sheet when publishing fails."
+  },
+  "forgePublishGroupTitle": "Who can join this group?",
+  "@forgePublishGroupTitle": {
+    "description": "Title of the publish sheet when publishing a group."
+  },
+  "forgePublishWorldTitle": "Who can enter this world?",
+  "@forgePublishWorldTitle": {
+    "description": "Title of the publish sheet when publishing a world."
+  },
+  "forgePublishGroupPrivateDesc": "Ready to chat now. Only you will see it.",
+  "@forgePublishGroupPrivateDesc": {
+    "description": "Description for the private option when publishing a group."
+  },
+  "forgePublishWorldPrivateDesc": "Ready to play now. Only you will see it.",
+  "@forgePublishWorldPrivateDesc": {
+    "description": "Description for the private option when publishing a world."
+  },
+  "forgePublishGroupPublicTitle": "For everyone",
+  "@forgePublishGroupPublicTitle": {
+    "description": "Title for the public option when publishing a group."
+  },
+  "forgePublishWorldPublicTitle": "For every traveller",
+  "@forgePublishWorldPublicTitle": {
+    "description": "Title for the public option when publishing a world."
+  },
+  "forgePublishGroupPublicDesc": "We read every shared group first, usually within a day. You can chat in it while you wait.",
+  "@forgePublishGroupPublicDesc": {
+    "description": "Description for the public option when publishing a group."
+  },
+  "forgePublishWorldPublicDesc": "We read every shared world first, usually within a day. You can play it while you wait.",
+  "@forgePublishWorldPublicDesc": {
+    "description": "Description for the public option when publishing a world."
+  },
+  "forgePublishActionShareEveryone": "Share with everyone",
+  "@forgePublishActionShareEveryone": {
+    "description": "Submit button label on the publish sheet when choiceButtonLabels is true and public is selected."
+  },
+  "forgePublishActionKeepPrivate": "Keep it just for me",
+  "@forgePublishActionKeepPrivate": {
+    "description": "Submit button label on the publish sheet when choiceButtonLabels is true and private is selected."
+  },
+  "forgePublishChangeLater": "You can change this later.",
+  "@forgePublishChangeLater": {
+    "description": "Subtitle under the publish sheet heading."
+  },
+  "forgePublishNeedsFacesFallback": "Every person needs a face first.",
+  "@forgePublishNeedsFacesFallback": {
+    "description": "Default disabled reason on the public option when allowPublic is false."
+  },
+  "forgeAutofillDrafting": "Drafting…",
+  "@forgeAutofillDrafting": {
+    "description": "Title on the autofill launcher card while a draft is in flight."
+  },
+  "forgeAutofillSummon": "Summon a draft",
+  "@forgeAutofillSummon": {
+    "description": "Title on the autofill launcher card when idle."
+  },
+  "forgeAutofillConjuring": "{kind, select, character{Conjuring your character — one moment.} other{Conjuring your world — one moment.}}",
+  "@forgeAutofillConjuring": {
+    "description": "Busy subtitle on the autofill launcher card for a world or character.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "forgeAutofillSubtitle": "Describe your idea and set the tone — everything is drafted for you to edit.",
+  "@forgeAutofillSubtitle": {
+    "description": "Idle subtitle on the autofill launcher card."
+  },
+  "forgeAutofillCharacterHint": "e.g. a tsundere childhood friend who is secretly an idol",
+  "@forgeAutofillCharacterHint": {
+    "description": "Example prompt hint in the autofill sheet for a character."
+  },
+  "forgeAutofillWorldHint": "e.g. a cozy magical coffee shop in a floating sky-city",
+  "@forgeAutofillWorldHint": {
+    "description": "Example prompt hint in the autofill sheet for a world."
+  },
+  "forgeAutofillSheetEyebrow": "GENERATE WITH AI",
+  "@forgeAutofillSheetEyebrow": {
+    "description": "Eyebrow heading at the top of the autofill modal sheet."
+  },
+  "forgeAutofillSheetPrompt": "{kind, select, character{What should this character be? Describe it however you like — a few words is plenty. The draft fills in every detail (including the image prompt), and you can edit all of it afterward.} other{What should this world be? Describe it however you like — a few words is plenty. The draft fills in every detail (including the image prompt), and you can edit all of it afterward.}}",
+  "@forgeAutofillSheetPrompt": {
+    "description": "Prompt instruction inside the autofill modal sheet for a world or character.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "forgeAutofillDraftButton": "Draft it",
+  "@forgeAutofillDraftButton": {
+    "description": "Primary button label in the autofill modal sheet."
+  },
+  "forgeAutofillSteersHeading": "STEERS THIS DRAFT",
+  "@forgeAutofillSteersHeading": {
+    "description": "Heading above the steering controls in the autofill sheet."
+  },
+  "forgeAutofillWorldTypeLabel": "World Type",
+  "@forgeAutofillWorldTypeLabel": {
+    "description": "Label for the world type segmented control in the autofill sheet."
+  },
+  "forgeMatureLabel": "Mature",
+  "@forgeMatureLabel": {
+    "description": "Label for mature content toggle and summary value."
+  },
+  "forgeAutofillMatureOn": "{kind, select, character{The draft may explore mature themes for this character.} other{The draft may explore mature themes for this world.}}",
+  "@forgeAutofillMatureOn": {
+    "description": "Subtitle when mature toggle is on in the autofill sheet.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "forgeAutofillMatureOff": "The draft stays within safe-for-all themes.",
+  "@forgeAutofillMatureOff": {
+    "description": "Subtitle when mature toggle is off in the autofill sheet."
+  },
+  "forgeVoicePickerDefaultLabel": "VOICE & STYLE",
+  "@forgeVoicePickerDefaultLabel": {
+    "description": "Default heading label for the VoicePicker widget."
+  },
+  "forgeVoicePickerSubtitle": "How it should read — diction, energy, and rhythm. This is locked to your world; players can't change it.",
+  "@forgeVoicePickerSubtitle": {
+    "description": "Helper text under the VoicePicker heading."
+  },
+  "forgeVoicePickerNotesLabel": "CUSTOM NOTES (OPTIONAL)",
+  "@forgeVoicePickerNotesLabel": {
+    "description": "Label above the custom voice notes field."
+  },
+  "forgeVoicePickerNotesHint": "Refine the voice — e.g. \"she swears when flustered; dry, deadpan humor\".",
+  "@forgeVoicePickerNotesHint": {
+    "description": "Hint text inside the custom voice notes field."
+  },
+  "forgeImageHeading": "AVATAR & BACKGROUND",
+  "@forgeImageHeading": {
+    "description": "Heading of the ImageForge widget."
+  },
+  "forgeImageSubtitle": "Summon a portrait or upload your own. One image appears on the card and as the scene background; uploads are preserved and optimized for fast loading. PNG, JPEG, WebP, and HEIC are supported.",
+  "@forgeImageSubtitle": {
+    "description": "Helper text under the ImageForge heading."
+  },
+  "forgeImageLoading": "Loading…",
+  "@forgeImageLoading": {
+    "description": "Spinner label while loading an existing portrait preview."
+  },
+  "forgeImageLoadFailed": "Image failed to load",
+  "@forgeImageLoadFailed": {
+    "description": "Fallback label when the portrait preview fails to load."
+  },
+  "forgeImageSemanticLabel": "World artwork",
+  "@forgeImageSemanticLabel": {
+    "description": "Semantic label for the world artwork image preview."
+  },
+  "forgeImageConjuringNew": "Conjuring a new take…",
+  "@forgeImageConjuringNew": {
+    "description": "Spinner label while conjuring a replacement portrait."
+  },
+  "forgeImageConjuring": "Conjuring your image…",
+  "@forgeImageConjuring": {
+    "description": "Spinner label while conjuring the first portrait."
+  },
+  "forgeImageEmpty": "No image yet",
+  "@forgeImageEmpty": {
+    "description": "Placeholder label when no portrait image exists yet."
+  },
+  "forgeImagePromptLabel": "How it should look",
+  "@forgeImagePromptLabel": {
+    "description": "Label for the portrait visual description field."
+  },
+  "forgeImagePromptHint": "Describe the look, or use “Summon a draft” to fill it in.",
+  "@forgeImagePromptHint": {
+    "description": "Hint text for the portrait visual description field."
+  },
+  "forgeImageRegenerate": "Regenerate",
+  "@forgeImageRegenerate": {
+    "description": "Button label to conjure a new portrait when one already exists."
+  },
+  "forgeImageGenerate": "Generate image",
+  "@forgeImageGenerate": {
+    "description": "Button label to conjure a portrait from the description."
+  },
+  "forgeImageReplaceUpload": "Replace with upload",
+  "@forgeImageReplaceUpload": {
+    "description": "Button label to replace an existing portrait with an uploaded image."
+  },
+  "forgeImageUploadOwn": "Upload your own",
+  "@forgeImageUploadOwn": {
+    "description": "Button label to upload an image from the device."
+  },
+  "forgeStepPortrait": "PORTRAIT",
+  "@forgeStepPortrait": {
+    "description": "Step heading for the portrait step in Forge and Create Character."
+  },
+  "forgeDiscardBody": "Nothing you have written here has been saved yet. Leaving now discards it.",
+  "@forgeDiscardBody": {
+    "description": "Body of the leave-without-saving confirmation dialog in Forge and Create Character."
+  },
+  "forgeDiscardKeepButton": "Keep forging",
+  "@forgeDiscardKeepButton": {
+    "description": "Cancel button in the leave-without-saving confirmation dialog."
+  },
+  "forgeDiscardConfirmButton": "Discard",
+  "@forgeDiscardConfirmButton": {
+    "description": "Confirm button in the leave-without-saving confirmation dialog."
+  },
+  "createCharacterStepWho": "WHO THEY ARE",
+  "@createCharacterStepWho": {
+    "description": "Step 1 heading in Create Character."
+  },
+  "createCharacterStepVoice": "VOICE & STORY",
+  "@createCharacterStepVoice": {
+    "description": "Step 2 heading in Create Character."
+  },
+  "createCharacterDiscardTitle": "Leave this character unfinished?",
+  "@createCharacterDiscardTitle": {
+    "description": "Discard dialog title in Create Character."
+  },
+  "createCharacterWhoIntro": "Create someone to talk to. They'll remember your conversations and grow with them. Their backstory can bring a supporting cast into play — no world systems are required.",
+  "@createCharacterWhoIntro": {
+    "description": "Intro text on step 1 of Create Character."
+  },
+  "createCharacterNameHint": "e.g. Mira, Captain Vale, Aria…",
+  "@createCharacterNameHint": {
+    "description": "Hint for the character name field."
+  },
+  "createCharacterTaglineLabel": "Tagline",
+  "@createCharacterTaglineLabel": {
+    "description": "Label for the character tagline field."
+  },
+  "createCharacterTaglineHint": "A short line — who are they at a glance?",
+  "@createCharacterTaglineHint": {
+    "description": "Hint for the character tagline field."
+  },
+  "createCharacterPersonalityLabel": "Personality",
+  "@createCharacterPersonalityLabel": {
+    "description": "Label for the character personality field."
+  },
+  "createCharacterPersonalityHint": "How do they think, talk, and treat you? Their mood, quirks, and relationship to you.",
+  "@createCharacterPersonalityHint": {
+    "description": "Hint for the character personality field."
+  },
+  "createCharacterVoiceIntro": "How they sound, and what they always know. All optional — skip and they'll still come alive.",
+  "@createCharacterVoiceIntro": {
+    "description": "Intro text on step 2 of Create Character."
+  },
+  "createCharacterGreetingLabel": "Greeting",
+  "@createCharacterGreetingLabel": {
+    "description": "Label for the character greeting field."
+  },
+  "createCharacterGreetingHint": "The first thing they say when the story opens.",
+  "@createCharacterGreetingHint": {
+    "description": "Hint for the character greeting field."
+  },
+  "createCharacterBackstoryLabel": "Backstory & world",
+  "@createCharacterBackstoryLabel": {
+    "description": "Label for the character backstory field."
+  },
+  "createCharacterBackstoryHint": "Anything they should always know — their past, setting, relationships.",
+  "@createCharacterBackstoryHint": {
+    "description": "Hint for the character backstory field."
+  },
+  "createCharacterPortraitIntro": "An optional portrait — shown on their card and as the scene background. Drafted by “Summon a draft”, or write your own.",
+  "@createCharacterPortraitIntro": {
+    "description": "Intro text on step 3 of Create Character."
+  },
+  "createCharacterHeaderTitle": "NEW CHARACTER",
+  "@createCharacterHeaderTitle": {
+    "description": "Header eyebrow in Create Character."
+  },
+  "createCharacterMatureTitle": "Mature character",
+  "@createCharacterMatureTitle": {
+    "description": "Title of the mature toggle card in Create Character."
+  },
+  "createCharacterMatureSubtitle": "Allows mature themes if you enable them in preferences. Also steers “Summon a draft”.",
+  "@createCharacterMatureSubtitle": {
+    "description": "Subtitle of the mature toggle card in Create Character."
+  },
+  "createCharacterSubmitButton": "Create & Chat",
+  "@createCharacterSubmitButton": {
+    "description": "Final CTA button in Create Character."
+  },
+  "forgeResubmitTitle": "Send it to be read again?",
+  "@forgeResubmitTitle": {
+    "description": "Dialog title when saving meaningful edits to a shared world."
+  },
+  "forgeResubmitBody": "Changes to a shared world are read again before it returns to Discover. You can keep playing it meanwhile.",
+  "@forgeResubmitBody": {
+    "description": "Dialog body when saving meaningful edits to a shared world."
+  },
+  "forgeResubmitConfirm": "Save and resubmit",
+  "@forgeResubmitConfirm": {
+    "description": "Confirm button in the resubmit confirmation dialog."
+  },
+  "forgeDiscardWorldTitle": "Leave this world unfinished?",
+  "@forgeDiscardWorldTitle": {
+    "description": "Discard dialog title in Forge World."
+  },
+  "forgeStepEssence": "THE ESSENCE",
+  "@forgeStepEssence": {
+    "description": "Step 1 heading in Forge World."
+  },
+  "forgeStepVoice": "ORACLE'S VOICE",
+  "@forgeStepVoice": {
+    "description": "Step 2 heading in Forge World."
+  },
+  "forgeStepLore": "ANCIENT LORE",
+  "@forgeStepLore": {
+    "description": "Step 3 heading in Forge World."
+  },
+  "forgeStepForces": "VITAL FORCES",
+  "@forgeStepForces": {
+    "description": "Step 4 heading in Forge World."
+  },
+  "forgeHeaderEditWorld": "EDIT WORLD",
+  "@forgeHeaderEditWorld": {
+    "description": "Header eyebrow in Forge World when editing an existing world."
+  },
+  "forgeHeaderForgeWorld": "FORGE WORLD",
+  "@forgeHeaderForgeWorld": {
+    "description": "Header eyebrow in Forge World when creating a new world."
+  },
+  "forgeSubmitButton": "FORGE THIS WORLD",
+  "@forgeSubmitButton": {
+    "description": "Final CTA button in Forge World."
+  },
+  "forgeEssenceIntro": "Define a full RPG setting. You'll shape its lore, scene threads, cast, and systems in the steps ahead.",
+  "@forgeEssenceIntro": {
+    "description": "Intro card text on step 0 (Essence) of Forge World."
+  },
+  "forgeWorldNameLabel": "World Name",
+  "@forgeWorldNameLabel": {
+    "description": "Label for the world name field."
+  },
+  "forgeWorldNameHint": "The name adventurers will know it by",
+  "@forgeWorldNameHint": {
+    "description": "Helper hint under the world name field."
+  },
+  "forgeWorldNamePlaceholder": "e.g. The Shattered Kingdoms, Veilborn...",
+  "@forgeWorldNamePlaceholder": {
+    "description": "Placeholder inside the world name field."
+  },
+  "forgeWorldDescLabel": "World Description",
+  "@forgeWorldDescLabel": {
+    "description": "Label for the world description field."
+  },
+  "forgeWorldDescHint": "A compelling summary shown to adventurers in the world browser",
+  "@forgeWorldDescHint": {
+    "description": "Helper hint under the world description field."
+  },
+  "forgeWorldDescPlaceholder": "Describe the world, its tone, and what kind of adventure awaits...",
+  "@forgeWorldDescPlaceholder": {
+    "description": "Placeholder inside the world description field."
+  },
+  "forgeWorldTypeHeading": "WORLD TYPE",
+  "@forgeWorldTypeHeading": {
+    "description": "Section heading for World Type on step 0 of Forge World."
+  },
+  "forgeWorldTypeSentientSubtitle": "A lead character with a mind of their own — the lore, scenes, cast, and systems still belong to the setting",
+  "@forgeWorldTypeSentientSubtitle": {
+    "description": "Subtitle for the Conscious Soul option in Forge World."
+  },
+  "forgeWorldTypeGameMasterSubtitle": "A neutral narrator who orchestrates the world and answers what players choose",
+  "@forgeWorldTypeGameMasterSubtitle": {
+    "description": "Subtitle for the Game Master option in Forge World."
+  },
+  "forgeContentHeading": "CONTENT",
+  "@forgeContentHeading": {
+    "description": "Section heading for Content on step 0 of Forge World."
+  },
+  "forgeMatureRealmTitle": "Mature Realm",
+  "@forgeMatureRealmTitle": {
+    "description": "Title of the mature realm toggle card in Forge World."
+  },
+  "forgeMatureRealmSubtitle": "Enables mature themes and content for players who have enabled it in their preferences",
+  "@forgeMatureRealmSubtitle": {
+    "description": "Subtitle of the mature realm toggle card in Forge World."
+  },
+  "forgePortraitIntro": "An optional portrait for your world — shown on its card and as the scene background. Drafted by “Summon a draft”, or write your own.",
+  "@forgePortraitIntro": {
+    "description": "Intro card text on step 4 (Portrait) of Forge World."
+  },
+  "forgeVoiceIntro": "The Oracle's Voice is how your world speaks — the narrator's personality, tone, rules, and the soul of the place.",
+  "@forgeVoiceIntro": {
+    "description": "Intro card text on step 1 (Voice) of Forge World."
+  },
+  "forgeVoiceTipsTitle": "Tips for a powerful voice",
+  "@forgeVoiceTipsTitle": {
+    "description": "Title of the tips box on step 1 of Forge World."
+  },
+  "forgeVoiceTipTone": "Describe the narrator's tone (grim, whimsical, epic...)",
+  "@forgeVoiceTipTone": {
+    "description": "First voice tip on step 1 of Forge World."
+  },
+  "forgeVoiceTipGenre": "State the genre and setting explicitly",
+  "@forgeVoiceTipGenre": {
+    "description": "Second voice tip on step 1 of Forge World."
+  },
+  "forgeVoiceTipFocus": "Say what this voice lingers on, and what it refuses",
+  "@forgeVoiceTipFocus": {
+    "description": "Third voice tip on step 1 of Forge World."
+  },
+  "forgeVoiceTipLaw": "Name any law of the land the voice must keep",
+  "@forgeVoiceTipLaw": {
+    "description": "Fourth voice tip on step 1 of Forge World."
+  },
+  "forgeOracleVoiceLabel": "Oracle's Voice",
+  "@forgeOracleVoiceLabel": {
+    "description": "Field label for the Oracle's Voice prompt."
+  },
+  "forgeOracleVoiceHint": "The voice they keep, from the first line to the last",
+  "@forgeOracleVoiceHint": {
+    "description": "Helper hint for the Oracle's Voice field."
+  },
+  "forgeOracleVoicePlaceholder": "Grim, sparing, and never cruel for sport. The land is old and the fires are low.",
+  "@forgeOracleVoicePlaceholder": {
+    "description": "Placeholder inside the Oracle's Voice field."
+  },
+  "forgeOpeningLineLabel": "Opening Line",
+  "@forgeOpeningLineLabel": {
+    "description": "Field label for the optional opening line."
+  },
+  "forgeOpeningLineHint": "Optional — the first thing said when a player enters. A greeting, or a scene that sets the stage. Leave blank to start on a clean slate.",
+  "@forgeOpeningLineHint": {
+    "description": "Helper hint for the opening line field."
+  },
+  "forgeOpeningLinePlaceholder": "e.g. \"You stand at the gates of Eldrath as rain begins to fall...\"",
+  "@forgeOpeningLinePlaceholder": {
+    "description": "Placeholder inside the opening line field."
+  },
+  "forgeLoreIntro": "The Ancient Lore is your world's foundational knowledge — history, geography, factions, mythology. Your narrator draws on it as an encyclopedia.",
+  "@forgeLoreIntro": {
+    "description": "Intro card text on step 2 (Lore) of Forge World."
+  },
+  "forgeLoreLabel": "Ancient Lore",
+  "@forgeLoreLabel": {
+    "description": "Field label for Ancient Lore."
+  },
+  "forgeLoreHint": "World history, lore, geography, factions, rules of magic...",
+  "@forgeLoreHint": {
+    "description": "Helper hint for Ancient Lore."
+  },
+  "forgeLorePlaceholder": "In the age before the Sundering, the realm of Eldrath was unified under...\n\nThe five great factions are...\n\nMagic in this world works by...",
+  "@forgeLorePlaceholder": {
+    "description": "Placeholder inside the Ancient Lore field."
+  },
+  "forgeStoryThreadsHeading": "STORY THREADS",
+  "@forgeStoryThreadsHeading": {
+    "description": "Section heading for Story Threads on step 2 of Forge World."
+  },
+  "forgeStoryThreadsSubtitle": "Tags that describe the kinds of scenes adventurers will encounter",
+  "@forgeStoryThreadsSubtitle": {
+    "description": "Subtitle under Story Threads."
+  },
+  "forgeAddThreadPlaceholder": "Add a thread (e.g. combat)",
+  "@forgeAddThreadPlaceholder": {
+    "description": "Placeholder for the custom scene tag input."
+  },
+  "forgeTagCombat": "combat",
+  "@forgeTagCombat": {
+    "description": "Suggested scene thread tag: combat."
+  },
+  "forgeTagDialogue": "dialogue",
+  "@forgeTagDialogue": {
+    "description": "Suggested scene thread tag: dialogue."
+  },
+  "forgeTagExploration": "exploration",
+  "@forgeTagExploration": {
+    "description": "Suggested scene thread tag: exploration."
+  },
+  "forgeTagMystery": "mystery",
+  "@forgeTagMystery": {
+    "description": "Suggested scene thread tag: mystery."
+  },
+  "forgeTagRomance": "romance",
+  "@forgeTagRomance": {
+    "description": "Suggested scene thread tag: romance."
+  },
+  "forgeTagHorror": "horror",
+  "@forgeTagHorror": {
+    "description": "Suggested scene thread tag: horror."
+  },
+  "forgeTagPolitics": "politics",
+  "@forgeTagPolitics": {
+    "description": "Suggested scene thread tag: politics."
+  },
+  "forgeTagMagic": "magic",
+  "@forgeTagMagic": {
+    "description": "Suggested scene thread tag: magic."
+  },
+  "forgeTagSurvival": "survival",
+  "@forgeTagSurvival": {
+    "description": "Suggested scene thread tag: survival."
+  },
+  "forgeTagStealth": "stealth",
+  "@forgeTagStealth": {
+    "description": "Suggested scene thread tag: stealth."
+  },
+  "forgeForcesIntro": "Vital Forces are the measurable attributes that track adventurer progress. Health, mana, honour — define any stats your world tracks.",
+  "@forgeForcesIntro": {
+    "description": "Intro card text on step 3 (Vital Forces) of Forge World."
+  },
+  "forgeForcesRequiredNotice": "At least one Vital Force is required — define health, mana, or any tracked stat before continuing.",
+  "@forgeForcesRequiredNotice": {
+    "description": "Notice explaining that at least one Vital Force is required."
+  },
+  "forgeQuickAddHeading": "QUICK ADD",
+  "@forgeQuickAddHeading": {
+    "description": "Heading above quick-add stat preset chips."
+  },
+  "forgePresetHealth": "Health",
+  "@forgePresetHealth": {
+    "description": "Quick-add stat preset label: Health."
+  },
+  "forgePresetMana": "Mana",
+  "@forgePresetMana": {
+    "description": "Quick-add stat preset label: Mana."
+  },
+  "forgePresetSanity": "Sanity",
+  "@forgePresetSanity": {
+    "description": "Quick-add stat preset label: Sanity."
+  },
+  "forgePresetHonour": "Honour",
+  "@forgePresetHonour": {
+    "description": "Quick-add stat preset label: Honour."
+  },
+  "forgePresetGold": "Gold",
+  "@forgePresetGold": {
+    "description": "Quick-add stat preset label: Gold."
+  },
+  "forgePresetStrength": "Strength",
+  "@forgePresetStrength": {
+    "description": "Quick-add stat preset label: Strength."
+  },
+  "forgeVitalForcesCount": "{count, plural, =1{1 VITAL FORCE} other{{count} VITAL FORCES}}",
+  "@forgeVitalForcesCount": {
+    "description": "Count heading above the list of added Vital Forces.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forgeAddCustomForce": "Add Custom Force",
+  "@forgeAddCustomForce": {
+    "description": "Button label to add a custom Vital Force."
+  },
+  "forgeFlagsHeading": "THINGS REMEMBERED",
+  "@forgeFlagsHeading": {
+    "description": "Section heading for story flags on step 3 of Forge World."
+  },
+  "forgeFlagsSubtitle": "Optional marks the story can set and later ask about — a door opened, a debt owed, a name learned.",
+  "@forgeFlagsSubtitle": {
+    "description": "Subtitle under Things Remembered."
+  },
+  "forgeAddFlagButton": "Add something to remember",
+  "@forgeAddFlagButton": {
+    "description": "Button label to add a new story flag."
+  },
+  "forgeFlagKindBoolShort": "bool",
+  "@forgeFlagKindBoolShort": {
+    "description": "Short type label for boolean flag."
+  },
+  "forgeFlagKindIntShort": "int",
+  "@forgeFlagKindIntShort": {
+    "description": "Short type label for integer flag."
+  },
+  "forgeFlagKindTextShort": "text",
+  "@forgeFlagKindTextShort": {
+    "description": "Short type label for string flag."
+  },
+  "forgeFlagMeta": "{type} · default: {value}",
+  "@forgeFlagMeta": {
+    "description": "Metadata line under a flag name showing its type and default value.",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forgeFlagSheetTitle": "Something to remember",
+  "@forgeFlagSheetTitle": {
+    "description": "Title of the flag editor bottom sheet."
+  },
+  "forgeFlagNameLabel": "Name (a short phrase is enough)",
+  "@forgeFlagNameLabel": {
+    "description": "Label for the flag name field."
+  },
+  "forgeFlagTypeBool": "Yes or no",
+  "@forgeFlagTypeBool": {
+    "description": "Dropdown option for boolean flag."
+  },
+  "forgeFlagTypeInt": "A number",
+  "@forgeFlagTypeInt": {
+    "description": "Dropdown option for integer flag."
+  },
+  "forgeFlagTypeString": "Words",
+  "@forgeFlagTypeString": {
+    "description": "Dropdown option for string flag."
+  },
+  "forgeFlagDefaultBoolLabel": "Starts as yes or no",
+  "@forgeFlagDefaultBoolLabel": {
+    "description": "Label for the default value field of a boolean flag."
+  },
+  "forgeFlagDefaultLabel": "Default value",
+  "@forgeFlagDefaultLabel": {
+    "description": "Label for the default value field of a non-boolean flag."
+  },
+  "forgeFieldDescriptionLabel": "Description",
+  "@forgeFieldDescriptionLabel": {
+    "description": "Label for a description field in the stat and flag editors."
+  },
+  "forgeFlagKeepButton": "Keep this",
+  "@forgeFlagKeepButton": {
+    "description": "Save button label in the flag editor bottom sheet."
+  },
+  "forgeStatRangeMeta": "{min} – {max}  ·  default: {value}",
+  "@forgeStatRangeMeta": {
+    "description": "Range and default line on a Vital Force card.",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "forgeStatAddDescription": "Add a description",
+  "@forgeStatAddDescription": {
+    "description": "Warning text on a Vital Force card when its description is empty."
+  },
+  "forgeStatNameRequired": "Name is required",
+  "@forgeStatNameRequired": {
+    "description": "Validation error in the Vital Force editor when name is empty."
+  },
+  "forgeStatSheetEditTitle": "Edit Vital Force",
+  "@forgeStatSheetEditTitle": {
+    "description": "Title of the Vital Force editor when editing."
+  },
+  "forgeStatSheetNewTitle": "New Vital Force",
+  "@forgeStatSheetNewTitle": {
+    "description": "Title of the Vital Force editor when creating."
+  },
+  "forgeStatNamePlaceholder": "health, mana, honour...",
+  "@forgeStatNamePlaceholder": {
+    "description": "Placeholder inside the Vital Force name field."
+  },
+  "forgeStatMinLabel": "Min",
+  "@forgeStatMinLabel": {
+    "description": "Label for the minimum stat value."
+  },
+  "forgeStatMaxLabel": "Max",
+  "@forgeStatMaxLabel": {
+    "description": "Label for the maximum stat value."
+  },
+  "forgeStatDefaultLabel": "Default",
+  "@forgeStatDefaultLabel": {
+    "description": "Label for the default stat value."
+  },
+  "forgeStatDescPlaceholder": "e.g. The life force of the adventurer",
+  "@forgeStatDescPlaceholder": {
+    "description": "Placeholder inside the Vital Force description field."
+  },
+  "forgeStatUpdateButton": "Update Force",
+  "@forgeStatUpdateButton": {
+    "description": "Submit button in the Vital Force editor when updating."
+  },
+  "forgeStatAddButton": "Add Force",
+  "@forgeStatAddButton": {
+    "description": "Submit button in the Vital Force editor when adding."
+  },
+  "forgeSummaryHeading": "READY TO FORGE",
+  "@forgeSummaryHeading": {
+    "description": "Heading of the review summary card on step 3 of Forge World."
+  },
+  "forgeSummaryStatusLabel": "Status",
+  "@forgeSummaryStatusLabel": {
+    "description": "Status row label in the Forge summary card."
+  },
+  "forgeSummaryContentLabel": "Content",
+  "@forgeSummaryContentLabel": {
+    "description": "Content row label in the Forge summary card."
+  },
+  "forgeSummaryContentStandard": "Standard",
+  "@forgeSummaryContentStandard": {
+    "description": "Value for standard (non-mature) content in the Forge summary card."
+  },
+  "forgeSummaryStatsLabel": "Stats",
+  "@forgeSummaryStatsLabel": {
+    "description": "Stats row label in the Forge summary card."
+  },
+  "forgeSummaryStatsNone": "None (narrative only)",
+  "@forgeSummaryStatsNone": {
+    "description": "Value when no stats are defined in the Forge summary card."
+  },
+  "forgeSummaryStatsDefined": "{count, plural, other{{count} defined}}",
+  "@forgeSummaryStatsDefined": {
+    "description": "Value showing how many stats are defined in the Forge summary card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forgeSummaryThreadsLabel": "Scene Threads",
+  "@forgeSummaryThreadsLabel": {
+    "description": "Scene Threads row label in the Forge summary card."
+  },
+  "forgeSummaryNone": "None",
+  "@forgeSummaryNone": {
+    "description": "Value when no scene threads are set in the Forge summary card."
+  },
+  "forgeSummaryFooterNew": "Your world will be saved as a draft. You can review and publish it from My Worlds.",
+  "@forgeSummaryFooterNew": {
+    "description": "Footer note in the Forge summary card when creating a new world."
+  },
+  "forgeSummaryFooterEdit": "Your changes will be saved to your world.",
+  "@forgeSummaryFooterEdit": {
+    "description": "Footer note in the Forge summary card when editing an existing world."
   }
 }

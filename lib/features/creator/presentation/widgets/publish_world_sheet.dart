@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/telemetry/telemetry.dart';
-import '../../../../../app/theme/nexus_theme.dart';
-import '../../../../../shared/models/world_template.dart';
-import '../../../../../shared/widgets/everlore_ring.dart';
-import '../../../../../shared/widgets/everlore_sheet.dart';
+import '../../../../shared/models/world_template.dart';
+import '../../../../shared/widgets/everlore_ring.dart';
+import '../../../../shared/widgets/everlore_sheet.dart';
 
 /// Modal sheet for publishing a world as private or public.
 ///
@@ -92,7 +93,7 @@ class PublishWorldSheetState extends State<PublishWorldSheet> {
         } else {
           setState(() {
             _isSubmitting = false;
-            _error = 'Could not publish right now. Please try again.';
+            _error = context.l10n.forgePublishError;
           });
           return;
         }
@@ -102,7 +103,7 @@ class PublishWorldSheetState extends State<PublishWorldSheet> {
       if (mounted) {
         setState(() {
           _isSubmitting = false;
-          _error = 'Could not publish right now. Please try again.';
+          _error = context.l10n.forgePublishError;
         });
       }
     }
@@ -110,25 +111,28 @@ class PublishWorldSheetState extends State<PublishWorldSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isGroup = widget.noun == 'group';
     final sheetTitle = isGroup
-        ? 'Who can join this group?'
-        : 'Who can enter this world?';
+        ? l10n.forgePublishGroupTitle
+        : l10n.forgePublishWorldTitle;
     final privateDesc = isGroup
-        ? 'Ready to chat now. Only you will see it.'
-        : 'Ready to play now. Only you will see it.';
-    final publicTitle = isGroup ? 'For everyone' : 'For every traveller';
+        ? l10n.forgePublishGroupPrivateDesc
+        : l10n.forgePublishWorldPrivateDesc;
+    final publicTitle = isGroup
+        ? l10n.forgePublishGroupPublicTitle
+        : l10n.forgePublishWorldPublicTitle;
     final publicDesc = isGroup
-        ? 'We read every shared group first, usually within a day. You can chat in it while you wait.'
-        : 'We read every shared world first, usually within a day. You can play it while you wait.';
+        ? l10n.forgePublishGroupPublicDesc
+        : l10n.forgePublishWorldPublicDesc;
 
     final String actionText;
     if (widget.choiceButtonLabels) {
       actionText = _selectedVisibility == 'public'
-          ? 'Share with everyone'
-          : 'Keep it just for me';
+          ? l10n.forgePublishActionShareEveryone
+          : l10n.forgePublishActionKeepPrivate;
     } else {
-      actionText = 'Publish';
+      actionText = l10n.myWorldsActionPublish;
     }
 
     return SafeArea(
@@ -150,14 +154,14 @@ class PublishWorldSheetState extends State<PublishWorldSheet> {
             ),
             const SizedBox(height: 4),
             Text(
-              'You can change this later.',
+              l10n.forgePublishChangeLater,
               style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
             ),
             const SizedBox(height: 20),
             _VisibilityOption(
               value: 'private',
               groupValue: _selectedVisibility,
-              title: 'Just for you',
+              title: l10n.myWorldsStatusPrivate,
               description: privateDesc,
               onTap: _isSubmitting
                   ? null
@@ -173,7 +177,7 @@ class PublishWorldSheetState extends State<PublishWorldSheet> {
               disabledNote: widget.allowPublic
                   ? null
                   : (widget.publicDisabledReason ??
-                        'Every person needs a face first.'),
+                        l10n.forgePublishNeedsFacesFallback),
               onTap: (_isSubmitting || !widget.allowPublic)
                   ? null
                   : () => setState(() => _selectedVisibility = 'public'),
