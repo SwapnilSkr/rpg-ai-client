@@ -481,7 +481,7 @@
   "playSettingsModeLabel": "MODO",
   "playSettingsArdentBlurb": "Ardiente sube la pasión. Las escenas para adultos solo aparecen en mundos para adultos y si permitiste contenido para adultos en tus ajustes.",
   "playSettingsVoiceLabel": "VOZ NARRATIVA",
-  "playSettingsWorldDefaultVoice": "Predeterminada del mundo — {voice}",
+  "playSettingsWorldDefaultVoice": "Del mundo — {voice}",
   "playSettingsNeutralVoice": "Neutra / sin voz predefinida",
   "playSettingsWorldDefaultBlurb": "Usa la voz original de este mundo. Tu elección solo afecta esta partida.",
   "playSettingsToneLabel": "TONO DE NARRACIÓN",

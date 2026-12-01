@@ -1774,7 +1774,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String playSettingsWorldDefaultVoice(String voice) {
-    return 'Predeterminada del mundo — $voice';
+    return 'Del mundo — $voice';
   }
 
   @override
