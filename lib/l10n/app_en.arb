@@ -2522,5 +2522,747 @@
   "playSave": "Save",
   "@playSave": {
     "description": "Save button label on the character edit sheet."
+  },
+  "relativeTimeYesterday": "yesterday",
+  "@relativeTimeYesterday": {
+    "description": "Relative time for 1 day ago in Keepsakes."
+  },
+  "relativeTimeMonthsAgo": "{count, plural, other{{count}mo ago}}",
+  "@relativeTimeMonthsAgo": {
+    "description": "Short relative time in months in Keepsakes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tomeTitle": "Lore Tome",
+  "@tomeTitle": {
+    "description": "Header title of the Lore Tome (Chronicle) screen."
+  },
+  "tomeTabOverview": "Overview",
+  "@tomeTabOverview": {
+    "description": "Overview tab pill in the Lore Tome header."
+  },
+  "tomeTabStory": "Story",
+  "@tomeTabStory": {
+    "description": "Story tab pill in the Lore Tome header."
+  },
+  "tomeTabArchive": "Archive",
+  "@tomeTabArchive": {
+    "description": "Archive tab pill in the Lore Tome header."
+  },
+  "tomeSwitchBonds": "Bonds",
+  "@tomeSwitchBonds": {
+    "description": "First segment of the People collection switch in the Lore Tome."
+  },
+  "tomeSwitchThreads": "Threads",
+  "@tomeSwitchThreads": {
+    "description": "Second segment of the People collection switch in the Lore Tome."
+  },
+  "tomeSwitchPlaces": "Places",
+  "@tomeSwitchPlaces": {
+    "description": "First segment of the World collection switch in the Lore Tome."
+  },
+  "tomeSwitchAlmanac": "Almanac",
+  "@tomeSwitchAlmanac": {
+    "description": "Second segment of the World collection switch in the Lore Tome."
+  },
+  "tomeEmptyEyebrow": "CHRONICLE",
+  "@tomeEmptyEyebrow": {
+    "description": "Uppercase eyebrow on generic Lore Tome empty states."
+  },
+  "tomeTimelineEmptyTitle": "No story yet",
+  "@tomeTimelineEmptyTitle": {
+    "description": "Empty state title on the Story tab."
+  },
+  "tomeTimelineEmptySubtitle": "Your adventures will be recorded here.",
+  "@tomeTimelineEmptySubtitle": {
+    "description": "Empty state subtitle on the Story tab."
+  },
+  "tomeAlmanacEmptyTitle": "No almanac yet",
+  "@tomeAlmanacEmptyTitle": {
+    "description": "Empty state title when the almanac has not loaded data yet."
+  },
+  "tomeAlmanacEmptySubtitle": "The days of your story will be charted here.",
+  "@tomeAlmanacEmptySubtitle": {
+    "description": "Empty state subtitle on the Almanac tab."
+  },
+  "tomePlacesEmptyTitle": "No places yet",
+  "@tomePlacesEmptyTitle": {
+    "description": "Empty state title when places data is null."
+  },
+  "tomePlacesEmptySubtitle": "The places your story visits will be remembered here.",
+  "@tomePlacesEmptySubtitle": {
+    "description": "Empty state subtitle on the Places tab."
+  },
+  "tomeBondsEmptyTitle": "No bonds yet",
+  "@tomeBondsEmptyTitle": {
+    "description": "Empty state title when bonds data is null."
+  },
+  "tomeBondsEmptySubtitle": "Where others stand with you will be charted here.",
+  "@tomeBondsEmptySubtitle": {
+    "description": "Empty state subtitle on the Bonds tab."
+  },
+  "tomeRecapEmptyTitle": "No recap yet",
+  "@tomeRecapEmptyTitle": {
+    "description": "Empty state title when recap data is null."
+  },
+  "tomeRecapEmptySubtitle": "Your story so far will be gathered here.",
+  "@tomeRecapEmptySubtitle": {
+    "description": "Empty state subtitle on the Overview tab."
+  },
+  "tomeThreadsEmptyTitle": "No threads yet",
+  "@tomeThreadsEmptyTitle": {
+    "description": "Empty state title when threads data is null."
+  },
+  "tomeThreadsEmptySubtitle": "Promises, debts, and open questions will gather here.",
+  "@tomeThreadsEmptySubtitle": {
+    "description": "Empty state subtitle on the Threads tab."
+  },
+  "tomeCharacterMemorySubtitle": "What they remember about you",
+  "@tomeCharacterMemorySubtitle": {
+    "description": "Subtitle under the character name on the character memory screen."
+  },
+  "tomeCharacterMemoryEyebrow": "REMEMBRANCE",
+  "@tomeCharacterMemoryEyebrow": {
+    "description": "Uppercase eyebrow on the character memory empty/error state."
+  },
+  "tomeCharacterMemoryEmptyTitle": "Their memories are still quiet",
+  "@tomeCharacterMemoryEmptyTitle": {
+    "description": "Empty/error state title on the character memory screen."
+  },
+  "tomeCharacterMemoryError": "Their memories stay their own for now.",
+  "@tomeCharacterMemoryError": {
+    "description": "Error message on the character memory screen."
+  },
+  "tomeCharacterMemoryEmpty": "{name} carries nothing of you yet.",
+  "@tomeCharacterMemoryEmpty": {
+    "description": "Empty message when a character has no recorded memories of the player.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tomeMemoryUnresolvedChip": "unresolved",
+  "@tomeMemoryUnresolvedChip": {
+    "description": "Chip label on an unresolved memory entry."
+  },
+  "tomeLocationJournalSubtitle": "What happened here before",
+  "@tomeLocationJournalSubtitle": {
+    "description": "Subtitle under the place name on the location journal screen."
+  },
+  "tomeLocationJournalEyebrow": "PLACE MEMORY",
+  "@tomeLocationJournalEyebrow": {
+    "description": "Uppercase eyebrow on the location journal empty/error state."
+  },
+  "tomeLocationJournalEmptyTitle": "This place keeps its silence",
+  "@tomeLocationJournalEmptyTitle": {
+    "description": "Empty/error state title on the location journal screen."
+  },
+  "tomeLocationJournalError": "The place keeps its silence for now.",
+  "@tomeLocationJournalError": {
+    "description": "Error message on the location journal screen."
+  },
+  "tomeLocationJournalEmpty": "Nothing has been recorded here yet.",
+  "@tomeLocationJournalEmpty": {
+    "description": "Empty message on the location journal screen."
+  },
+  "tomeLocationFactsHeading": "WHAT IS TRUE OF THIS PLACE",
+  "@tomeLocationFactsHeading": {
+    "description": "Section heading for permanent facts on the location journal screen."
+  },
+  "tomeLocationCurrentStateHeading": "HOW IT STANDS NOW",
+  "@tomeLocationCurrentStateHeading": {
+    "description": "Section heading for current state on the location journal screen."
+  },
+  "tomeLocationMemoriesHeading": "WHAT THIS PLACE HOLDS",
+  "@tomeLocationMemoriesHeading": {
+    "description": "Section heading for memories on the location journal screen."
+  },
+  "tomeLocationMomentsHeading": "MOMENTS HERE",
+  "@tomeLocationMomentsHeading": {
+    "description": "Section heading for events on the location journal screen."
+  },
+  "tomeAlmanacEyebrow": "ALMANAC",
+  "@tomeAlmanacEyebrow": {
+    "description": "Uppercase eyebrow on the Almanac empty state."
+  },
+  "tomeAlmanacNoDaysTitle": "No days marked yet",
+  "@tomeAlmanacNoDaysTitle": {
+    "description": "Empty state title inside AlmanacView when there are no dated events."
+  },
+  "tomeAlmanacNoDaysMessage": "As your story unfolds, its days and turning points will be recorded here.",
+  "@tomeAlmanacNoDaysMessage": {
+    "description": "Empty state message inside AlmanacView."
+  },
+  "tomeAlmanacUnrecordedTime": "Unrecorded time",
+  "@tomeAlmanacUnrecordedTime": {
+    "description": "Fallback date label when an almanac anchor has no formatted date."
+  },
+  "tomeAlmanacPresentMoment": "PRESENT MOMENT",
+  "@tomeAlmanacPresentMoment": {
+    "description": "Uppercase label on the current story-time card in AlmanacView."
+  },
+  "tomeAlmanacRealities": "REALITIES",
+  "@tomeAlmanacRealities": {
+    "description": "Uppercase section label above timeline branch chips in AlmanacView."
+  },
+  "tomeAlmanacSwitchTitle": "Step Into This Reality?",
+  "@tomeAlmanacSwitchTitle": {
+    "description": "Dialog title when confirming switching timeline branches."
+  },
+  "tomeAlmanacSwitchBody": "Your story will continue along \"{branchName}\". The path you are on now remains preserved, untouched.",
+  "@tomeAlmanacSwitchBody": {
+    "description": "Dialog body when confirming switching timeline branches.",
+    "placeholders": {
+      "branchName": {
+        "type": "String"
+      }
+    }
+  },
+  "tomeAlmanacSwitchStay": "Stay",
+  "@tomeAlmanacSwitchStay": {
+    "description": "Cancel button on the switch-reality dialog."
+  },
+  "tomeAlmanacSwitchConfirm": "Cross Over",
+  "@tomeAlmanacSwitchConfirm": {
+    "description": "Confirm button on the switch-reality dialog."
+  },
+  "tomeAlmanacTimePasses": "time passes — {label}",
+  "@tomeAlmanacTimePasses": {
+    "description": "Sub-line on an almanac event row when time advances.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "tomeBondsEyebrow": "RELATIONSHIPS",
+  "@tomeBondsEyebrow": {
+    "description": "Uppercase eyebrow on the Bonds empty state."
+  },
+  "tomeBondsFormingTitle": "Bonds are still forming",
+  "@tomeBondsFormingTitle": {
+    "description": "Empty state title inside BondsView."
+  },
+  "tomeBondsFormingMessage": "As you meet people and your choices matter to them, their feelings toward you will be charted here.",
+  "@tomeBondsFormingMessage": {
+    "description": "Empty state message inside BondsView."
+  },
+  "tomeBondsRepaint": "Repaint",
+  "@tomeBondsRepaint": {
+    "description": "Compact button to regenerate a character portrait in BondsView."
+  },
+  "tomeBondsPassedBetween": "WHAT PASSED BETWEEN YOU",
+  "@tomeBondsPassedBetween": {
+    "description": "Uppercase sub-heading above bond moments in BondsView."
+  },
+  "tomePlacesEyebrow": "LOCATION ATLAS",
+  "@tomePlacesEyebrow": {
+    "description": "Uppercase eyebrow on the Places empty state."
+  },
+  "tomePlacesEmptyAtlasTitle": "No places recorded yet",
+  "@tomePlacesEmptyAtlasTitle": {
+    "description": "Empty state title inside PlacesView."
+  },
+  "tomePlacesEmptyAtlasMessage": "When your journey carries you somewhere new, each place will remember what happened there.",
+  "@tomePlacesEmptyAtlasMessage": {
+    "description": "Empty state message inside PlacesView."
+  },
+  "tomePlacesYouAreHere": "YOU ARE HERE",
+  "@tomePlacesYouAreHere": {
+    "description": "Uppercase eyebrow on the current place banner in PlacesView."
+  },
+  "tomePlacesNotVisited": "Not yet visited",
+  "@tomePlacesNotVisited": {
+    "description": "Fallback subtitle for a place with no kind, moments, or echoes."
+  },
+  "tomePlacesMomentCount": "{count, plural, =1{{count} moment} other{{count} moments}}",
+  "@tomePlacesMomentCount": {
+    "description": "Moment count in a place row subtitle.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tomePlaceKindRegion": "Region",
+  "@tomePlaceKindRegion": {
+    "description": "Place kind label for region."
+  },
+  "tomePlaceKindSettlement": "Settlement",
+  "@tomePlaceKindSettlement": {
+    "description": "Place kind label for settlement."
+  },
+  "tomePlaceKindBuilding": "Building",
+  "@tomePlaceKindBuilding": {
+    "description": "Place kind label for building."
+  },
+  "tomePlaceKindArea": "Area",
+  "@tomePlaceKindArea": {
+    "description": "Place kind label for area."
+  },
+  "tomePlaceKindRoom": "Room",
+  "@tomePlaceKindRoom": {
+    "description": "Place kind label for room."
+  },
+  "tomeRecapEyebrow": "STORY SO FAR",
+  "@tomeRecapEyebrow": {
+    "description": "Uppercase eyebrow on the Recap empty state."
+  },
+  "tomeRecapBeginningTitle": "The tale is just beginning",
+  "@tomeRecapBeginningTitle": {
+    "description": "Empty state title inside RecapView."
+  },
+  "tomeRecapBeginningMessage": "Once a few scenes have passed, a living recap will be waiting here whenever you return.",
+  "@tomeRecapBeginningMessage": {
+    "description": "Empty state message inside RecapView."
+  },
+  "tomeRecapCardHeading": "THE STORY SO FAR",
+  "@tomeRecapCardHeading": {
+    "description": "Uppercase heading on the recap prose spine card."
+  },
+  "tomeRecapStillHanging": "STILL HANGING",
+  "@tomeRecapStillHanging": {
+    "description": "Uppercase section label for open threads in RecapView."
+  },
+  "tomeRecapWhereYouStand": "WHERE YOU STAND",
+  "@tomeRecapWhereYouStand": {
+    "description": "Uppercase section label for bonds in RecapView."
+  },
+  "tomeRecapTrustLabel": "trust",
+  "@tomeRecapTrustLabel": {
+    "description": "Lowercase trust spark label in RecapView."
+  },
+  "tomeRecapWarmthLabel": "warmth",
+  "@tomeRecapWarmthLabel": {
+    "description": "Lowercase warmth/affection spark label in RecapView."
+  },
+  "tomeThreadsEyebrow": "OPEN THREADS",
+  "@tomeThreadsEyebrow": {
+    "description": "Uppercase eyebrow on the Threads empty state."
+  },
+  "tomeThreadsEmptyListTitle": "Nothing is hanging yet",
+  "@tomeThreadsEmptyListTitle": {
+    "description": "Empty state title inside ThreadsView."
+  },
+  "tomeThreadsEmptyListMessage": "Promises made, debts owed, and unanswered questions will gather here when the story gives them weight.",
+  "@tomeThreadsEmptyListMessage": {
+    "description": "Empty state message inside ThreadsView."
+  },
+  "tomeThreadsUnresolvedHeading": "STILL UNRESOLVED",
+  "@tomeThreadsUnresolvedHeading": {
+    "description": "Uppercase section heading for open threads in ThreadsView."
+  },
+  "tomeThreadsResolvedHeading": "LAID TO REST",
+  "@tomeThreadsResolvedHeading": {
+    "description": "Uppercase section heading for resolved threads in ThreadsView."
+  },
+  "echoesEmptySearchTitle": "No matching echoes",
+  "@echoesEmptySearchTitle": {
+    "description": "Empty state title on the Archive tab when search/filters match nothing."
+  },
+  "echoesEmptyTitle": "No echoes yet",
+  "@echoesEmptyTitle": {
+    "description": "Empty state title on the Archive tab when there are no memories."
+  },
+  "echoesEmptySearchSubtitle": "Try a different search or clear the filters.",
+  "@echoesEmptySearchSubtitle": {
+    "description": "Empty state subtitle on the Archive tab when search/filters match nothing."
+  },
+  "echoesEmptySubtitle": "Memories from your journey will appear here.",
+  "@echoesEmptySubtitle": {
+    "description": "Empty state subtitle on the Archive tab when there are no memories."
+  },
+  "echoesDeleteDialogTitle": "Erase This Echo?",
+  "@echoesDeleteDialogTitle": {
+    "description": "Confirmation dialog title when deleting an echo."
+  },
+  "echoesDeleteDialogBody": "This memory will be permanently forgotten and lost from the world.",
+  "@echoesDeleteDialogBody": {
+    "description": "Confirmation dialog body when deleting an echo."
+  },
+  "echoesDeleteKeep": "Keep",
+  "@echoesDeleteKeep": {
+    "description": "Cancel button on the erase-echo dialog."
+  },
+  "echoesDeleteConfirm": "Erase",
+  "@echoesDeleteConfirm": {
+    "description": "Confirm button on the erase-echo dialog."
+  },
+  "echoesSearchHint": "Search echoes…",
+  "@echoesSearchHint": {
+    "description": "Hint text in the echoes search field."
+  },
+  "echoesFilterUnresolved": "Unresolved",
+  "@echoesFilterUnresolved": {
+    "description": "Filter chip for unresolved echoes."
+  },
+  "echoesFilterImportant": "Important",
+  "@echoesFilterImportant": {
+    "description": "Filter chip for high-importance echoes."
+  },
+  "echoesFilterRelationship": "Relationship",
+  "@echoesFilterRelationship": {
+    "description": "Filter chip for relationship echoes."
+  },
+  "echoesFilterPromise": "Promise",
+  "@echoesFilterPromise": {
+    "description": "Filter chip for promise echoes."
+  },
+  "echoesFilterObservation": "Observation",
+  "@echoesFilterObservation": {
+    "description": "Filter chip for observation echoes."
+  },
+  "echoesFilterEmotion": "Emotion",
+  "@echoesFilterEmotion": {
+    "description": "Filter chip for emotion echoes."
+  },
+  "echoesTypeBond": "Bond",
+  "@echoesTypeBond": {
+    "description": "Echo type badge/chip label for relationship."
+  },
+  "echoesTypeOath": "Oath",
+  "@echoesTypeOath": {
+    "description": "Echo type badge/chip label for promise."
+  },
+  "echoesTypeLore": "Lore",
+  "@echoesTypeLore": {
+    "description": "Echo type badge/chip label and filter chip for lore."
+  },
+  "echoesTypeSight": "Sight",
+  "@echoesTypeSight": {
+    "description": "Echo type badge/chip label for observation."
+  },
+  "echoesTypeFeeling": "Feeling",
+  "@echoesTypeFeeling": {
+    "description": "Echo type badge/chip label for emotion."
+  },
+  "echoesTypeSecret": "Secret",
+  "@echoesTypeSecret": {
+    "description": "Echo type badge/chip label and filter chip for secret."
+  },
+  "echoesEditTitle": "Edit Echo",
+  "@echoesEditTitle": {
+    "description": "Dialog title for editing an echo."
+  },
+  "echoesEditMemoryLabel": "Memory",
+  "@echoesEditMemoryLabel": {
+    "description": "Field label for memory text in the edit echo dialog."
+  },
+  "echoesEditMemoryHint": "What was remembered...",
+  "@echoesEditMemoryHint": {
+    "description": "Hint text for memory text in the edit echo dialog."
+  },
+  "echoesEditTypeLabel": "Type",
+  "@echoesEditTypeLabel": {
+    "description": "Section label for memory type in the edit echo dialog."
+  },
+  "echoesEditImportanceLabel": "Importance",
+  "@echoesEditImportanceLabel": {
+    "description": "Section label for importance stars in the edit echo dialog."
+  },
+  "echoesEditSave": "Save Echo",
+  "@echoesEditSave": {
+    "description": "Save button in the edit echo dialog."
+  },
+  "echoesCardFaded": "Faded — no longer active",
+  "@echoesCardFaded": {
+    "description": "Footer label on an archived memory card."
+  },
+  "keepsakesTitle": "Keepsakes",
+  "@keepsakesTitle": {
+    "description": "Top bar title on the Keepsakes tab."
+  },
+  "keepsakesEndOfList": "That's everything you've kept.",
+  "@keepsakesEndOfList": {
+    "description": "Closing line at the end of the Keepsakes list."
+  },
+  "keepsakesPictureAnother": "Picture another moment",
+  "@keepsakesPictureAnother": {
+    "description": "Nudge button at the end of a short Keepsakes list."
+  },
+  "keepsakesPagingError": "Couldn't reach the rest.",
+  "@keepsakesPagingError": {
+    "description": "Error copy when loading the next page of Keepsakes fails."
+  },
+  "keepsakesTryAgain": "Try again",
+  "@keepsakesTryAgain": {
+    "description": "Retry button on Keepsakes error states."
+  },
+  "keepsakesEmptyPicturesTitle": "No pictures yet",
+  "@keepsakesEmptyPicturesTitle": {
+    "description": "Empty state title when the Pictures filter has no items."
+  },
+  "keepsakesEmptyPicturesBody": "No pictures yet. Long-press a moment and choose Picture this.",
+  "@keepsakesEmptyPicturesBody": {
+    "description": "Empty state body when the Pictures filter has no items."
+  },
+  "keepsakesEmptyFilmsTitle": "No films yet",
+  "@keepsakesEmptyFilmsTitle": {
+    "description": "Empty state title when the Films filter has no items."
+  },
+  "keepsakesEmptyFilmsBody": "No films yet. Long-press a moment and choose Film this, or long-press a spoken line.",
+  "@keepsakesEmptyFilmsBody": {
+    "description": "Empty state body when the Films filter has no items."
+  },
+  "keepsakesEmptyFacesTitle": "No faces yet",
+  "@keepsakesEmptyFacesTitle": {
+    "description": "Empty state title when the Faces filter has no items."
+  },
+  "keepsakesEmptyFacesBody": "No faces yet. They appear when you picture or film the people in your stories.",
+  "@keepsakesEmptyFacesBody": {
+    "description": "Empty state body when the Faces filter has no items."
+  },
+  "keepsakesEmptyAllTitle": "Nothing kept yet",
+  "@keepsakesEmptyAllTitle": {
+    "description": "Empty state title when the player has no Keepsakes."
+  },
+  "keepsakesShowAll": "Show all",
+  "@keepsakesShowAll": {
+    "description": "Button to reset the Keepsakes filter to All."
+  },
+  "keepsakesEmptyWithSavesBody": "Long-press any moment in a story to picture it or film it. What you make gathers here.",
+  "@keepsakesEmptyWithSavesBody": {
+    "description": "Empty state body when the player has saves but no Keepsakes yet."
+  },
+  "keepsakesOpenRealms": "Open your realms",
+  "@keepsakesOpenRealms": {
+    "description": "CTA button to go to Realms from empty Keepsakes."
+  },
+  "keepsakesEmptyNoSavesBody": "Begin a story, then picture or film the moments worth keeping.",
+  "@keepsakesEmptyNoSavesBody": {
+    "description": "Empty state body when the player has no saves and no Keepsakes."
+  },
+  "keepsakesFindWorld": "Find a world",
+  "@keepsakesFindWorld": {
+    "description": "CTA button to go to Explore from empty Keepsakes."
+  },
+  "keepsakesErrorTitle": "Out of reach",
+  "@keepsakesErrorTitle": {
+    "description": "Error title when initial Keepsakes load fails."
+  },
+  "keepsakesErrorBody": "Your keepsakes are out of reach. Check your connection and try again.",
+  "@keepsakesErrorBody": {
+    "description": "Error body when initial Keepsakes load fails."
+  },
+  "keepsakesFadedTile": "This keepsake has faded",
+  "@keepsakesFadedTile": {
+    "description": "Fallback text on a faded Keepsake media tile."
+  },
+  "keepsakesRemoveTitle": "Remove from Keepsakes",
+  "@keepsakesRemoveTitle": {
+    "description": "Menu option and confirmation title for hiding a Keepsake."
+  },
+  "keepsakesRemoveBody": "This hides this piece from your Keepsakes. It stays in your story.",
+  "@keepsakesRemoveBody": {
+    "description": "Confirmation body for hiding a Keepsake."
+  },
+  "keepsakesRemoveConfirm": "Remove",
+  "@keepsakesRemoveConfirm": {
+    "description": "Confirm button for hiding a Keepsake."
+  },
+  "keepsakesCaptionMore": "more",
+  "@keepsakesCaptionMore": {
+    "description": "Expand link under a truncated Keepsake caption."
+  },
+  "keepsakesReturnToMoment": "Return to this moment",
+  "@keepsakesReturnToMoment": {
+    "description": "Action button to jump back to the story turn of a Keepsake."
+  },
+  "keepsakesOpenTheirCard": "Open their card",
+  "@keepsakesOpenTheirCard": {
+    "description": "Action button on a portrait Keepsake to open the character's memory screen."
+  },
+  "keepsakesStoryNoLongerHere": "A story no longer here",
+  "@keepsakesStoryNoLongerHere": {
+    "description": "Fallback world title when the Keepsake's world was deleted."
+  },
+  "keepsakesStoryFallback": "A story",
+  "@keepsakesStoryFallback": {
+    "description": "Fallback world title when a Keepsake's world has an empty title."
+  },
+  "keepsakesFilterPictures": "Pictures",
+  "@keepsakesFilterPictures": {
+    "description": "Pictures filter pill on Keepsakes."
+  },
+  "keepsakesFilterFilms": "Films",
+  "@keepsakesFilterFilms": {
+    "description": "Films filter pill on Keepsakes."
+  },
+  "keepsakesFilterFaces": "Faces",
+  "@keepsakesFilterFaces": {
+    "description": "Faces filter pill on Keepsakes."
+  },
+  "keepsakesFeedViewTooltip": "Feed view",
+  "@keepsakesFeedViewTooltip": {
+    "description": "Tooltip for switching Keepsakes to feed mode."
+  },
+  "keepsakesGridViewTooltip": "Grid view",
+  "@keepsakesGridViewTooltip": {
+    "description": "Tooltip for switching Keepsakes to grid mode."
+  },
+  "personasTitle": "Personas",
+  "@personasTitle": {
+    "description": "Top bar title on the Personas screen."
+  },
+  "personasSubtitleEmpty": "Saved identities",
+  "@personasSubtitleEmpty": {
+    "description": "Top bar subtitle on Personas when total is zero."
+  },
+  "personasSavedIdentitiesCount": "{count, plural, other{{count} saved identities}}",
+  "@personasSavedIdentitiesCount": {
+    "description": "Top bar subtitle on Personas when total is non-zero.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "personasSearchLabel": "Search personas",
+  "@personasSearchLabel": {
+    "description": "Tooltip and hint text for searching personas."
+  },
+  "personasNewButton": "New persona",
+  "@personasNewButton": {
+    "description": "Pill button to create a new persona when the list is non-empty."
+  },
+  "personasLoadError": "Could not load personas.",
+  "@personasLoadError": {
+    "description": "Error message when loading personas fails."
+  },
+  "personasEmptySearch": "No personas match that search.",
+  "@personasEmptySearch": {
+    "description": "Empty state message when persona search has no results."
+  },
+  "personasEmpty": "No personas yet.",
+  "@personasEmpty": {
+    "description": "Fallback empty state text when there are no personas."
+  },
+  "personasCreateButton": "Create persona",
+  "@personasCreateButton": {
+    "description": "Primary button on the empty Personas screen."
+  },
+  "personasGiveFace": "Give yourself a face",
+  "@personasGiveFace": {
+    "description": "Action link on a persona card to generate its portrait."
+  },
+  "personasEmptyEyebrow": "PERSONA VAULT",
+  "@personasEmptyEyebrow": {
+    "description": "Uppercase eyebrow on the initial empty Personas state."
+  },
+  "personasErrorEyebrow": "CONNECTION LOST",
+  "@personasErrorEyebrow": {
+    "description": "Uppercase eyebrow on the Personas error/no-match state."
+  },
+  "personasEmptyTitle": "Who will you become?",
+  "@personasEmptyTitle": {
+    "description": "Title on the initial empty Personas state."
+  },
+  "personasErrorTitle": "Your personas are out of reach",
+  "@personasErrorTitle": {
+    "description": "Title on the Personas error state."
+  },
+  "personasEmptyMessage": "Create a reusable identity for your journeys. Your name, voice, and story begin here.",
+  "@personasEmptyMessage": {
+    "description": "Message on the initial empty Personas state."
+  },
+  "personasEditorNewTitle": "New Persona",
+  "@personasEditorNewTitle": {
+    "description": "Sheet title when creating a persona."
+  },
+  "personasEditorEditTitle": "Edit Persona",
+  "@personasEditorEditTitle": {
+    "description": "Sheet title when editing a persona."
+  },
+  "personasEditorNewSubtitle": "A reusable identity for your journeys.",
+  "@personasEditorNewSubtitle": {
+    "description": "Sheet subtitle when creating a persona."
+  },
+  "personasEditorEditSubtitle": "Refine the identity carried into your journeys.",
+  "@personasEditorEditSubtitle": {
+    "description": "Sheet subtitle when editing a persona."
+  },
+  "personasFieldNameHint": "The name you want to be known by",
+  "@personasFieldNameHint": {
+    "description": "Hint text for the persona name field."
+  },
+  "personasFieldIdentityLabel": "IDENTITY",
+  "@personasFieldIdentityLabel": {
+    "description": "Uppercase section label for persona gender chips."
+  },
+  "personasFieldAgeLabel": "Age",
+  "@personasFieldAgeLabel": {
+    "description": "Field label for persona age."
+  },
+  "personasFieldAgeHint": "Optional · 13–120",
+  "@personasFieldAgeHint": {
+    "description": "Hint text for persona age."
+  },
+  "personasFieldEssenceLabel": "Persona essence",
+  "@personasFieldEssenceLabel": {
+    "description": "Field label for persona description."
+  },
+  "personasFieldEssenceHint": "A few traits, a voice, or a past they carry.",
+  "@personasFieldEssenceHint": {
+    "description": "Hint text for persona description."
+  },
+  "personasFieldEssenceHelper": "This helps a world recognize who you are.",
+  "@personasFieldEssenceHelper": {
+    "description": "Helper text for persona description."
+  },
+  "personasFieldNotesLabel": "Private notes",
+  "@personasFieldNotesLabel": {
+    "description": "Field label for persona private notes."
+  },
+  "personasFieldNotesHint": "Anything else you want remembered.",
+  "@personasFieldNotesHint": {
+    "description": "Hint text for persona private notes."
+  },
+  "personasFieldNotesHelper": "Optional details for future journeys.",
+  "@personasFieldNotesHelper": {
+    "description": "Helper text for persona private notes."
+  },
+  "personasEditorSaving": "Saving persona…",
+  "@personasEditorSaving": {
+    "description": "Button label while saving a persona."
+  },
+  "personasEditorSave": "Save persona",
+  "@personasEditorSave": {
+    "description": "Button label to save a persona."
+  },
+  "personasFieldRequired": "REQUIRED",
+  "@personasFieldRequired": {
+    "description": "Uppercase badge on a required persona form field."
+  },
+  "personasFieldOptional": "OPTIONAL",
+  "@personasFieldOptional": {
+    "description": "Uppercase badge on an optional persona form field."
+  },
+  "mediaSpeaking": "Speaking",
+  "@mediaSpeaking": {
+    "description": "Label on the floating audio mini-player while a spoken line plays."
+  },
+  "mediaTakingShape": "Taking shape…",
+  "@mediaTakingShape": {
+    "description": "Placeholder label while media or a portrait is generating."
+  },
+  "mediaTapToTryAgain": "Tap to try again",
+  "@mediaTapToTryAgain": {
+    "description": "Overlay prompt on a failed video thumbnail or player."
+  },
+  "mediaViewerBarrierLabel": "Media viewer",
+  "@mediaViewerBarrierLabel": {
+    "description": "Accessibility barrier label for the fullscreen media viewer."
+  },
+  "mediaSpokenHearIt": "Hear it",
+  "@mediaSpokenHearIt": {
+    "description": "Spoken-line menu item to play voice audio."
+  },
+  "mediaSpokenSeeThemSayIt": "See them say it",
+  "@mediaSpokenSeeThemSayIt": {
+    "description": "Spoken-line menu item to generate a line film."
   }
 }

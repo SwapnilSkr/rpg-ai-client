@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/page_skeletons.dart';
 import '../data/chronicle_repository.dart';
@@ -39,11 +40,15 @@ class _LocationJournalScreenState extends State<LocationJournalScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: Column(
         children: [
-          _Header(placeName: widget.placeName),
+          _Header(
+            placeName: widget.placeName,
+            subtitle: l10n.tomeLocationJournalSubtitle,
+          ),
           Expanded(
             child: FutureBuilder<LocationJournal>(
               future: _future,
@@ -55,16 +60,16 @@ class _LocationJournalScreenState extends State<LocationJournalScreen> {
                   );
                 }
                 if (snap.hasError || !snap.hasData) {
-                  return _message('The place keeps its silence for now.');
+                  return _message(l10n, l10n.tomeLocationJournalError);
                 }
                 final journal = snap.data!;
                 if (journal.events.isEmpty &&
                     journal.memories.isEmpty &&
                     journal.permanentFacts.isEmpty &&
                     journal.currentState.isEmpty) {
-                  return _message('Nothing has been recorded here yet.');
+                  return _message(l10n, l10n.tomeLocationJournalEmpty);
                 }
-                return _JournalBody(journal: journal);
+                return _JournalBody(journal: journal, l10n: l10n);
               },
             ),
           ),
@@ -73,10 +78,10 @@ class _LocationJournalScreenState extends State<LocationJournalScreen> {
     );
   }
 
-  Widget _message(String text) => EverloreEmptyState(
+  Widget _message(AppLocalizations l10n, String text) => EverloreEmptyState(
     icon: Icons.place_outlined,
-    eyebrow: 'PLACE MEMORY',
-    title: 'This place keeps its silence',
+    eyebrow: l10n.tomeLocationJournalEyebrow,
+    title: l10n.tomeLocationJournalEmptyTitle,
     message: text,
     accent: EverloreTheme.aether,
     compact: true,
@@ -86,7 +91,8 @@ class _LocationJournalScreenState extends State<LocationJournalScreen> {
 
 class _Header extends StatelessWidget {
   final String placeName;
-  const _Header({required this.placeName});
+  final String subtitle;
+  const _Header({required this.placeName, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +133,7 @@ class _Header extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'What happened here before',
+                      subtitle,
                       style: TextStyle(
                         color: EverloreTheme.ash.withValues(alpha: 0.8),
                         fontSize: 12,
@@ -146,7 +152,8 @@ class _Header extends StatelessWidget {
 
 class _JournalBody extends StatelessWidget {
   final LocationJournal journal;
-  const _JournalBody({required this.journal});
+  final AppLocalizations l10n;
+  const _JournalBody({required this.journal, required this.l10n});
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +163,7 @@ class _JournalBody extends StatelessWidget {
         if (journal.permanentFacts.isNotEmpty) ...[
           _SectionLabel(
             icon: Icons.menu_book,
-            label: 'WHAT IS TRUE OF THIS PLACE',
+            label: l10n.tomeLocationFactsHeading,
           ),
           const SizedBox(height: 12),
           for (final f in journal.permanentFacts)
@@ -168,7 +175,10 @@ class _JournalBody extends StatelessWidget {
           const SizedBox(height: 24),
         ],
         if (journal.currentState.isNotEmpty) ...[
-          _SectionLabel(icon: Icons.change_history, label: 'HOW IT STANDS NOW'),
+          _SectionLabel(
+            icon: Icons.change_history,
+            label: l10n.tomeLocationCurrentStateHeading,
+          ),
           const SizedBox(height: 12),
           for (final s in journal.currentState)
             _CanonTile(
@@ -179,13 +189,19 @@ class _JournalBody extends StatelessWidget {
           const SizedBox(height: 24),
         ],
         if (journal.memories.isNotEmpty) ...[
-          _SectionLabel(icon: Icons.bookmark, label: 'WHAT THIS PLACE HOLDS'),
+          _SectionLabel(
+            icon: Icons.bookmark,
+            label: l10n.tomeLocationMemoriesHeading,
+          ),
           const SizedBox(height: 12),
           for (final m in journal.memories) _MemoryTile(memory: m),
           const SizedBox(height: 24),
         ],
         if (journal.events.isNotEmpty) ...[
-          _SectionLabel(icon: Icons.timeline, label: 'MOMENTS HERE'),
+          _SectionLabel(
+            icon: Icons.timeline,
+            label: l10n.tomeLocationMomentsHeading,
+          ),
           const SizedBox(height: 12),
           for (final e in journal.events) _EventTile(event: e),
         ],

@@ -5,6 +5,7 @@ import '../../../core/guide/guide_anchor.dart';
 import '../../../core/guide/guide_flows.dart';
 import '../../../core/guide/guide_ids.dart';
 import '../../../core/guide/guide_trigger.dart';
+import '../../../core/l10n/l10n.dart';
 import '../state/chronicle_cubit.dart';
 import 'widgets/memory_card.dart';
 import 'widgets/edit_dialog.dart';
@@ -170,11 +171,12 @@ class _ChronicleViewState extends State<_ChronicleView> {
   }
 
   Widget _buildTimeline(BuildContext context, ChronicleState state) {
+    final l10n = context.l10n;
     if (state.events.isEmpty) {
       return _EmptyState(
         icon: Icons.history_edu,
-        title: 'No story yet',
-        subtitle: 'Your adventures will be recorded here.',
+        title: l10n.tomeTimelineEmptyTitle,
+        subtitle: l10n.tomeTimelineEmptySubtitle,
       );
     }
 
@@ -211,6 +213,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
   }
 
   Widget _buildEchoes(BuildContext context, ChronicleState state) {
+    final l10n = context.l10n;
     final filtersActive =
         state.memoryQuery.isNotEmpty ||
         state.memoryType.isNotEmpty ||
@@ -226,10 +229,12 @@ class _ChronicleViewState extends State<_ChronicleView> {
                   icon: filtersActive
                       ? Icons.search_off
                       : Icons.bookmark_border,
-                  title: filtersActive ? 'No matching echoes' : 'No echoes yet',
+                  title: filtersActive
+                      ? l10n.echoesEmptySearchTitle
+                      : l10n.echoesEmptyTitle,
                   subtitle: filtersActive
-                      ? 'Try a different search or clear the filters.'
-                      : 'Memories from your journey will appear here.',
+                      ? l10n.echoesEmptySearchSubtitle
+                      : l10n.echoesEmptySubtitle,
                 )
               : _echoesList(context, state),
         ),
@@ -238,6 +243,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
   }
 
   Widget _echoesList(BuildContext context, ChronicleState state) {
+    final l10n = context.l10n;
     return RefreshIndicator(
       color: EverloreTheme.gold,
       backgroundColor: EverloreTheme.void2,
@@ -254,6 +260,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
                 final memory = state.memories[index];
                 return MemoryCard(
                   memory: memory,
+                  l10n: l10n,
                   onEdit: () async {
                     final result = await showDialog<Map<String, dynamic>>(
                       context: context,
@@ -296,10 +303,11 @@ class _ChronicleViewState extends State<_ChronicleView> {
   Widget _buildAlmanac(BuildContext context, ChronicleState state) {
     final calendar = state.calendar;
     if (calendar == null) {
+      final l10n = context.l10n;
       return _EmptyState(
         icon: Icons.event_note,
-        title: 'No almanac yet',
-        subtitle: 'The days of your story will be charted here.',
+        title: l10n.tomeAlmanacEmptyTitle,
+        subtitle: l10n.tomeAlmanacEmptySubtitle,
       );
     }
     return AlmanacView(data: calendar);
@@ -308,10 +316,11 @@ class _ChronicleViewState extends State<_ChronicleView> {
   Widget _buildPlaces(BuildContext context, ChronicleState state) {
     final locations = state.locations;
     if (locations == null) {
+      final l10n = context.l10n;
       return _EmptyState(
         icon: Icons.map_outlined,
-        title: 'No places yet',
-        subtitle: 'The places your story visits will be remembered here.',
+        title: l10n.tomePlacesEmptyTitle,
+        subtitle: l10n.tomePlacesEmptySubtitle,
       );
     }
     return PlacesView(
@@ -323,10 +332,11 @@ class _ChronicleViewState extends State<_ChronicleView> {
   Widget _buildBonds(BuildContext context, ChronicleState state) {
     final bonds = state.bonds;
     if (bonds == null) {
+      final l10n = context.l10n;
       return _EmptyState(
         icon: Icons.favorite_border,
-        title: 'No bonds yet',
-        subtitle: 'Where others stand with you will be charted here.',
+        title: l10n.tomeBondsEmptyTitle,
+        subtitle: l10n.tomeBondsEmptySubtitle,
       );
     }
     return BondsView(
@@ -338,10 +348,11 @@ class _ChronicleViewState extends State<_ChronicleView> {
   Widget _buildRecap(BuildContext context, ChronicleState state) {
     final recap = state.recap;
     if (recap == null) {
+      final l10n = context.l10n;
       return _EmptyState(
         icon: Icons.auto_stories,
-        title: 'No recap yet',
-        subtitle: 'Your story so far will be gathered here.',
+        title: l10n.tomeRecapEmptyTitle,
+        subtitle: l10n.tomeRecapEmptySubtitle,
       );
     }
     return RecapView(data: recap);
@@ -350,16 +361,18 @@ class _ChronicleViewState extends State<_ChronicleView> {
   Widget _buildThreads(BuildContext context, ChronicleState state) {
     final threads = state.threads;
     if (threads == null) {
+      final l10n = context.l10n;
       return _EmptyState(
         icon: Icons.flag_outlined,
-        title: 'No threads yet',
-        subtitle: 'Promises, debts, and open questions will gather here.',
+        title: l10n.tomeThreadsEmptyTitle,
+        subtitle: l10n.tomeThreadsEmptySubtitle,
       );
     }
     return ThreadsView(data: threads);
   }
 
   Widget _buildPeople(BuildContext context, ChronicleState state) {
+    final l10n = context.l10n;
     final showBonds = state.activeTab == ChronicleTab.bonds;
     // Just-in-time: the Bonds/Threads split only exists once you are inside
     // this tab, so it is explained here rather than in the tab tour.
@@ -370,8 +383,8 @@ class _ChronicleViewState extends State<_ChronicleView> {
           GuideAnchor(
             id: GuideIds.chroniclePeopleToggle,
             child: _CollectionSwitch(
-              first: 'Bonds',
-              second: 'Threads',
+              first: l10n.tomeSwitchBonds,
+              second: l10n.tomeSwitchThreads,
               firstActive: showBonds,
               onFirst: () =>
                   context.read<ChronicleCubit>().switchTab(ChronicleTab.bonds),
@@ -391,6 +404,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
   }
 
   Widget _buildWorld(BuildContext context, ChronicleState state) {
+    final l10n = context.l10n;
     final showPlaces = state.activeTab == ChronicleTab.places;
     return GuideOnEnter(
       flow: GuideFlows.chronicleWorld,
@@ -399,8 +413,8 @@ class _ChronicleViewState extends State<_ChronicleView> {
           GuideAnchor(
             id: GuideIds.chronicleWorldToggle,
             child: _CollectionSwitch(
-              first: 'Places',
-              second: 'Almanac',
+              first: l10n.tomeSwitchPlaces,
+              second: l10n.tomeSwitchAlmanac,
               firstActive: showPlaces,
               onFirst: () =>
                   context.read<ChronicleCubit>().switchTab(ChronicleTab.places),
@@ -420,6 +434,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
   }
 
   void _confirmDelete(BuildContext context, String memoryId) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -428,20 +443,20 @@ class _ChronicleViewState extends State<_ChronicleView> {
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: EverloreTheme.goldDim.withValues(alpha: 0.3)),
         ),
-        title: const Text(
-          'Erase This Echo?',
-          style: TextStyle(color: EverloreTheme.parchment, fontSize: 18),
+        title: Text(
+          l10n.echoesDeleteDialogTitle,
+          style: const TextStyle(color: EverloreTheme.parchment, fontSize: 18),
         ),
-        content: const Text(
-          'This memory will be permanently forgotten and lost from the world.',
-          style: TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
+        content: Text(
+          l10n.echoesDeleteDialogBody,
+          style: const TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text(
-              'Keep',
-              style: TextStyle(color: EverloreTheme.ash),
+            child: Text(
+              l10n.echoesDeleteKeep,
+              style: const TextStyle(color: EverloreTheme.ash),
             ),
           ),
           TextButton(
@@ -449,9 +464,9 @@ class _ChronicleViewState extends State<_ChronicleView> {
               Navigator.pop(ctx);
               context.read<ChronicleCubit>().deleteMemory(memoryId);
             },
-            child: const Text(
-              'Erase',
-              style: TextStyle(color: EverloreTheme.crimson),
+            child: Text(
+              l10n.echoesDeleteConfirm,
+              style: const TextStyle(color: EverloreTheme.crimson),
             ),
           ),
         ],
@@ -508,6 +523,7 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final activeTab = widget.activeTab;
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -556,16 +572,20 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
                         size: 20,
                       ),
                       const SizedBox(width: 8),
-                      const Text(
-                        'Lore Tome',
-                        style: TextStyle(
-                          color: EverloreTheme.parchment,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.3,
+                      Expanded(
+                        child: Text(
+                          l10n.tomeTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: EverloreTheme.parchment,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                          ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       Material(
                         color: EverloreTheme.void0.withValues(alpha: 0.46),
                         shape: const CircleBorder(),
@@ -596,7 +616,7 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
                         key: _tabKeys[0],
                         id: GuideIds.chronicleOverview,
                         child: _TabButton(
-                          label: 'Overview',
+                          label: l10n.tomeTabOverview,
                           icon: Icons.auto_stories,
                           active: activeTab == ChronicleTab.recap,
                           onTap: () => context.read<ChronicleCubit>().switchTab(
@@ -609,7 +629,7 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
                         key: _tabKeys[1],
                         id: GuideIds.chronicleStory,
                         child: _TabButton(
-                          label: 'Story',
+                          label: l10n.tomeTabStory,
                           icon: Icons.timeline,
                           active: activeTab == ChronicleTab.timeline,
                           onTap: () => context.read<ChronicleCubit>().switchTab(
@@ -622,7 +642,7 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
                         key: _tabKeys[2],
                         id: GuideIds.chroniclePeople,
                         child: _TabButton(
-                          label: 'People',
+                          label: l10n.playThoughtsPeople,
                           icon: Icons.people_alt_outlined,
                           active:
                               activeTab == ChronicleTab.bonds ||
@@ -637,7 +657,7 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
                         key: _tabKeys[3],
                         id: GuideIds.chronicleWorld,
                         child: _TabButton(
-                          label: 'World',
+                          label: l10n.exploreKindWorld,
                           icon: Icons.public_outlined,
                           active:
                               activeTab == ChronicleTab.places ||
@@ -652,7 +672,7 @@ class _ChronicleHeaderState extends State<_ChronicleHeader> {
                         key: _tabKeys[4],
                         id: GuideIds.chronicleArchive,
                         child: _TabButton(
-                          label: 'Archive',
+                          label: l10n.tomeTabArchive,
                           icon: Icons.bookmark_outline,
                           active: activeTab == ChronicleTab.memories,
                           onTap: () => context.read<ChronicleCubit>().switchTab(
@@ -798,7 +818,7 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return EverloreEmptyState(
       icon: icon,
-      eyebrow: 'CHRONICLE',
+      eyebrow: context.l10n.tomeEmptyEyebrow,
       title: title,
       message: subtitle,
       accent: EverloreTheme.gold,

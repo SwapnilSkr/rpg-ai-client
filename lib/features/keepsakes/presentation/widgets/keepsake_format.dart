@@ -1,18 +1,26 @@
+import '../../../../l10n/gen/app_localizations.dart';
+import '../../../../l10n/gen/app_localizations_en.dart';
 import '../../models/keepsake_item.dart';
 
 // Shared wording and routing for a Keepsake, so the feed, grid and viewer
 // describe the same piece the same way.
 
-String formatRelativeTime(DateTime dateTime) {
-  final now = DateTime.now();
-  final diff = now.difference(dateTime);
-  if (diff.inSeconds < 60) return 'just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-  if (diff.inHours < 24) return '${diff.inHours}h ago';
-  if (diff.inDays == 1) return 'yesterday';
-  if (diff.inDays < 7) return '${diff.inDays}d ago';
-  if (diff.inDays < 30) return '${(diff.inDays / 7).floor()}w ago';
-  return '${(diff.inDays / 30).floor()}mo ago';
+final AppLocalizations _defaultL10n = AppLocalizationsEn();
+
+String formatRelativeTime(
+  DateTime dateTime, {
+  AppLocalizations? l10n,
+  DateTime? now,
+}) {
+  final t = l10n ?? _defaultL10n;
+  final diff = (now ?? DateTime.now()).difference(dateTime);
+  if (diff.inSeconds < 60) return t.relativeTimeJustNow;
+  if (diff.inMinutes < 60) return t.relativeTimeMinutesAgo(diff.inMinutes);
+  if (diff.inHours < 24) return t.relativeTimeHoursAgo(diff.inHours);
+  if (diff.inDays == 1) return t.relativeTimeYesterday;
+  if (diff.inDays < 7) return t.relativeTimeDaysAgo(diff.inDays);
+  if (diff.inDays < 30) return t.relativeTimeWeeksAgo((diff.inDays / 7).floor());
+  return t.relativeTimeMonthsAgo((diff.inDays / 30).floor());
 }
 
 String formatDuration(int? durationMs) {
@@ -24,9 +32,10 @@ String formatDuration(int? durationMs) {
 }
 
 /// A piece whose world was deleted still shows, under a title that says so.
-String keepsakeWorldTitle(KeepsakeWorld? world) {
-  if (world == null) return 'A story no longer here';
-  return world.title.isNotEmpty ? world.title : 'A story';
+String keepsakeWorldTitle(KeepsakeWorld? world, {AppLocalizations? l10n}) {
+  final t = l10n ?? _defaultL10n;
+  if (world == null) return t.keepsakesStoryNoLongerHere;
+  return world.title.isNotEmpty ? world.title : t.keepsakesStoryFallback;
 }
 
 /// The play route that lands on the turn this piece came from, or null when

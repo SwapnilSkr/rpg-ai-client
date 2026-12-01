@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/page_skeletons.dart';
 import '../data/chronicle_repository.dart';
@@ -37,11 +38,12 @@ class _CharacterMemoryScreenState extends State<CharacterMemoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void1,
       body: Column(
         children: [
-          _Header(name: widget.characterName),
+          _Header(name: widget.characterName, subtitle: l10n.tomeCharacterMemorySubtitle),
           Expanded(
             child: FutureBuilder<CharacterMemories>(
               future: _future,
@@ -53,19 +55,22 @@ class _CharacterMemoryScreenState extends State<CharacterMemoryScreen> {
                   );
                 }
                 if (snap.hasError || !snap.hasData) {
-                  return _message('Their memories stay their own for now.');
+                  return _message(l10n, l10n.tomeCharacterMemoryError);
                 }
                 final data = snap.data!;
                 if (data.memories.isEmpty) {
                   return _message(
-                    '${widget.characterName} carries nothing of you yet.',
+                    l10n,
+                    l10n.tomeCharacterMemoryEmpty(widget.characterName),
                   );
                 }
                 return ListView.builder(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
                   itemCount: data.memories.length,
-                  itemBuilder: (context, i) =>
-                      _MemoryTile(memory: data.memories[i]),
+                  itemBuilder: (context, i) => _MemoryTile(
+                    memory: data.memories[i],
+                    unresolvedLabel: l10n.tomeMemoryUnresolvedChip,
+                  ),
                 );
               },
             ),
@@ -75,10 +80,10 @@ class _CharacterMemoryScreenState extends State<CharacterMemoryScreen> {
     );
   }
 
-  Widget _message(String text) => EverloreEmptyState(
+  Widget _message(AppLocalizations l10n, String text) => EverloreEmptyState(
     icon: Icons.psychology_outlined,
-    eyebrow: 'REMEMBRANCE',
-    title: 'Their memories are still quiet',
+    eyebrow: l10n.tomeCharacterMemoryEyebrow,
+    title: l10n.tomeCharacterMemoryEmptyTitle,
     message: text,
     accent: EverloreTheme.rose,
     compact: true,
@@ -88,7 +93,8 @@ class _CharacterMemoryScreenState extends State<CharacterMemoryScreen> {
 
 class _Header extends StatelessWidget {
   final String name;
-  const _Header({required this.name});
+  final String subtitle;
+  const _Header({required this.name, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +139,7 @@ class _Header extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'What they remember about you',
+                      subtitle,
                       style: TextStyle(
                         color: EverloreTheme.ash.withValues(alpha: 0.8),
                         fontSize: 12,
@@ -152,7 +158,8 @@ class _Header extends StatelessWidget {
 
 class _MemoryTile extends StatelessWidget {
   final CharacterMemoryEntry memory;
-  const _MemoryTile({required this.memory});
+  final String unresolvedLabel;
+  const _MemoryTile({required this.memory, required this.unresolvedLabel});
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +220,7 @@ class _MemoryTile extends StatelessWidget {
       );
     }
     if (m.unresolvedThread) {
-      chips.add(const _Chip(label: 'unresolved', color: EverloreTheme.gold));
+      chips.add(_Chip(label: unresolvedLabel, color: EverloreTheme.gold));
     }
     return chips;
   }

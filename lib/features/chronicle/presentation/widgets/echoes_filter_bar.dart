@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../state/chronicle_cubit.dart';
 
 /// Search + filters for the Echoes (memories) tab. Search runs on submit
@@ -40,6 +41,7 @@ class _EchoesFilterBarState extends State<EchoesFilterBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final cubit = context.read<ChronicleCubit>();
     return BlocBuilder<ChronicleCubit, ChronicleState>(
       buildWhen: (a, b) =>
@@ -66,7 +68,7 @@ class _EchoesFilterBarState extends State<EchoesFilterBar> {
                 onSubmitted: (v) => cubit.setMemoryFilters(query: v),
                 decoration: InputDecoration(
                   isDense: true,
-                  hintText: 'Search echoes…',
+                  hintText: l10n.echoesSearchHint,
                   hintStyle: const TextStyle(
                     color: EverloreTheme.ash,
                     fontSize: 14,
@@ -114,7 +116,7 @@ class _EchoesFilterBarState extends State<EchoesFilterBar> {
                 child: Row(
                   children: [
                     _Chip(
-                      label: 'Unresolved',
+                      label: l10n.echoesFilterUnresolved,
                       active: state.memoryUnresolved,
                       onTap: () => cubit.setMemoryFilters(
                         unresolved: !state.memoryUnresolved,
@@ -122,7 +124,7 @@ class _EchoesFilterBarState extends State<EchoesFilterBar> {
                     ),
                     const SizedBox(width: 8),
                     _Chip(
-                      label: 'Important',
+                      label: l10n.echoesFilterImportant,
                       active: state.memoryHighImportance,
                       onTap: () => cubit.setMemoryFilters(
                         highImportance: !state.memoryHighImportance,
@@ -138,7 +140,7 @@ class _EchoesFilterBarState extends State<EchoesFilterBar> {
                     const SizedBox(width: 4),
                     for (final type in _types) ...[
                       _Chip(
-                        label: _label(type),
+                        label: _label(l10n, type),
                         active: state.memoryType == type,
                         onTap: () => cubit.setMemoryFilters(
                           type: state.memoryType == type ? '' : type,
@@ -156,7 +158,15 @@ class _EchoesFilterBarState extends State<EchoesFilterBar> {
     );
   }
 
-  String _label(String t) => t[0].toUpperCase() + t.substring(1);
+  String _label(AppLocalizations l10n, String t) => switch (t) {
+    'relationship' => l10n.echoesFilterRelationship,
+    'promise' => l10n.echoesFilterPromise,
+    'lore' => l10n.echoesTypeLore,
+    'observation' => l10n.echoesFilterObservation,
+    'emotion' => l10n.echoesFilterEmotion,
+    'secret' => l10n.echoesTypeSecret,
+    _ => t[0].toUpperCase() + t.substring(1),
+  };
 }
 
 class _Chip extends StatelessWidget {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../data/recap_data.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
 import '../../../../shared/widgets/story_prose.dart';
@@ -14,13 +15,13 @@ class RecapView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (data.isEmpty) {
-      return const EverloreEmptyState(
+      return EverloreEmptyState(
         icon: Icons.auto_stories_rounded,
-        eyebrow: 'STORY SO FAR',
-        title: 'The tale is just beginning',
-        message:
-            'Once a few scenes have passed, a living recap will be waiting here whenever you return.',
+        eyebrow: l10n.tomeRecapEyebrow,
+        title: l10n.tomeRecapBeginningTitle,
+        message: l10n.tomeRecapBeginningMessage,
         accent: EverloreTheme.gold,
         compact: true,
       );
@@ -45,10 +46,10 @@ class RecapView extends StatelessWidget {
             ),
           ),
         if (data.spine != null && data.spine!.trim().isNotEmpty)
-          _SpineCard(text: data.spine!),
+          _SpineCard(text: data.spine!, heading: l10n.tomeRecapCardHeading),
         if (data.openThreads.isNotEmpty) ...[
           const SizedBox(height: 20),
-          _Label(icon: Icons.flag_outlined, text: 'STILL HANGING'),
+          _Label(icon: Icons.flag_outlined, text: l10n.tomeRecapStillHanging),
           const SizedBox(height: 10),
           for (final t in data.openThreads)
             Padding(
@@ -84,9 +85,17 @@ class RecapView extends StatelessWidget {
         ],
         if (data.bonds.isNotEmpty) ...[
           const SizedBox(height: 20),
-          _Label(icon: Icons.favorite_border, text: 'WHERE YOU STAND'),
+          _Label(
+            icon: Icons.favorite_border,
+            text: l10n.tomeRecapWhereYouStand,
+          ),
           const SizedBox(height: 10),
-          for (final b in data.bonds) _BondLine(bond: b),
+          for (final b in data.bonds)
+            _BondLine(
+              bond: b,
+              trustLabel: l10n.tomeRecapTrustLabel,
+              warmthLabel: l10n.tomeRecapWarmthLabel,
+            ),
         ],
       ],
     );
@@ -95,7 +104,8 @@ class RecapView extends StatelessWidget {
 
 class _SpineCard extends StatelessWidget {
   final String text;
-  const _SpineCard({required this.text});
+  final String heading;
+  const _SpineCard({required this.text, required this.heading});
 
   @override
   Widget build(BuildContext context) {
@@ -135,13 +145,17 @@ class _SpineCard extends StatelessWidget {
                 size: 15,
               ),
               const SizedBox(width: 6),
-              Text(
-                'THE STORY SO FAR',
-                style: TextStyle(
-                  color: EverloreTheme.gold.withValues(alpha: 0.85),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+              Expanded(
+                child: Text(
+                  heading,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: EverloreTheme.gold.withValues(alpha: 0.85),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.2,
+                  ),
                 ),
               ),
             ],
@@ -176,7 +190,13 @@ class _SpineCard extends StatelessWidget {
 
 class _BondLine extends StatelessWidget {
   final RecapBond bond;
-  const _BondLine({required this.bond});
+  final String trustLabel;
+  final String warmthLabel;
+  const _BondLine({
+    required this.bond,
+    required this.trustLabel,
+    required this.warmthLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +212,10 @@ class _BondLine extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       bond.name,
@@ -203,14 +226,13 @@ class _BondLine extends StatelessWidget {
                       ),
                     ),
                     if (m != null) ...[
-                      const SizedBox(width: 8),
                       _Spark(
-                        label: 'trust',
+                        label: trustLabel,
                         value: m.trust,
                         color: EverloreTheme.aether,
                       ),
                       _Spark(
-                        label: 'warmth',
+                        label: warmthLabel,
                         value: m.affection,
                         color: EverloreTheme.rose,
                       ),
@@ -272,13 +294,17 @@ class _Label extends StatelessWidget {
       children: [
         Icon(icon, color: EverloreTheme.ash.withValues(alpha: 0.8), size: 13),
         const SizedBox(width: 6),
-        Text(
-          text,
-          style: TextStyle(
-            color: EverloreTheme.ash.withValues(alpha: 0.8),
-            fontSize: 11,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: EverloreTheme.ash.withValues(alpha: 0.8),
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.2,
+            ),
           ),
         ),
       ],

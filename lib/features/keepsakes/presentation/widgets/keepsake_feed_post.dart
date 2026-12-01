@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/everlore_sheet.dart';
 import '../../../../shared/widgets/neu.dart';
@@ -18,6 +19,7 @@ class KeepsakeFeedPost extends StatefulWidget {
   final VoidCallback onTap;
   final VoidCallback onRemove;
   final bool isAutoplayEnabled;
+  final AppLocalizations? l10n;
 
   const KeepsakeFeedPost({
     super.key,
@@ -25,6 +27,7 @@ class KeepsakeFeedPost extends StatefulWidget {
     required this.onTap,
     required this.onRemove,
     this.isAutoplayEnabled = true,
+    this.l10n,
   });
 
   @override
@@ -34,7 +37,7 @@ class KeepsakeFeedPost extends StatefulWidget {
 class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
   bool _expanded = false;
 
-  void _confirmRemove() {
+  void _confirmRemove(AppLocalizations l10n) {
     showEverloreSheet<void>(
       context: context,
       builder: (sheetContext) => Padding(
@@ -61,7 +64,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Remove from Keepsakes',
+              l10n.keepsakesRemoveTitle,
               style: EverloreTheme.serifDisplay(
                 size: 18,
                 color: EverloreTheme.parchment,
@@ -69,7 +72,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
             ),
             const SizedBox(height: 10),
             Text(
-              'This hides this piece from your Keepsakes. It stays in your story.',
+              l10n.keepsakesRemoveBody,
               textAlign: TextAlign.center,
               style: EverloreTheme.ui(
                 size: 13.5,
@@ -82,7 +85,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
               children: [
                 Expanded(
                   child: NeuButton(
-                    label: 'Cancel',
+                    label: l10n.playCancel,
                     primary: false,
                     onTap: () => Navigator.of(sheetContext).pop(),
                   ),
@@ -90,7 +93,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: NeuButton(
-                    label: 'Remove',
+                    label: l10n.keepsakesRemoveConfirm,
                     primary: true,
                     accent: EverloreTheme.crimson,
                     onTap: () {
@@ -113,13 +116,13 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
     context.push(target);
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(AppLocalizations l10n) {
     final world = widget.item.world;
     final isWorldRemoved = world == null;
-    final worldTitle = keepsakeWorldTitle(world);
+    final worldTitle = keepsakeWorldTitle(world, l10n: l10n);
     final coverUrl = world?.coverUrl;
     final saveLabel = widget.item.saveLabel;
-    final relativeTime = formatRelativeTime(widget.item.createdAt);
+    final relativeTime = formatRelativeTime(widget.item.createdAt, l10n: l10n);
 
     final subtext = (saveLabel != null && saveLabel.isNotEmpty)
         ? '$saveLabel · $relativeTime'
@@ -211,12 +214,12 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
                           child: ListTile(
                             leading: const Icon(Icons.hide_image_outlined, color: EverloreTheme.ash),
                             title: Text(
-                              'Remove from Keepsakes',
+                              l10n.keepsakesRemoveTitle,
                               style: EverloreTheme.ui(size: 15, color: EverloreTheme.parchment),
                             ),
                             onTap: () {
                               Navigator.pop(modalCtx);
-                              _confirmRemove();
+                              _confirmRemove(l10n);
                             },
                           ),
                         ),
@@ -246,7 +249,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
     );
   }
 
-  Widget _buildPiece(BuildContext context) {
+  Widget _buildPiece(BuildContext context, AppLocalizations l10n) {
     final screenHeight = MediaQuery.sizeOf(context).height;
     final maxHeight = screenHeight * 0.8;
 
@@ -262,6 +265,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
                 ? _FilmPiece(
                     item: widget.item,
                     isAutoplayEnabled: widget.isAutoplayEnabled,
+                    tapToTryAgainLabel: l10n.mediaTapToTryAgain,
                   )
                 : _PicturePiece(url: widget.item.url),
           ),
@@ -270,7 +274,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
     );
   }
 
-  Widget _buildCaption() {
+  Widget _buildCaption(AppLocalizations l10n) {
     final excerpt = widget.item.excerpt;
     final speakerName = widget.item.speakerName;
     final isLineFilm = widget.item.isLineFilm;
@@ -319,7 +323,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
               child: Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
-                  'more',
+                  l10n.keepsakesCaptionMore,
                   style: EverloreTheme.ui(
                     size: 12,
                     color: EverloreTheme.goldDim,
@@ -333,7 +337,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
     );
   }
 
-  Widget _buildActions() {
+  Widget _buildActions(AppLocalizations l10n) {
     final canReturn = widget.item.world != null && widget.item.instanceId != null;
 
     if (!canReturn) {
@@ -372,12 +376,16 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
                         color: EverloreTheme.gold,
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        'Return to this moment',
-                        style: EverloreTheme.ui(
-                          size: 12.5,
-                          weight: FontWeight.w600,
-                          color: EverloreTheme.parchment,
+                      Flexible(
+                        child: Text(
+                          l10n.keepsakesReturnToMoment,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: EverloreTheme.ui(
+                            size: 12.5,
+                            weight: FontWeight.w600,
+                            color: EverloreTheme.parchment,
+                          ),
                         ),
                       ),
                     ],
@@ -393,6 +401,7 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = widget.l10n ?? context.l10n;
     return Container(
       margin: const EdgeInsets.only(bottom: 28),
       padding: const EdgeInsets.all(14),
@@ -407,11 +416,11 @@ class _KeepsakeFeedPostState extends State<KeepsakeFeedPost> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildHeader(),
+          _buildHeader(l10n),
           const SizedBox(height: 10),
-          _buildPiece(context),
-          _buildCaption(),
-          _buildActions(),
+          _buildPiece(context, l10n),
+          _buildCaption(l10n),
+          _buildActions(l10n),
         ],
       ),
     );
@@ -438,10 +447,12 @@ class _PicturePiece extends StatelessWidget {
 class _FilmPiece extends StatefulWidget {
   final KeepsakeItem item;
   final bool isAutoplayEnabled;
+  final String tapToTryAgainLabel;
 
   const _FilmPiece({
     required this.item,
     required this.isAutoplayEnabled,
+    required this.tapToTryAgainLabel,
   });
 
   @override
@@ -550,7 +561,7 @@ class _FilmPieceState extends State<_FilmPiece> {
                     const Icon(Icons.refresh_rounded, color: EverloreTheme.parchment, size: 28),
                     const SizedBox(height: 6),
                     Text(
-                      'Tap to try again',
+                      widget.tapToTryAgainLabel,
                       style: EverloreTheme.ui(size: 12, color: EverloreTheme.parchment),
                     ),
                   ],

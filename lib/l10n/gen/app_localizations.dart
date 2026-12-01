@@ -3338,6 +3338,1074 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get playSave;
+
+  /// Relative time for 1 day ago in Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get relativeTimeYesterday;
+
+  /// Short relative time in months in Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count}mo ago}}'**
+  String relativeTimeMonthsAgo(int count);
+
+  /// Header title of the Lore Tome (Chronicle) screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lore Tome'**
+  String get tomeTitle;
+
+  /// Overview tab pill in the Lore Tome header.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tomeTabOverview;
+
+  /// Story tab pill in the Lore Tome header.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get tomeTabStory;
+
+  /// Archive tab pill in the Lore Tome header.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get tomeTabArchive;
+
+  /// First segment of the People collection switch in the Lore Tome.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonds'**
+  String get tomeSwitchBonds;
+
+  /// Second segment of the People collection switch in the Lore Tome.
+  ///
+  /// In en, this message translates to:
+  /// **'Threads'**
+  String get tomeSwitchThreads;
+
+  /// First segment of the World collection switch in the Lore Tome.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get tomeSwitchPlaces;
+
+  /// Second segment of the World collection switch in the Lore Tome.
+  ///
+  /// In en, this message translates to:
+  /// **'Almanac'**
+  String get tomeSwitchAlmanac;
+
+  /// Uppercase eyebrow on generic Lore Tome empty states.
+  ///
+  /// In en, this message translates to:
+  /// **'CHRONICLE'**
+  String get tomeEmptyEyebrow;
+
+  /// Empty state title on the Story tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No story yet'**
+  String get tomeTimelineEmptyTitle;
+
+  /// Empty state subtitle on the Story tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your adventures will be recorded here.'**
+  String get tomeTimelineEmptySubtitle;
+
+  /// Empty state title when the almanac has not loaded data yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No almanac yet'**
+  String get tomeAlmanacEmptyTitle;
+
+  /// Empty state subtitle on the Almanac tab.
+  ///
+  /// In en, this message translates to:
+  /// **'The days of your story will be charted here.'**
+  String get tomeAlmanacEmptySubtitle;
+
+  /// Empty state title when places data is null.
+  ///
+  /// In en, this message translates to:
+  /// **'No places yet'**
+  String get tomePlacesEmptyTitle;
+
+  /// Empty state subtitle on the Places tab.
+  ///
+  /// In en, this message translates to:
+  /// **'The places your story visits will be remembered here.'**
+  String get tomePlacesEmptySubtitle;
+
+  /// Empty state title when bonds data is null.
+  ///
+  /// In en, this message translates to:
+  /// **'No bonds yet'**
+  String get tomeBondsEmptyTitle;
+
+  /// Empty state subtitle on the Bonds tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Where others stand with you will be charted here.'**
+  String get tomeBondsEmptySubtitle;
+
+  /// Empty state title when recap data is null.
+  ///
+  /// In en, this message translates to:
+  /// **'No recap yet'**
+  String get tomeRecapEmptyTitle;
+
+  /// Empty state subtitle on the Overview tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story so far will be gathered here.'**
+  String get tomeRecapEmptySubtitle;
+
+  /// Empty state title when threads data is null.
+  ///
+  /// In en, this message translates to:
+  /// **'No threads yet'**
+  String get tomeThreadsEmptyTitle;
+
+  /// Empty state subtitle on the Threads tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Promises, debts, and open questions will gather here.'**
+  String get tomeThreadsEmptySubtitle;
+
+  /// Subtitle under the character name on the character memory screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What they remember about you'**
+  String get tomeCharacterMemorySubtitle;
+
+  /// Uppercase eyebrow on the character memory empty/error state.
+  ///
+  /// In en, this message translates to:
+  /// **'REMEMBRANCE'**
+  String get tomeCharacterMemoryEyebrow;
+
+  /// Empty/error state title on the character memory screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Their memories are still quiet'**
+  String get tomeCharacterMemoryEmptyTitle;
+
+  /// Error message on the character memory screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Their memories stay their own for now.'**
+  String get tomeCharacterMemoryError;
+
+  /// Empty message when a character has no recorded memories of the player.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} carries nothing of you yet.'**
+  String tomeCharacterMemoryEmpty(String name);
+
+  /// Chip label on an unresolved memory entry.
+  ///
+  /// In en, this message translates to:
+  /// **'unresolved'**
+  String get tomeMemoryUnresolvedChip;
+
+  /// Subtitle under the place name on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened here before'**
+  String get tomeLocationJournalSubtitle;
+
+  /// Uppercase eyebrow on the location journal empty/error state.
+  ///
+  /// In en, this message translates to:
+  /// **'PLACE MEMORY'**
+  String get tomeLocationJournalEyebrow;
+
+  /// Empty/error state title on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This place keeps its silence'**
+  String get tomeLocationJournalEmptyTitle;
+
+  /// Error message on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The place keeps its silence for now.'**
+  String get tomeLocationJournalError;
+
+  /// Empty message on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been recorded here yet.'**
+  String get tomeLocationJournalEmpty;
+
+  /// Section heading for permanent facts on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT IS TRUE OF THIS PLACE'**
+  String get tomeLocationFactsHeading;
+
+  /// Section heading for current state on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'HOW IT STANDS NOW'**
+  String get tomeLocationCurrentStateHeading;
+
+  /// Section heading for memories on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT THIS PLACE HOLDS'**
+  String get tomeLocationMemoriesHeading;
+
+  /// Section heading for events on the location journal screen.
+  ///
+  /// In en, this message translates to:
+  /// **'MOMENTS HERE'**
+  String get tomeLocationMomentsHeading;
+
+  /// Uppercase eyebrow on the Almanac empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'ALMANAC'**
+  String get tomeAlmanacEyebrow;
+
+  /// Empty state title inside AlmanacView when there are no dated events.
+  ///
+  /// In en, this message translates to:
+  /// **'No days marked yet'**
+  String get tomeAlmanacNoDaysTitle;
+
+  /// Empty state message inside AlmanacView.
+  ///
+  /// In en, this message translates to:
+  /// **'As your story unfolds, its days and turning points will be recorded here.'**
+  String get tomeAlmanacNoDaysMessage;
+
+  /// Fallback date label when an almanac anchor has no formatted date.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecorded time'**
+  String get tomeAlmanacUnrecordedTime;
+
+  /// Uppercase label on the current story-time card in AlmanacView.
+  ///
+  /// In en, this message translates to:
+  /// **'PRESENT MOMENT'**
+  String get tomeAlmanacPresentMoment;
+
+  /// Uppercase section label above timeline branch chips in AlmanacView.
+  ///
+  /// In en, this message translates to:
+  /// **'REALITIES'**
+  String get tomeAlmanacRealities;
+
+  /// Dialog title when confirming switching timeline branches.
+  ///
+  /// In en, this message translates to:
+  /// **'Step Into This Reality?'**
+  String get tomeAlmanacSwitchTitle;
+
+  /// Dialog body when confirming switching timeline branches.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story will continue along \"{branchName}\". The path you are on now remains preserved, untouched.'**
+  String tomeAlmanacSwitchBody(String branchName);
+
+  /// Cancel button on the switch-reality dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get tomeAlmanacSwitchStay;
+
+  /// Confirm button on the switch-reality dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross Over'**
+  String get tomeAlmanacSwitchConfirm;
+
+  /// Sub-line on an almanac event row when time advances.
+  ///
+  /// In en, this message translates to:
+  /// **'time passes — {label}'**
+  String tomeAlmanacTimePasses(String label);
+
+  /// Uppercase eyebrow on the Bonds empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'RELATIONSHIPS'**
+  String get tomeBondsEyebrow;
+
+  /// Empty state title inside BondsView.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonds are still forming'**
+  String get tomeBondsFormingTitle;
+
+  /// Empty state message inside BondsView.
+  ///
+  /// In en, this message translates to:
+  /// **'As you meet people and your choices matter to them, their feelings toward you will be charted here.'**
+  String get tomeBondsFormingMessage;
+
+  /// Compact button to regenerate a character portrait in BondsView.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaint'**
+  String get tomeBondsRepaint;
+
+  /// Uppercase sub-heading above bond moments in BondsView.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT PASSED BETWEEN YOU'**
+  String get tomeBondsPassedBetween;
+
+  /// Uppercase eyebrow on the Places empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'LOCATION ATLAS'**
+  String get tomePlacesEyebrow;
+
+  /// Empty state title inside PlacesView.
+  ///
+  /// In en, this message translates to:
+  /// **'No places recorded yet'**
+  String get tomePlacesEmptyAtlasTitle;
+
+  /// Empty state message inside PlacesView.
+  ///
+  /// In en, this message translates to:
+  /// **'When your journey carries you somewhere new, each place will remember what happened there.'**
+  String get tomePlacesEmptyAtlasMessage;
+
+  /// Uppercase eyebrow on the current place banner in PlacesView.
+  ///
+  /// In en, this message translates to:
+  /// **'YOU ARE HERE'**
+  String get tomePlacesYouAreHere;
+
+  /// Fallback subtitle for a place with no kind, moments, or echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet visited'**
+  String get tomePlacesNotVisited;
+
+  /// Moment count in a place row subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} moment} other{{count} moments}}'**
+  String tomePlacesMomentCount(int count);
+
+  /// Place kind label for region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get tomePlaceKindRegion;
+
+  /// Place kind label for settlement.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement'**
+  String get tomePlaceKindSettlement;
+
+  /// Place kind label for building.
+  ///
+  /// In en, this message translates to:
+  /// **'Building'**
+  String get tomePlaceKindBuilding;
+
+  /// Place kind label for area.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get tomePlaceKindArea;
+
+  /// Place kind label for room.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get tomePlaceKindRoom;
+
+  /// Uppercase eyebrow on the Recap empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'STORY SO FAR'**
+  String get tomeRecapEyebrow;
+
+  /// Empty state title inside RecapView.
+  ///
+  /// In en, this message translates to:
+  /// **'The tale is just beginning'**
+  String get tomeRecapBeginningTitle;
+
+  /// Empty state message inside RecapView.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a few scenes have passed, a living recap will be waiting here whenever you return.'**
+  String get tomeRecapBeginningMessage;
+
+  /// Uppercase heading on the recap prose spine card.
+  ///
+  /// In en, this message translates to:
+  /// **'THE STORY SO FAR'**
+  String get tomeRecapCardHeading;
+
+  /// Uppercase section label for open threads in RecapView.
+  ///
+  /// In en, this message translates to:
+  /// **'STILL HANGING'**
+  String get tomeRecapStillHanging;
+
+  /// Uppercase section label for bonds in RecapView.
+  ///
+  /// In en, this message translates to:
+  /// **'WHERE YOU STAND'**
+  String get tomeRecapWhereYouStand;
+
+  /// Lowercase trust spark label in RecapView.
+  ///
+  /// In en, this message translates to:
+  /// **'trust'**
+  String get tomeRecapTrustLabel;
+
+  /// Lowercase warmth/affection spark label in RecapView.
+  ///
+  /// In en, this message translates to:
+  /// **'warmth'**
+  String get tomeRecapWarmthLabel;
+
+  /// Uppercase eyebrow on the Threads empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'OPEN THREADS'**
+  String get tomeThreadsEyebrow;
+
+  /// Empty state title inside ThreadsView.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is hanging yet'**
+  String get tomeThreadsEmptyListTitle;
+
+  /// Empty state message inside ThreadsView.
+  ///
+  /// In en, this message translates to:
+  /// **'Promises made, debts owed, and unanswered questions will gather here when the story gives them weight.'**
+  String get tomeThreadsEmptyListMessage;
+
+  /// Uppercase section heading for open threads in ThreadsView.
+  ///
+  /// In en, this message translates to:
+  /// **'STILL UNRESOLVED'**
+  String get tomeThreadsUnresolvedHeading;
+
+  /// Uppercase section heading for resolved threads in ThreadsView.
+  ///
+  /// In en, this message translates to:
+  /// **'LAID TO REST'**
+  String get tomeThreadsResolvedHeading;
+
+  /// Empty state title on the Archive tab when search/filters match nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching echoes'**
+  String get echoesEmptySearchTitle;
+
+  /// Empty state title on the Archive tab when there are no memories.
+  ///
+  /// In en, this message translates to:
+  /// **'No echoes yet'**
+  String get echoesEmptyTitle;
+
+  /// Empty state subtitle on the Archive tab when search/filters match nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or clear the filters.'**
+  String get echoesEmptySearchSubtitle;
+
+  /// Empty state subtitle on the Archive tab when there are no memories.
+  ///
+  /// In en, this message translates to:
+  /// **'Memories from your journey will appear here.'**
+  String get echoesEmptySubtitle;
+
+  /// Confirmation dialog title when deleting an echo.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase This Echo?'**
+  String get echoesDeleteDialogTitle;
+
+  /// Confirmation dialog body when deleting an echo.
+  ///
+  /// In en, this message translates to:
+  /// **'This memory will be permanently forgotten and lost from the world.'**
+  String get echoesDeleteDialogBody;
+
+  /// Cancel button on the erase-echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get echoesDeleteKeep;
+
+  /// Confirm button on the erase-echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get echoesDeleteConfirm;
+
+  /// Hint text in the echoes search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search echoes…'**
+  String get echoesSearchHint;
+
+  /// Filter chip for unresolved echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Unresolved'**
+  String get echoesFilterUnresolved;
+
+  /// Filter chip for high-importance echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get echoesFilterImportant;
+
+  /// Filter chip for relationship echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get echoesFilterRelationship;
+
+  /// Filter chip for promise echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Promise'**
+  String get echoesFilterPromise;
+
+  /// Filter chip for observation echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Observation'**
+  String get echoesFilterObservation;
+
+  /// Filter chip for emotion echoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotion'**
+  String get echoesFilterEmotion;
+
+  /// Echo type badge/chip label for relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get echoesTypeBond;
+
+  /// Echo type badge/chip label for promise.
+  ///
+  /// In en, this message translates to:
+  /// **'Oath'**
+  String get echoesTypeOath;
+
+  /// Echo type badge/chip label and filter chip for lore.
+  ///
+  /// In en, this message translates to:
+  /// **'Lore'**
+  String get echoesTypeLore;
+
+  /// Echo type badge/chip label for observation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sight'**
+  String get echoesTypeSight;
+
+  /// Echo type badge/chip label for emotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling'**
+  String get echoesTypeFeeling;
+
+  /// Echo type badge/chip label and filter chip for secret.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret'**
+  String get echoesTypeSecret;
+
+  /// Dialog title for editing an echo.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Echo'**
+  String get echoesEditTitle;
+
+  /// Field label for memory text in the edit echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get echoesEditMemoryLabel;
+
+  /// Hint text for memory text in the edit echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'What was remembered...'**
+  String get echoesEditMemoryHint;
+
+  /// Section label for memory type in the edit echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get echoesEditTypeLabel;
+
+  /// Section label for importance stars in the edit echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Importance'**
+  String get echoesEditImportanceLabel;
+
+  /// Save button in the edit echo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Echo'**
+  String get echoesEditSave;
+
+  /// Footer label on an archived memory card.
+  ///
+  /// In en, this message translates to:
+  /// **'Faded — no longer active'**
+  String get echoesCardFaded;
+
+  /// Top bar title on the Keepsakes tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Keepsakes'**
+  String get keepsakesTitle;
+
+  /// Closing line at the end of the Keepsakes list.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s everything you\'ve kept.'**
+  String get keepsakesEndOfList;
+
+  /// Nudge button at the end of a short Keepsakes list.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture another moment'**
+  String get keepsakesPictureAnother;
+
+  /// Error copy when loading the next page of Keepsakes fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the rest.'**
+  String get keepsakesPagingError;
+
+  /// Retry button on Keepsakes error states.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get keepsakesTryAgain;
+
+  /// Empty state title when the Pictures filter has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No pictures yet'**
+  String get keepsakesEmptyPicturesTitle;
+
+  /// Empty state body when the Pictures filter has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No pictures yet. Long-press a moment and choose Picture this.'**
+  String get keepsakesEmptyPicturesBody;
+
+  /// Empty state title when the Films filter has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No films yet'**
+  String get keepsakesEmptyFilmsTitle;
+
+  /// Empty state body when the Films filter has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No films yet. Long-press a moment and choose Film this, or long-press a spoken line.'**
+  String get keepsakesEmptyFilmsBody;
+
+  /// Empty state title when the Faces filter has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No faces yet'**
+  String get keepsakesEmptyFacesTitle;
+
+  /// Empty state body when the Faces filter has no items.
+  ///
+  /// In en, this message translates to:
+  /// **'No faces yet. They appear when you picture or film the people in your stories.'**
+  String get keepsakesEmptyFacesBody;
+
+  /// Empty state title when the player has no Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing kept yet'**
+  String get keepsakesEmptyAllTitle;
+
+  /// Button to reset the Keepsakes filter to All.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get keepsakesShowAll;
+
+  /// Empty state body when the player has saves but no Keepsakes yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press any moment in a story to picture it or film it. What you make gathers here.'**
+  String get keepsakesEmptyWithSavesBody;
+
+  /// CTA button to go to Realms from empty Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your realms'**
+  String get keepsakesOpenRealms;
+
+  /// Empty state body when the player has no saves and no Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin a story, then picture or film the moments worth keeping.'**
+  String get keepsakesEmptyNoSavesBody;
+
+  /// CTA button to go to Explore from empty Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a world'**
+  String get keepsakesFindWorld;
+
+  /// Error title when initial Keepsakes load fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of reach'**
+  String get keepsakesErrorTitle;
+
+  /// Error body when initial Keepsakes load fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your keepsakes are out of reach. Check your connection and try again.'**
+  String get keepsakesErrorBody;
+
+  /// Fallback text on a faded Keepsake media tile.
+  ///
+  /// In en, this message translates to:
+  /// **'This keepsake has faded'**
+  String get keepsakesFadedTile;
+
+  /// Menu option and confirmation title for hiding a Keepsake.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Keepsakes'**
+  String get keepsakesRemoveTitle;
+
+  /// Confirmation body for hiding a Keepsake.
+  ///
+  /// In en, this message translates to:
+  /// **'This hides this piece from your Keepsakes. It stays in your story.'**
+  String get keepsakesRemoveBody;
+
+  /// Confirm button for hiding a Keepsake.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get keepsakesRemoveConfirm;
+
+  /// Expand link under a truncated Keepsake caption.
+  ///
+  /// In en, this message translates to:
+  /// **'more'**
+  String get keepsakesCaptionMore;
+
+  /// Action button to jump back to the story turn of a Keepsake.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to this moment'**
+  String get keepsakesReturnToMoment;
+
+  /// Action button on a portrait Keepsake to open the character's memory screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open their card'**
+  String get keepsakesOpenTheirCard;
+
+  /// Fallback world title when the Keepsake's world was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'A story no longer here'**
+  String get keepsakesStoryNoLongerHere;
+
+  /// Fallback world title when a Keepsake's world has an empty title.
+  ///
+  /// In en, this message translates to:
+  /// **'A story'**
+  String get keepsakesStoryFallback;
+
+  /// Pictures filter pill on Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get keepsakesFilterPictures;
+
+  /// Films filter pill on Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Films'**
+  String get keepsakesFilterFilms;
+
+  /// Faces filter pill on Keepsakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Faces'**
+  String get keepsakesFilterFaces;
+
+  /// Tooltip for switching Keepsakes to feed mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed view'**
+  String get keepsakesFeedViewTooltip;
+
+  /// Tooltip for switching Keepsakes to grid mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid view'**
+  String get keepsakesGridViewTooltip;
+
+  /// Top bar title on the Personas screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Personas'**
+  String get personasTitle;
+
+  /// Top bar subtitle on Personas when total is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved identities'**
+  String get personasSubtitleEmpty;
+
+  /// Top bar subtitle on Personas when total is non-zero.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} saved identities}}'**
+  String personasSavedIdentitiesCount(int count);
+
+  /// Tooltip and hint text for searching personas.
+  ///
+  /// In en, this message translates to:
+  /// **'Search personas'**
+  String get personasSearchLabel;
+
+  /// Pill button to create a new persona when the list is non-empty.
+  ///
+  /// In en, this message translates to:
+  /// **'New persona'**
+  String get personasNewButton;
+
+  /// Error message when loading personas fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load personas.'**
+  String get personasLoadError;
+
+  /// Empty state message when persona search has no results.
+  ///
+  /// In en, this message translates to:
+  /// **'No personas match that search.'**
+  String get personasEmptySearch;
+
+  /// Fallback empty state text when there are no personas.
+  ///
+  /// In en, this message translates to:
+  /// **'No personas yet.'**
+  String get personasEmpty;
+
+  /// Primary button on the empty Personas screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create persona'**
+  String get personasCreateButton;
+
+  /// Action link on a persona card to generate its portrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Give yourself a face'**
+  String get personasGiveFace;
+
+  /// Uppercase eyebrow on the initial empty Personas state.
+  ///
+  /// In en, this message translates to:
+  /// **'PERSONA VAULT'**
+  String get personasEmptyEyebrow;
+
+  /// Uppercase eyebrow on the Personas error/no-match state.
+  ///
+  /// In en, this message translates to:
+  /// **'CONNECTION LOST'**
+  String get personasErrorEyebrow;
+
+  /// Title on the initial empty Personas state.
+  ///
+  /// In en, this message translates to:
+  /// **'Who will you become?'**
+  String get personasEmptyTitle;
+
+  /// Title on the Personas error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personas are out of reach'**
+  String get personasErrorTitle;
+
+  /// Message on the initial empty Personas state.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a reusable identity for your journeys. Your name, voice, and story begin here.'**
+  String get personasEmptyMessage;
+
+  /// Sheet title when creating a persona.
+  ///
+  /// In en, this message translates to:
+  /// **'New Persona'**
+  String get personasEditorNewTitle;
+
+  /// Sheet title when editing a persona.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Persona'**
+  String get personasEditorEditTitle;
+
+  /// Sheet subtitle when creating a persona.
+  ///
+  /// In en, this message translates to:
+  /// **'A reusable identity for your journeys.'**
+  String get personasEditorNewSubtitle;
+
+  /// Sheet subtitle when editing a persona.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine the identity carried into your journeys.'**
+  String get personasEditorEditSubtitle;
+
+  /// Hint text for the persona name field.
+  ///
+  /// In en, this message translates to:
+  /// **'The name you want to be known by'**
+  String get personasFieldNameHint;
+
+  /// Uppercase section label for persona gender chips.
+  ///
+  /// In en, this message translates to:
+  /// **'IDENTITY'**
+  String get personasFieldIdentityLabel;
+
+  /// Field label for persona age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get personasFieldAgeLabel;
+
+  /// Hint text for persona age.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional · 13–120'**
+  String get personasFieldAgeHint;
+
+  /// Field label for persona description.
+  ///
+  /// In en, this message translates to:
+  /// **'Persona essence'**
+  String get personasFieldEssenceLabel;
+
+  /// Hint text for persona description.
+  ///
+  /// In en, this message translates to:
+  /// **'A few traits, a voice, or a past they carry.'**
+  String get personasFieldEssenceHint;
+
+  /// Helper text for persona description.
+  ///
+  /// In en, this message translates to:
+  /// **'This helps a world recognize who you are.'**
+  String get personasFieldEssenceHelper;
+
+  /// Field label for persona private notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Private notes'**
+  String get personasFieldNotesLabel;
+
+  /// Hint text for persona private notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else you want remembered.'**
+  String get personasFieldNotesHint;
+
+  /// Helper text for persona private notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional details for future journeys.'**
+  String get personasFieldNotesHelper;
+
+  /// Button label while saving a persona.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving persona…'**
+  String get personasEditorSaving;
+
+  /// Button label to save a persona.
+  ///
+  /// In en, this message translates to:
+  /// **'Save persona'**
+  String get personasEditorSave;
+
+  /// Uppercase badge on a required persona form field.
+  ///
+  /// In en, this message translates to:
+  /// **'REQUIRED'**
+  String get personasFieldRequired;
+
+  /// Uppercase badge on an optional persona form field.
+  ///
+  /// In en, this message translates to:
+  /// **'OPTIONAL'**
+  String get personasFieldOptional;
+
+  /// Label on the floating audio mini-player while a spoken line plays.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking'**
+  String get mediaSpeaking;
+
+  /// Placeholder label while media or a portrait is generating.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking shape…'**
+  String get mediaTakingShape;
+
+  /// Overlay prompt on a failed video thumbnail or player.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to try again'**
+  String get mediaTapToTryAgain;
+
+  /// Accessibility barrier label for the fullscreen media viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Media viewer'**
+  String get mediaViewerBarrierLabel;
+
+  /// Spoken-line menu item to play voice audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear it'**
+  String get mediaSpokenHearIt;
+
+  /// Spoken-line menu item to generate a line film.
+  ///
+  /// In en, this message translates to:
+  /// **'See them say it'**
+  String get mediaSpokenSeeThemSayIt;
 }
 
 class _AppLocalizationsDelegate

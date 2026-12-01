@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../models/turn_media.dart';
 import 'media_viewer_sheet.dart';
@@ -131,7 +132,7 @@ class _TakingShapePlaceholderState extends State<_TakingShapePlaceholder>
           ),
           const SizedBox(width: 8),
           Text(
-            'Taking shape…',
+            context.l10n.mediaTakingShape,
             style: EverloreTheme.ui(
               size: 12,
               color: EverloreTheme.ash,
@@ -255,7 +256,7 @@ class _VideoThumbnailState extends State<_VideoThumbnail> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Tap to try again',
+                  context.l10n.mediaTapToTryAgain,
                   style: EverloreTheme.ui(size: 11, color: EverloreTheme.parchment),
                 ),
               ],

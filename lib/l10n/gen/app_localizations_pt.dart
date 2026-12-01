@@ -1973,4 +1973,602 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get playSave => 'Salvar';
+
+  @override
+  String get relativeTimeYesterday => 'ontem';
+
+  @override
+  String relativeTimeMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'há $count meses',
+      one: 'há $count mês',
+      zero: 'há $count meses',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tomeTitle => 'Tomo do Saber';
+
+  @override
+  String get tomeTabOverview => 'Visão geral';
+
+  @override
+  String get tomeTabStory => 'História';
+
+  @override
+  String get tomeTabArchive => 'Arquivo';
+
+  @override
+  String get tomeSwitchBonds => 'Laços';
+
+  @override
+  String get tomeSwitchThreads => 'Fios';
+
+  @override
+  String get tomeSwitchPlaces => 'Lugares';
+
+  @override
+  String get tomeSwitchAlmanac => 'Almanaque';
+
+  @override
+  String get tomeEmptyEyebrow => 'CRÔNICA';
+
+  @override
+  String get tomeTimelineEmptyTitle => 'Ainda sem história';
+
+  @override
+  String get tomeTimelineEmptySubtitle =>
+      'Suas aventuras ficarão registradas aqui.';
+
+  @override
+  String get tomeAlmanacEmptyTitle => 'Ainda sem almanaque';
+
+  @override
+  String get tomeAlmanacEmptySubtitle =>
+      'Os dias da sua história serão marcados aqui.';
+
+  @override
+  String get tomePlacesEmptyTitle => 'Ainda sem lugares';
+
+  @override
+  String get tomePlacesEmptySubtitle =>
+      'Os lugares por onde sua história passar ficarão guardados aqui.';
+
+  @override
+  String get tomeBondsEmptyTitle => 'Ainda sem laços';
+
+  @override
+  String get tomeBondsEmptySubtitle =>
+      'Como os outros se sentem em relação a você aparecerá aqui.';
+
+  @override
+  String get tomeRecapEmptyTitle => 'Ainda sem resumo';
+
+  @override
+  String get tomeRecapEmptySubtitle =>
+      'Sua história até aqui será reunida neste lugar.';
+
+  @override
+  String get tomeThreadsEmptyTitle => 'Ainda sem fios';
+
+  @override
+  String get tomeThreadsEmptySubtitle =>
+      'Promessas, dívidas e perguntas em aberto vão se reunir aqui.';
+
+  @override
+  String get tomeCharacterMemorySubtitle => 'O que lembra de você';
+
+  @override
+  String get tomeCharacterMemoryEyebrow => 'LEMBRANÇA';
+
+  @override
+  String get tomeCharacterMemoryEmptyTitle =>
+      'As memórias ainda estão em silêncio';
+
+  @override
+  String get tomeCharacterMemoryError =>
+      'Essas memórias ficam em segredo por enquanto.';
+
+  @override
+  String tomeCharacterMemoryEmpty(String name) {
+    return '$name ainda não guarda nada de você.';
+  }
+
+  @override
+  String get tomeMemoryUnresolvedChip => 'em aberto';
+
+  @override
+  String get tomeLocationJournalSubtitle => 'O que aconteceu aqui antes';
+
+  @override
+  String get tomeLocationJournalEyebrow => 'MEMÓRIA DO LUGAR';
+
+  @override
+  String get tomeLocationJournalEmptyTitle => 'Este lugar guarda silêncio';
+
+  @override
+  String get tomeLocationJournalError =>
+      'O lugar guarda silêncio por enquanto.';
+
+  @override
+  String get tomeLocationJournalEmpty => 'Nada foi registrado aqui ainda.';
+
+  @override
+  String get tomeLocationFactsHeading => 'O QUE É VERDADE SOBRE ESTE LUGAR';
+
+  @override
+  String get tomeLocationCurrentStateHeading => 'COMO ESTÁ AGORA';
+
+  @override
+  String get tomeLocationMemoriesHeading => 'O QUE ESTE LUGAR GUARDA';
+
+  @override
+  String get tomeLocationMomentsHeading => 'MOMENTOS AQUI';
+
+  @override
+  String get tomeAlmanacEyebrow => 'ALMANAQUE';
+
+  @override
+  String get tomeAlmanacNoDaysTitle => 'Nenhum dia marcado ainda';
+
+  @override
+  String get tomeAlmanacNoDaysMessage =>
+      'Conforme sua história avança, seus dias e viradas serão registrados aqui.';
+
+  @override
+  String get tomeAlmanacUnrecordedTime => 'Tempo sem registro';
+
+  @override
+  String get tomeAlmanacPresentMoment => 'MOMENTO ATUAL';
+
+  @override
+  String get tomeAlmanacRealities => 'REALIDADES';
+
+  @override
+  String get tomeAlmanacSwitchTitle => 'Entrar nesta realidade?';
+
+  @override
+  String tomeAlmanacSwitchBody(String branchName) {
+    return 'Sua história continuará por \"$branchName\". O caminho em que você está agora continua preservado, intacto.';
+  }
+
+  @override
+  String get tomeAlmanacSwitchStay => 'Ficar';
+
+  @override
+  String get tomeAlmanacSwitchConfirm => 'Atravessar';
+
+  @override
+  String tomeAlmanacTimePasses(String label) {
+    return 'o tempo passa — $label';
+  }
+
+  @override
+  String get tomeBondsEyebrow => 'LAÇOS';
+
+  @override
+  String get tomeBondsFormingTitle => 'Os laços ainda estão se formando';
+
+  @override
+  String get tomeBondsFormingMessage =>
+      'Conforme você conhece pessoas e suas escolhas importam para elas, os sentimentos delas por você serão marcados aqui.';
+
+  @override
+  String get tomeBondsRepaint => 'Repintar';
+
+  @override
+  String get tomeBondsPassedBetween => 'O QUE ACONTECEU ENTRE VOCÊS';
+
+  @override
+  String get tomePlacesEyebrow => 'ATLAS DE LUGARES';
+
+  @override
+  String get tomePlacesEmptyAtlasTitle => 'Nenhum lugar registrado ainda';
+
+  @override
+  String get tomePlacesEmptyAtlasMessage =>
+      'Quando sua jornada levar você a um lugar novo, cada lugar lembrará o que aconteceu ali.';
+
+  @override
+  String get tomePlacesYouAreHere => 'VOCÊ ESTÁ AQUI';
+
+  @override
+  String get tomePlacesNotVisited => 'Ainda não visitado';
+
+  @override
+  String tomePlacesMomentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count momentos',
+      one: '$count momento',
+      zero: '$count momentos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tomePlaceKindRegion => 'Região';
+
+  @override
+  String get tomePlaceKindSettlement => 'Povoado';
+
+  @override
+  String get tomePlaceKindBuilding => 'Construção';
+
+  @override
+  String get tomePlaceKindArea => 'Área';
+
+  @override
+  String get tomePlaceKindRoom => 'Cômodo';
+
+  @override
+  String get tomeRecapEyebrow => 'ATÉ AQUI';
+
+  @override
+  String get tomeRecapBeginningTitle => 'A história está só começando';
+
+  @override
+  String get tomeRecapBeginningMessage =>
+      'Depois de algumas cenas, um resumo vivo estará esperando por você sempre que voltar.';
+
+  @override
+  String get tomeRecapCardHeading => 'A HISTÓRIA ATÉ AQUI';
+
+  @override
+  String get tomeRecapStillHanging => 'AINDA EM ABERTO';
+
+  @override
+  String get tomeRecapWhereYouStand => 'COMO ESTÃO OS LAÇOS';
+
+  @override
+  String get tomeRecapTrustLabel => 'confiança';
+
+  @override
+  String get tomeRecapWarmthLabel => 'calor';
+
+  @override
+  String get tomeThreadsEyebrow => 'FIOS EM ABERTO';
+
+  @override
+  String get tomeThreadsEmptyListTitle => 'Nada em aberto ainda';
+
+  @override
+  String get tomeThreadsEmptyListMessage =>
+      'Promessas feitas, dívidas e perguntas sem resposta vão se reunir aqui quando ganharem peso na história.';
+
+  @override
+  String get tomeThreadsUnresolvedHeading => 'AINDA EM ABERTO';
+
+  @override
+  String get tomeThreadsResolvedHeading => 'ENCERRADOS';
+
+  @override
+  String get echoesEmptySearchTitle => 'Nenhum eco encontrado';
+
+  @override
+  String get echoesEmptyTitle => 'Ainda sem ecos';
+
+  @override
+  String get echoesEmptySearchSubtitle =>
+      'Tente outra busca ou limpe os filtros.';
+
+  @override
+  String get echoesEmptySubtitle =>
+      'As memórias da sua jornada aparecerão aqui.';
+
+  @override
+  String get echoesDeleteDialogTitle => 'Apagar este eco?';
+
+  @override
+  String get echoesDeleteDialogBody =>
+      'Esta memória será esquecida para sempre e perdida do mundo.';
+
+  @override
+  String get echoesDeleteKeep => 'Manter';
+
+  @override
+  String get echoesDeleteConfirm => 'Apagar';
+
+  @override
+  String get echoesSearchHint => 'Buscar ecos…';
+
+  @override
+  String get echoesFilterUnresolved => 'Em aberto';
+
+  @override
+  String get echoesFilterImportant => 'Importante';
+
+  @override
+  String get echoesFilterRelationship => 'Vínculo';
+
+  @override
+  String get echoesFilterPromise => 'Promessa';
+
+  @override
+  String get echoesFilterObservation => 'Observação';
+
+  @override
+  String get echoesFilterEmotion => 'Emoção';
+
+  @override
+  String get echoesTypeBond => 'Laço';
+
+  @override
+  String get echoesTypeOath => 'Juramento';
+
+  @override
+  String get echoesTypeLore => 'Saber';
+
+  @override
+  String get echoesTypeSight => 'Visão';
+
+  @override
+  String get echoesTypeFeeling => 'Sentimento';
+
+  @override
+  String get echoesTypeSecret => 'Segredo';
+
+  @override
+  String get echoesEditTitle => 'Editar eco';
+
+  @override
+  String get echoesEditMemoryLabel => 'Memória';
+
+  @override
+  String get echoesEditMemoryHint => 'O que foi lembrado...';
+
+  @override
+  String get echoesEditTypeLabel => 'Tipo';
+
+  @override
+  String get echoesEditImportanceLabel => 'Importância';
+
+  @override
+  String get echoesEditSave => 'Salvar eco';
+
+  @override
+  String get echoesCardFaded => 'Esmaecido — não está mais ativo';
+
+  @override
+  String get keepsakesTitle => 'Lembranças';
+
+  @override
+  String get keepsakesEndOfList => 'Isso é tudo o que você guardou.';
+
+  @override
+  String get keepsakesPictureAnother => 'Criar outra imagem';
+
+  @override
+  String get keepsakesPagingError => 'Não foi possível carregar o resto.';
+
+  @override
+  String get keepsakesTryAgain => 'Tentar de novo';
+
+  @override
+  String get keepsakesEmptyPicturesTitle => 'Ainda sem imagens';
+
+  @override
+  String get keepsakesEmptyPicturesBody =>
+      'Ainda sem imagens. Pressione e segure um momento e escolha Criar imagem.';
+
+  @override
+  String get keepsakesEmptyFilmsTitle => 'Ainda sem vídeos';
+
+  @override
+  String get keepsakesEmptyFilmsBody =>
+      'Ainda sem vídeos. Pressione e segure um momento e escolha Criar vídeo, ou segure uma fala.';
+
+  @override
+  String get keepsakesEmptyFacesTitle => 'Ainda sem rostos';
+
+  @override
+  String get keepsakesEmptyFacesBody =>
+      'Ainda sem rostos. Eles aparecem quando você cria imagens ou vídeos das pessoas nas suas histórias.';
+
+  @override
+  String get keepsakesEmptyAllTitle => 'Nada guardado ainda';
+
+  @override
+  String get keepsakesShowAll => 'Mostrar tudo';
+
+  @override
+  String get keepsakesEmptyWithSavesBody =>
+      'Pressione e segure qualquer momento de uma história para criar imagem ou vídeo. O que você criar fica aqui.';
+
+  @override
+  String get keepsakesOpenRealms => 'Abrir seus reinos';
+
+  @override
+  String get keepsakesEmptyNoSavesBody =>
+      'Comece uma história e crie imagens ou vídeos dos momentos que valem a pena guardar.';
+
+  @override
+  String get keepsakesFindWorld => 'Encontrar um mundo';
+
+  @override
+  String get keepsakesErrorTitle => 'Fora de alcance';
+
+  @override
+  String get keepsakesErrorBody =>
+      'Suas Lembranças estão fora de alcance. Verifique sua conexão e tente de novo.';
+
+  @override
+  String get keepsakesFadedTile => 'Esta lembrança esmaeceu';
+
+  @override
+  String get keepsakesRemoveTitle => 'Remover das Lembranças';
+
+  @override
+  String get keepsakesRemoveBody =>
+      'Isso oculta esta peça das suas Lembranças. Ela continua na sua história.';
+
+  @override
+  String get keepsakesRemoveConfirm => 'Remover';
+
+  @override
+  String get keepsakesCaptionMore => 'mais';
+
+  @override
+  String get keepsakesReturnToMoment => 'Voltar a este momento';
+
+  @override
+  String get keepsakesOpenTheirCard => 'Abrir ficha';
+
+  @override
+  String get keepsakesStoryNoLongerHere =>
+      'Uma história que não está mais aqui';
+
+  @override
+  String get keepsakesStoryFallback => 'Uma história';
+
+  @override
+  String get keepsakesFilterPictures => 'Imagens';
+
+  @override
+  String get keepsakesFilterFilms => 'Vídeos';
+
+  @override
+  String get keepsakesFilterFaces => 'Rostos';
+
+  @override
+  String get keepsakesFeedViewTooltip => 'Ver em feed';
+
+  @override
+  String get keepsakesGridViewTooltip => 'Ver em grade';
+
+  @override
+  String get personasTitle => 'Personas';
+
+  @override
+  String get personasSubtitleEmpty => 'Identidades salvas';
+
+  @override
+  String personasSavedIdentitiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count identidades salvas',
+      one: '$count identidade salva',
+      zero: '$count identidades salvas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get personasSearchLabel => 'Buscar personas';
+
+  @override
+  String get personasNewButton => 'Nova persona';
+
+  @override
+  String get personasLoadError => 'Não foi possível carregar as personas.';
+
+  @override
+  String get personasEmptySearch => 'Nenhuma persona combina com essa busca.';
+
+  @override
+  String get personasEmpty => 'Ainda sem personas.';
+
+  @override
+  String get personasCreateButton => 'Criar persona';
+
+  @override
+  String get personasGiveFace => 'Criar seu rosto';
+
+  @override
+  String get personasEmptyEyebrow => 'COFRE DE PERSONAS';
+
+  @override
+  String get personasErrorEyebrow => 'CONEXÃO PERDIDA';
+
+  @override
+  String get personasEmptyTitle => 'Quem você vai se tornar?';
+
+  @override
+  String get personasErrorTitle => 'Suas personas estão fora de alcance';
+
+  @override
+  String get personasEmptyMessage =>
+      'Crie uma identidade reutilizável para suas jornadas. Seu nome, sua voz e sua história começam aqui.';
+
+  @override
+  String get personasEditorNewTitle => 'Nova persona';
+
+  @override
+  String get personasEditorEditTitle => 'Editar persona';
+
+  @override
+  String get personasEditorNewSubtitle =>
+      'Uma identidade reutilizável para suas jornadas.';
+
+  @override
+  String get personasEditorEditSubtitle =>
+      'Refine a identidade levada para suas jornadas.';
+
+  @override
+  String get personasFieldNameHint => 'O nome pelo qual vão chamar você';
+
+  @override
+  String get personasFieldIdentityLabel => 'IDENTIDADE';
+
+  @override
+  String get personasFieldAgeLabel => 'Idade';
+
+  @override
+  String get personasFieldAgeHint => 'Opcional · 13–120';
+
+  @override
+  String get personasFieldEssenceLabel => 'Essência da persona';
+
+  @override
+  String get personasFieldEssenceHint =>
+      'Alguns traços, uma voz ou um passado marcante.';
+
+  @override
+  String get personasFieldEssenceHelper =>
+      'Isso ajuda um mundo a reconhecer quem você é.';
+
+  @override
+  String get personasFieldNotesLabel => 'Notas privadas';
+
+  @override
+  String get personasFieldNotesHint => 'Qualquer outro detalhe para lembrar.';
+
+  @override
+  String get personasFieldNotesHelper =>
+      'Detalhes opcionais para jornadas futuras.';
+
+  @override
+  String get personasEditorSaving => 'Salvando persona…';
+
+  @override
+  String get personasEditorSave => 'Salvar persona';
+
+  @override
+  String get personasFieldRequired => 'OBRIGATÓRIO';
+
+  @override
+  String get personasFieldOptional => 'OPCIONAL';
+
+  @override
+  String get mediaSpeaking => 'Falando';
+
+  @override
+  String get mediaTakingShape => 'Tomando forma…';
+
+  @override
+  String get mediaTapToTryAgain => 'Toque para tentar de novo';
+
+  @override
+  String get mediaViewerBarrierLabel => 'Visualizador de mídia';
+
+  @override
+  String get mediaSpokenHearIt => 'Ouvir';
+
+  @override
+  String get mediaSpokenSeeThemSayIt => 'Ver a fala em vídeo';
 }

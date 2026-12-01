@@ -5,6 +5,7 @@ import '../../../core/guide/guide_anchor.dart';
 import '../../../core/guide/guide_flows.dart';
 import '../../../core/guide/guide_ids.dart';
 import '../../../core/guide/guide_trigger.dart';
+import '../../../core/l10n/l10n.dart';
 
 import 'package:flutter/material.dart';
 import '../../../app/theme/nexus_theme.dart';
@@ -20,11 +21,13 @@ import '../../../shared/widgets/everlore_network_image.dart';
 import '../../../shared/widgets/everlore_notice.dart';
 import '../../media/data/media_repository.dart';
 
-const _genderOptions = [
-  ('male', 'Male'),
-  ('female', 'Female'),
-  ('non_binary', 'Non-binary'),
-];
+const _genderKeys = ['male', 'female', 'non_binary'];
+
+String _genderLabel(AppLocalizations l10n, String key) => switch (key) {
+  'male' => l10n.onboardingGenderMale,
+  'female' => l10n.onboardingGenderFemale,
+  _ => l10n.onboardingGenderNonBinary,
+};
 
 class PersonasScreen extends StatefulWidget {
   /// Where the player came from, as the route's `from` query says. Only the
@@ -41,7 +44,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
   bool _loading = true;
   bool _loadingMore = false;
   bool _searchOpen = false;
-  String? _error;
+  bool _loadError = false;
   List<Persona> _personas = const [];
   int _page = 1;
   int _total = 0;
@@ -67,7 +70,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
   Future<void> _load() async {
     setState(() {
       _loading = true;
-      _error = null;
+      _loadError = false;
     });
     try {
       final result = await PersonaRepository.listPage(
@@ -83,7 +86,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Could not load personas.';
+        _loadError = true;
         _loading = false;
       });
     }
@@ -158,6 +161,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
       body: Stack(
@@ -188,10 +192,10 @@ class _PersonasScreenState extends State<PersonasScreen> {
             child: Column(
               children: [
                 EverloreTopBar(
-                  title: 'Personas',
+                  title: l10n.personasTitle,
                   subtitle: _total == 0
-                      ? 'Saved identities'
-                      : '$_total saved identities',
+                      ? l10n.personasSubtitleEmpty
+                      : l10n.personasSavedIdentitiesCount(_total),
                   backgroundOpacity: 0.68,
                   showBack: true,
                   actions: [
@@ -199,7 +203,9 @@ class _PersonasScreenState extends State<PersonasScreen> {
                       icon: _searchOpen
                           ? Icons.close_rounded
                           : Icons.search_rounded,
-                      tooltip: _searchOpen ? 'Close search' : 'Search personas',
+                      tooltip: _searchOpen
+                          ? l10n.homeCloseSearchTooltip
+                          : l10n.personasSearchLabel,
                       onTap: _setSearchOpen,
                     ),
                   ],
@@ -219,23 +225,29 @@ class _PersonasScreenState extends State<PersonasScreen> {
                               size: 14,
                               color: EverloreTheme.parchment,
                             ),
-                            decoration: _searchDecoration('Search personas'),
+                            decoration: _searchDecoration(
+                              l10n.personasSearchLabel,
+                            ),
                           ),
                         )
                       : const SizedBox.shrink(),
                 ),
                 // Creation lives here only once the vault has entries — the
                 // empty state's central "Create persona" button owns first-run.
-                if (!_loading && _error == null && _personas.isNotEmpty)
+                if (!_loading && !_loadError && _personas.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                     child: Row(
                       children: [
-                        Text(
-                          'YOUR PERSONAS',
-                          style: EverloreTheme.sectionHeader,
+                        Expanded(
+                          child: Text(
+                            l10n.realmPersonaSheetHeading,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: EverloreTheme.sectionHeader,
+                          ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         GuideAnchor(
                           id: GuideIds.personasAdd,
                           child: Semantics(
@@ -284,7 +296,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      'New persona',
+                                      l10n.personasNewButton,
                                       style: TextStyle(
                                         fontFamily: EverloreTheme.uiFamily,
                                         color: EverloreTheme.void0,
@@ -314,13 +326,19 @@ class _PersonasScreenState extends State<PersonasScreen> {
                         if (_loading)
                           for (var i = 0; i < 6; i++)
                             const ListRowItemSkeleton(leadingSquare: true)
-                        else if (_error != null)
-                          _EmptyPersonaState(text: _error!, action: _load)
+                        else if (_loadError)
+                          _EmptyPersonaState(
+                            text: l10n.personasLoadError,
+                            action: _load,
+                            actionLabel: l10n.playRetry,
+                            isInitial: false,
+                            l10n: l10n,
+                          )
                         else if (_personas.isEmpty)
                           _EmptyPersonaState(
                             text: _searchController.text.isNotEmpty
-                                ? 'No personas match that search.'
-                                : 'No personas yet.',
+                                ? l10n.personasEmptySearch
+                                : l10n.personasEmpty,
                             action: _searchController.text.isNotEmpty
                                 ? () {
                                     _searchController.clear();
@@ -328,13 +346,16 @@ class _PersonasScreenState extends State<PersonasScreen> {
                                   }
                                 : () => _openEditor(),
                             actionLabel: _searchController.text.isNotEmpty
-                                ? 'Clear search'
-                                : 'Create persona',
+                                ? l10n.homeClearSearch
+                                : l10n.personasCreateButton,
+                            isInitial: _searchController.text.isEmpty,
+                            l10n: l10n,
                           )
                         else ...[
                           for (final p in _personas)
                             _PersonaCard(
                               persona: p,
+                              l10n: l10n,
                               onTap: () => _openEditor(p),
                               onDelete: () => _delete(p),
                             ),
@@ -386,11 +407,13 @@ InputDecoration _searchDecoration(String hint) => InputDecoration(
 
 class _PersonaCard extends StatelessWidget {
   final Persona persona;
+  final AppLocalizations l10n;
   final VoidCallback onTap;
   final VoidCallback onDelete;
 
   const _PersonaCard({
     required this.persona,
+    required this.l10n,
     required this.onTap,
     required this.onDelete,
   });
@@ -398,12 +421,7 @@ class _PersonaCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final meta = [
-      _genderOptions
-          .firstWhere(
-            (g) => g.$1 == persona.gender,
-            orElse: () => _genderOptions.last,
-          )
-          .$2,
+      _genderLabel(l10n, persona.gender),
       if (persona.age != null) '${persona.age}',
     ].join(' • ');
     return Container(
@@ -415,7 +433,9 @@ class _PersonaCard extends StatelessWidget {
           color: EverloreTheme.goldDim.withValues(alpha: 0.22),
         ),
       ),
-      child: ListTile(
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
         onTap: onTap,
         leading: (persona.portraitUrl != null &&
                 persona.portraitUrl!.trim().isNotEmpty)
@@ -468,7 +488,7 @@ class _PersonaCard extends StatelessWidget {
                       personaId: persona.id,
                     );
                     if (context.mounted) {
-                      showEverloreNotice(context, 'Taking shape…');
+                      showEverloreNotice(context, l10n.mediaTakingShape);
                     }
                   } on MediaRestingException catch (e) {
                     if (context.mounted) {
@@ -488,7 +508,7 @@ class _PersonaCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        'Give yourself a face',
+                        l10n.personasGiveFace,
                         style: EverloreTheme.ui(
                           size: 12,
                           color: EverloreTheme.goldGlow,
@@ -506,6 +526,7 @@ class _PersonaCard extends StatelessWidget {
           onPressed: onDelete,
           icon: const Icon(Icons.delete_outline, color: EverloreTheme.crimson),
         ),
+        ),
       ),
     );
   }
@@ -515,27 +536,30 @@ class _EmptyPersonaState extends StatelessWidget {
   final String text;
   final VoidCallback action;
   final String actionLabel;
+  final bool isInitial;
+  final AppLocalizations l10n;
 
   const _EmptyPersonaState({
     required this.text,
     required this.action,
-    this.actionLabel = 'Retry',
+    required this.actionLabel,
+    required this.isInitial,
+    required this.l10n,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isInitial = actionLabel == 'Create persona';
     return EverloreEmptyState(
       icon: isInitial
           ? Icons.person_add_alt_1_rounded
           : Icons.cloud_off_rounded,
-      eyebrow: isInitial ? 'PERSONA VAULT' : 'CONNECTION LOST',
+      eyebrow: isInitial
+          ? l10n.personasEmptyEyebrow
+          : l10n.personasErrorEyebrow,
       title: isInitial
-          ? 'Who will you become?'
-          : 'Your personas are out of reach',
-      message: isInitial
-          ? 'Create a reusable identity for your journeys. Your name, voice, and story begin here.'
-          : text,
+          ? l10n.personasEmptyTitle
+          : l10n.personasErrorTitle,
+      message: isInitial ? l10n.personasEmptyMessage : text,
       actionLabel: actionLabel,
       actionIcon: isInitial ? Icons.add_rounded : Icons.refresh_rounded,
       accent: isInitial ? EverloreTheme.gold : EverloreTheme.crimson,
@@ -622,6 +646,7 @@ class _PersonaEditorSheetState extends State<_PersonaEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SheetFrame(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
       child: Column(
@@ -629,7 +654,9 @@ class _PersonaEditorSheetState extends State<_PersonaEditorSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.persona == null ? 'New Persona' : 'Edit Persona',
+            widget.persona == null
+                ? l10n.personasEditorNewTitle
+                : l10n.personasEditorEditTitle,
             style: EverloreTheme.serifDisplay(
               size: 22,
               color: EverloreTheme.parchment,
@@ -638,21 +665,22 @@ class _PersonaEditorSheetState extends State<_PersonaEditorSheet> {
           const SizedBox(height: 5),
           Text(
             widget.persona == null
-                ? 'A reusable identity for your journeys.'
-                : 'Refine the identity carried into your journeys.',
+                ? l10n.personasEditorNewSubtitle
+                : l10n.personasEditorEditSubtitle,
             style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
           ),
           const SizedBox(height: 22),
           _PersonaField(
             controller: _name,
-            label: 'Name',
-            hint: 'The name you want to be known by',
+            label: l10n.playEditFieldName,
+            hint: l10n.personasFieldNameHint,
             maxLength: 60,
             required: true,
+            l10n: l10n,
           ),
           const SizedBox(height: 18),
           Text(
-            'IDENTITY',
+            l10n.personasFieldIdentityLabel,
             style: EverloreTheme.ui(
               size: 11,
               color: EverloreTheme.goldDim,
@@ -664,16 +692,16 @@ class _PersonaEditorSheetState extends State<_PersonaEditorSheet> {
           Wrap(
             spacing: 8,
             children: [
-              for (final g in _genderOptions)
+              for (final g in _genderKeys)
                 ChoiceChip(
-                  label: Text(g.$2),
-                  selected: _gender == g.$1,
-                  onSelected: (_) => setState(() => _gender = g.$1),
+                  label: Text(_genderLabel(l10n, g)),
+                  selected: _gender == g,
+                  onSelected: (_) => setState(() => _gender = g),
                   selectedColor: EverloreTheme.gold.withValues(alpha: 0.18),
                   backgroundColor: EverloreTheme.void3,
                   labelStyle: EverloreTheme.ui(
                     size: 12,
-                    color: _gender == g.$1
+                    color: _gender == g
                         ? EverloreTheme.gold
                         : EverloreTheme.ash,
                   ),
@@ -683,30 +711,33 @@ class _PersonaEditorSheetState extends State<_PersonaEditorSheet> {
           const SizedBox(height: 12),
           _PersonaField(
             controller: _age,
-            label: 'Age',
-            hint: 'Optional · 13–120',
+            label: l10n.personasFieldAgeLabel,
+            hint: l10n.personasFieldAgeHint,
             keyboardType: TextInputType.number,
             optional: true,
+            l10n: l10n,
           ),
           const SizedBox(height: 18),
           _PersonaField(
             controller: _description,
-            label: 'Persona essence',
-            hint: 'A few traits, a voice, or a past they carry.',
-            helper: 'This helps a world recognize who you are.',
+            label: l10n.personasFieldEssenceLabel,
+            hint: l10n.personasFieldEssenceHint,
+            helper: l10n.personasFieldEssenceHelper,
             maxLength: 500,
             maxLines: 3,
             optional: true,
+            l10n: l10n,
           ),
           const SizedBox(height: 18),
           _PersonaField(
             controller: _other,
-            label: 'Private notes',
-            hint: 'Anything else you want remembered.',
-            helper: 'Optional details for future journeys.',
+            label: l10n.personasFieldNotesLabel,
+            hint: l10n.personasFieldNotesHint,
+            helper: l10n.personasFieldNotesHelper,
             maxLength: 500,
             maxLines: 3,
             optional: true,
+            l10n: l10n,
           ),
           const SizedBox(height: 22),
           SizedBox(
@@ -722,7 +753,9 @@ class _PersonaEditorSheetState extends State<_PersonaEditorSheet> {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              child: Text(_saving ? 'Saving persona…' : 'Save persona'),
+              child: Text(
+                _saving ? l10n.personasEditorSaving : l10n.personasEditorSave,
+              ),
             ),
           ),
         ],
@@ -741,11 +774,13 @@ class _PersonaField extends StatelessWidget {
   final TextInputType? keyboardType;
   final bool required;
   final bool optional;
+  final AppLocalizations l10n;
 
   const _PersonaField({
     required this.controller,
     required this.label,
     required this.hint,
+    required this.l10n,
     this.helper,
     this.maxLength,
     this.maxLines = 1,
@@ -775,13 +810,13 @@ class _PersonaField extends StatelessWidget {
               if (required) ...[
                 const SizedBox(width: 6),
                 Text(
-                  'REQUIRED',
+                  l10n.personasFieldRequired,
                   style: EverloreTheme.ui(size: 10, color: EverloreTheme.ash),
                 ),
               ] else if (optional) ...[
                 const SizedBox(width: 6),
                 Text(
-                  'OPTIONAL',
+                  l10n.personasFieldOptional,
                   style: EverloreTheme.ui(size: 10, color: EverloreTheme.ash),
                 ),
               ],

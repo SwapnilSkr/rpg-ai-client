@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../../shared/models/memory.dart';
 import '../../../../../app/theme/nexus_theme.dart';
 
@@ -6,19 +7,22 @@ class MemoryCard extends StatelessWidget {
   final Memory memory;
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
+  final AppLocalizations? l10n;
 
   const MemoryCard({
     super.key,
     required this.memory,
     this.onEdit,
     this.onDelete,
+    this.l10n,
   });
 
   @override
   Widget build(BuildContext context) {
+    final t = l10n ?? context.l10n;
     final typeColor = _typeColor(memory.type);
     final typeIcon = _typeIcon(memory.type);
-    final typeLabel = _typeLabel(memory.type);
+    final typeLabel = _typeLabel(t, memory.type);
 
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 6, 16, 2),
@@ -114,7 +118,7 @@ class MemoryCard extends StatelessWidget {
             if (memory.isArchived) ...[
               const SizedBox(height: 8),
               Text(
-                'Faded — no longer active',
+                t.echoesCardFaded,
                 style: TextStyle(
                   color: EverloreTheme.ash.withValues(alpha: 0.4),
                   fontSize: 10,
@@ -152,14 +156,14 @@ class MemoryCard extends StatelessWidget {
     };
   }
 
-  String _typeLabel(String type) {
+  String _typeLabel(AppLocalizations l10n, String type) {
     return switch (type) {
-      'relationship' => 'Bond',
-      'promise' => 'Oath',
-      'lore' => 'Lore',
-      'observation' => 'Sight',
-      'emotion' => 'Feeling',
-      'secret' => 'Secret',
+      'relationship' => l10n.echoesTypeBond,
+      'promise' => l10n.echoesTypeOath,
+      'lore' => l10n.echoesTypeLore,
+      'observation' => l10n.echoesTypeSight,
+      'emotion' => l10n.echoesTypeFeeling,
+      'secret' => l10n.echoesTypeSecret,
       _ => type,
     };
   }

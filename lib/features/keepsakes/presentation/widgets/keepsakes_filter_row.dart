@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../models/keepsake_item.dart';
 
 /// Segmented filter row with mode toggle (§3.2, §3.3):
@@ -19,8 +20,17 @@ class KeepsakesFilterRow extends StatelessWidget {
     required this.onModeChanged,
   });
 
+  String _filterLabel(AppLocalizations l10n, KeepsakesFilter filter) =>
+      switch (filter) {
+        KeepsakesFilter.all => l10n.exploreFilterAll,
+        KeepsakesFilter.pictures => l10n.keepsakesFilterPictures,
+        KeepsakesFilter.films => l10n.keepsakesFilterFilms,
+        KeepsakesFilter.faces => l10n.keepsakesFilterFaces,
+      };
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isFaces = selectedFilter == KeepsakesFilter.faces;
 
     return Padding(
@@ -35,7 +45,7 @@ class KeepsakesFilterRow extends StatelessWidget {
                 children: [
                   for (final filter in KeepsakesFilter.values) ...[
                     _FilterChip(
-                      label: filter.label,
+                      label: _filterLabel(l10n, filter),
                       selected: selectedFilter == filter,
                       onTap: () => onFilterChanged(filter),
                     ),
@@ -61,13 +71,13 @@ class KeepsakesFilterRow extends StatelessWidget {
                 children: [
                   _ModeButton(
                     icon: Icons.view_agenda_outlined,
-                    tooltip: 'Feed view',
+                    tooltip: l10n.keepsakesFeedViewTooltip,
                     active: viewMode == KeepsakesViewMode.feed,
                     onTap: () => onModeChanged(KeepsakesViewMode.feed),
                   ),
                   _ModeButton(
                     icon: Icons.grid_view_rounded,
-                    tooltip: 'Grid view',
+                    tooltip: l10n.keepsakesGridViewTooltip,
                     active: viewMode == KeepsakesViewMode.grid,
                     onTap: () => onModeChanged(KeepsakesViewMode.grid),
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../data/relationship_ledger.dart';
 import '../character_memory_screen.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
@@ -19,14 +20,14 @@ class BondsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final entries = ledger.characters;
     if (entries.isEmpty) {
-      return const EverloreEmptyState(
+      return EverloreEmptyState(
         icon: Icons.favorite_border_rounded,
-        eyebrow: 'RELATIONSHIPS',
-        title: 'Bonds are still forming',
-        message:
-            'As you meet people and your choices matter to them, their feelings toward you will be charted here.',
+        eyebrow: l10n.tomeBondsEyebrow,
+        title: l10n.tomeBondsFormingTitle,
+        message: l10n.tomeBondsFormingMessage,
         accent: EverloreTheme.rose,
         compact: true,
       );
@@ -37,6 +38,7 @@ class BondsView extends StatelessWidget {
       itemBuilder: (context, i) => _BondCard(
         entry: entries[i],
         instanceId: instanceId,
+        l10n: l10n,
         onMemories: () {
           Navigator.of(context).push(
             MaterialPageRoute(
@@ -56,11 +58,13 @@ class BondsView extends StatelessWidget {
 class _BondCard extends StatelessWidget {
   final RelationshipEntry entry;
   final String instanceId;
+  final AppLocalizations l10n;
   final VoidCallback onMemories;
 
   const _BondCard({
     required this.entry,
     required this.instanceId,
+    required this.l10n,
     required this.onMemories,
   });
 
@@ -131,7 +135,7 @@ class _BondCard extends StatelessWidget {
                                       if (context.mounted) {
                                         showEverloreNotice(
                                           context,
-                                          'Taking shape…',
+                                          l10n.mediaTakingShape,
                                         );
                                       }
                                     } on MediaRestingException catch (e) {
@@ -159,7 +163,7 @@ class _BondCard extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 4),
                                         Text(
-                                          'Repaint',
+                                          l10n.tomeBondsRepaint,
                                           style: EverloreTheme.ui(
                                             size: 11,
                                             color: EverloreTheme.goldGlow
@@ -223,22 +227,22 @@ class _BondCard extends StatelessWidget {
                 if (m != null) ...[
                   const SizedBox(height: 14),
                   _Meter(
-                    label: 'Trust',
+                    label: l10n.playBondTrust,
                     value: m.trust,
                     color: EverloreTheme.aether,
                   ),
                   _Meter(
-                    label: 'Affection',
+                    label: l10n.playBondAffection,
                     value: m.affection,
                     color: EverloreTheme.rose,
                   ),
                   _Meter(
-                    label: 'Fear',
+                    label: l10n.playBondFear,
                     value: m.fear,
                     color: EverloreTheme.ember,
                   ),
                   _Meter(
-                    label: 'Rivalry',
+                    label: l10n.playBondRivalry,
                     value: m.rivalry,
                     color: EverloreTheme.crimson,
                   ),
@@ -248,7 +252,7 @@ class _BondCard extends StatelessWidget {
                   const Divider(color: EverloreTheme.white10, height: 1),
                   const SizedBox(height: 12),
                   Text(
-                    'WHAT PASSED BETWEEN YOU',
+                    l10n.tomeBondsPassedBetween,
                     style: TextStyle(
                       color: EverloreTheme.ash.withValues(alpha: 0.8),
                       fontSize: 10,

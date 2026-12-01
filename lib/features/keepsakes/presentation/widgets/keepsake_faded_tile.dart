@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 
 /// Rendered when a piece's file fails to load (§3.5):
 /// A muted parchment tile with a faint crest and "This keepsake has faded",
@@ -52,7 +53,7 @@ class KeepsakeFadedTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'This keepsake has faded',
+                  context.l10n.keepsakesFadedTile,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: EverloreTheme.aiText.fontFamily,

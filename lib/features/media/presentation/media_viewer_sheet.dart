@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/everlore_ring.dart';
 import '../models/turn_media.dart';
@@ -16,7 +17,7 @@ class MediaViewerSheet extends StatelessWidget {
       context: context,
       useRootNavigator: true,
       barrierDismissible: true,
-      barrierLabel: 'Media viewer',
+      barrierLabel: context.l10n.mediaViewerBarrierLabel,
       barrierColor: Colors.black.withValues(alpha: 0.9),
       transitionDuration: const Duration(milliseconds: 240),
       pageBuilder: (_, __, ___) => MediaViewerSheet(media: media),
@@ -178,7 +179,7 @@ class _VideoPlayerViewState extends State<_VideoPlayerView> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Tap to try again',
+                    context.l10n.mediaTapToTryAgain,
                     style: EverloreTheme.ui(size: 12, color: EverloreTheme.parchment),
                   ),
                 ],

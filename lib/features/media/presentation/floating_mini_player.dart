@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../core/l10n/l10n.dart';
 import '../services/audio_playback_controller.dart';
 
 /// Floating mini-player that appears only while a spoken line is playing,
@@ -88,7 +89,7 @@ class _FloatingMiniPlayerState extends State<FloatingMiniPlayer>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Speaking',
+                    context.l10n.mediaSpeaking,
                     style: EverloreTheme.ui(
                       size: 12,
                       weight: FontWeight.w600,

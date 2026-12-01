@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../data/calendar_data.dart';
 import '../../state/chronicle_cubit.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
@@ -16,33 +17,41 @@ class AlmanacView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final calendar = data.primaryCalendar;
-    final groups = _groupByDate(data.events, calendar);
+    final groups = _groupByDate(
+      data.events,
+      calendar,
+      l10n.tomeAlmanacUnrecordedTime,
+    );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
       children: [
-        _CurrentTimeCard(anchor: data.currentAnchor, calendar: calendar),
+        _CurrentTimeCard(
+          anchor: data.currentAnchor,
+          calendar: calendar,
+          l10n: l10n,
+        ),
         if (data.timelines.length > 1) ...[
           const SizedBox(height: 20),
-          _TimelineSwitcher(timelines: data.timelines),
+          _TimelineSwitcher(timelines: data.timelines, l10n: l10n),
         ],
         const SizedBox(height: 20),
         if (groups.isEmpty)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: EverloreEmptyState(
               icon: Icons.event_note_outlined,
-              eyebrow: 'ALMANAC',
-              title: 'No days marked yet',
-              message:
-                  'As your story unfolds, its days and turning points will be recorded here.',
+              eyebrow: l10n.tomeAlmanacEyebrow,
+              title: l10n.tomeAlmanacNoDaysTitle,
+              message: l10n.tomeAlmanacNoDaysMessage,
               accent: EverloreTheme.gold,
               compact: true,
             ),
           )
         else
-          for (final group in groups) _DateSection(group: group),
+          for (final group in groups) _DateSection(group: group, l10n: l10n),
       ],
     );
   }
@@ -50,6 +59,7 @@ class AlmanacView extends StatelessWidget {
   List<_DateGroup> _groupByDate(
     List<CalendarEvent> events,
     StoryCalendar? calendar,
+    String unrecordedFallback,
   ) {
     final ordered = [...events]
       ..sort((a, b) => a.sequence.compareTo(b.sequence));
@@ -57,7 +67,7 @@ class AlmanacView extends StatelessWidget {
     for (final e in ordered) {
       final label =
           calendar?.formatDate(e.anchor?.storyDate) ??
-          (e.anchor?.eventTimeLabel ?? 'Unrecorded time');
+          (e.anchor?.eventTimeLabel ?? unrecordedFallback);
       if (groups.isNotEmpty && groups.last.label == label) {
         groups.last.events.add(e);
       } else {
@@ -77,13 +87,18 @@ class _DateGroup {
 class _CurrentTimeCard extends StatelessWidget {
   final TimeAnchor? anchor;
   final StoryCalendar? calendar;
+  final AppLocalizations l10n;
 
-  const _CurrentTimeCard({required this.anchor, required this.calendar});
+  const _CurrentTimeCard({
+    required this.anchor,
+    required this.calendar,
+    required this.l10n,
+  });
 
   @override
   Widget build(BuildContext context) {
     final dateLabel =
-        calendar?.formatDate(anchor?.storyDate) ?? 'Unrecorded time';
+        calendar?.formatDate(anchor?.storyDate) ?? l10n.tomeAlmanacUnrecordedTime;
     final subLabel = anchor?.eventTimeLabel;
 
     return Container(
@@ -123,7 +138,7 @@ class _CurrentTimeCard extends StatelessWidget {
               // label past the card on a 320pt phone.
               Expanded(
                 child: Text(
-                  'PRESENT MOMENT',
+                  l10n.tomeAlmanacPresentMoment,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -177,8 +192,9 @@ class _CurrentTimeCard extends StatelessWidget {
 
 class _TimelineSwitcher extends StatelessWidget {
   final List<TimelineBranch> timelines;
+  final AppLocalizations l10n;
 
-  const _TimelineSwitcher({required this.timelines});
+  const _TimelineSwitcher({required this.timelines, required this.l10n});
 
   @override
   Widget build(BuildContext context) {
@@ -190,7 +206,7 @@ class _TimelineSwitcher extends StatelessWidget {
             const Icon(Icons.call_split, color: EverloreTheme.ash, size: 14),
             const SizedBox(width: 6),
             Text(
-              'REALITIES',
+              l10n.tomeAlmanacRealities,
               style: TextStyle(
                 color: EverloreTheme.ash.withValues(alpha: 0.8),
                 fontSize: 11,
@@ -225,13 +241,12 @@ class _TimelineSwitcher extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: EverloreTheme.goldDim.withValues(alpha: 0.3)),
         ),
-        title: const Text(
-          'Step Into This Reality?',
-          style: TextStyle(color: EverloreTheme.parchment, fontSize: 18),
+        title: Text(
+          l10n.tomeAlmanacSwitchTitle,
+          style: const TextStyle(color: EverloreTheme.parchment, fontSize: 18),
         ),
         content: Text(
-          'Your story will continue along "${branch.name}". The path you are '
-          'on now remains preserved, untouched.',
+          l10n.tomeAlmanacSwitchBody(branch.name),
           style: const TextStyle(
             color: EverloreTheme.ash,
             fontSize: 14,
@@ -241,9 +256,9 @@ class _TimelineSwitcher extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text(
-              'Stay',
-              style: TextStyle(color: EverloreTheme.ash),
+            child: Text(
+              l10n.tomeAlmanacSwitchStay,
+              style: const TextStyle(color: EverloreTheme.ash),
             ),
           ),
           TextButton(
@@ -253,9 +268,9 @@ class _TimelineSwitcher extends StatelessWidget {
                 branch.timelineId,
               );
             },
-            child: const Text(
-              'Cross Over',
-              style: TextStyle(color: EverloreTheme.gold),
+            child: Text(
+              l10n.tomeAlmanacSwitchConfirm,
+              style: const TextStyle(color: EverloreTheme.gold),
             ),
           ),
         ],
@@ -314,8 +329,9 @@ class _TimelineChip extends StatelessWidget {
 
 class _DateSection extends StatelessWidget {
   final _DateGroup group;
+  final AppLocalizations l10n;
 
-  const _DateSection({required this.group});
+  const _DateSection({required this.group, required this.l10n});
 
   @override
   Widget build(BuildContext context) {
@@ -359,7 +375,9 @@ class _DateSection extends StatelessWidget {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [for (final e in group.events) _EventRow(event: e)],
+            children: [
+              for (final e in group.events) _EventRow(event: e, l10n: l10n),
+            ],
           ),
         ),
       ],
@@ -369,8 +387,9 @@ class _DateSection extends StatelessWidget {
 
 class _EventRow extends StatelessWidget {
   final CalendarEvent event;
+  final AppLocalizations l10n;
 
-  const _EventRow({required this.event});
+  const _EventRow({required this.event, required this.l10n});
 
   @override
   Widget build(BuildContext context) {
@@ -425,7 +444,7 @@ class _EventRow extends StatelessWidget {
                 ),
                 if (timeJump != null && timeJump.isNotEmpty)
                   Text(
-                    'time passes — $timeJump',
+                    l10n.tomeAlmanacTimePasses(timeJump),
                     style: TextStyle(
                       color: EverloreTheme.gold.withValues(alpha: 0.7),
                       fontSize: 11,

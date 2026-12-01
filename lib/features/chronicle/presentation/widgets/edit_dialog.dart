@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class EditMemoryDialog extends StatefulWidget {
   final String initialText;
@@ -23,13 +24,23 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
   late int _importance;
 
   static const _types = [
-    ('relationship', 'Bond', Icons.favorite_outline),
-    ('promise', 'Oath', Icons.handshake_outlined),
-    ('lore', 'Lore', Icons.auto_stories),
-    ('observation', 'Sight', Icons.visibility_outlined),
-    ('emotion', 'Feeling', Icons.sentiment_satisfied_outlined),
-    ('secret', 'Secret', Icons.lock_outline),
+    ('relationship', Icons.favorite_outline),
+    ('promise', Icons.handshake_outlined),
+    ('lore', Icons.auto_stories),
+    ('observation', Icons.visibility_outlined),
+    ('emotion', Icons.sentiment_satisfied_outlined),
+    ('secret', Icons.lock_outline),
   ];
+
+  String _typeLabel(AppLocalizations l10n, String type) => switch (type) {
+    'relationship' => l10n.echoesTypeBond,
+    'promise' => l10n.echoesTypeOath,
+    'lore' => l10n.echoesTypeLore,
+    'observation' => l10n.echoesTypeSight,
+    'emotion' => l10n.echoesTypeFeeling,
+    'secret' => l10n.echoesTypeSecret,
+    _ => type,
+  };
 
   @override
   void initState() {
@@ -59,6 +70,7 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Dialog(
       backgroundColor: EverloreTheme.void2,
       shape: RoundedRectangleBorder(
@@ -80,9 +92,9 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
                   size: 20,
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'Edit Echo',
-                  style: TextStyle(
+                Text(
+                  l10n.echoesEditTitle,
+                  style: const TextStyle(
                     color: EverloreTheme.parchment,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
@@ -106,7 +118,7 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
             const SizedBox(height: 20),
 
             // Text field
-            Text('Memory', style: EverloreTheme.sectionHeader),
+            Text(l10n.echoesEditMemoryLabel, style: EverloreTheme.sectionHeader),
             const SizedBox(height: 8),
             TextField(
               controller: _textController,
@@ -117,7 +129,7 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
                 height: 1.5,
               ),
               decoration: InputDecoration(
-                hintText: 'What was remembered...',
+                hintText: l10n.echoesEditMemoryHint,
                 fillColor: EverloreTheme.void3,
                 filled: true,
                 border: OutlineInputBorder(
@@ -142,13 +154,14 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
             const SizedBox(height: 20),
 
             // Type selector
-            Text('Type', style: EverloreTheme.sectionHeader),
+            Text(l10n.echoesEditTypeLabel, style: EverloreTheme.sectionHeader),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: _types.map((typeData) {
-                final (value, label, icon) = typeData;
+                final (value, icon) = typeData;
+                final label = _typeLabel(l10n, value);
                 final selected = _type == value;
                 final color = _typeColor(value);
                 return GestureDetector(
@@ -201,8 +214,15 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
             // Importance
             Row(
               children: [
-                Text('Importance', style: EverloreTheme.sectionHeader),
-                const Spacer(),
+                Expanded(
+                  child: Text(
+                    l10n.echoesEditImportanceLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: EverloreTheme.sectionHeader,
+                  ),
+                ),
+                const SizedBox(width: 8),
                 ...List.generate(
                   5,
                   (i) => GestureDetector(
@@ -240,7 +260,7 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text('Cancel'),
+                    child: Text(l10n.playCancel),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -259,7 +279,7 @@ class _EditMemoryDialogState extends State<EditMemoryDialog> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text('Save Echo'),
+                    child: Text(l10n.echoesEditSave),
                   ),
                 ),
               ],

@@ -8,6 +8,7 @@ import '../../../../core/guide/guide_anchor.dart';
 import '../../../../core/guide/guide_flows.dart';
 import '../../../../core/guide/guide_ids.dart';
 import '../../../../core/guide/guide_trigger.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_top_bar.dart';
 import '../../../../shared/widgets/loading_shimmer.dart';
 import '../../../../shared/widgets/neu.dart';
@@ -130,9 +131,9 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
 
   /// The close of the list; a short archive also nudges the player back to
   /// their stories to make more.
-  Widget _buildEndOfList(BuildContext context, int count) {
+  Widget _buildEndOfList(BuildContext context, AppLocalizations l10n, int count) {
     final closing = Text(
-      'That\'s everything you\'ve kept.',
+      l10n.keepsakesEndOfList,
       style: TextStyle(
         fontFamily: EverloreTheme.aiText.fontFamily,
         fontSize: 13,
@@ -149,7 +150,7 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
           closing,
           const SizedBox(height: 12),
           NeuButton(
-            label: 'Picture another moment',
+            label: l10n.keepsakesPictureAnother,
             primary: false,
             accent: EverloreTheme.gold,
             onTap: () => context.go('/'),
@@ -160,7 +161,8 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
   }
 
   Widget _buildPagingError(
-    BuildContext context, {
+    BuildContext context,
+    AppLocalizations l10n, {
     required double verticalPadding,
     MainAxisSize mainAxisSize = MainAxisSize.max,
   }) {
@@ -170,12 +172,12 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
         mainAxisSize: mainAxisSize,
         children: [
           Text(
-            "Couldn't reach the rest.",
+            l10n.keepsakesPagingError,
             style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
           ),
           const SizedBox(height: 8),
           NeuButton(
-            label: 'Try again',
+            label: l10n.keepsakesTryAgain,
             onTap: () => context.read<KeepsakesCubit>().loadNextPage(),
           ),
         ],
@@ -258,7 +260,11 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
     );
   }
 
-  Widget _buildFeedContent(BuildContext context, KeepsakesState state) {
+  Widget _buildFeedContent(
+    BuildContext context,
+    AppLocalizations l10n,
+    KeepsakesState state,
+  ) {
     final items = state.items;
     final count = items.length;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -276,6 +282,7 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
           final item = items[index];
           return KeepsakeFeedPost(
             item: item,
+            l10n: l10n,
             isAutoplayEnabled: !reducedMotion,
             onTap: () {
               Telemetry.instance.track('keepsakes_action', {'action': 'opened'});
@@ -316,6 +323,7 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
         if (state.nextPageError != null && index == (count + (state.isLoadingNextPage ? 1 : 0))) {
           return _buildPagingError(
             context,
+            l10n,
             verticalPadding: 20,
             mainAxisSize: MainAxisSize.min,
           );
@@ -323,7 +331,7 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
 
         // End of list / 1-3 nudge
         if (count > 0 && !state.hasMore) {
-          return _buildEndOfList(context, count);
+          return _buildEndOfList(context, l10n, count);
         }
 
         return const SizedBox.shrink();
@@ -331,7 +339,12 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
     );
   }
 
-  Widget _buildGridContent(BuildContext context, KeepsakesState state, int columns) {
+  Widget _buildGridContent(
+    BuildContext context,
+    AppLocalizations l10n,
+    KeepsakesState state,
+    int columns,
+  ) {
     final items = state.items;
     final count = items.length;
 
@@ -385,41 +398,45 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
         // Paging error
         if (state.nextPageError != null)
           SliverToBoxAdapter(
-            child: _buildPagingError(context, verticalPadding: 16),
+            child: _buildPagingError(context, l10n, verticalPadding: 16),
           ),
 
         // End flourish
         if (count > 0 && !state.hasMore)
-          SliverToBoxAdapter(child: _buildEndOfList(context, count)),
+          SliverToBoxAdapter(child: _buildEndOfList(context, l10n, count)),
         const SliverToBoxAdapter(child: SizedBox(height: 80)),
       ],
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, KeepsakesState state) {
+  Widget _buildEmptyState(
+    BuildContext context,
+    AppLocalizations l10n,
+    KeepsakesState state,
+  ) {
     // 1. Filter-only empty state (§3.5)
     if (state.isFilterOnlyEmpty) {
       final (title, body) = switch (state.filter) {
         KeepsakesFilter.pictures => (
-          'No pictures yet',
-          'No pictures yet. Long-press a moment and choose Picture this.',
+          l10n.keepsakesEmptyPicturesTitle,
+          l10n.keepsakesEmptyPicturesBody,
         ),
         KeepsakesFilter.films => (
-          'No films yet',
-          'No films yet. Long-press a moment and choose Film this, or long-press a spoken line.',
+          l10n.keepsakesEmptyFilmsTitle,
+          l10n.keepsakesEmptyFilmsBody,
         ),
         KeepsakesFilter.faces => (
-          'No faces yet',
-          'No faces yet. They appear when you picture or film the people in your stories.',
+          l10n.keepsakesEmptyFacesTitle,
+          l10n.keepsakesEmptyFacesBody,
         ),
-        KeepsakesFilter.all => ('Nothing kept yet', ''),
+        KeepsakesFilter.all => (l10n.keepsakesEmptyAllTitle, ''),
       };
 
       return KeepsakesStateView(
         compact: true,
         title: title,
         body: body,
-        actionLabel: 'Show all',
+        actionLabel: l10n.keepsakesShowAll,
         onAction: () => context.read<KeepsakesCubit>().setFilter(KeepsakesFilter.all),
       );
     }
@@ -427,16 +444,16 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
     // 2. Full empty state variants
     if (state.hasAnySaves) {
       return KeepsakesStateView(
-        title: 'Nothing kept yet',
-        body: 'Long-press any moment in a story to picture it or film it. What you make gathers here.',
-        actionLabel: 'Open your realms',
+        title: l10n.keepsakesEmptyAllTitle,
+        body: l10n.keepsakesEmptyWithSavesBody,
+        actionLabel: l10n.keepsakesOpenRealms,
         onAction: () => context.go('/'),
       );
     } else {
       return KeepsakesStateView(
-        title: 'Nothing kept yet',
-        body: 'Begin a story, then picture or film the moments worth keeping.',
-        actionLabel: 'Find a world',
+        title: l10n.keepsakesEmptyAllTitle,
+        body: l10n.keepsakesEmptyNoSavesBody,
+        actionLabel: l10n.keepsakesFindWorld,
         onAction: () => context.go('/discover'),
       );
     }
@@ -444,6 +461,7 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final width = MediaQuery.sizeOf(context).width;
     final columns = getGridColumns(width);
 
@@ -481,8 +499,8 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
                 enabled: state.items.isNotEmpty,
                 child: Column(
                 children: [
-                  const EverloreTopBar(
-                    title: 'Keepsakes',
+                  EverloreTopBar(
+                    title: l10n.keepsakesTitle,
                     backgroundOpacity: 0.68,
                     showProfile: true,
                     showNotifications: true,
@@ -511,9 +529,9 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
                           if (state.error != null && state.items.isEmpty) {
                             return KeepsakesStateView(
                               isError: true,
-                              title: 'Out of reach',
-                              body: 'Your keepsakes are out of reach. Check your connection and try again.',
-                              actionLabel: 'Try again',
+                              title: l10n.keepsakesErrorTitle,
+                              body: l10n.keepsakesErrorBody,
+                              actionLabel: l10n.keepsakesTryAgain,
                               onAction: () => context.read<KeepsakesCubit>().loadInitial(),
                             );
                           }
@@ -532,7 +550,7 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
 
                           // 3. Empty state (§3.5)
                           if (state.isEmpty) {
-                            return _buildEmptyState(context, state);
+                            return _buildEmptyState(context, l10n, state);
                           }
 
                           // 4. Feed or Grid mode
@@ -540,12 +558,12 @@ class _KeepsakesViewState extends State<_KeepsakesView> {
                             return Center(
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 560),
-                                child: _buildFeedContent(context, state),
+                                child: _buildFeedContent(context, l10n, state),
                               ),
                             );
                           }
 
-                          return _buildGridContent(context, state, columns);
+                          return _buildGridContent(context, l10n, state, columns);
                         },
                       ),
                     ),

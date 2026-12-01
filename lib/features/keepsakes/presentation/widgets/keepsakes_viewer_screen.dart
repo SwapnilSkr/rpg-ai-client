@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../../../shared/widgets/neu.dart';
 import '../../../chronicle/presentation/character_memory_screen.dart';
@@ -407,14 +408,16 @@ class _ViewerPieceState extends State<_ViewerPiece>
   }
 
   Widget _buildOverlay(BuildContext context) {
+    final l10n = context.l10n;
     final item = widget.item;
     final world = item.world;
     final isWorldRemoved = world == null;
-    final worldTitle = keepsakeWorldTitle(world);
+    final worldTitle = keepsakeWorldTitle(world, l10n: l10n);
     final isFace = item.isPortrait;
     final hasCharacter =
         item.character != null && item.character!.id.isNotEmpty && item.instanceId != null;
-    final primaryActionLabel = isFace ? 'Open their card' : 'Return to this moment';
+    final primaryActionLabel =
+        isFace ? l10n.keepsakesOpenTheirCard : l10n.keepsakesReturnToMoment;
     final canPerformAction =
         isFace ? hasCharacter : (!isWorldRemoved && item.instanceId != null);
 
@@ -486,14 +489,14 @@ class _ViewerPieceState extends State<_ViewerPiece>
                         ),
                         if (item.saveLabel != null && item.saveLabel!.isNotEmpty)
                           Text(
-                            '${item.saveLabel} · ${formatRelativeTime(item.createdAt)}',
+                            '${item.saveLabel} · ${formatRelativeTime(item.createdAt, l10n: l10n)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: EverloreTheme.ui(size: 11.5, color: EverloreTheme.ash),
                           )
                         else
                           Text(
-                            formatRelativeTime(item.createdAt),
+                            formatRelativeTime(item.createdAt, l10n: l10n),
                             style: EverloreTheme.ui(size: 11.5, color: EverloreTheme.ash),
                           ),
                       ],

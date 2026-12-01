@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../data/threads_data.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
 
@@ -13,13 +14,13 @@ class ThreadsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (data.open.isEmpty && data.resolved.isEmpty) {
-      return const EverloreEmptyState(
+      return EverloreEmptyState(
         icon: Icons.flag_outlined,
-        eyebrow: 'OPEN THREADS',
-        title: 'Nothing is hanging yet',
-        message:
-            'Promises made, debts owed, and unanswered questions will gather here when the story gives them weight.',
+        eyebrow: l10n.tomeThreadsEyebrow,
+        title: l10n.tomeThreadsEmptyListTitle,
+        message: l10n.tomeThreadsEmptyListMessage,
         accent: EverloreTheme.gold,
         compact: true,
       );
@@ -31,7 +32,7 @@ class ThreadsView extends StatelessWidget {
         if (data.open.isNotEmpty) ...[
           _SectionLabel(
             icon: Icons.flag_outlined,
-            label: 'STILL UNRESOLVED',
+            label: l10n.tomeThreadsUnresolvedHeading,
             count: data.open.length,
           ),
           const SizedBox(height: 12),
@@ -41,7 +42,7 @@ class ThreadsView extends StatelessWidget {
         if (data.resolved.isNotEmpty) ...[
           _SectionLabel(
             icon: Icons.check_circle_outline,
-            label: 'LAID TO REST',
+            label: l10n.tomeThreadsResolvedHeading,
             count: data.resolved.length,
           ),
           const SizedBox(height: 12),

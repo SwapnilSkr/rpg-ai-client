@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../data/location_journal.dart';
 import '../location_journal_screen.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
@@ -69,6 +70,7 @@ class _PlacesViewState extends State<PlacesView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final current = widget.data.currentLocation;
     final currentId = current?.entityId;
 
@@ -77,17 +79,19 @@ class _PlacesViewState extends State<PlacesView> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
         children: [
           if (current != null) ...[
-            _CurrentPlaceBanner(name: current.name),
+            _CurrentPlaceBanner(
+              name: current.name,
+              eyebrow: l10n.tomePlacesYouAreHere,
+            ),
             const SizedBox(height: 16),
           ],
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: EverloreEmptyState(
               icon: Icons.map_outlined,
-              eyebrow: 'LOCATION ATLAS',
-              title: 'No places recorded yet',
-              message:
-                  'When your journey carries you somewhere new, each place will remember what happened there.',
+              eyebrow: l10n.tomePlacesEyebrow,
+              title: l10n.tomePlacesEmptyAtlasTitle,
+              message: l10n.tomePlacesEmptyAtlasMessage,
               accent: EverloreTheme.cyanBright,
               compact: true,
             ),
@@ -98,14 +102,17 @@ class _PlacesViewState extends State<PlacesView> {
 
     final rows = <Widget>[];
     for (final root in _roots) {
-      _emit(rows, root, 0, currentId);
+      _emit(rows, root, 0, currentId, l10n);
     }
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
       children: [
         if (current != null) ...[
-          _CurrentPlaceBanner(name: current.name),
+          _CurrentPlaceBanner(
+            name: current.name,
+            eyebrow: l10n.tomePlacesYouAreHere,
+          ),
           const SizedBox(height: 16),
         ],
         ...rows,
@@ -119,6 +126,7 @@ class _PlacesViewState extends State<PlacesView> {
     LocationPlace node,
     int depth,
     String? currentId,
+    AppLocalizations l10n,
   ) {
     final kids = _childrenByParent[node.entityId] ?? const [];
     final hasKids = kids.isNotEmpty;
@@ -133,6 +141,7 @@ class _PlacesViewState extends State<PlacesView> {
         isCurrent: node.entityId == currentId,
         hasChildren: hasKids,
         expanded: expanded,
+        l10n: l10n,
         onToggle: hasKids
             ? () => setState(() {
                 if (!_collapsed.add(node.entityId)) {
@@ -156,7 +165,7 @@ class _PlacesViewState extends State<PlacesView> {
 
     if (expanded) {
       for (final child in kids) {
-        _emit(out, child, depth + 1, currentId);
+        _emit(out, child, depth + 1, currentId, l10n);
       }
     }
   }
@@ -170,6 +179,7 @@ class _PlaceTreeRow extends StatelessWidget {
   final bool isCurrent;
   final bool hasChildren;
   final bool expanded;
+  final AppLocalizations l10n;
   final VoidCallback? onToggle;
   final VoidCallback onOpen;
 
@@ -179,6 +189,7 @@ class _PlaceTreeRow extends StatelessWidget {
     required this.isCurrent,
     required this.hasChildren,
     required this.expanded,
+    required this.l10n,
     required this.onToggle,
     required this.onOpen,
   });
@@ -251,7 +262,7 @@ class _PlaceTreeRow extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        _subtitle(place),
+                        _subtitle(place, l10n),
                         style: const TextStyle(
                           color: EverloreTheme.ash,
                           fontSize: 12,
@@ -292,24 +303,36 @@ class _PlaceTreeRow extends StatelessWidget {
     }
   }
 
-  static String _subtitle(LocationPlace p) {
+  static String _placeKindLabel(String kind, AppLocalizations l10n) =>
+      switch (kind) {
+        'world' => l10n.exploreKindWorld,
+        'region' => l10n.tomePlaceKindRegion,
+        'settlement' => l10n.tomePlaceKindSettlement,
+        'building' => l10n.tomePlaceKindBuilding,
+        'area' => l10n.tomePlaceKindArea,
+        'room' => l10n.tomePlaceKindRoom,
+        _ => kind[0].toUpperCase() + kind.substring(1),
+      };
+
+  static String _subtitle(LocationPlace p, AppLocalizations l10n) {
     final parts = <String>[];
     if (p.placeKind != null && p.placeKind!.isNotEmpty) {
-      parts.add(p.placeKind![0].toUpperCase() + p.placeKind!.substring(1));
+      parts.add(_placeKindLabel(p.placeKind!, l10n));
     }
     if (p.eventCount > 0) {
-      parts.add('${p.eventCount} ${p.eventCount == 1 ? "moment" : "moments"}');
+      parts.add(l10n.tomePlacesMomentCount(p.eventCount));
     }
     if (p.memoryCount > 0) {
-      parts.add('${p.memoryCount} ${p.memoryCount == 1 ? "echo" : "echoes"}');
+      parts.add(l10n.realmEchoCount(p.memoryCount));
     }
-    return parts.isEmpty ? 'Not yet visited' : parts.join(' · ');
+    return parts.isEmpty ? l10n.tomePlacesNotVisited : parts.join(' · ');
   }
 }
 
 class _CurrentPlaceBanner extends StatelessWidget {
   final String name;
-  const _CurrentPlaceBanner({required this.name});
+  final String eyebrow;
+  const _CurrentPlaceBanner({required this.name, required this.eyebrow});
 
   @override
   Widget build(BuildContext context) {
@@ -342,7 +365,7 @@ class _CurrentPlaceBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'YOU ARE HERE',
+                  eyebrow,
                   style: TextStyle(
                     color: EverloreTheme.gold.withValues(alpha: 0.8),
                     fontSize: 10,
