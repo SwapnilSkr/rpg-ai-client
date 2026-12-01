@@ -230,5 +230,9 @@
   "worldDefaultInvitation": "Inicia un reino y deja que tus elecciones revelen lo que este mundo guarda.",
   "worldScopeCharacter": "Una historia centrada en un personaje. Su trasfondo puede traer de forma natural a personajes secundarios y escenas.",
   "worldScopeSentient": "Un mundo entero, guiado por un personaje, con espacio para leyendas, compañía y las escenas que recorres.",
-  "worldScopeGameMaster": "Un mundo entero, contado por un narrador que no es uno de sus habitantes."
+  "worldScopeGameMaster": "Un mundo entero, contado por un narrador que no es uno de sus habitantes.",
+  "storyLanguageOfferQuestion": "¿Prefieres jugar en español?",
+  "storyLanguageOfferAccept": "Sí",
+  "storyLanguageOfferDecline": "Ahora no",
+  "groupLanguageOfferQuestion": "¿Prefieres chatear en español?"
 }

@@ -841,4 +841,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get worldScopeGameMaster =>
       'A whole world, told by a narrator who is not one of its people.';
+
+  @override
+  String get storyLanguageOfferQuestion => 'Prefer to play in English?';
+
+  @override
+  String get storyLanguageOfferAccept => 'Yes';
+
+  @override
+  String get storyLanguageOfferDecline => 'Not now';
+
+  @override
+  String get groupLanguageOfferQuestion => 'Prefer to chat in English?';
 }

@@ -1,5 +1,8 @@
 import 'dart:ui' as ui;
 
+import '../core/l10n/app_language_codes.dart';
+import '../l10n/gen/app_localizations.dart';
+
 /// A language the server can write a story in, as it lists them.
 class StoryLanguage {
   final String code;
@@ -50,23 +53,19 @@ class StoryLanguageOfferText {
   });
 }
 
-const Map<String, StoryLanguageOfferText> _offerTexts = {
-  'pt': StoryLanguageOfferText(
-    question: 'Prefere jogar em português?',
-    accept: 'Sim',
-    decline: 'Agora não',
-  ),
-  'es': StoryLanguageOfferText(
-    question: '¿Prefieres jugar en español?',
-    accept: 'Sí',
-    decline: 'Ahora no',
-  ),
-};
-
-/// The offer's wording for [code], or null: a language with no text here is
-/// never offered.
-StoryLanguageOfferText? storyLanguageOfferText(String code) =>
-    _offerTexts[code];
+/// The offer's wording for [code], or null: [kDefaultAppLanguage] and any code
+/// outside [kAppLanguageCodes] are never offered.
+StoryLanguageOfferText? storyLanguageOfferText(String code) {
+  if (code == kDefaultAppLanguage || !kAppLanguageCodes.contains(code)) {
+    return null;
+  }
+  final l10n = lookupAppLocalizations(ui.Locale(code));
+  return StoryLanguageOfferText(
+    question: l10n.storyLanguageOfferQuestion,
+    accept: l10n.storyLanguageOfferAccept,
+    decline: l10n.storyLanguageOfferDecline,
+  );
+}
 
 /// The phone's first language code, lowercase, or empty when it reports none.
 /// The one reading for the app-language default; the story offers keep their

@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import '../../shared/story_language.dart';
 import '../onboarding/interests_store.dart';
+import 'app_language_codes.dart';
+
+export 'app_language_codes.dart';
 
 /// The switch that keeps the app's own translation dark until it is whole
 /// (`everlore-docs/phases/app-language.md` §1.6, "A switch keeps it dark").
@@ -12,26 +15,15 @@ import '../onboarding/interests_store.dart';
 /// the last string batch and the emulator pass.
 const bool kAppLanguageVisible = false;
 
-/// The languages the app can be shown in, source language first.
-const List<String> kAppLanguageCodes = ['en', 'pt', 'es'];
-
-const List<Locale> kAppLocales = [Locale('en'), Locale('pt'), Locale('es')];
-
-/// The language the app falls back to, and the one every string is written in.
-const String kDefaultAppLanguage = 'en';
-
-/// What a player sees in the picker: each language in its own words, never
-/// translated, so someone lost in the wrong one can still find theirs.
-const Map<String, String> kAppLanguageNames = {
-  'en': 'English',
-  'pt': 'Português',
-  'es': 'Español',
-};
+final List<Locale> kAppLocales = List.unmodifiable([
+  for (final code in kAppLanguageCodes) Locale(code),
+]);
 
 /// The code to start with when nothing is stored: the phone's language when
 /// the app has it, else English.
 String defaultAppLanguage(String phoneLanguage) =>
-    phoneLanguage == 'pt' || phoneLanguage == 'es'
+    phoneLanguage != kDefaultAppLanguage &&
+        kAppLanguageCodes.contains(phoneLanguage)
     ? phoneLanguage
     : kDefaultAppLanguage;
 

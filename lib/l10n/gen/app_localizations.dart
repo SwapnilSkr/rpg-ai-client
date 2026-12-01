@@ -1485,6 +1485,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A whole world, told by a narrator who is not one of its people.'**
   String get worldScopeGameMaster;
+
+  /// One-time offer line in a solo story asking if the player wants to switch to their phone's language. Template only in English (English is never offered).
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer to play in English?'**
+  String get storyLanguageOfferQuestion;
+
+  /// Accept button on the story and group-chat language offer line.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get storyLanguageOfferAccept;
+
+  /// Decline button on the story and group-chat language offer line.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get storyLanguageOfferDecline;
+
+  /// One-time offer line in a group chat asking if the player wants to switch to their phone's language. Template only in English (English is never offered).
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer to chat in English?'**
+  String get groupLanguageOfferQuestion;
 }
 
 class _AppLocalizationsDelegate

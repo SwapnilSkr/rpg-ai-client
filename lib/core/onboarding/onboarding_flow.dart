@@ -9,6 +9,7 @@ import '../../shared/media/cover_warmer.dart';
 import '../../shared/models/user.dart';
 import '../../shared/models/world_template.dart';
 import '../guide/character/guide_figure_controller.dart';
+import '../l10n/app_language_codes.dart';
 import 'interest_tiles.dart';
 import 'interests_store.dart';
 
@@ -44,17 +45,20 @@ String _genderLine(AppLocalizations l10n) => l10n.onboardingGender;
 String _matureLine(AppLocalizations l10n) => l10n.onboardingMature;
 String _pickLine(AppLocalizations l10n) => l10n.onboardingPick;
 
-/// Noa's one-time note on the hello step telling pt/es players that stories
-/// and the app can run in their language. Returns null while [visible] is off,
-/// when [phone] is not Portuguese or Spanish, or when [serverCodes] does not
-/// include [phone].
+/// Noa's one-time note on the hello step telling non-English players whose
+/// phone language is supported that stories and the app can run in their
+/// language. Returns null while [visible] is off, when [phone] is
+/// [kDefaultAppLanguage] or not in [kAppLanguageCodes], or when [serverCodes]
+/// does not include [phone].
 String? noaLanguageLine({
   required bool visible,
   required String phone,
   required List<String> serverCodes,
 }) {
   if (!visible) return null;
-  if (phone != 'pt' && phone != 'es') return null;
+  if (phone == kDefaultAppLanguage || !kAppLanguageCodes.contains(phone)) {
+    return null;
+  }
   if (!serverCodes.contains(phone)) return null;
   return lookupAppLocalizations(Locale(phone)).onboardingLanguageHint;
 }

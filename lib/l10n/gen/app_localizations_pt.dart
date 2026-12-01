@@ -858,4 +858,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get worldScopeGameMaster =>
       'Um mundo inteiro, contado por um narrador que não faz parte dos seus habitantes.';
+
+  @override
+  String get storyLanguageOfferQuestion => 'Prefere jogar em português?';
+
+  @override
+  String get storyLanguageOfferAccept => 'Sim';
+
+  @override
+  String get storyLanguageOfferDecline => 'Agora não';
+
+  @override
+  String get groupLanguageOfferQuestion => 'Prefere conversar em português?';
 }

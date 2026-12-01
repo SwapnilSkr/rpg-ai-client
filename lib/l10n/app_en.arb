@@ -1049,5 +1049,21 @@
   "worldScopeGameMaster": "A whole world, told by a narrator who is not one of its people.",
   "@worldScopeGameMaster": {
     "description": "Scope description under World at a Glance for a game master world."
+  },
+  "storyLanguageOfferQuestion": "Prefer to play in English?",
+  "@storyLanguageOfferQuestion": {
+    "description": "One-time offer line in a solo story asking if the player wants to switch to their phone's language. Template only in English (English is never offered)."
+  },
+  "storyLanguageOfferAccept": "Yes",
+  "@storyLanguageOfferAccept": {
+    "description": "Accept button on the story and group-chat language offer line."
+  },
+  "storyLanguageOfferDecline": "Not now",
+  "@storyLanguageOfferDecline": {
+    "description": "Decline button on the story and group-chat language offer line."
+  },
+  "groupLanguageOfferQuestion": "Prefer to chat in English?",
+  "@groupLanguageOfferQuestion": {
+    "description": "One-time offer line in a group chat asking if the player wants to switch to their phone's language. Template only in English (English is never offered)."
   }
 }
