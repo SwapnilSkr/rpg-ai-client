@@ -182,8 +182,18 @@ class User {
       guestTurns: json['guest_turns'] is int
           ? json['guest_turns'] as int
           : null,
+      // The server sends `{code, label}` entries; a cached user saved by
+      // [toJson] holds bare codes. Either way, keep the codes.
       replyLanguages: json['reply_languages'] is List
-          ? (json['reply_languages'] as List).whereType<String>().toList()
+          ? [
+              for (final e in json['reply_languages'] as List)
+                if (e is String && e.isNotEmpty)
+                  e
+                else if (e is Map &&
+                    e['code'] is String &&
+                    (e['code'] as String).isNotEmpty)
+                  e['code'] as String,
+            ]
           : const [],
     );
   }

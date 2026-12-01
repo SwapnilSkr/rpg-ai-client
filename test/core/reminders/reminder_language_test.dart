@@ -89,5 +89,19 @@ void main() {
         isEmpty,
       );
     });
+
+    test('the server\'s {code, label} entries keep their codes', () {
+      final u = User.fromJson(
+        base()
+          ..['reply_languages'] = [
+            {'code': 'en', 'label': 'English'},
+            {'code': 'pt', 'label': 'Português'},
+            {'label': 'no code'},
+            7,
+          ],
+      );
+      expect(u.replyLanguages, ['en', 'pt']);
+      expect(User.fromJson(u.toJson()).replyLanguages, ['en', 'pt']);
+    });
   });
 }
