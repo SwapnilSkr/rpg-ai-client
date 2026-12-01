@@ -5776,4 +5776,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get moderationUntitledWorld => 'Mundo sem título';
+
+  @override
+  String get sceneTagDialogue => 'Diálogo';
+
+  @override
+  String get sceneTagCombat => 'Combate';
+
+  @override
+  String get sceneTagRomantic => 'Romântico';
+
+  @override
+  String get sceneTagIntimate => 'Íntimo';
+
+  @override
+  String get sceneTagExploration => 'Exploração';
+
+  @override
+  String get sceneTagExistential => 'Existencial';
+
+  @override
+  String get sceneTagCosmic => 'Cósmico';
+
+  @override
+  String get sceneTagMundane => 'Cotidiano';
 }

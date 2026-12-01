@@ -13,6 +13,7 @@ import '../../../shared/models/world_template.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/realm_backdrop.dart';
+import '../../../shared/chat_modes.dart';
 import '../../../shared/text_format.dart';
 import '../../../shared/widgets/status_bar_scrim.dart';
 
@@ -276,9 +277,21 @@ class RealmScreen extends StatelessWidget {
                             _RealmInfo(
                               icon: Icons.forum_outlined,
                               label: l10n.realmScreenReplyLengthLabel,
+                              // English keeps its exact text; pt/es read
+                              // the shared length labels for known keys.
                               value:
-                                  instance.messageLength[0].toUpperCase() +
-                                  instance.messageLength.substring(1),
+                                  l10n.localeName != 'en' &&
+                                      const [
+                                        'short',
+                                        'medium',
+                                        'long',
+                                      ].contains(instance.messageLength)
+                                  ? messageLengthLabelIn(
+                                      instance.messageLength,
+                                      l10n,
+                                    )
+                                  : instance.messageLength[0].toUpperCase() +
+                                        instance.messageLength.substring(1),
                             ),
                             _RealmInfo(
                               icon: Icons.theater_comedy_outlined,
@@ -286,7 +299,13 @@ class RealmScreen extends StatelessWidget {
                               // `free_play` reads as "free play" without
                               // this — the only lower-case value in a column
                               // of proper ones.
-                              value: humanizeTag(instance.mode),
+                              value:
+                                  l10n.localeName != 'en' &&
+                                      kChatModes.any(
+                                        (m) => m.key == instance.mode,
+                                      )
+                                  ? chatModeLabelIn(instance.mode, l10n)
+                                  : humanizeTag(instance.mode),
                             ),
                           ],
                         ),

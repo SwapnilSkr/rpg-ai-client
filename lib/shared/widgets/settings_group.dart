@@ -243,7 +243,9 @@ class SettingsSwitchRow extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           subtitle,
-                          maxLines: 2,
+                          // Three lines: at large text a pt/es (or English)
+                          // subtitle was cut mid-promise at two.
+                          maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: EverloreTheme.ui(
                             size: 12.5,

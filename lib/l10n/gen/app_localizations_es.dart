@@ -5166,14 +5166,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get membershipPlanPremiumDesc =>
-      '3,000 de Tinta al mes · juego diario generoso · acceso a la forja';
+      '3000 de Tinta al mes · juego diario generoso · acceso a la forja';
 
   @override
   String get membershipPlanCreatorTitle => 'Creador';
 
   @override
   String get membershipPlanCreatorDesc =>
-      '6,000 de Tinta al mes · mayor cupo en la forja · publica mundos';
+      '6000 de Tinta al mes · mayor cupo en la forja · publica mundos';
 
   @override
   String get membershipSectionAddInk => 'AÑADIR TINTA';
@@ -5745,4 +5745,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moderationUntitledWorld => 'Mundo sin título';
+
+  @override
+  String get sceneTagDialogue => 'Diálogo';
+
+  @override
+  String get sceneTagCombat => 'Combate';
+
+  @override
+  String get sceneTagRomantic => 'Romántico';
+
+  @override
+  String get sceneTagIntimate => 'Íntimo';
+
+  @override
+  String get sceneTagExploration => 'Exploración';
+
+  @override
+  String get sceneTagExistential => 'Existencial';
+
+  @override
+  String get sceneTagCosmic => 'Cósmico';
+
+  @override
+  String get sceneTagMundane => 'Cotidiano';
 }

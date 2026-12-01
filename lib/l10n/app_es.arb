@@ -1462,9 +1462,9 @@
   "membershipPromoFootnote": "Las membresías volverán cuando termine la promoción. Todo lo que escribas ahora sigue siendo tuyo.",
   "membershipSectionPlans": "MEMBRESÍAS",
   "membershipPlanPremiumTitle": "Premium",
-  "membershipPlanPremiumDesc": "3,000 de Tinta al mes · juego diario generoso · acceso a la forja",
+  "membershipPlanPremiumDesc": "3000 de Tinta al mes · juego diario generoso · acceso a la forja",
   "membershipPlanCreatorTitle": "Creador",
-  "membershipPlanCreatorDesc": "6,000 de Tinta al mes · mayor cupo en la forja · publica mundos",
+  "membershipPlanCreatorDesc": "6000 de Tinta al mes · mayor cupo en la forja · publica mundos",
   "membershipSectionAddInk": "AÑADIR TINTA",
   "membershipPackSmallTitle": "Recarga pequeña",
   "membershipPackPopularTitle": "Más popular",
@@ -1615,5 +1615,13 @@
   "membershipStoreCouldNotConfirm": "Aún no pudimos confirmar esta compra. Se restaurará de forma segura cuando vuelvas a abrir Everlore.",
   "membershipStoreCouldNotStart": "La tienda no pudo iniciar esta compra.",
   "moderationUnknownCreator": "Cuenta desconocida",
-  "moderationUntitledWorld": "Mundo sin título"
+  "moderationUntitledWorld": "Mundo sin título",
+  "sceneTagDialogue": "Diálogo",
+  "sceneTagCombat": "Combate",
+  "sceneTagRomantic": "Romántico",
+  "sceneTagIntimate": "Íntimo",
+  "sceneTagExploration": "Exploración",
+  "sceneTagExistential": "Existencial",
+  "sceneTagCosmic": "Cósmico",
+  "sceneTagMundane": "Cotidiano"
 }

@@ -6814,5 +6814,37 @@
   "moderationUntitledWorld": "Untitled world",
   "@moderationUntitledWorld": {
     "description": "Fallback title for a hidden world whose title is missing."
+  },
+  "sceneTagDialogue": "Dialogue",
+  "@sceneTagDialogue": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagCombat": "Combat",
+  "@sceneTagCombat": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagRomantic": "Romantic",
+  "@sceneTagRomantic": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagIntimate": "Intimate",
+  "@sceneTagIntimate": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagExploration": "Exploration",
+  "@sceneTagExploration": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagExistential": "Existential",
+  "@sceneTagExistential": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagCosmic": "Cosmic",
+  "@sceneTagCosmic": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "sceneTagMundane": "Mundane",
+  "@sceneTagMundane": {
+    "description": "Badge under a story turn naming how the scene was filed (server tag)."
   }
 }

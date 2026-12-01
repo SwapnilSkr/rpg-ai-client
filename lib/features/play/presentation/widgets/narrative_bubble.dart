@@ -870,7 +870,7 @@ class _SceneTagBadge extends StatelessWidget {
         border: Border.all(color: accent.withValues(alpha: 0.3)),
       ),
       child: Text(
-        humanizeTag(tag),
+        sceneTagLabel(tag, context.l10n),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: EverloreTheme.ui(

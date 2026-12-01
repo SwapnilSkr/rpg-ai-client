@@ -1615,5 +1615,13 @@
   "membershipStoreCouldNotConfirm": "Ainda não conseguimos confirmar esta compra. Ela será restaurada com segurança quando você reabrir o Everlore.",
   "membershipStoreCouldNotStart": "A loja não conseguiu iniciar esta compra.",
   "moderationUnknownCreator": "Conta desconhecida",
-  "moderationUntitledWorld": "Mundo sem título"
+  "moderationUntitledWorld": "Mundo sem título",
+  "sceneTagDialogue": "Diálogo",
+  "sceneTagCombat": "Combate",
+  "sceneTagRomantic": "Romântico",
+  "sceneTagIntimate": "Íntimo",
+  "sceneTagExploration": "Exploração",
+  "sceneTagExistential": "Existencial",
+  "sceneTagCosmic": "Cósmico",
+  "sceneTagMundane": "Cotidiano"
 }

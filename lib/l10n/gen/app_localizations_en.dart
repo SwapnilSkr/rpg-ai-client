@@ -5693,4 +5693,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moderationUntitledWorld => 'Untitled world';
+
+  @override
+  String get sceneTagDialogue => 'Dialogue';
+
+  @override
+  String get sceneTagCombat => 'Combat';
+
+  @override
+  String get sceneTagRomantic => 'Romantic';
+
+  @override
+  String get sceneTagIntimate => 'Intimate';
+
+  @override
+  String get sceneTagExploration => 'Exploration';
+
+  @override
+  String get sceneTagExistential => 'Existential';
+
+  @override
+  String get sceneTagCosmic => 'Cosmic';
+
+  @override
+  String get sceneTagMundane => 'Mundane';
 }

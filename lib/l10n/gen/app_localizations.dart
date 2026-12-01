@@ -9800,6 +9800,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Untitled world'**
   String get moderationUntitledWorld;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Dialogue'**
+  String get sceneTagDialogue;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Combat'**
+  String get sceneTagCombat;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get sceneTagRomantic;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Intimate'**
+  String get sceneTagIntimate;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Exploration'**
+  String get sceneTagExploration;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Existential'**
+  String get sceneTagExistential;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Cosmic'**
+  String get sceneTagCosmic;
+
+  /// Badge under a story turn naming how the scene was filed (server tag).
+  ///
+  /// In en, this message translates to:
+  /// **'Mundane'**
+  String get sceneTagMundane;
 }
 
 class _AppLocalizationsDelegate

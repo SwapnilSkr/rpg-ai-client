@@ -749,6 +749,13 @@ void main() {
         );
         expect(find.text(l10n.settingsStoryRemindersTitle), findsOneWidget);
         expect(find.text(l10n.settingsMessagesTitle), findsOneWidget);
+        // Three-line subtitles push Privacy below the fold at 1.3x: scroll
+        // to it rather than assume it is on the first screen.
+        await tester.scrollUntilVisible(
+          find.text(l10n.settingsSectionPrivacy.toUpperCase()),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.text(l10n.settingsSectionPrivacy.toUpperCase()), findsOneWidget);
         await tester.scrollUntilVisible(
           find.text(l10n.settingsBlockedContentRow),

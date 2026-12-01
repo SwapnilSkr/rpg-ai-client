@@ -23,6 +23,21 @@ String humanizeTag(String raw) {
   return collapsed[0].toUpperCase() + collapsed.substring(1);
 }
 
+/// The badge under a story turn for its scene tag. English reads exactly as
+/// [humanizeTag] did ("Dialogue"); an unknown tag still falls back to it.
+String sceneTagLabel(String tag, AppLocalizations l10n) =>
+    switch (tag.trim().toLowerCase()) {
+      'dialogue' => l10n.sceneTagDialogue,
+      'combat' => l10n.sceneTagCombat,
+      'romantic' => l10n.sceneTagRomantic,
+      'intimate' => l10n.sceneTagIntimate,
+      'exploration' => l10n.sceneTagExploration,
+      'existential' => l10n.sceneTagExistential,
+      'cosmic' => l10n.sceneTagCosmic,
+      'mundane' => l10n.sceneTagMundane,
+      _ => humanizeTag(tag),
+    };
+
 /// `3 → "3 echoes"`, `1 → "1 echo"`. Counts reach the player constantly —
 /// realm cards, turn tallies, pending-decision nudges — and "1 echoes" reads
 /// like a database row, not a story.
