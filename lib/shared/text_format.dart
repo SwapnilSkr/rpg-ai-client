@@ -91,3 +91,18 @@ String sceneMomentLabel(
     _ => humanizeTag(raw),
   };
 }
+
+/// A stat name for the stat bars. An English key (`peace and quiet`) gets
+/// every word capitalised; a name that arrived translated is already written
+/// in its language's casing (`Paz y tranquilidad`), so only its first letter
+/// is raised.
+String statDisplayName(String name, {required bool translated}) {
+  if (translated) {
+    if (name.isEmpty) return name;
+    return '${name[0].toUpperCase()}${name.substring(1)}';
+  }
+  return name
+      .split(' ')
+      .map((w) => w.isNotEmpty ? '${w[0].toUpperCase()}${w.substring(1)}' : '')
+      .join(' ');
+}

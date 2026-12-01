@@ -435,6 +435,7 @@ class _TemplateDetailScreenState extends State<TemplateDetailScreen> {
                         padding: const EdgeInsets.only(bottom: 14),
                         child: _StatPreview(
                           name: t.statLabel(e.key).replaceAll('_', ' '),
+                          translated: (t.statLabels[e.key] ?? e.key) != e.key,
                           description: e.value.description,
                           pct: pct,
                           value: e.value.defaultValue,
@@ -736,9 +737,12 @@ class _StatPreview extends StatelessWidget {
   final double pct;
   final num value;
   final num max;
+  // A name from `stat_labels` is already written in its language.
+  final bool translated;
 
   const _StatPreview({
     required this.name,
+    required this.translated,
     required this.description,
     required this.pct,
     required this.value,
@@ -753,12 +757,7 @@ class _StatPreview extends StatelessWidget {
         ? EverloreTheme.ember
         : EverloreTheme.crimson;
 
-    final displayName = name
-        .split(' ')
-        .map(
-          (w) => w.isNotEmpty ? '${w[0].toUpperCase()}${w.substring(1)}' : '',
-        )
-        .join(' ');
+    final displayName = statDisplayName(name, translated: translated);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

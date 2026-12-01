@@ -2,6 +2,7 @@ import 'package:everlore/core/network/api_client.dart';
 import 'package:everlore/l10n/gen/app_localizations.dart';
 import 'package:everlore/shared/models/explore_genre.dart';
 import 'package:everlore/shared/models/world_template.dart';
+import 'package:everlore/shared/text_format.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -103,6 +104,23 @@ void main() {
       ).copyWith(title: 'U');
       expect(t.statLabel('health'), 'Vida');
       expect(t.displayLanguage, 'pt');
+    });
+  });
+
+  group('statDisplayName', () {
+    test('an English key capitalises every word', () {
+      expect(statDisplayName('peace and quiet', translated: false),
+          'Peace And Quiet');
+    });
+    test('a translated name keeps its own casing', () {
+      expect(statDisplayName('paz y tranquilidad', translated: true),
+          'Paz y tranquilidad');
+      expect(statDisplayName('Reputación en el pueblo', translated: true),
+          'Reputación en el pueblo');
+    });
+    test('empty stays empty', () {
+      expect(statDisplayName('', translated: false), '');
+      expect(statDisplayName('', translated: true), '');
     });
   });
 }
