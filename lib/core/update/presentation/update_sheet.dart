@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/everlore_sheet.dart';
+import '../../l10n/l10n.dart';
 import '../release_info.dart';
 import '../update_cubit.dart';
 
@@ -49,9 +50,9 @@ class UpdateSheetWidget extends StatefulWidget {
 class _UpdateSheetWidgetState extends State<UpdateSheetWidget> {
   bool _actionTaken = false;
 
-  List<String> get _notes {
+  List<String> _notesFor(AppLocalizations l10n) {
     if (widget.info.notes.isEmpty) {
-      return const ['New stories and fixes are waiting.'];
+      return [l10n.updateFallbackNote];
     }
     return widget.info.notes.take(3).toList();
   }
@@ -76,6 +77,8 @@ class _UpdateSheetWidgetState extends State<UpdateSheetWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final notes = _notesFor(l10n);
     return SheetFrame(
       onDismiss: () {
         if (!_actionTaken) {
@@ -102,7 +105,7 @@ class _UpdateSheetWidgetState extends State<UpdateSheetWidget> {
                 ),
               ),
               child: Text(
-                'Update now',
+                l10n.updateNow,
                 style: EverloreTheme.ui(
                   size: 15,
                   weight: FontWeight.w700,
@@ -124,7 +127,7 @@ class _UpdateSheetWidgetState extends State<UpdateSheetWidget> {
                 ),
               ),
               child: Text(
-                'Later',
+                l10n.updateLater,
                 style: EverloreTheme.ui(
                   size: 14,
                   weight: FontWeight.w600,
@@ -141,7 +144,7 @@ class _UpdateSheetWidgetState extends State<UpdateSheetWidget> {
         children: [
           const SizedBox(height: 8),
           Text(
-            'A new Everlore is here',
+            l10n.updateSheetTitle,
             style: EverloreTheme.serifDisplay(
               size: 20,
               color: EverloreTheme.parchment,
@@ -150,7 +153,7 @@ class _UpdateSheetWidgetState extends State<UpdateSheetWidget> {
             ),
           ),
           const SizedBox(height: 12),
-          for (final note in _notes)
+          for (final note in notes)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(

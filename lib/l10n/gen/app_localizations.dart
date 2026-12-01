@@ -7010,6 +7010,750 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your changes will be saved to your world.'**
   String get forgeSummaryFooterEdit;
+
+  /// Button on the Chronicler guide speech card that advances to the next beat.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guideNext;
+
+  /// Heading on the Chronicler's one-time prompt offering to silence all remaining guide arcs.
+  ///
+  /// In en, this message translates to:
+  /// **'SHALL I LEAVE YOU TO IT?'**
+  String get guideSkipAllTitle;
+
+  /// Body copy on the Chronicler's one-time prompt offering to silence all remaining guide arcs.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to know your way. Silence me and I will say nothing more anywhere — not on your stories, not in the tomes. You may restore my voice from your profile at any time.'**
+  String get guideSkipAllBody;
+
+  /// Secondary button that silences all remaining Chronicler guide arcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay quiet'**
+  String get guideSkipAllSilence;
+
+  /// Primary button that keeps the Chronicler's guide arcs active.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them'**
+  String get guideSkipAllKeep;
+
+  /// Gold uppercase eyebrow label on the What's new page and sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT\'S NEW'**
+  String get whatsNewEyebrow;
+
+  /// Version and release date line on the What's new page.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} · {date}'**
+  String whatsNewVersionLine(String version, DateTime date);
+
+  /// Empty state message when a What's new release note is no longer available.
+  ///
+  /// In en, this message translates to:
+  /// **'This update note is no longer here.'**
+  String get whatsNewGoneBody;
+
+  /// Primary button on the What's new page when the player's build is behind the note's build.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to get this'**
+  String get whatsNewUpdateToGet;
+
+  /// Primary button on the What's new bottom sheet that opens the full release note page.
+  ///
+  /// In en, this message translates to:
+  /// **'See everything'**
+  String get whatsNewSeeEverything;
+
+  /// Dismiss button on the What's new bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get whatsNewGotIt;
+
+  /// Loading label shown while opening Google Play for an update.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening…'**
+  String get updateOpening;
+
+  /// Fallback release note line shown when the server provides no update notes.
+  ///
+  /// In en, this message translates to:
+  /// **'New stories and fixes are waiting.'**
+  String get updateFallbackNote;
+
+  /// Headline on the blocking must-update screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Everlore has retired'**
+  String get updateMustTitle;
+
+  /// Primary button label on the blocking must-update screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateAction;
+
+  /// Fallback instruction shown if opening Google Play fails on the must-update screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Play and update Everlore to keep playing.'**
+  String get updatePlayStoreFallback;
+
+  /// Headline on the optional update bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'A new Everlore is here'**
+  String get updateSheetTitle;
+
+  /// Primary button label on the optional update bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// Secondary button label on the optional update bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// Status text in the top banner when a background app update is ready to install.
+  ///
+  /// In en, this message translates to:
+  /// **'Update ready'**
+  String get updateReadyLabel;
+
+  /// Action button in the top update-ready banner to restart and apply the update.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get updateRestart;
+
+  /// Headline on the guest sign-in bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your story'**
+  String get keepStoryTitle;
+
+  /// Body copy on the guest sign-in sheet when the guest has not played any turns yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to join. Your name and everything you do from here stay yours.'**
+  String get keepStoryBodyJoin;
+
+  /// Body copy on the guest sign-in sheet after the guest has played at least one turn.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve played the first part as a guest. Sign in and everything you\'ve done stays yours: this story, your name and your choices.'**
+  String get keepStoryBodyPlayed;
+
+  /// Primary button label on the guest sign-in sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep it'**
+  String get keepStorySignIn;
+
+  /// Guide beat title: arrival beat 1 (The Chronicler).
+  ///
+  /// In en, this message translates to:
+  /// **'The Chronicler'**
+  String get guideArrivalChroniclerTitle;
+
+  /// Guide beat body: arrival beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, storyteller. Everlore keeps a living record of every world you enter — what you say, who you meet, and what it costs them. I will point out a few things as you go, and step aside whenever you wish.'**
+  String get guideArrivalChroniclerBody;
+
+  /// Guide beat title shared by arrival beat 2 and explore_genres beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelves of the Archive'**
+  String get guideBeatShelvesTitle;
+
+  /// Guide beat body: arrival beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'For You gathers a little of everything. Each shelf after it keeps one kind of tale.'**
+  String get guideArrivalShelvesBody;
+
+  /// Guide beat title: arrival beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrowing the Search'**
+  String get guideArrivalFilterTitle;
+
+  /// Guide beat body: arrival beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Seek only worlds or only souls, or only the voices you love.'**
+  String get guideArrivalFilterBody;
+
+  /// Guide beat title: arrival beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing Over'**
+  String get guideArrivalCrossingTitle;
+
+  /// Guide beat body: arrival beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Open any of these and the world begins where you stand. Nothing here is a rehearsal — the first thing you say becomes canon.'**
+  String get guideArrivalCrossingBody;
+
+  /// Guide beat title: world_detail beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'What Waits Here'**
+  String get guideWorldDetailWaitsTitle;
+
+  /// Guide beat body: world_detail beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'How this world begins, and who tells it — a narrator holding the whole realm, or one soul at the centre of it.'**
+  String get guideWorldDetailWaitsBody;
+
+  /// Guide beat title: world_detail beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing the Threshold'**
+  String get guideWorldDetailEnterTitle;
+
+  /// Guide beat body: world_detail beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Step through and the world makes a story that is yours alone. You may keep more than one here, and none of them touch each other.'**
+  String get guideWorldDetailEnterBody;
+
+  /// Guide beat title: play.first beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The Narrator'**
+  String get guidePlayFirstNarratorTitle;
+
+  /// Guide beat body: play.first beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the world speaking. Every passage is written for you alone — and once written, it is remembered.'**
+  String get guidePlayFirstNarratorBody;
+
+  /// Guide beat title: play.first beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered Paths'**
+  String get guidePlayFirstChoicesTitle;
+
+  /// Guide beat body: play.first beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways the moment might turn. Choosing one sets it in your hand — reshape the wording before you commit, or discard it entirely.'**
+  String get guidePlayFirstChoicesBody;
+
+  /// Guide beat title: play.first beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Own Words'**
+  String get guidePlayFirstComposerTitle;
+
+  /// Guide beat body: play.first beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'You are never bound to what is offered. Speak plainly, and the world answers in kind.'**
+  String get guidePlayFirstComposerBody;
+
+  /// Guide beat title: play.first beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak, or Act'**
+  String get guidePlayFirstMarkerTitle;
+
+  /// Guide beat body: play.first beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrap a line in asterisks and it becomes deed rather than speech — *you reach for the blade* instead of saying that you do.'**
+  String get guidePlayFirstMarkerBody;
+
+  /// Guide beat title: play.tools beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bending the Tale'**
+  String get guidePlayToolsBendingTitle;
+
+  /// Guide beat body: play.tools beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the moment unfold on its own, skip ahead through quiet hours, travel elsewhere, or correct who someone truly is to you.'**
+  String get guidePlayToolsBendingBody;
+
+  /// Guide beat title: play.tools beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwriting'**
+  String get guidePlayToolsUnwritingTitle;
+
+  /// Guide beat body: play.tools beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Linger on any passage to tell it again, reshape its words, or return the story to that moment.'**
+  String get guidePlayToolsUnwritingBody;
+
+  /// Guide beat title: play.tools beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Those Who Stand With You'**
+  String get guidePlayToolsBondsTitle;
+
+  /// Guide beat body: play.tools beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'The souls present in this scene, and how near they hold you. Open one to approach them, seek them out, or learn what they remember of you.'**
+  String get guidePlayToolsBondsBody;
+
+  /// Guide beat title: play.tools beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'The State of Things'**
+  String get guidePlayToolsStateTitle;
+
+  /// Guide beat body: play.tools beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'What this world measures in you. It shifts as you act, and the story reads it before it answers.'**
+  String get guidePlayToolsStateBody;
+
+  /// Guide beat title: play.tools beat 5.
+  ///
+  /// In en, this message translates to:
+  /// **'The Realm'**
+  String get guidePlayToolsRealmTitle;
+
+  /// Guide beat body: play.tools beat 5.
+  ///
+  /// In en, this message translates to:
+  /// **'The world’s own name opens its records — everything this story has gathered about its people, places, and days.'**
+  String get guidePlayToolsRealmBody;
+
+  /// Guide beat title shared by play.tools beat 6 and chronicle beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The Telling'**
+  String get guideBeatTheTellingTitle;
+
+  /// Guide beat body: play.tools beat 6.
+  ///
+  /// In en, this message translates to:
+  /// **'And behind this mark, the voice the story is told in. Change it mid-scene and the next passage obeys.'**
+  String get guidePlayToolsTellingBody;
+
+  /// Guide beat title: realm beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The Tomes'**
+  String get guideRealmTomesTitle;
+
+  /// Guide beat body: realm beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Four records, all kept without you asking: the story so far, every turn in order, the people and where they stand with you, and the ground you have covered.'**
+  String get guideRealmTomesBody;
+
+  /// Guide beat title: realm beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'How It Is Told'**
+  String get guideRealmPlaythroughTitle;
+
+  /// Guide beat body: realm beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The voice this particular story speaks in — whose eyes you see through, how long each passage runs, and the mode it plays by.'**
+  String get guideRealmPlaythroughBody;
+
+  /// Guide beat title: realm beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginning Again'**
+  String get guideRealmManageTitle;
+
+  /// Guide beat body: realm beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'A reset returns you to the opening line while the world itself survives. Deleting ends the playthrough for good.'**
+  String get guideRealmManageBody;
+
+  /// Guide beat title: scene_settings beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose Eyes'**
+  String get guideSceneEyesTitle;
+
+  /// Guide beat body: scene_settings beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Told as \"I\", or told about you from without. Change it and the next passage obeys.'**
+  String get guideSceneEyesBody;
+
+  /// Guide beat title: scene_settings beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The Mode'**
+  String get guideSceneModeTitle;
+
+  /// Guide beat body: scene_settings beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of story this is, and how freely it plays.'**
+  String get guideSceneModeBody;
+
+  /// Guide beat title: scene_settings beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'The Voice'**
+  String get guideSceneVoiceTitle;
+
+  /// Guide beat body: scene_settings beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'The hand the narrator writes with — spare and hard-boiled, lush and romantic, or something else entirely.'**
+  String get guideSceneVoiceBody;
+
+  /// Guide beat title: scene_settings beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'The Temper'**
+  String get guideSceneTemperTitle;
+
+  /// Guide beat body: scene_settings beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'How dark, how warm, how cruel the telling is willing to be.'**
+  String get guideSceneTemperBody;
+
+  /// Guide beat title: scene_settings beat 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Mask'**
+  String get guideSceneMaskTitle;
+
+  /// Guide beat body: scene_settings beat 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Which of your personas walks into this story — a name, a history, a way of being.'**
+  String get guideSceneMaskBody;
+
+  /// Guide beat title: scene_settings beat 6.
+  ///
+  /// In en, this message translates to:
+  /// **'The Measure'**
+  String get guideSceneMeasureTitle;
+
+  /// Guide beat body: scene_settings beat 6.
+  ///
+  /// In en, this message translates to:
+  /// **'How much prose each turn returns. Shorter turns move faster.'**
+  String get guideSceneMeasureBody;
+
+  /// Guide beat title: chronicle beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Where You Stand'**
+  String get guideChronicleOverviewTitle;
+
+  /// Guide beat body: chronicle beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The story so far, drawn together — recent turns, open threads, and the shape of the moment you are in.'**
+  String get guideChronicleOverviewBody;
+
+  /// Guide beat body: chronicle beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Every turn in order, from the first line to the last.'**
+  String get guideChronicleStoryBody;
+
+  /// Guide beat body: chronicle beat 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone the story has met, where they stand with you, and the promises and debts still hanging between you.'**
+  String get guideChroniclePeopleBody;
+
+  /// Guide beat body: chronicle beat 4.
+  ///
+  /// In en, this message translates to:
+  /// **'The places you have walked and the days you have spent. The world keeps its own calendar, and it moves whether or not you do.'**
+  String get guideChronicleWorldBody;
+
+  /// Guide beat title: chronicle beat 5.
+  ///
+  /// In en, this message translates to:
+  /// **'The Archive'**
+  String get guideChronicleArchiveTitle;
+
+  /// Guide beat body: chronicle beat 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Every echo the world has kept — the raw memory behind everything else here.'**
+  String get guideChronicleArchiveBody;
+
+  /// Guide beat title: chronicle.people beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonds and Threads'**
+  String get guideChronicleBondsThreadsTitle;
+
+  /// Guide beat body: chronicle.people beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonds are where people stand with you. Threads are what remains unsettled between you — a promise made, a debt unpaid, a question never answered.'**
+  String get guideChronicleBondsThreadsBody;
+
+  /// Guide beat title: chronicle.world beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Places and Days'**
+  String get guideChroniclePlacesDaysTitle;
+
+  /// Guide beat body: chronicle.world beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Places holds the ground you have covered. The almanac holds the time — seasons turn here even while you stand still.'**
+  String get guideChroniclePlacesDaysBody;
+
+  /// Guide beat title: ink beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Ink'**
+  String get guideInkTitle;
+
+  /// Guide beat body: ink beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every turn the world tells costs a measure of Ink. A failed telling never costs you any. Your reserve refills with your membership — and you can see what remains at any time.'**
+  String get guideInkBody;
+
+  /// Guide beat title: home beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stories in Progress'**
+  String get guideHomeProgressTitle;
+
+  /// Guide beat body: home beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every world you have entered waits here exactly as you left it — same hour, same company, same unfinished sentence.'**
+  String get guideHomeProgressBody;
+
+  /// Guide beat title: home.empty beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing Yet'**
+  String get guideHomeEmptyTitle;
+
+  /// Guide beat body: home.empty beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stories will gather here — each one holding its own hour, its own company, its own unfinished sentence. You have not begun one. The shelves are through Explore.'**
+  String get guideHomeEmptyBody;
+
+  /// Guide beat title: my_worlds beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'The Forge'**
+  String get guideMyWorldsTitle;
+
+  /// Guide beat body: my_worlds beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a world of your own — its rules, its cast, its temper. Keep it private, or set it loose for others to live in.'**
+  String get guideMyWorldsBody;
+
+  /// Guide beat title: personas beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Masks'**
+  String get guidePersonasTitle;
+
+  /// Guide beat body: personas beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A persona is who you are when you cross over — a name, a history, a way of being. Keep several, and choose one per story.'**
+  String get guidePersonasBody;
+
+  /// Guide beat title: chats beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Voices in the Parlour'**
+  String get guideChatsTitle;
+
+  /// Guide beat body: chats beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'These rooms are never quiet. The people here speak to each other, to you, and to whoever steps through the door.'**
+  String get guideChatsBody;
+
+  /// Guide beat title: play.spoken_line beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken Words'**
+  String get guideSpokenLineTitle;
+
+  /// Guide beat body: play.spoken_line beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Words said aloud are marked beneath. Choose one to hear it in their voice — linger on it, and watch them say it.'**
+  String get guideSpokenLineBody;
+
+  /// Guide beat title: play.media beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture and Film'**
+  String get guidePlayMediaTitle;
+
+  /// Guide beat body: play.media beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint any moment of the story, or film it as a short scene. Each one is kept among your Keepsakes.'**
+  String get guidePlayMediaBody;
+
+  /// Guide beat body: keepsakes beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Every picture, film and face your stories have made, kept in one place. Open one and you return to the moment it came from.'**
+  String get guideKeepsakesBody;
+
+  /// Guide beat title: keepsakes beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelves'**
+  String get guideKeepsakesShelvesTitle;
+
+  /// Guide beat body: keepsakes beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures, films and faces, each on its own shelf.'**
+  String get guideKeepsakesShelvesBody;
+
+  /// Guide beat body: explore_genres beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each shelf keeps one kind of tale. Seek only worlds or only souls, or only the voices you love.'**
+  String get guideExploreGenresBody;
+
+  /// Guide beat title: nav.chats beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms That Talk Back'**
+  String get guideNavChatsTitle;
+
+  /// Guide beat body: nav.chats beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond your worlds are rooms full of people who talk among themselves, and to you.'**
+  String get guideNavChatsBody;
+
+  /// Guide beat title: group.preview beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Who You\'ll Find'**
+  String get guideGroupPreviewTitle;
+
+  /// Guide beat body: group.preview beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each has their own temper and their own reasons to speak. Not all of them will answer at once.'**
+  String get guideGroupPreviewBody;
+
+  /// Guide beat title: group.room beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak to the Room'**
+  String get guideGroupRoomSpeakTitle;
+
+  /// Guide beat body: group.room beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Say something and someone will answer. Name one of them with @ and that one will.'**
+  String get guideGroupRoomSpeakBody;
+
+  /// Guide beat title: group.room beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Faces at the Table'**
+  String get guideGroupRoomFacesTitle;
+
+  /// Guide beat body: group.room beat 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open any face to see how they feel about you, or to speak with them alone.'**
+  String get guideGroupRoomFacesBody;
+
+  /// Guide beat title: group.ideas beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'A Word Ready'**
+  String get guideGroupIdeasTitle;
+
+  /// Guide beat body: group.ideas beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'When nothing comes to mind, a few openings wait above your line.'**
+  String get guideGroupIdeasBody;
+
+  /// Guide beat title: group.hold beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping the Moment'**
+  String get guideGroupHoldTitle;
+
+  /// Guide beat body: group.hold beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold any line to keep its words, report it, or return the room to that moment.'**
+  String get guideGroupHoldBody;
+
+  /// Guide beat title: group.direct beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Between the Two of You'**
+  String get guideGroupDirectTitle;
+
+  /// Guide beat body: group.direct beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'What is said here stays here. The others won\'t hear it.'**
+  String get guideGroupDirectBody;
+
+  /// Guide beat title: group.actions beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Doing, Not Saying'**
+  String get guideGroupActionsTitle;
+
+  /// Guide beat body: group.actions beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Some moments ask for something done rather than said.'**
+  String get guideGroupActionsBody;
+
+  /// Guide beat title: notifications beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Word From Elsewhere'**
+  String get guideNotificationsTitle;
+
+  /// Guide beat body: notifications beat 1.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone writes while you are away, it waits here.'**
+  String get guideNotificationsBody;
 }
 
 class _AppLocalizationsDelegate

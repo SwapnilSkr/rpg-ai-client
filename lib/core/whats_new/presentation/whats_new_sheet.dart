@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../app_routes.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/widgets/everlore_sheet.dart';
+import '../../l10n/l10n.dart';
 import '../release_note.dart';
 import '../whats_new_launcher.dart';
 
@@ -81,6 +82,7 @@ class _WhatsNewSheetWidgetState extends State<WhatsNewSheetWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final items = widget.note.items.take(3).toList();
 
     return SheetFrame(
@@ -109,7 +111,7 @@ class _WhatsNewSheetWidgetState extends State<WhatsNewSheetWidget> {
                 ),
               ),
               child: Text(
-                'See everything',
+                l10n.whatsNewSeeEverything,
                 style: EverloreTheme.ui(
                   size: 15,
                   weight: FontWeight.w700,
@@ -131,7 +133,7 @@ class _WhatsNewSheetWidgetState extends State<WhatsNewSheetWidget> {
                 ),
               ),
               child: Text(
-                'Got it',
+                l10n.whatsNewGotIt,
                 style: EverloreTheme.ui(
                   size: 14,
                   weight: FontWeight.w600,
@@ -148,7 +150,7 @@ class _WhatsNewSheetWidgetState extends State<WhatsNewSheetWidget> {
         children: [
           const SizedBox(height: 4),
           Text(
-            "WHAT'S NEW",
+            l10n.whatsNewEyebrow,
             style: EverloreTheme.serifDisplay(
               size: 11,
               color: EverloreTheme.gold,

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../app/theme/nexus_theme.dart';
+import '../../l10n/l10n.dart';
 import '../guide_beat.dart';
 import '../guide_motion.dart';
 
@@ -44,6 +45,7 @@ class GuideSpeechCard extends StatelessWidget {
     // The card has to hold its shape from a 320pt phone to a tablet, and at
     // whatever system text size the player has chosen. Everything that would
     // otherwise overflow is measured here rather than assumed.
+    final l10n = context.l10n;
     final width = MediaQuery.sizeOf(context).width;
     final tight = width < 360;
 
@@ -82,7 +84,7 @@ class GuideSpeechCard extends StatelessWidget {
           // trips an assertion. A player who asked for no animation gets the
           // plain column instead.
           if (reduce)
-            _prose(context, tight)
+            _prose(l10n, tight)
           else
             AnimatedSize(
               duration: GuideMotion.resize,
@@ -125,13 +127,14 @@ class GuideSpeechCard extends StatelessWidget {
                   ),
                 ),
                 child: KeyedSubtree(
-                  key: ValueKey('${beat.title}-$step-$total'),
-                  child: _prose(context, tight),
+                  key: ValueKey('${beat.titleIn(l10n)}-$step-$total'),
+                  child: _prose(l10n, tight),
                 ),
               ),
             ),
           SizedBox(height: tight ? 12 : 16),
           _Footer(
+            l10n: l10n,
             step: step,
             total: total,
             accent: accent,
@@ -146,7 +149,7 @@ class GuideSpeechCard extends StatelessWidget {
   }
 
   /// Title and body — everything that belongs to this beat alone.
-  Widget _prose(BuildContext context, bool tight) => Column(
+  Widget _prose(AppLocalizations l10n, bool tight) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -164,7 +167,7 @@ class GuideSpeechCard extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              beat.title.toUpperCase(),
+              beat.titleIn(l10n).toUpperCase(),
               style: EverloreTheme.serifDisplay(
                 size: tight ? 11.5 : 12.5,
                 color: accent,
@@ -177,7 +180,7 @@ class GuideSpeechCard extends StatelessWidget {
       ),
       SizedBox(height: tight ? 8 : 10),
       Text(
-        beat.body,
+        beat.bodyIn(l10n),
         style: GoogleFonts.ebGaramond(
           color: EverloreTheme.parchment.withValues(alpha: 0.94),
           fontSize: tight ? 15.5 : 16.5,
@@ -196,6 +199,7 @@ class GuideSpeechCard extends StatelessWidget {
 /// Back, Skip, and Next is about 240pt, which a 320pt phone clears by a hair
 /// at normal text size and not at all once the player turns text up.
 class _Footer extends StatelessWidget {
+  final AppLocalizations l10n;
   final int step;
   final int total;
   final Color accent;
@@ -205,6 +209,7 @@ class _Footer extends StatelessWidget {
   final VoidCallback? onBack;
 
   const _Footer({
+    required this.l10n,
     required this.step,
     required this.total,
     required this.accent,
@@ -216,25 +221,29 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final backLabel = l10n.groupChatBackLabel;
+    final skipLabel = l10n.onboardingSkip;
+    final primaryLabel = isLast ? l10n.groupCreateDone : l10n.guideNext;
+
     final dots = _StepDots(step: step, total: total, accent: accent);
     final actions = <Widget>[
       if (onBack != null)
         _GuideTextAction(
-          label: 'Back',
+          label: backLabel,
           onTap: () {
             HapticFeedback.selectionClick();
             onBack!();
           },
         ),
       _GuideTextAction(
-        label: 'Skip',
+        label: skipLabel,
         onTap: () {
           HapticFeedback.selectionClick();
           onSkip();
         },
       ),
       _GuideNextButton(
-        label: isLast ? 'Done' : 'Next',
+        label: primaryLabel,
         accent: accent,
         onTap: () {
           HapticFeedback.selectionClick();
@@ -245,7 +254,14 @@ class _Footer extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final needed = _actionsWidth(context) + _dotsWidth();
+        final needed =
+            _actionsWidth(
+              context,
+              backLabel: backLabel,
+              skipLabel: skipLabel,
+              primaryLabel: primaryLabel,
+            ) +
+            _dotsWidth();
         // Measured, not estimated. A guessed threshold is wrong by a few
         // pixels at exactly the text sizes where being wrong overflows.
         if (constraints.maxWidth >= needed + 12) {
@@ -287,7 +303,12 @@ class _Footer extends StatelessWidget {
 
   /// Exact width of Back / Skip / Next, labels measured at the player's own
   /// text scale and the chrome around them added at its declared size.
-  double _actionsWidth(BuildContext context) {
+  double _actionsWidth(
+    BuildContext context, {
+    required String backLabel,
+    required String skipLabel,
+    required String primaryLabel,
+  }) {
     final scaler = MediaQuery.textScalerOf(context);
     double label(String text, FontWeight weight) {
       final painter = TextPainter(
@@ -303,9 +324,9 @@ class _Footer extends StatelessWidget {
 
     // _GuideTextAction: 10pt of padding a side. _GuideNextButton: 18pt a side.
     // Plus a 6pt gap between each pair.
-    var total = label('Skip', FontWeight.w500) + 20;
-    total += label(isLast ? 'Done' : 'Next', FontWeight.w600) + 36 + 6;
-    if (onBack != null) total += label('Back', FontWeight.w500) + 20 + 6;
+    var total = label(skipLabel, FontWeight.w500) + 20;
+    total += label(primaryLabel, FontWeight.w600) + 36 + 6;
+    if (onBack != null) total += label(backLabel, FontWeight.w500) + 20 + 6;
     return total;
   }
 }

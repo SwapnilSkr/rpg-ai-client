@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../../../app/theme/nexus_theme.dart';
 import '../../../shared/motion.dart';
+import '../../l10n/l10n.dart';
 import '../guide_anchor.dart';
 import '../guide_beat.dart';
 import '../guide_controller.dart';
@@ -676,97 +677,98 @@ class _SkipEverythingPrompt extends StatelessWidget {
     );
   }
 
-  Widget _skipCard(BuildContext context) => Container(
-    constraints: const BoxConstraints(maxWidth: 420),
-    padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
-    decoration: BoxDecoration(
-      color: EverloreTheme.void2,
-      borderRadius: BorderRadius.circular(20),
-      border: Border.all(color: EverloreTheme.goldDim.withValues(alpha: 0.5)),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'SHALL I LEAVE YOU TO IT?',
-          style: EverloreTheme.serifDisplay(
-            size: 13,
-            color: EverloreTheme.gold,
-            spacing: 1.4,
+  Widget _skipCard(BuildContext context) {
+    final l10n = context.l10n;
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 420),
+      padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
+      decoration: BoxDecoration(
+        color: EverloreTheme.void2,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: EverloreTheme.goldDim.withValues(alpha: 0.5)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.guideSkipAllTitle,
+            style: EverloreTheme.serifDisplay(
+              size: 13,
+              color: EverloreTheme.gold,
+              spacing: 1.4,
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          'You seem to know your way. Silence me and I will say nothing more '
-          'anywhere — not on your stories, not in the tomes. You may restore '
-          'my voice from your profile at any time.',
-          style: EverloreTheme.ui(
-            size: 14,
-            color: EverloreTheme.parchment.withValues(alpha: 0.86),
-            height: 1.5,
+          const SizedBox(height: 10),
+          Text(
+            l10n.guideSkipAllBody,
+            style: EverloreTheme.ui(
+              size: 14,
+              color: EverloreTheme.parchment.withValues(alpha: 0.86),
+              height: 1.5,
+            ),
           ),
-        ),
-        const SizedBox(height: 18),
-        // Wraps rather than overflows: two labelled actions at 200% system
-        // text are wider than a small phone.
-        //
-        // The `Align` is load-bearing. This column is laid out
-        // `crossAxisAlignment: start`, so the `Wrap` was handed loose
-        // constraints, shrank to its two buttons, and sat against the left
-        // edge — `WrapAlignment.end` had no spare width to align inside and
-        // did nothing. Every beat card puts its actions on the right; the one
-        // screen that asks the player a real question was the one that did not.
-        Align(
-          alignment: Alignment.centerRight,
-          child: Wrap(
-            alignment: WrapAlignment.end,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            // Order and weight, both deliberate. This used to put "Stay
-            // quiet" in the gold pill on the right — the position every beat
-            // card uses for Next and Done, and the one a player taps without
-            // reading. So the thumb's default answer was the irreversible
-            // one: it sets `optOut`, which silences the play, chronicle and
-            // realm arcs the player has not met yet, and nothing on the way
-            // out said so. Waving off a few tips is ordinary impatience and
-            // must not be able to end the walkthrough by muscle memory. The
-            // reversible answer is now the emphasised one; silence is still
-            // one tap away, it just has to be aimed at.
-            children: [
-              TextButton(
-                onPressed: () => guide.resolveSkipAll(silence: true),
-                child: Text(
-                  'Stay quiet',
-                  style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
-                ),
-              ),
-              GestureDetector(
-                onTap: () => guide.resolveSkipAll(silence: false),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: EverloreTheme.gold,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
+          const SizedBox(height: 18),
+          // Wraps rather than overflows: two labelled actions at 200% system
+          // text are wider than a small phone.
+          //
+          // The `Align` is load-bearing. This column is laid out
+          // `crossAxisAlignment: start`, so the `Wrap` was handed loose
+          // constraints, shrank to its two buttons, and sat against the left
+          // edge — `WrapAlignment.end` had no spare width to align inside and
+          // did nothing. Every beat card puts its actions on the right; the one
+          // screen that asks the player a real question was the one that did not.
+          Align(
+            alignment: Alignment.centerRight,
+            child: Wrap(
+              alignment: WrapAlignment.end,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              // Order and weight, both deliberate. This used to put "Stay
+              // quiet" in the gold pill on the right — the position every beat
+              // card uses for Next and Done, and the one a player taps without
+              // reading. So the thumb's default answer was the irreversible
+              // one: it sets `optOut`, which silences the play, chronicle and
+              // realm arcs the player has not met yet, and nothing on the way
+              // out said so. Waving off a few tips is ordinary impatience and
+              // must not be able to end the walkthrough by muscle memory. The
+              // reversible answer is now the emphasised one; silence is still
+              // one tap away, it just has to be aimed at.
+              children: [
+                TextButton(
+                  onPressed: () => guide.resolveSkipAll(silence: true),
                   child: Text(
-                    'Keep them',
-                    style: EverloreTheme.ui(
-                      size: 13,
-                      color: EverloreTheme.void0,
-                      weight: FontWeight.w600,
+                    l10n.guideSkipAllSilence,
+                    style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => guide.resolveSkipAll(silence: false),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: EverloreTheme.gold,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      l10n.guideSkipAllKeep,
+                      style: EverloreTheme.ui(
+                        size: 13,
+                        color: EverloreTheme.void0,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }

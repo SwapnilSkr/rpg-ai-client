@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/neu.dart';
+import '../../l10n/l10n.dart';
 import '../release_info.dart';
 import '../update_cubit.dart';
 
@@ -32,9 +33,9 @@ class _MustUpdateScreenState extends State<MustUpdateScreen>
 
   UpdateCubit get _cubit => widget.cubit ?? context.read<UpdateCubit>();
 
-  List<String> get _notes {
+  List<String> _notesFor(AppLocalizations l10n) {
     if (widget.info.notes.isEmpty) {
-      return const ['New stories and fixes are waiting.'];
+      return [l10n.updateFallbackNote];
     }
     return widget.info.notes.take(3).toList();
   }
@@ -75,6 +76,8 @@ class _MustUpdateScreenState extends State<MustUpdateScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final notes = _notesFor(l10n);
     return PopScope(
       canPop: false,
       child: Material(
@@ -113,7 +116,7 @@ class _MustUpdateScreenState extends State<MustUpdateScreen>
                         ),
                         const SizedBox(height: 24),
                         Text(
-                          'This version of Everlore has retired',
+                          l10n.updateMustTitle,
                           textAlign: TextAlign.center,
                           // Regular weight only: the app bundles EB Garamond
                           // Regular, and a heavier weight falls back to a
@@ -130,7 +133,7 @@ class _MustUpdateScreenState extends State<MustUpdateScreen>
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              for (final note in _notes)
+                              for (final note in notes)
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 8),
                                   child: Text(
@@ -150,9 +153,9 @@ class _MustUpdateScreenState extends State<MustUpdateScreen>
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 320),
                           child: NeuButton(
-                            label: 'Update',
+                            label: l10n.updateAction,
                             loading: _opening,
-                            loadingLabel: 'Opening…',
+                            loadingLabel: l10n.updateOpening,
                             onTap: _onUpdate,
                           ),
                         ),
@@ -161,7 +164,7 @@ class _MustUpdateScreenState extends State<MustUpdateScreen>
                           ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 320),
                             child: Text(
-                              'Open Google Play and update Everlore to keep playing.',
+                              l10n.updatePlayStoreFallback,
                               textAlign: TextAlign.center,
                               style: EverloreTheme.aiText.copyWith(
                                 fontSize: 14,

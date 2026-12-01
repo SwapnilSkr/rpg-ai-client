@@ -5177,5 +5177,510 @@
   "forgeSummaryFooterEdit": "Your changes will be saved to your world.",
   "@forgeSummaryFooterEdit": {
     "description": "Footer note in the Forge summary card when editing an existing world."
+  },
+  "guideNext": "Next",
+  "@guideNext": {
+    "description": "Button on the Chronicler guide speech card that advances to the next beat."
+  },
+  "guideSkipAllTitle": "SHALL I LEAVE YOU TO IT?",
+  "@guideSkipAllTitle": {
+    "description": "Heading on the Chronicler's one-time prompt offering to silence all remaining guide arcs."
+  },
+  "guideSkipAllBody": "You seem to know your way. Silence me and I will say nothing more anywhere — not on your stories, not in the tomes. You may restore my voice from your profile at any time.",
+  "@guideSkipAllBody": {
+    "description": "Body copy on the Chronicler's one-time prompt offering to silence all remaining guide arcs."
+  },
+  "guideSkipAllSilence": "Stay quiet",
+  "@guideSkipAllSilence": {
+    "description": "Secondary button that silences all remaining Chronicler guide arcs."
+  },
+  "guideSkipAllKeep": "Keep them",
+  "@guideSkipAllKeep": {
+    "description": "Primary button that keeps the Chronicler's guide arcs active."
+  },
+  "whatsNewEyebrow": "WHAT'S NEW",
+  "@whatsNewEyebrow": {
+    "description": "Gold uppercase eyebrow label on the What's new page and sheet."
+  },
+  "whatsNewVersionLine": "Version {version} · {date}",
+  "@whatsNewVersionLine": {
+    "description": "Version and release date line on the What's new page.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "whatsNewGoneBody": "This update note is no longer here.",
+  "@whatsNewGoneBody": {
+    "description": "Empty state message when a What's new release note is no longer available."
+  },
+  "whatsNewUpdateToGet": "Update to get this",
+  "@whatsNewUpdateToGet": {
+    "description": "Primary button on the What's new page when the player's build is behind the note's build."
+  },
+  "whatsNewSeeEverything": "See everything",
+  "@whatsNewSeeEverything": {
+    "description": "Primary button on the What's new bottom sheet that opens the full release note page."
+  },
+  "whatsNewGotIt": "Got it",
+  "@whatsNewGotIt": {
+    "description": "Dismiss button on the What's new bottom sheet."
+  },
+  "updateOpening": "Opening…",
+  "@updateOpening": {
+    "description": "Loading label shown while opening Google Play for an update."
+  },
+  "updateFallbackNote": "New stories and fixes are waiting.",
+  "@updateFallbackNote": {
+    "description": "Fallback release note line shown when the server provides no update notes."
+  },
+  "updateMustTitle": "This version of Everlore has retired",
+  "@updateMustTitle": {
+    "description": "Headline on the blocking must-update screen."
+  },
+  "updateAction": "Update",
+  "@updateAction": {
+    "description": "Primary button label on the blocking must-update screen."
+  },
+  "updatePlayStoreFallback": "Open Google Play and update Everlore to keep playing.",
+  "@updatePlayStoreFallback": {
+    "description": "Fallback instruction shown if opening Google Play fails on the must-update screen."
+  },
+  "updateSheetTitle": "A new Everlore is here",
+  "@updateSheetTitle": {
+    "description": "Headline on the optional update bottom sheet."
+  },
+  "updateNow": "Update now",
+  "@updateNow": {
+    "description": "Primary button label on the optional update bottom sheet."
+  },
+  "updateLater": "Later",
+  "@updateLater": {
+    "description": "Secondary button label on the optional update bottom sheet."
+  },
+  "updateReadyLabel": "Update ready",
+  "@updateReadyLabel": {
+    "description": "Status text in the top banner when a background app update is ready to install."
+  },
+  "updateRestart": "Restart",
+  "@updateRestart": {
+    "description": "Action button in the top update-ready banner to restart and apply the update."
+  },
+  "keepStoryTitle": "Keep your story",
+  "@keepStoryTitle": {
+    "description": "Headline on the guest sign-in bottom sheet."
+  },
+  "keepStoryBodyJoin": "Sign in to join. Your name and everything you do from here stay yours.",
+  "@keepStoryBodyJoin": {
+    "description": "Body copy on the guest sign-in sheet when the guest has not played any turns yet."
+  },
+  "keepStoryBodyPlayed": "You've played the first part as a guest. Sign in and everything you've done stays yours: this story, your name and your choices.",
+  "@keepStoryBodyPlayed": {
+    "description": "Body copy on the guest sign-in sheet after the guest has played at least one turn."
+  },
+  "keepStorySignIn": "Sign in to keep it",
+  "@keepStorySignIn": {
+    "description": "Primary button label on the guest sign-in sheet."
+  },
+  "guideArrivalChroniclerTitle": "The Chronicler",
+  "@guideArrivalChroniclerTitle": {
+    "description": "Guide beat title: arrival beat 1 (The Chronicler)."
+  },
+  "guideArrivalChroniclerBody": "Welcome, storyteller. Everlore keeps a living record of every world you enter — what you say, who you meet, and what it costs them. I will point out a few things as you go, and step aside whenever you wish.",
+  "@guideArrivalChroniclerBody": {
+    "description": "Guide beat body: arrival beat 1."
+  },
+  "guideBeatShelvesTitle": "Shelves of the Archive",
+  "@guideBeatShelvesTitle": {
+    "description": "Guide beat title shared by arrival beat 2 and explore_genres beat 1."
+  },
+  "guideArrivalShelvesBody": "For You gathers a little of everything. Each shelf after it keeps one kind of tale.",
+  "@guideArrivalShelvesBody": {
+    "description": "Guide beat body: arrival beat 2."
+  },
+  "guideArrivalFilterTitle": "Narrowing the Search",
+  "@guideArrivalFilterTitle": {
+    "description": "Guide beat title: arrival beat 3."
+  },
+  "guideArrivalFilterBody": "Seek only worlds or only souls, or only the voices you love.",
+  "@guideArrivalFilterBody": {
+    "description": "Guide beat body: arrival beat 3."
+  },
+  "guideArrivalCrossingTitle": "Crossing Over",
+  "@guideArrivalCrossingTitle": {
+    "description": "Guide beat title: arrival beat 4."
+  },
+  "guideArrivalCrossingBody": "Open any of these and the world begins where you stand. Nothing here is a rehearsal — the first thing you say becomes canon.",
+  "@guideArrivalCrossingBody": {
+    "description": "Guide beat body: arrival beat 4."
+  },
+  "guideWorldDetailWaitsTitle": "What Waits Here",
+  "@guideWorldDetailWaitsTitle": {
+    "description": "Guide beat title: world_detail beat 1."
+  },
+  "guideWorldDetailWaitsBody": "How this world begins, and who tells it — a narrator holding the whole realm, or one soul at the centre of it.",
+  "@guideWorldDetailWaitsBody": {
+    "description": "Guide beat body: world_detail beat 1."
+  },
+  "guideWorldDetailEnterTitle": "Crossing the Threshold",
+  "@guideWorldDetailEnterTitle": {
+    "description": "Guide beat title: world_detail beat 2."
+  },
+  "guideWorldDetailEnterBody": "Step through and the world makes a story that is yours alone. You may keep more than one here, and none of them touch each other.",
+  "@guideWorldDetailEnterBody": {
+    "description": "Guide beat body: world_detail beat 2."
+  },
+  "guidePlayFirstNarratorTitle": "The Narrator",
+  "@guidePlayFirstNarratorTitle": {
+    "description": "Guide beat title: play.first beat 1."
+  },
+  "guidePlayFirstNarratorBody": "This is the world speaking. Every passage is written for you alone — and once written, it is remembered.",
+  "@guidePlayFirstNarratorBody": {
+    "description": "Guide beat body: play.first beat 1."
+  },
+  "guidePlayFirstChoicesTitle": "Offered Paths",
+  "@guidePlayFirstChoicesTitle": {
+    "description": "Guide beat title: play.first beat 2."
+  },
+  "guidePlayFirstChoicesBody": "Ways the moment might turn. Choosing one sets it in your hand — reshape the wording before you commit, or discard it entirely.",
+  "@guidePlayFirstChoicesBody": {
+    "description": "Guide beat body: play.first beat 2."
+  },
+  "guidePlayFirstComposerTitle": "Your Own Words",
+  "@guidePlayFirstComposerTitle": {
+    "description": "Guide beat title: play.first beat 3."
+  },
+  "guidePlayFirstComposerBody": "You are never bound to what is offered. Speak plainly, and the world answers in kind.",
+  "@guidePlayFirstComposerBody": {
+    "description": "Guide beat body: play.first beat 3."
+  },
+  "guidePlayFirstMarkerTitle": "Speak, or Act",
+  "@guidePlayFirstMarkerTitle": {
+    "description": "Guide beat title: play.first beat 4."
+  },
+  "guidePlayFirstMarkerBody": "Wrap a line in asterisks and it becomes deed rather than speech — *you reach for the blade* instead of saying that you do.",
+  "@guidePlayFirstMarkerBody": {
+    "description": "Guide beat body: play.first beat 4."
+  },
+  "guidePlayToolsBendingTitle": "Bending the Tale",
+  "@guidePlayToolsBendingTitle": {
+    "description": "Guide beat title: play.tools beat 1."
+  },
+  "guidePlayToolsBendingBody": "Let the moment unfold on its own, skip ahead through quiet hours, travel elsewhere, or correct who someone truly is to you.",
+  "@guidePlayToolsBendingBody": {
+    "description": "Guide beat body: play.tools beat 1."
+  },
+  "guidePlayToolsUnwritingTitle": "Unwriting",
+  "@guidePlayToolsUnwritingTitle": {
+    "description": "Guide beat title: play.tools beat 2."
+  },
+  "guidePlayToolsUnwritingBody": "Linger on any passage to tell it again, reshape its words, or return the story to that moment.",
+  "@guidePlayToolsUnwritingBody": {
+    "description": "Guide beat body: play.tools beat 2."
+  },
+  "guidePlayToolsBondsTitle": "Those Who Stand With You",
+  "@guidePlayToolsBondsTitle": {
+    "description": "Guide beat title: play.tools beat 3."
+  },
+  "guidePlayToolsBondsBody": "The souls present in this scene, and how near they hold you. Open one to approach them, seek them out, or learn what they remember of you.",
+  "@guidePlayToolsBondsBody": {
+    "description": "Guide beat body: play.tools beat 3."
+  },
+  "guidePlayToolsStateTitle": "The State of Things",
+  "@guidePlayToolsStateTitle": {
+    "description": "Guide beat title: play.tools beat 4."
+  },
+  "guidePlayToolsStateBody": "What this world measures in you. It shifts as you act, and the story reads it before it answers.",
+  "@guidePlayToolsStateBody": {
+    "description": "Guide beat body: play.tools beat 4."
+  },
+  "guidePlayToolsRealmTitle": "The Realm",
+  "@guidePlayToolsRealmTitle": {
+    "description": "Guide beat title: play.tools beat 5."
+  },
+  "guidePlayToolsRealmBody": "The world’s own name opens its records — everything this story has gathered about its people, places, and days.",
+  "@guidePlayToolsRealmBody": {
+    "description": "Guide beat body: play.tools beat 5."
+  },
+  "guideBeatTheTellingTitle": "The Telling",
+  "@guideBeatTheTellingTitle": {
+    "description": "Guide beat title shared by play.tools beat 6 and chronicle beat 2."
+  },
+  "guidePlayToolsTellingBody": "And behind this mark, the voice the story is told in. Change it mid-scene and the next passage obeys.",
+  "@guidePlayToolsTellingBody": {
+    "description": "Guide beat body: play.tools beat 6."
+  },
+  "guideRealmTomesTitle": "The Tomes",
+  "@guideRealmTomesTitle": {
+    "description": "Guide beat title: realm beat 1."
+  },
+  "guideRealmTomesBody": "Four records, all kept without you asking: the story so far, every turn in order, the people and where they stand with you, and the ground you have covered.",
+  "@guideRealmTomesBody": {
+    "description": "Guide beat body: realm beat 1."
+  },
+  "guideRealmPlaythroughTitle": "How It Is Told",
+  "@guideRealmPlaythroughTitle": {
+    "description": "Guide beat title: realm beat 2."
+  },
+  "guideRealmPlaythroughBody": "The voice this particular story speaks in — whose eyes you see through, how long each passage runs, and the mode it plays by.",
+  "@guideRealmPlaythroughBody": {
+    "description": "Guide beat body: realm beat 2."
+  },
+  "guideRealmManageTitle": "Beginning Again",
+  "@guideRealmManageTitle": {
+    "description": "Guide beat title: realm beat 3."
+  },
+  "guideRealmManageBody": "A reset returns you to the opening line while the world itself survives. Deleting ends the playthrough for good.",
+  "@guideRealmManageBody": {
+    "description": "Guide beat body: realm beat 3."
+  },
+  "guideSceneEyesTitle": "Whose Eyes",
+  "@guideSceneEyesTitle": {
+    "description": "Guide beat title: scene_settings beat 1."
+  },
+  "guideSceneEyesBody": "Told as \"I\", or told about you from without. Change it and the next passage obeys.",
+  "@guideSceneEyesBody": {
+    "description": "Guide beat body: scene_settings beat 1."
+  },
+  "guideSceneModeTitle": "The Mode",
+  "@guideSceneModeTitle": {
+    "description": "Guide beat title: scene_settings beat 2."
+  },
+  "guideSceneModeBody": "What kind of story this is, and how freely it plays.",
+  "@guideSceneModeBody": {
+    "description": "Guide beat body: scene_settings beat 2."
+  },
+  "guideSceneVoiceTitle": "The Voice",
+  "@guideSceneVoiceTitle": {
+    "description": "Guide beat title: scene_settings beat 3."
+  },
+  "guideSceneVoiceBody": "The hand the narrator writes with — spare and hard-boiled, lush and romantic, or something else entirely.",
+  "@guideSceneVoiceBody": {
+    "description": "Guide beat body: scene_settings beat 3."
+  },
+  "guideSceneTemperTitle": "The Temper",
+  "@guideSceneTemperTitle": {
+    "description": "Guide beat title: scene_settings beat 4."
+  },
+  "guideSceneTemperBody": "How dark, how warm, how cruel the telling is willing to be.",
+  "@guideSceneTemperBody": {
+    "description": "Guide beat body: scene_settings beat 4."
+  },
+  "guideSceneMaskTitle": "Your Mask",
+  "@guideSceneMaskTitle": {
+    "description": "Guide beat title: scene_settings beat 5."
+  },
+  "guideSceneMaskBody": "Which of your personas walks into this story — a name, a history, a way of being.",
+  "@guideSceneMaskBody": {
+    "description": "Guide beat body: scene_settings beat 5."
+  },
+  "guideSceneMeasureTitle": "The Measure",
+  "@guideSceneMeasureTitle": {
+    "description": "Guide beat title: scene_settings beat 6."
+  },
+  "guideSceneMeasureBody": "How much prose each turn returns. Shorter turns move faster.",
+  "@guideSceneMeasureBody": {
+    "description": "Guide beat body: scene_settings beat 6."
+  },
+  "guideChronicleOverviewTitle": "Where You Stand",
+  "@guideChronicleOverviewTitle": {
+    "description": "Guide beat title: chronicle beat 1."
+  },
+  "guideChronicleOverviewBody": "The story so far, drawn together — recent turns, open threads, and the shape of the moment you are in.",
+  "@guideChronicleOverviewBody": {
+    "description": "Guide beat body: chronicle beat 1."
+  },
+  "guideChronicleStoryBody": "Every turn in order, from the first line to the last.",
+  "@guideChronicleStoryBody": {
+    "description": "Guide beat body: chronicle beat 2."
+  },
+  "guideChroniclePeopleBody": "Everyone the story has met, where they stand with you, and the promises and debts still hanging between you.",
+  "@guideChroniclePeopleBody": {
+    "description": "Guide beat body: chronicle beat 3."
+  },
+  "guideChronicleWorldBody": "The places you have walked and the days you have spent. The world keeps its own calendar, and it moves whether or not you do.",
+  "@guideChronicleWorldBody": {
+    "description": "Guide beat body: chronicle beat 4."
+  },
+  "guideChronicleArchiveTitle": "The Archive",
+  "@guideChronicleArchiveTitle": {
+    "description": "Guide beat title: chronicle beat 5."
+  },
+  "guideChronicleArchiveBody": "Every echo the world has kept — the raw memory behind everything else here.",
+  "@guideChronicleArchiveBody": {
+    "description": "Guide beat body: chronicle beat 5."
+  },
+  "guideChronicleBondsThreadsTitle": "Bonds and Threads",
+  "@guideChronicleBondsThreadsTitle": {
+    "description": "Guide beat title: chronicle.people beat 1."
+  },
+  "guideChronicleBondsThreadsBody": "Bonds are where people stand with you. Threads are what remains unsettled between you — a promise made, a debt unpaid, a question never answered.",
+  "@guideChronicleBondsThreadsBody": {
+    "description": "Guide beat body: chronicle.people beat 1."
+  },
+  "guideChroniclePlacesDaysTitle": "Places and Days",
+  "@guideChroniclePlacesDaysTitle": {
+    "description": "Guide beat title: chronicle.world beat 1."
+  },
+  "guideChroniclePlacesDaysBody": "Places holds the ground you have covered. The almanac holds the time — seasons turn here even while you stand still.",
+  "@guideChroniclePlacesDaysBody": {
+    "description": "Guide beat body: chronicle.world beat 1."
+  },
+  "guideInkTitle": "Story Ink",
+  "@guideInkTitle": {
+    "description": "Guide beat title: ink beat 1."
+  },
+  "guideInkBody": "Every turn the world tells costs a measure of Ink. A failed telling never costs you any. Your reserve refills with your membership — and you can see what remains at any time.",
+  "@guideInkBody": {
+    "description": "Guide beat body: ink beat 1."
+  },
+  "guideHomeProgressTitle": "Stories in Progress",
+  "@guideHomeProgressTitle": {
+    "description": "Guide beat title: home beat 1."
+  },
+  "guideHomeProgressBody": "Every world you have entered waits here exactly as you left it — same hour, same company, same unfinished sentence.",
+  "@guideHomeProgressBody": {
+    "description": "Guide beat body: home beat 1."
+  },
+  "guideHomeEmptyTitle": "Nothing Yet",
+  "@guideHomeEmptyTitle": {
+    "description": "Guide beat title: home.empty beat 1."
+  },
+  "guideHomeEmptyBody": "Your stories will gather here — each one holding its own hour, its own company, its own unfinished sentence. You have not begun one. The shelves are through Explore.",
+  "@guideHomeEmptyBody": {
+    "description": "Guide beat body: home.empty beat 1."
+  },
+  "guideMyWorldsTitle": "The Forge",
+  "@guideMyWorldsTitle": {
+    "description": "Guide beat title: my_worlds beat 1."
+  },
+  "guideMyWorldsBody": "Build a world of your own — its rules, its cast, its temper. Keep it private, or set it loose for others to live in.",
+  "@guideMyWorldsBody": {
+    "description": "Guide beat body: my_worlds beat 1."
+  },
+  "guidePersonasTitle": "Masks",
+  "@guidePersonasTitle": {
+    "description": "Guide beat title: personas beat 1."
+  },
+  "guidePersonasBody": "A persona is who you are when you cross over — a name, a history, a way of being. Keep several, and choose one per story.",
+  "@guidePersonasBody": {
+    "description": "Guide beat body: personas beat 1."
+  },
+  "guideChatsTitle": "Voices in the Parlour",
+  "@guideChatsTitle": {
+    "description": "Guide beat title: chats beat 1."
+  },
+  "guideChatsBody": "These rooms are never quiet. The people here speak to each other, to you, and to whoever steps through the door.",
+  "@guideChatsBody": {
+    "description": "Guide beat body: chats beat 1."
+  },
+  "guideSpokenLineTitle": "Spoken Words",
+  "@guideSpokenLineTitle": {
+    "description": "Guide beat title: play.spoken_line beat 1."
+  },
+  "guideSpokenLineBody": "Words said aloud are marked beneath. Choose one to hear it in their voice — linger on it, and watch them say it.",
+  "@guideSpokenLineBody": {
+    "description": "Guide beat body: play.spoken_line beat 1."
+  },
+  "guidePlayMediaTitle": "Picture and Film",
+  "@guidePlayMediaTitle": {
+    "description": "Guide beat title: play.media beat 1."
+  },
+  "guidePlayMediaBody": "Paint any moment of the story, or film it as a short scene. Each one is kept among your Keepsakes.",
+  "@guidePlayMediaBody": {
+    "description": "Guide beat body: play.media beat 1."
+  },
+  "guideKeepsakesBody": "Every picture, film and face your stories have made, kept in one place. Open one and you return to the moment it came from.",
+  "@guideKeepsakesBody": {
+    "description": "Guide beat body: keepsakes beat 1."
+  },
+  "guideKeepsakesShelvesTitle": "Shelves",
+  "@guideKeepsakesShelvesTitle": {
+    "description": "Guide beat title: keepsakes beat 2."
+  },
+  "guideKeepsakesShelvesBody": "Pictures, films and faces, each on its own shelf.",
+  "@guideKeepsakesShelvesBody": {
+    "description": "Guide beat body: keepsakes beat 2."
+  },
+  "guideExploreGenresBody": "Each shelf keeps one kind of tale. Seek only worlds or only souls, or only the voices you love.",
+  "@guideExploreGenresBody": {
+    "description": "Guide beat body: explore_genres beat 1."
+  },
+  "guideNavChatsTitle": "Rooms That Talk Back",
+  "@guideNavChatsTitle": {
+    "description": "Guide beat title: nav.chats beat 1."
+  },
+  "guideNavChatsBody": "Beyond your worlds are rooms full of people who talk among themselves, and to you.",
+  "@guideNavChatsBody": {
+    "description": "Guide beat body: nav.chats beat 1."
+  },
+  "guideGroupPreviewTitle": "Who You'll Find",
+  "@guideGroupPreviewTitle": {
+    "description": "Guide beat title: group.preview beat 1."
+  },
+  "guideGroupPreviewBody": "Each has their own temper and their own reasons to speak. Not all of them will answer at once.",
+  "@guideGroupPreviewBody": {
+    "description": "Guide beat body: group.preview beat 1."
+  },
+  "guideGroupRoomSpeakTitle": "Speak to the Room",
+  "@guideGroupRoomSpeakTitle": {
+    "description": "Guide beat title: group.room beat 1."
+  },
+  "guideGroupRoomSpeakBody": "Say something and someone will answer. Name one of them with @ and that one will.",
+  "@guideGroupRoomSpeakBody": {
+    "description": "Guide beat body: group.room beat 1."
+  },
+  "guideGroupRoomFacesTitle": "Faces at the Table",
+  "@guideGroupRoomFacesTitle": {
+    "description": "Guide beat title: group.room beat 2."
+  },
+  "guideGroupRoomFacesBody": "Open any face to see how they feel about you, or to speak with them alone.",
+  "@guideGroupRoomFacesBody": {
+    "description": "Guide beat body: group.room beat 2."
+  },
+  "guideGroupIdeasTitle": "A Word Ready",
+  "@guideGroupIdeasTitle": {
+    "description": "Guide beat title: group.ideas beat 1."
+  },
+  "guideGroupIdeasBody": "When nothing comes to mind, a few openings wait above your line.",
+  "@guideGroupIdeasBody": {
+    "description": "Guide beat body: group.ideas beat 1."
+  },
+  "guideGroupHoldTitle": "Keeping the Moment",
+  "@guideGroupHoldTitle": {
+    "description": "Guide beat title: group.hold beat 1."
+  },
+  "guideGroupHoldBody": "Hold any line to keep its words, report it, or return the room to that moment.",
+  "@guideGroupHoldBody": {
+    "description": "Guide beat body: group.hold beat 1."
+  },
+  "guideGroupDirectTitle": "Between the Two of You",
+  "@guideGroupDirectTitle": {
+    "description": "Guide beat title: group.direct beat 1."
+  },
+  "guideGroupDirectBody": "What is said here stays here. The others won't hear it.",
+  "@guideGroupDirectBody": {
+    "description": "Guide beat body: group.direct beat 1."
+  },
+  "guideGroupActionsTitle": "Doing, Not Saying",
+  "@guideGroupActionsTitle": {
+    "description": "Guide beat title: group.actions beat 1."
+  },
+  "guideGroupActionsBody": "Some moments ask for something done rather than said.",
+  "@guideGroupActionsBody": {
+    "description": "Guide beat body: group.actions beat 1."
+  },
+  "guideNotificationsTitle": "Word From Elsewhere",
+  "@guideNotificationsTitle": {
+    "description": "Guide beat title: notifications beat 1."
+  },
+  "guideNotificationsBody": "When someone writes while you are away, it waits here.",
+  "@guideNotificationsBody": {
+    "description": "Guide beat body: notifications beat 1."
   }
 }

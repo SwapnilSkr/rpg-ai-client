@@ -4103,4 +4103,438 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get forgeSummaryFooterEdit => 'Tus cambios se guardarán en tu mundo.';
+
+  @override
+  String get guideNext => 'Siguiente';
+
+  @override
+  String get guideSkipAllTitle => '¿PUEDO RETIRARME?';
+
+  @override
+  String get guideSkipAllBody =>
+      'Parece que ya conoces el camino. Si me silencias, no volveré a hablar en ningún lugar — ni en tus historias ni en los tomos. Puedes restaurar mi voz desde tu perfil en cualquier momento.';
+
+  @override
+  String get guideSkipAllSilence => 'Guardar silencio';
+
+  @override
+  String get guideSkipAllKeep => 'Sigue hablando';
+
+  @override
+  String get whatsNewEyebrow => 'NOVEDADES';
+
+  @override
+  String whatsNewVersionLine(String version, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Versión $version · $dateString';
+  }
+
+  @override
+  String get whatsNewGoneBody => 'Esta nota de actualización ya no está aquí.';
+
+  @override
+  String get whatsNewUpdateToGet => 'Actualizar para obtenerlo';
+
+  @override
+  String get whatsNewSeeEverything => 'Ver todo';
+
+  @override
+  String get whatsNewGotIt => 'Entendido';
+
+  @override
+  String get updateOpening => 'Abriendo…';
+
+  @override
+  String get updateFallbackNote =>
+      'Nuevas historias y correcciones te esperan.';
+
+  @override
+  String get updateMustTitle => 'Esta versión de Everlore se ha retirado';
+
+  @override
+  String get updateAction => 'Actualizar';
+
+  @override
+  String get updatePlayStoreFallback =>
+      'Abre Google Play y actualiza Everlore para seguir jugando.';
+
+  @override
+  String get updateSheetTitle => 'Llegó un nuevo Everlore';
+
+  @override
+  String get updateNow => 'Actualizar ahora';
+
+  @override
+  String get updateLater => 'Más tarde';
+
+  @override
+  String get updateReadyLabel => 'Actualización lista';
+
+  @override
+  String get updateRestart => 'Reiniciar';
+
+  @override
+  String get keepStoryTitle => 'Guarda tu historia';
+
+  @override
+  String get keepStoryBodyJoin =>
+      'Inicia sesión para unirte. Tu nombre y todo lo que hagas a partir de aquí serán tuyos.';
+
+  @override
+  String get keepStoryBodyPlayed =>
+      'Jugaste la primera parte como visitante. Inicia sesión y todo lo que hiciste seguirá siendo tuyo: esta historia, tu nombre y tus elecciones.';
+
+  @override
+  String get keepStorySignIn => 'Iniciar sesión para guardarla';
+
+  @override
+  String get guideArrivalChroniclerTitle => 'El Cronista';
+
+  @override
+  String get guideArrivalChroniclerBody =>
+      'Te doy la bienvenida. Everlore guarda un registro vivo de cada mundo en el que entras: lo que dices, a quién conoces y lo que les cuesta. Te señalaré algunas cosas por el camino y me apartaré cuando quieras.';
+
+  @override
+  String get guideBeatShelvesTitle => 'Estantes del archivo';
+
+  @override
+  String get guideArrivalShelvesBody =>
+      'Para ti reúne un poco de todo. Cada estante después guarda un tipo de relato.';
+
+  @override
+  String get guideArrivalFilterTitle => 'Afinando la búsqueda';
+
+  @override
+  String get guideArrivalFilterBody =>
+      'Busca solo mundos, solo almas o solo las voces que prefieres.';
+
+  @override
+  String get guideArrivalCrossingTitle => 'Cruzar el umbral';
+
+  @override
+  String get guideArrivalCrossingBody =>
+      'Abre cualquiera de estos y el mundo empieza donde te encuentras. Aquí nada es un ensayo: lo primero que digas se vuelve canon.';
+
+  @override
+  String get guideWorldDetailWaitsTitle => 'Lo que aguarda aquí';
+
+  @override
+  String get guideWorldDetailWaitsBody =>
+      'Cómo empieza este mundo y quién lo cuenta: una narración que sostiene todo el reino, o un alma en el centro de todo.';
+
+  @override
+  String get guideWorldDetailEnterTitle => 'Atravesar la puerta';
+
+  @override
+  String get guideWorldDetailEnterBody =>
+      'Da el paso y el mundo creará una historia solo tuya. Puedes guardar más de una aquí, y ninguna se cruza con las demás.';
+
+  @override
+  String get guidePlayFirstNarratorTitle => 'El narrador';
+
+  @override
+  String get guidePlayFirstNarratorBody =>
+      'Es el mundo quien habla. Cada pasaje se escribe solo para ti — y una vez escrito, se recuerda.';
+
+  @override
+  String get guidePlayFirstChoicesTitle => 'Caminos ofrecidos';
+
+  @override
+  String get guidePlayFirstChoicesBody =>
+      'Formas en que puede girar el momento. Elegir una la pone en tus manos: cambia las palabras antes de decidirte o descártala por completo.';
+
+  @override
+  String get guidePlayFirstComposerTitle => 'Tus propias palabras';
+
+  @override
+  String get guidePlayFirstComposerBody =>
+      'Nunca tienes que limitarte a lo que se ofrece. Habla con franqueza, y el mundo responderá en consecuencia.';
+
+  @override
+  String get guidePlayFirstMarkerTitle => 'Habla o actúa';
+
+  @override
+  String get guidePlayFirstMarkerBody =>
+      'Envuelve una línea entre asteriscos y se vuelve acción en lugar de habla: *llevas la mano a la hoja* en vez de decir que lo haces.';
+
+  @override
+  String get guidePlayToolsBendingTitle => 'Torcer el relato';
+
+  @override
+  String get guidePlayToolsBendingBody =>
+      'Deja que el momento avance por sí solo, salta horas tranquilas, viaja a otro lugar o corrige quién es alguien realmente para ti.';
+
+  @override
+  String get guidePlayToolsUnwritingTitle => 'Desescribir';
+
+  @override
+  String get guidePlayToolsUnwritingBody =>
+      'Detente en cualquier pasaje para volver a contarlo, cambiar sus palabras o devolver la historia a ese instante.';
+
+  @override
+  String get guidePlayToolsBondsTitle => 'Quienes están contigo';
+
+  @override
+  String get guidePlayToolsBondsBody =>
+      'Las almas presentes en esta escena y cuán cerca te tienen. Abre una para acercarte, buscarla o saber qué recuerda de ti.';
+
+  @override
+  String get guidePlayToolsStateTitle => 'El estado de las cosas';
+
+  @override
+  String get guidePlayToolsStateBody =>
+      'Lo que este mundo mide en ti. Cambia según tus actos, y la historia lo lee antes de responder.';
+
+  @override
+  String get guidePlayToolsRealmTitle => 'El reino';
+
+  @override
+  String get guidePlayToolsRealmBody =>
+      'El propio nombre del mundo abre sus registros: todo lo que esta historia ha reunido sobre su gente, sus lugares y sus días.';
+
+  @override
+  String get guideBeatTheTellingTitle => 'El relato';
+
+  @override
+  String get guidePlayToolsTellingBody =>
+      'Y detrás de esta marca, la voz con la que se cuenta la historia. Cámbiala a mitad de escena y el siguiente pasaje obedecerá.';
+
+  @override
+  String get guideRealmTomesTitle => 'Los tomos';
+
+  @override
+  String get guideRealmTomesBody =>
+      'Cuatro registros, todos guardados sin que tengas que pedirlo: la historia hasta ahora, cada turno en orden, las personas y su postura hacia ti, y el terreno que has recorrido.';
+
+  @override
+  String get guideRealmPlaythroughTitle => 'Cómo se cuenta';
+
+  @override
+  String get guideRealmPlaythroughBody =>
+      'La voz con la que habla esta historia en particular: a través de qué ojos miras, cuánto se extiende cada pasaje y el modo en que se juega.';
+
+  @override
+  String get guideRealmManageTitle => 'Empezar de nuevo';
+
+  @override
+  String get guideRealmManageBody =>
+      'Reiniciar te devuelve a la primera línea mientras el mundo sigue en pie. Eliminar termina esta partida para siempre.';
+
+  @override
+  String get guideSceneEyesTitle => 'Con qué ojos';
+
+  @override
+  String get guideSceneEyesBody =>
+      'Contada en primera persona, o narrada sobre ti desde fuera. Cámbialo y el siguiente pasaje obedecerá.';
+
+  @override
+  String get guideSceneModeTitle => 'El modo';
+
+  @override
+  String get guideSceneModeBody =>
+      'Qué clase de historia es esta y con cuánta libertad se juega.';
+
+  @override
+  String get guideSceneVoiceTitle => 'La voz';
+
+  @override
+  String get guideSceneVoiceBody =>
+      'La mano con la que escribe el narrador: sobria y seca, exuberante y romántica, o algo completamente distinto.';
+
+  @override
+  String get guideSceneTemperTitle => 'El temple';
+
+  @override
+  String get guideSceneTemperBody =>
+      'Cuán oscuro, cálido o cruel está dispuesto a ser el relato.';
+
+  @override
+  String get guideSceneMaskTitle => 'Tu máscara';
+
+  @override
+  String get guideSceneMaskBody =>
+      'Cuál de tus personas entra en esta historia: un nombre, un pasado, una manera de ser.';
+
+  @override
+  String get guideSceneMeasureTitle => 'La medida';
+
+  @override
+  String get guideSceneMeasureBody =>
+      'Cuánta prosa devuelve cada turno. Los turnos más breves avanzan más rápido.';
+
+  @override
+  String get guideChronicleOverviewTitle => 'Dónde te encuentras';
+
+  @override
+  String get guideChronicleOverviewBody =>
+      'La historia hasta ahora reunida: turnos recientes, hilos abiertos y la forma del momento en que te encuentras.';
+
+  @override
+  String get guideChronicleStoryBody =>
+      'Cada turno en orden, desde la primera línea hasta la última.';
+
+  @override
+  String get guideChroniclePeopleBody =>
+      'Todas las personas que la historia ha encontrado, su postura hacia ti y las promesas y deudas que aún quedan pendientes.';
+
+  @override
+  String get guideChronicleWorldBody =>
+      'Los lugares que has pisado y los días que has vivido. El mundo lleva su propio calendario y avanza tanto si te mueves como si no.';
+
+  @override
+  String get guideChronicleArchiveTitle => 'El archivo';
+
+  @override
+  String get guideChronicleArchiveBody =>
+      'Cada eco que el mundo ha guardado: la memoria en bruto detrás de todo lo demás aquí.';
+
+  @override
+  String get guideChronicleBondsThreadsTitle => 'Lazos e hilos';
+
+  @override
+  String get guideChronicleBondsThreadsBody =>
+      'Los lazos muestran cómo están las personas contigo. Los hilos son lo que sigue pendiente entre ustedes: una promesa hecha, una deuda sin saldar, una pregunta sin respuesta.';
+
+  @override
+  String get guideChroniclePlacesDaysTitle => 'Lugares y días';
+
+  @override
+  String get guideChroniclePlacesDaysBody =>
+      'Lugares guarda el terreno que has recorrido. El almanaque guarda el tiempo: aquí las estaciones giran incluso cuando te detienes.';
+
+  @override
+  String get guideInkTitle => 'Tinta de historia';
+
+  @override
+  String get guideInkBody =>
+      'Cada turno que el mundo narra cuesta una medida de Tinta. Un relato fallido nunca te cuesta nada. Tu reserva se renueva con tu membresía — y puedes ver cuánto queda en cualquier momento.';
+
+  @override
+  String get guideHomeProgressTitle => 'Historias en curso';
+
+  @override
+  String get guideHomeProgressBody =>
+      'Cada mundo en el que has entrado espera aquí tal como lo dejaste: la misma hora, la misma compañía, la misma frase sin terminar.';
+
+  @override
+  String get guideHomeEmptyTitle => 'Nada aún';
+
+  @override
+  String get guideHomeEmptyBody =>
+      'Tus historias se reunirán aquí, cada una guardando su propia hora, su compañía y su frase sin terminar. Aún no has empezado ninguna. Los estantes están en Explorar.';
+
+  @override
+  String get guideMyWorldsTitle => 'La Forja';
+
+  @override
+  String get guideMyWorldsBody =>
+      'Construye un mundo propio: sus reglas, su elenco, su temple. Guárdalo en privado o suéltalo para que otras personas vivan en él.';
+
+  @override
+  String get guidePersonasTitle => 'Máscaras';
+
+  @override
+  String get guidePersonasBody =>
+      'Una persona es quien eres al cruzar el umbral: un nombre, un pasado, una manera de ser. Guarda varias y elige una para cada historia.';
+
+  @override
+  String get guideChatsTitle => 'Voces en el salón';
+
+  @override
+  String get guideChatsBody =>
+      'Estas salas nunca guardan silencio. Quienes están aquí hablan entre sí, contigo y con cualquiera que cruce la puerta.';
+
+  @override
+  String get guideSpokenLineTitle => 'Palabras en voz alta';
+
+  @override
+  String get guideSpokenLineBody =>
+      'Las palabras dichas en voz alta llevan marca debajo. Elige una para oírla con su voz; detente en ella para ver cómo la pronuncia.';
+
+  @override
+  String get guidePlayMediaTitle => 'Imagen y video';
+
+  @override
+  String get guidePlayMediaBody =>
+      'Pinta cualquier momento de la historia o fílmalo como una escena breve. Cada uno se guarda entre tus Recuerdos.';
+
+  @override
+  String get guideKeepsakesBody =>
+      'Cada imagen, video y rostro que han creado tus historias, reunidos en un solo lugar. Abre uno y volverás al instante del que nació.';
+
+  @override
+  String get guideKeepsakesShelvesTitle => 'Estantes';
+
+  @override
+  String get guideKeepsakesShelvesBody =>
+      'Imágenes, videos y rostros, cada uno en su propio estante.';
+
+  @override
+  String get guideExploreGenresBody =>
+      'Cada estante guarda un tipo de relato. Busca solo mundos, solo almas o solo las voces que prefieres.';
+
+  @override
+  String get guideNavChatsTitle => 'Salas que responden';
+
+  @override
+  String get guideNavChatsBody =>
+      'Más allá de tus mundos hay salas llenas de personas que conversan entre sí, y contigo.';
+
+  @override
+  String get guideGroupPreviewTitle => 'A quién encontrarás';
+
+  @override
+  String get guideGroupPreviewBody =>
+      'Cada quien tiene su propio carácter y sus motivos para hablar. No todas las voces responderán a la vez.';
+
+  @override
+  String get guideGroupRoomSpeakTitle => 'Habla con la sala';
+
+  @override
+  String get guideGroupRoomSpeakBody =>
+      'Di algo y alguien responderá. Nombra a alguien con @ y esa persona contestará.';
+
+  @override
+  String get guideGroupRoomFacesTitle => 'Rostros en la mesa';
+
+  @override
+  String get guideGroupRoomFacesBody =>
+      'Abre cualquier rostro para ver qué siente por ti o para hablar a solas.';
+
+  @override
+  String get guideGroupIdeasTitle => 'Una palabra a mano';
+
+  @override
+  String get guideGroupIdeasBody =>
+      'Cuando no se te ocurra nada, unas cuantas aperturas esperan sobre tu línea.';
+
+  @override
+  String get guideGroupHoldTitle => 'Guardar el momento';
+
+  @override
+  String get guideGroupHoldBody =>
+      'Sostén cualquier línea para guardar sus palabras, denunciarla o devolver la sala a ese instante.';
+
+  @override
+  String get guideGroupDirectTitle => 'Solo entre ustedes';
+
+  @override
+  String get guideGroupDirectBody =>
+      'Lo que se dice aquí se queda aquí. Nadie más lo oirá.';
+
+  @override
+  String get guideGroupActionsTitle => 'Hacer, no decir';
+
+  @override
+  String get guideGroupActionsBody =>
+      'Algunos momentos piden algo hecho en lugar de dicho.';
+
+  @override
+  String get guideNotificationsTitle => 'Noticias de otra parte';
+
+  @override
+  String get guideNotificationsBody =>
+      'Cuando alguien escribe mientras no estás, el mensaje espera aquí.';
 }

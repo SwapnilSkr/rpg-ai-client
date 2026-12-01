@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../l10n/l10n.dart';
 import '../update_cubit.dart';
 
 /// Small, non-blocking bar under the status bar that announces a completed
@@ -21,6 +22,7 @@ class UpdateReadyNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final effectiveCubit = cubit ?? context.read<UpdateCubit>();
     return Material(
       type: MaterialType.transparency,
@@ -63,7 +65,7 @@ class UpdateReadyNotice extends StatelessWidget {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            'Update ready',
+                            l10n.updateReadyLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: EverloreTheme.ui(
@@ -82,7 +84,7 @@ class UpdateReadyNotice extends StatelessWidget {
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           child: Text(
-                            'Restart',
+                            l10n.updateRestart,
                             style: EverloreTheme.ui(
                               size: 14,
                               weight: FontWeight.w700,
@@ -95,7 +97,7 @@ class UpdateReadyNotice extends StatelessWidget {
                           // where there is no Overlay for one to draw on.
                           Semantics(
                             button: true,
-                            label: 'Close',
+                            label: l10n.exploreFilterCloseTooltip,
                             child: InkResponse(
                               onTap: onClose,
                               radius: 20,

@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme/nexus_theme.dart';
 import '../../shared/widgets/everlore_ring.dart';
+import '../l10n/l10n.dart';
 import 'presentation/whats_new_card.dart';
 import 'presentation/whats_new_skeleton.dart';
 import 'release_note.dart';
@@ -47,6 +49,7 @@ class _WhatsNewPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BlocBuilder<WhatsNewCubit, WhatsNewState>(
       builder: (context, state) {
         return Scaffold(
@@ -61,7 +64,7 @@ class _WhatsNewPageView extends StatelessWidget {
                 size: 18,
                 color: EverloreTheme.ash,
               ),
-              tooltip: 'Back',
+              tooltip: l10n.groupChatBackLabel,
               onPressed: () {
                 final nav = Navigator.maybeOf(context);
                 if (nav != null && nav.canPop()) {
@@ -96,33 +99,26 @@ class _WhatsNewContent extends StatelessWidget {
 
   const _WhatsNewContent({required this.note});
 
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
-  String _formatDate(DateTime date) {
-    final m = _months[date.month - 1];
-    return '$m ${date.day}, ${date.year}';
+  // The app's localization delegates load the date tables for every app
+  // language. A tree without them (a bare MaterialApp in a widget test) has
+  // none yet; seeding them is synchronous, so the retry formats normally.
+  String _versionLine(AppLocalizations l10n) {
+    try {
+      return l10n.whatsNewVersionLine(note.version, note.publishedAt);
+    } on Exception {
+      unawaited(initializeDateFormatting(l10n.localeName));
+      return l10n.whatsNewVersionLine(note.version, note.publishedAt);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
       children: [
         Text(
-          "WHAT'S NEW",
+          l10n.whatsNewEyebrow,
           style: EverloreTheme.serifDisplay(
             size: 11,
             color: EverloreTheme.gold,
@@ -141,7 +137,7 @@ class _WhatsNewContent extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Version ${note.version} · ${_formatDate(note.publishedAt)}',
+          _versionLine(l10n),
           style: EverloreTheme.ui(
             size: 13,
             color: EverloreTheme.ash,
@@ -173,6 +169,7 @@ class _WhatsNewGoneView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -180,7 +177,7 @@ class _WhatsNewGoneView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'This update note is no longer here.',
+              l10n.whatsNewGoneBody,
               textAlign: TextAlign.center,
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 16,
@@ -207,7 +204,7 @@ class _WhatsNewGoneView extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Back',
+                l10n.groupChatBackLabel,
                 style: EverloreTheme.ui(
                   size: 14,
                   weight: FontWeight.w600,
@@ -248,6 +245,7 @@ class _UpdateToGetBarState extends State<_UpdateToGetBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: BoxDecoration(
         color: EverloreTheme.void1,
@@ -289,7 +287,7 @@ class _UpdateToGetBarState extends State<_UpdateToGetBar> {
                         ),
                         const SizedBox(width: 10),
                         Text(
-                          'Opening…',
+                          l10n.updateOpening,
                           style: EverloreTheme.ui(
                             size: 15,
                             weight: FontWeight.w700,
@@ -299,7 +297,7 @@ class _UpdateToGetBarState extends State<_UpdateToGetBar> {
                       ],
                     )
                   : Text(
-                      'Update to get this',
+                      l10n.whatsNewUpdateToGet,
                       style: EverloreTheme.ui(
                         size: 15,
                         weight: FontWeight.w700,

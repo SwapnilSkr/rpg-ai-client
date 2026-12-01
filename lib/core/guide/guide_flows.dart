@@ -17,32 +17,18 @@ abstract final class GuideFlows {
     label: 'First Threshold',
     route: '/discover',
     beats: [
-      GuideBeat.card(
-        title: 'The Chronicler',
-        body:
-            'Welcome, storyteller. Everlore keeps a living record of every '
-            'world you enter — what you say, who you meet, and what it costs '
-            'them. I will point out a few things as you go, and step aside '
-            'whenever you wish.',
-      ),
+      GuideBeat.card(copy: GuideBeatKey.arrivalChronicler),
       GuideBeat(
         anchor: GuideIds.discoverTabs,
-        title: 'Shelves of the Archive',
-        body:
-            'For You gathers a little of everything. Each shelf after it '
-            'keeps one kind of tale.',
+        copy: GuideBeatKey.arrivalShelves,
       ),
       GuideBeat(
         anchor: GuideIds.discoverFilter,
-        title: 'Narrowing the Search',
-        body: 'Seek only worlds or only souls, or only the voices you love.',
+        copy: GuideBeatKey.arrivalFilter,
       ),
       GuideBeat(
         anchor: GuideIds.discoverCard,
-        title: 'Crossing Over',
-        body:
-            'Open any of these and the world begins where you stand. Nothing '
-            'here is a rehearsal — the first thing you say becomes canon.',
+        copy: GuideBeatKey.arrivalCrossing,
       ),
       // There was a fourth beat here, pointing at the search icon. It went,
       // and the arc is better for it. This is the first thing a new player
@@ -63,18 +49,12 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.worldInvitation,
-        title: 'What Waits Here',
-        body:
-            'How this world begins, and who tells it — a narrator holding the '
-            'whole realm, or one soul at the centre of it.',
+        copy: GuideBeatKey.worldDetailWaits,
         requiresAnchor: true,
       ),
       GuideBeat(
         anchor: GuideIds.worldEnter,
-        title: 'Crossing the Threshold',
-        body:
-            'Step through and the world makes a story that is yours alone. You '
-            'may keep more than one here, and none of them touch each other.',
+        copy: GuideBeatKey.worldDetailEnter,
       ),
     ],
   );
@@ -89,32 +69,20 @@ abstract final class GuideFlows {
       GuideBeat(
         anchor: GuideIds.playNarrative,
         fallbackAnchor: GuideIds.playNarrativeArea,
-        title: 'The Narrator',
-        body:
-            'This is the world speaking. Every passage is written for you '
-            'alone — and once written, it is remembered.',
+        copy: GuideBeatKey.playFirstNarrator,
       ),
       GuideBeat(
         anchor: GuideIds.playChoices,
-        title: 'Offered Paths',
-        body:
-            'Ways the moment might turn. Choosing one sets it in your hand — '
-            'reshape the wording before you commit, or discard it entirely.',
+        copy: GuideBeatKey.playFirstChoices,
         requiresAnchor: true,
       ),
       GuideBeat(
         anchor: GuideIds.playComposer,
-        title: 'Your Own Words',
-        body:
-            'You are never bound to what is offered. Speak plainly, and the '
-            'world answers in kind.',
+        copy: GuideBeatKey.playFirstComposer,
       ),
       GuideBeat(
         anchor: GuideIds.playNarrationMarker,
-        title: 'Speak, or Act',
-        body:
-            'Wrap a line in asterisks and it becomes deed rather than speech — '
-            '*you reach for the blade* instead of saying that you do.',
+        copy: GuideBeatKey.playFirstMarker,
       ),
     ],
   );
@@ -127,49 +95,30 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.playWorldActions,
-        title: 'Bending the Tale',
-        body:
-            'Let the moment unfold on its own, skip ahead through quiet hours, '
-            'travel elsewhere, or correct who someone truly is to you.',
+        copy: GuideBeatKey.playToolsBending,
       ),
       GuideBeat(
         anchor: GuideIds.playNarrative,
         fallbackAnchor: GuideIds.playNarrativeArea,
-        title: 'Unwriting',
-        body:
-            'Linger on any passage to tell it again, reshape its words, or '
-            'return the story to that moment.',
+        copy: GuideBeatKey.playToolsUnwriting,
       ),
       GuideBeat(
         anchor: GuideIds.playBondRail,
-        title: 'Those Who Stand With You',
-        body:
-            'The souls present in this scene, and how near they hold you. '
-            'Open one to approach them, seek them out, or learn what they '
-            'remember of you.',
+        copy: GuideBeatKey.playToolsBonds,
         requiresAnchor: true,
       ),
       GuideBeat(
         anchor: GuideIds.playWorldState,
-        title: 'The State of Things',
-        body:
-            'What this world measures in you. It shifts as you act, and the '
-            'story reads it before it answers.',
+        copy: GuideBeatKey.playToolsState,
         requiresAnchor: true,
       ),
       GuideBeat(
         anchor: GuideIds.playRealm,
-        title: 'The Realm',
-        body:
-            'The world\u2019s own name opens its records — everything this story '
-            'has gathered about its people, places, and days.',
+        copy: GuideBeatKey.playToolsRealm,
       ),
       GuideBeat(
         anchor: GuideIds.playMenu,
-        title: 'The Telling',
-        body:
-            'And behind this mark, the voice the story is told in. Change it '
-            'mid-scene and the next passage obeys.',
+        copy: GuideBeatKey.playToolsTelling,
       ),
     ],
   );
@@ -182,25 +131,15 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.realmTomes,
-        title: 'The Tomes',
-        body:
-            'Four records, all kept without you asking: the story so far, every '
-            'turn in order, the people and where they stand with you, and the '
-            'ground you have covered.',
+        copy: GuideBeatKey.realmTomes,
       ),
       GuideBeat(
         anchor: GuideIds.realmPlaythrough,
-        title: 'How It Is Told',
-        body:
-            'The voice this particular story speaks in — whose eyes you see '
-            'through, how long each passage runs, and the mode it plays by.',
+        copy: GuideBeatKey.realmPlaythrough,
       ),
       GuideBeat(
         anchor: GuideIds.realmManage,
-        title: 'Beginning Again',
-        body:
-            'A reset returns you to the opening line while the world itself '
-            'survives. Deleting ends the playthrough for good.',
+        copy: GuideBeatKey.realmManage,
         requiresAnchor: true,
       ),
     ],
@@ -215,45 +154,33 @@ abstract final class GuideFlows {
       GuideBeat(
         anchor: GuideIds.settingsNarration,
         anchorEnd: GuideIds.settingsNarrationControl,
-        title: 'Whose Eyes',
-        body:
-            'Told as "I", or told about you from without. Change it and the '
-            'next passage obeys.',
+        copy: GuideBeatKey.sceneEyes,
       ),
       GuideBeat(
         anchor: GuideIds.settingsMode,
         anchorEnd: GuideIds.settingsModeControl,
-        title: 'The Mode',
-        body: 'What kind of story this is, and how freely it plays.',
+        copy: GuideBeatKey.sceneMode,
       ),
       GuideBeat(
         anchor: GuideIds.settingsVoice,
         anchorEnd: GuideIds.settingsVoiceControl,
-        title: 'The Voice',
-        body:
-            'The hand the narrator writes with — spare and hard-boiled, lush '
-            'and romantic, or something else entirely.',
+        copy: GuideBeatKey.sceneVoice,
       ),
       GuideBeat(
         anchor: GuideIds.settingsTone,
         anchorEnd: GuideIds.settingsToneControl,
-        title: 'The Temper',
-        body: 'How dark, how warm, how cruel the telling is willing to be.',
+        copy: GuideBeatKey.sceneTemper,
       ),
       GuideBeat(
         anchor: GuideIds.settingsPersona,
         anchorEnd: GuideIds.settingsPersonaControl,
-        title: 'Your Mask',
-        body:
-            'Which of your personas walks into this story — a name, a history, '
-            'a way of being.',
+        copy: GuideBeatKey.sceneMask,
         requiresAnchor: true,
       ),
       GuideBeat(
         anchor: GuideIds.settingsLength,
         anchorEnd: GuideIds.settingsLengthControl,
-        title: 'The Measure',
-        body: 'How much prose each turn returns. Shorter turns move faster.',
+        copy: GuideBeatKey.sceneMeasure,
       ),
     ],
   );
@@ -266,36 +193,23 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.chronicleOverview,
-        title: 'Where You Stand',
-        body:
-            'The story so far, drawn together — recent turns, open threads, '
-            'and the shape of the moment you are in.',
+        copy: GuideBeatKey.chronicleOverview,
       ),
       GuideBeat(
         anchor: GuideIds.chronicleStory,
-        title: 'The Telling',
-        body: 'Every turn in order, from the first line to the last.',
+        copy: GuideBeatKey.chronicleStory,
       ),
       GuideBeat(
         anchor: GuideIds.chroniclePeople,
-        title: 'People',
-        body:
-            'Everyone the story has met, where they stand with you, and the '
-            'promises and debts still hanging between you.',
+        copy: GuideBeatKey.chroniclePeople,
       ),
       GuideBeat(
         anchor: GuideIds.chronicleWorld,
-        title: 'World',
-        body:
-            'The places you have walked and the days you have spent. The world '
-            'keeps its own calendar, and it moves whether or not you do.',
+        copy: GuideBeatKey.chronicleWorld,
       ),
       GuideBeat(
         anchor: GuideIds.chronicleArchive,
-        title: 'The Archive',
-        body:
-            'Every echo the world has kept — the raw memory behind everything '
-            'else here.',
+        copy: GuideBeatKey.chronicleArchive,
       ),
     ],
   );
@@ -309,11 +223,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.chroniclePeopleToggle,
-        title: 'Bonds and Threads',
-        body:
-            'Bonds are where people stand with you. Threads are what remains '
-            'unsettled between you — a promise made, a debt unpaid, a question '
-            'never answered.',
+        copy: GuideBeatKey.chronicleBondsThreads,
         requiresAnchor: true,
       ),
     ],
@@ -327,10 +237,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.chronicleWorldToggle,
-        title: 'Places and Days',
-        body:
-            'Places holds the ground you have covered. The almanac holds the '
-            'time — seasons turn here even while you stand still.',
+        copy: GuideBeatKey.chroniclePlacesDays,
         requiresAnchor: true,
       ),
     ],
@@ -342,13 +249,7 @@ abstract final class GuideFlows {
     id: 'ink',
     label: 'Story Ink',
     beats: [
-      GuideBeat.card(
-        title: 'Story Ink',
-        body:
-            'Every turn the world tells costs a measure of Ink. A failed '
-            'telling never costs you any. Your reserve refills with your '
-            'membership — and you can see what remains at any time.',
-      ),
+      GuideBeat.card(copy: GuideBeatKey.ink),
     ],
   );
 
@@ -359,10 +260,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.homeCard,
-        title: 'Stories in Progress',
-        body:
-            'Every world you have entered waits here exactly as you left it — '
-            'same hour, same company, same unfinished sentence.',
+        copy: GuideBeatKey.homeProgress,
         requiresAnchor: true,
       ),
     ],
@@ -382,11 +280,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.homeEmpty,
-        title: 'Nothing Yet',
-        body:
-            'Your stories will gather here — each one holding its own hour, '
-            'its own company, its own unfinished sentence. You have not begun '
-            'one. The shelves are through Explore.',
+        copy: GuideBeatKey.homeEmpty,
         requiresAnchor: true,
       ),
     ],
@@ -397,12 +291,7 @@ abstract final class GuideFlows {
     label: 'The Forge',
     route: '/my-worlds',
     beats: [
-      GuideBeat.card(
-        title: 'The Forge',
-        body:
-            'Build a world of your own — its rules, its cast, its temper. Keep '
-            'it private, or set it loose for others to live in.',
-      ),
+      GuideBeat.card(copy: GuideBeatKey.myWorlds),
     ],
   );
 
@@ -413,10 +302,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.personasCreate,
-        title: 'Masks',
-        body:
-            'A persona is who you are when you cross over — a name, a history, '
-            'a way of being. Keep several, and choose one per story.',
+        copy: GuideBeatKey.personas,
       ),
     ],
   );
@@ -429,10 +315,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.chatsFirst,
-        title: 'Voices in the Parlour',
-        body:
-            'These rooms are never quiet. The people here speak to each other, '
-            'to you, and to whoever steps through the door.',
+        copy: GuideBeatKey.chats,
       ),
     ],
   );
@@ -447,10 +330,7 @@ abstract final class GuideFlows {
       GuideBeat(
         anchor: GuideIds.playSpokenLine,
         fallbackAnchor: GuideIds.playNarrative,
-        title: 'Spoken Words',
-        body:
-            'Words said aloud are marked beneath. Choose one to hear it in '
-            'their voice — linger on it, and watch them say it.',
+        copy: GuideBeatKey.spokenLine,
       ),
     ],
   );
@@ -465,10 +345,7 @@ abstract final class GuideFlows {
       GuideBeat(
         anchor: GuideIds.playMedia,
         fallbackAnchor: GuideIds.playNarrative,
-        title: 'Picture and Film',
-        body:
-            'Paint any moment of the story, or film it as a short scene. Each '
-            'one is kept among your Keepsakes.',
+        copy: GuideBeatKey.playMedia,
       ),
     ],
   );
@@ -480,16 +357,10 @@ abstract final class GuideFlows {
     label: 'Keepsakes',
     route: '/keepsakes',
     beats: [
-      GuideBeat.card(
-        title: 'Keepsakes',
-        body:
-            'Every picture, film and face your stories have made, kept in one '
-            'place. Open one and you return to the moment it came from.',
-      ),
+      GuideBeat.card(copy: GuideBeatKey.keepsakes),
       GuideBeat(
         anchor: GuideIds.keepsakesFilters,
-        title: 'Shelves',
-        body: 'Pictures, films and faces, each on its own shelf.',
+        copy: GuideBeatKey.keepsakesShelves,
         requiresAnchor: true,
       ),
     ],
@@ -504,10 +375,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.discoverFilter,
-        title: 'Shelves of the Archive',
-        body:
-            'Each shelf keeps one kind of tale. Seek only worlds or only souls, '
-            'or only the voices you love.',
+        copy: GuideBeatKey.exploreGenres,
       ),
     ],
   );
@@ -521,10 +389,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.navChats,
-        title: 'Rooms That Talk Back',
-        body:
-            'Beyond your worlds are rooms full of people who talk among '
-            'themselves, and to you.',
+        copy: GuideBeatKey.navChats,
       ),
     ],
   );
@@ -537,10 +402,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.groupPreviewFaces,
-        title: "Who You'll Find",
-        body:
-            'Each has their own temper and their own reasons to speak. Not all '
-            'of them will answer at once.',
+        copy: GuideBeatKey.groupPreview,
       ),
     ],
   );
@@ -553,17 +415,11 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.groupRoomComposer,
-        title: 'Speak to the Room',
-        body:
-            'Say something and someone will answer. Name one of them with @ '
-            'and that one will.',
+        copy: GuideBeatKey.groupRoomSpeak,
       ),
       GuideBeat(
         anchor: GuideIds.groupRoomFaces,
-        title: 'Faces at the Table',
-        body:
-            'Open any face to see how they feel about you, or to speak with '
-            'them alone.',
+        copy: GuideBeatKey.groupRoomFaces,
       ),
     ],
   );
@@ -575,9 +431,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.groupIdeas,
-        title: 'A Word Ready',
-        body:
-            'When nothing comes to mind, a few openings wait above your line.',
+        copy: GuideBeatKey.groupIdeas,
       ),
     ],
   );
@@ -591,10 +445,7 @@ abstract final class GuideFlows {
       GuideBeat(
         anchor: GuideIds.groupHoldLine,
         fallbackAnchor: GuideIds.groupHoldList,
-        title: 'Keeping the Moment',
-        body:
-            'Hold any line to keep its words, report it, or return the room '
-            'to that moment.',
+        copy: GuideBeatKey.groupHold,
       ),
     ],
   );
@@ -606,8 +457,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.groupDirectHeader,
-        title: 'Between the Two of You',
-        body: "What is said here stays here. The others won't hear it.",
+        copy: GuideBeatKey.groupDirect,
       ),
     ],
   );
@@ -621,8 +471,7 @@ abstract final class GuideFlows {
       GuideBeat(
         anchor: GuideIds.groupFirstAction,
         requiresAnchor: true,
-        title: 'Doing, Not Saying',
-        body: 'Some moments ask for something done rather than said.',
+        copy: GuideBeatKey.groupActions,
       ),
     ],
   );
@@ -634,8 +483,7 @@ abstract final class GuideFlows {
     beats: [
       GuideBeat(
         anchor: GuideIds.notificationsBell,
-        title: 'Word From Elsewhere',
-        body: 'When someone writes while you are away, it waits here.',
+        copy: GuideBeatKey.notifications,
       ),
     ],
   );

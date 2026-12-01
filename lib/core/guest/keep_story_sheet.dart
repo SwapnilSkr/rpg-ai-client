@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/nexus_theme.dart';
+import '../../l10n/gen/app_localizations_en.dart';
 import '../../shared/widgets/everlore_sheet.dart';
+import '../l10n/l10n.dart';
 import 'guest_session.dart';
+
+final AppLocalizations _en = AppLocalizationsEn();
 
 /// The player's choice in [KeepStorySheet].
 enum KeepStoryResult {
@@ -21,9 +25,10 @@ class KeepStorySheet extends StatefulWidget {
   /// The guest has played nothing yet (they were stopped at a door, not
   /// mid-story), so the sheet cannot say they have played a part.
   @visibleForTesting
-  static String bodyFor(int turnsUsed) => turnsUsed == 0
-      ? 'Sign in to join. Your name and everything you do from here stay yours.'
-      : "You've played the first part as a guest. Sign in and everything you've done stays yours: this story, your name and your choices.";
+  static String bodyFor(int turnsUsed, [AppLocalizations? l10n]) {
+    final t = l10n ?? _en;
+    return turnsUsed == 0 ? t.keepStoryBodyJoin : t.keepStoryBodyPlayed;
+  }
 
   /// Presents the sheet on the root navigator.
   static Future<KeepStoryResult?> show(BuildContext context) {
@@ -48,6 +53,7 @@ class _KeepStorySheetState extends State<KeepStorySheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       top: false,
       child: Padding(
@@ -59,7 +65,7 @@ class _KeepStorySheetState extends State<KeepStorySheet> {
             const SheetGrabHandle(),
             const SizedBox(height: 16),
             Text(
-              'Keep your story',
+              l10n.keepStoryTitle,
               style: EverloreTheme.serifDisplay(
                 size: 20,
                 color: EverloreTheme.parchment,
@@ -69,7 +75,7 @@ class _KeepStorySheetState extends State<KeepStorySheet> {
             ),
             const SizedBox(height: 8),
             Text(
-              KeepStorySheet.bodyFor(GuestSession.instance.turnsUsed),
+              KeepStorySheet.bodyFor(GuestSession.instance.turnsUsed, l10n),
               style: EverloreTheme.aiText.copyWith(
                 fontSize: 16,
                 color: EverloreTheme.ash,
@@ -91,7 +97,7 @@ class _KeepStorySheetState extends State<KeepStorySheet> {
                   ),
                 ),
                 child: Text(
-                  'Sign in to keep it',
+                  l10n.keepStorySignIn,
                   style: EverloreTheme.ui(
                     size: 15,
                     weight: FontWeight.w700,
@@ -113,7 +119,7 @@ class _KeepStorySheetState extends State<KeepStorySheet> {
                   ),
                 ),
                 child: Text(
-                  'Not now',
+                  l10n.storyLanguageOfferDecline,
                   style: EverloreTheme.ui(
                     size: 14,
                     weight: FontWeight.w600,
