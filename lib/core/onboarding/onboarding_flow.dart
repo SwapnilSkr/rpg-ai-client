@@ -1,6 +1,10 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter/foundation.dart';
 
 import '../../features/templates/data/template_repository.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/gen/app_localizations_en.dart';
 import '../../shared/media/cover_warmer.dart';
 import '../../shared/models/user.dart';
 import '../../shared/models/world_template.dart';
@@ -8,86 +12,113 @@ import '../guide/character/guide_figure_controller.dart';
 import 'interest_tiles.dart';
 import 'interests_store.dart';
 
-/// The guide's name, in one place.
+/// The guide's name, in one place. Never translated.
 const guideName = 'Noa';
 
-// One constant per line so the translation slice can move them as they are.
-const guideLineHello =
-    "So. You found your way to Everlore. I'm $guideName. I'll have you in a story in under a minute.";
-const guideLineName = 'First, what should I call you?';
-const guideLineInterests = 'What pulls you in? Pick up to five.';
-const guideLineInterestsPicked = 'Good taste. Keep going, or carry on.';
-const guideLineInterestsFive = 'Five. Decisive. I like that.';
-const guideLineInterestsLimit = 'Five is plenty. Drop one if you must.';
-const guideLineGender = 'And how should the story see you?';
-const guideLineMature = 'Some stories get… warm. Are you over 18?';
-const guideLinePick = "Pick one. I'll know if you're stalling.";
+final AppLocalizations _en = AppLocalizationsEn();
+
+// English lines read from the generated ARB so tests and fallbacks stay in sync
+// with `app_en.arb` without duplicating literals in Dart.
+String get guideLineHello => _en.onboardingHello(guideName);
+String get guideLineName => _en.onboardingName;
+String get guideLineInterests => _en.onboardingInterests;
+String get guideLineInterestsPicked => _en.onboardingInterestsPicked;
+String get guideLineInterestsFive => _en.onboardingInterestsFive;
+String get guideLineInterestsLimit => _en.onboardingInterestsLimit;
+String get guideLineGender => _en.onboardingGender;
+String get guideLineMature => _en.onboardingMature;
+String get guideLinePick => _en.onboardingPick;
 
 /// Said on the pick step while the cards are dealt and their covers arrive;
 /// `guideLinePick` takes over once they turn over.
-const guideLineFinding = 'Let me find stories that suit you…';
-const guideLineAlmost = 'Almost… these are good ones.';
+String get guideLineFinding => _en.onboardingPickFinding;
+String get guideLineAlmost => _en.onboardingPickAlmost;
 
 /// Said once a card is chosen; not a step.
-const guideLinePicked = 'Good choice.';
+String get guideLinePicked => _en.onboardingPicked;
+
+String _helloLine(AppLocalizations l10n) => l10n.onboardingHello(guideName);
+String _nameLine(AppLocalizations l10n) => l10n.onboardingName;
+String _interestsLine(AppLocalizations l10n) => l10n.onboardingInterests;
+String _genderLine(AppLocalizations l10n) => l10n.onboardingGender;
+String _matureLine(AppLocalizations l10n) => l10n.onboardingMature;
+String _pickLine(AppLocalizations l10n) => l10n.onboardingPick;
+
+/// Noa's one-time note on the hello step telling pt/es players that stories
+/// and the app can run in their language. Returns null while [visible] is off,
+/// when [phone] is not Portuguese or Spanish, or when [serverCodes] does not
+/// include [phone].
+String? noaLanguageLine({
+  required bool visible,
+  required String phone,
+  required List<String> serverCodes,
+}) {
+  if (!visible) return null;
+  if (phone != 'pt' && phone != 'es') return null;
+  if (!serverCodes.contains(phone)) return null;
+  return lookupAppLocalizations(Locale(phone)).onboardingLanguageHint;
+}
 
 /// The order: hello, name, what pulls you in, gender, mature, pick.
 enum OnboardingStep { hello, name, interests, gender, mature, pick }
 
-/// What the guide does on a step: the line, her pose and mouth, and whether
-/// the brow lifts when the step opens.
+/// What the guide does on a step: the line resolver, her pose and mouth, and
+/// whether the brow lifts when the step opens.
 class OnboardingBeat {
   final OnboardingStep step;
-  final String line;
+  final String Function(AppLocalizations) lineFor;
   final GuidePose pose;
   final GuideMouth mouth;
   final bool raiseBrow;
 
   const OnboardingBeat({
     required this.step,
-    required this.line,
+    required this.lineFor,
     required this.pose,
     required this.mouth,
     this.raiseBrow = false,
   });
+
+  /// English line from the ARB.
+  String get line => lineFor(_en);
 }
 
 const onboardingBeats = <OnboardingBeat>[
   OnboardingBeat(
     step: OnboardingStep.hello,
-    line: guideLineHello,
+    lineFor: _helloLine,
     pose: GuidePose.greet,
     mouth: GuideMouth.smirk,
   ),
   OnboardingBeat(
     step: OnboardingStep.name,
-    line: guideLineName,
+    lineFor: _nameLine,
     pose: GuidePose.folded,
     mouth: GuideMouth.smirk,
     raiseBrow: true,
   ),
   OnboardingBeat(
     step: OnboardingStep.interests,
-    line: guideLineInterests,
+    lineFor: _interestsLine,
     pose: GuidePose.folded,
     mouth: GuideMouth.smirk,
   ),
   OnboardingBeat(
     step: OnboardingStep.gender,
-    line: guideLineGender,
+    lineFor: _genderLine,
     pose: GuidePose.folded,
     mouth: GuideMouth.neutral,
   ),
   OnboardingBeat(
     step: OnboardingStep.mature,
-    line: guideLineMature,
+    lineFor: _matureLine,
     pose: GuidePose.folded,
     mouth: GuideMouth.smirk,
     raiseBrow: true,
   ),
   OnboardingBeat(
     step: OnboardingStep.pick,
-    line: guideLinePick,
+    lineFor: _pickLine,
     pose: GuidePose.point,
     mouth: GuideMouth.smirk,
   ),
@@ -98,11 +129,16 @@ OnboardingBeat beatFor(OnboardingStep step) =>
 
 /// Noa's line on the interests step after a tap, from what the tap did and how
 /// many tiles are picked now.
-String interestsLineFor(InterestToggle result, int count) {
-  if (result == InterestToggle.atLimit) return guideLineInterestsLimit;
-  if (count == 0) return guideLineInterests;
-  if (count == InterestPicks.max) return guideLineInterestsFive;
-  return guideLineInterestsPicked;
+String interestsLineFor(
+  InterestToggle result,
+  int count, [
+  AppLocalizations? l10n,
+]) {
+  final t = l10n ?? _en;
+  if (result == InterestToggle.atLimit) return t.onboardingInterestsLimit;
+  if (count == 0) return t.onboardingInterests;
+  if (count == InterestPicks.max) return t.onboardingInterestsFive;
+  return t.onboardingInterestsPicked;
 }
 
 /// The step after interests: the first of gender, mature, pick that is not

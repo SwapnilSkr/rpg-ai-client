@@ -255,6 +255,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Partner'**
   String get relationPartner;
+
+  /// Noa's greeting on the first onboarding step. Keep concise for the speech bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'So. You found your way to Everlore. I\'m {name}. I\'ll have you in a story in under a minute.'**
+  String onboardingHello(String name);
+
+  /// One-time note from Noa on the hello step when the phone is in pt or es and the switch is on.
+  ///
+  /// In en, this message translates to:
+  /// **'By the way, stories and the app can be in your language too. Change it in Profile → Language.'**
+  String get onboardingLanguageHint;
+
+  /// Noa's line on the name step.
+  ///
+  /// In en, this message translates to:
+  /// **'First, what should I call you?'**
+  String get onboardingName;
+
+  /// Noa's opening line on the interests step. Short for the tight bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'What pulls you in? Pick up to five.'**
+  String get onboardingInterests;
+
+  /// Noa's line after the player picks 1-4 interests. Short for the tight bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Good taste. Keep going, or carry on.'**
+  String get onboardingInterestsPicked;
+
+  /// Noa's line when the player reaches 5 interests. Short for the tight bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Five. Decisive. I like that.'**
+  String get onboardingInterestsFive;
+
+  /// Noa's line when the player taps a 6th interest. Short for the tight bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Five is plenty. Drop one if you must.'**
+  String get onboardingInterestsLimit;
+
+  /// Noa's line on the gender step.
+  ///
+  /// In en, this message translates to:
+  /// **'And how should the story see you?'**
+  String get onboardingGender;
+
+  /// Noa's line on the mature themes step.
+  ///
+  /// In en, this message translates to:
+  /// **'Some stories get… warm. Are you over 18?'**
+  String get onboardingMature;
+
+  /// Noa's line on the pick step once the starter cards turn over.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one. I\'ll know if you\'re stalling.'**
+  String get onboardingPick;
+
+  /// Noa's line on the pick step while starter cards are dealt.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me find stories that suit you…'**
+  String get onboardingPickFinding;
+
+  /// Noa's second waiting line on the pick step before cards flip.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost… these are good ones.'**
+  String get onboardingPickAlmost;
+
+  /// Noa's line once the player picks a starter story.
+  ///
+  /// In en, this message translates to:
+  /// **'Good choice.'**
+  String get onboardingPicked;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Epic fantasy'**
+  String get onboardingInterestEpic;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Anime & battles'**
+  String get onboardingInterestBattle;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Slow-burn romance'**
+  String get onboardingInterestRomance;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Flirty & teasing'**
+  String get onboardingInterestFlirty;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Dark romance'**
+  String get onboardingInterestDarkrom;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Mystery & noir'**
+  String get onboardingInterestNoir;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Cyberpunk'**
+  String get onboardingInterestCyber;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Dark academia'**
+  String get onboardingInterestAcademia;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Horror'**
+  String get onboardingInterestHorror;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday life'**
+  String get onboardingInterestEveryday;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Comedy'**
+  String get onboardingInterestComedy;
+
+  /// Interest tile label (max 2 short lines).
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy & whimsical'**
+  String get onboardingInterestCozy;
+
+  /// Primary button on the onboarding hello step.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s begin'**
+  String get onboardingHelloBegin;
+
+  /// Field label and hint on the onboarding name step.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get onboardingNameLabel;
+
+  /// Fallback error shown under the name field when saving fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your name. Please try again.'**
+  String get onboardingNameSaveError;
+
+  /// Continue button on onboarding steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// Loading label on onboarding Continue buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get onboardingSaving;
+
+  /// Heading above the gender options on onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'You are…'**
+  String get onboardingGenderPrompt;
+
+  /// Skip action on the onboarding gender step.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Male option label on the onboarding gender step.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get onboardingGenderMale;
+
+  /// Female option label on the onboarding gender step.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get onboardingGenderFemale;
+
+  /// Non-binary option label on the onboarding gender step.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-binary'**
+  String get onboardingGenderNonBinary;
+
+  /// Uppercase section label above the onboarding interests grid (1 line).
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT YOU LIKE'**
+  String get onboardingInterestsHeading;
+
+  /// Counter showing picked interests out of the maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max}'**
+  String onboardingInterestsCount(int count, int max);
+
+  /// Screen reader announcement for the picked interests count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} of {max} picked}}'**
+  String onboardingInterestsPickedSemantics(int count, int max);
+
+  /// Skip button on the onboarding interests step.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get onboardingInterestsSurprise;
+
+  /// Non-mature choice card on the onboarding mature step.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it gentle'**
+  String get onboardingMatureGentle;
+
+  /// Mature choice card on the onboarding mature step.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow mature themes'**
+  String get onboardingMatureAllow;
+
+  /// Helper note under the mature themes choice cards.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this any time in your profile.'**
+  String get onboardingMatureFootnote;
+
+  /// Fallback error when saving the mature themes preference fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your preferences. Please try again.'**
+  String get onboardingMatureSaveError;
+
+  /// Button to swap the four starter stories on the pick step.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me others'**
+  String get onboardingPickShowOthers;
+
+  /// Subtitle under the EVERLORE wordmark on the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Step into a story that remembers you'**
+  String get welcomeTagline;
+
+  /// First feature highlight on the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'A living world that remembers everything'**
+  String get welcomeFeatureMemory;
+
+  /// Second feature highlight on the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story, written by your choices'**
+  String get welcomeFeatureChoices;
+
+  /// Third feature highlight on the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Infinite worlds crafted by our community'**
+  String get welcomeFeatureCommunity;
+
+  /// Primary uppercase button on the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'BEGIN YOUR JOURNEY'**
+  String get welcomeBegin;
+
+  /// Secondary sign-in link on the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get welcomeExistingAccount;
 }
 
 class _AppLocalizationsDelegate

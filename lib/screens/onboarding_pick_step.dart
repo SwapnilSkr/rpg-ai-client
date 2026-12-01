@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../app/theme/nexus_theme.dart';
+import '../core/l10n/l10n.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
 import '../core/onboarding/pick_reveal.dart';
@@ -271,7 +272,7 @@ class _OnboardingPickStepState extends State<OnboardingPickStep>
                   ),
                 ),
                 child: Text(
-                  'Show me others',
+                  context.l10n.onboardingPickShowOthers,
                   style: EverloreTheme.ui(size: 14, color: EverloreTheme.ash),
                 ),
               ),

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app/theme/nexus_theme.dart';
+import '../core/l10n/l10n.dart';
 import '../core/onboarding/interest_tiles.dart';
 import '../shared/widgets/everlore_ring.dart';
 
@@ -157,6 +158,7 @@ class _OnboardingInterestsStepState extends State<OnboardingInterestsStep>
             ),
           );
 
+          final l10n = context.l10n;
           return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -169,7 +171,7 @@ class _OnboardingInterestsStepState extends State<OnboardingInterestsStep>
                   children: [
                     Expanded(
                       child: Text(
-                        'WHAT YOU LIKE',
+                        l10n.onboardingInterestsHeading,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: EverloreTheme.ui(
@@ -183,11 +185,16 @@ class _OnboardingInterestsStepState extends State<OnboardingInterestsStep>
                     const SizedBox(width: 8),
                     Semantics(
                       liveRegion: true,
-                      label:
-                          '${widget.picks.count} of ${InterestPicks.max} picked',
+                      label: l10n.onboardingInterestsPickedSemantics(
+                        widget.picks.count,
+                        InterestPicks.max,
+                      ),
                       child: ExcludeSemantics(
                         child: Text(
-                          '${widget.picks.count} of ${InterestPicks.max}',
+                          l10n.onboardingInterestsCount(
+                            widget.picks.count,
+                            InterestPicks.max,
+                          ),
                           style: EverloreTheme.ui(
                             size: 13,
                             weight: FontWeight.w600,
@@ -223,7 +230,7 @@ class _OnboardingInterestsStepState extends State<OnboardingInterestsStep>
                   padding: const EdgeInsets.symmetric(vertical: 4),
                 ),
                 child: Text(
-                  'Surprise me',
+                  l10n.onboardingInterestsSurprise,
                   style: EverloreTheme.ui(size: 13, color: EverloreTheme.ash),
                 ),
               ),
@@ -330,11 +337,12 @@ class _Tile extends StatelessWidget {
     final tileOpacity = selected ? 1.0 : (atFive ? 0.38 : 1.0);
     final imageOpacity = selected ? 1.0 : 0.78;
     final imageScale = (disableAnimations || !selected) ? 1.0 : 1.06;
+    final label = tile.labelFor(context.l10n);
 
     return Semantics(
       button: true,
       selected: selected,
-      label: tile.label,
+      label: label,
       onTap: onTap,
       excludeSemantics: true,
       child: GestureDetector(
@@ -401,7 +409,7 @@ class _Tile extends StatelessWidget {
                     right: 8,
                     bottom: 7,
                     child: Text(
-                      tile.label,
+                      label,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.left,
@@ -501,10 +509,10 @@ class _ContinueButton extends StatelessWidget {
                       color: EverloreTheme.goldGlow,
                     ),
                     const SizedBox(width: 10),
-                    Text('Saving…', style: textStyle),
+                    Text(context.l10n.onboardingSaving, style: textStyle),
                   ],
                 )
-              : Text('Continue', style: textStyle),
+              : Text(context.l10n.onboardingContinue, style: textStyle),
         ),
       ),
     );

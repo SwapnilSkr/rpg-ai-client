@@ -10,6 +10,8 @@ import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
 import '../core/guide/character/guide_bubble.dart';
 import '../core/guide/character/guide_figure.dart';
+import '../core/l10n/app_language.dart';
+import '../core/l10n/l10n.dart';
 import '../core/onboarding/interest_tiles.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
@@ -19,6 +21,7 @@ import '../shared/media/cover_warmer.dart';
 import '../features/home/presentation/realm_entry_flow.dart';
 import '../shared/models/user.dart';
 import '../shared/models/world_template.dart';
+import '../shared/story_language.dart';
 import '../shared/widgets/everlore_ring.dart';
 import '../shared/widgets/neu.dart';
 import '../shared/widgets/player_avatar.dart';
@@ -45,6 +48,10 @@ class OnboardingScreen extends StatefulWidget {
   /// Test hook: the account save of the picked style keys.
   final Future<void> Function(List<String> styleKeys)? saveInterestsOverride;
 
+  /// Story language codes supported by the server (used by [noaLanguageLine]).
+  /// Defaults to empty until the server sends `reply_languages` on this path.
+  final List<String> serverCodes;
+
   const OnboardingScreen({
     super.key,
     this.starterChoicesLoader,
@@ -52,6 +59,7 @@ class OnboardingScreen extends StatefulWidget {
     this.guideManifest,
     this.startStoryOverride,
     this.saveInterestsOverride,
+    this.serverCodes = const [],
   });
 
   @override
@@ -80,7 +88,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// run here (resumed past it), then the stored interests stand in.
   int? _interestsPicked;
 
-  String _bubbleText = beatFor(OnboardingStep.hello).line;
+  String _bubbleText = '';
   String? _pickedCardId;
 
   final _nameCtrl = TextEditingController();
@@ -131,9 +139,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       _gender = user.preferences.gender;
     }
 
+    final l10n = context.l10n;
     setState(() {
       _step = start;
-      _bubbleText = _lineFor(start);
+      _bubbleText = _lineFor(start, l10n);
       _bootstrapping = false;
     });
 
@@ -156,14 +165,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   /// Noa's line on a step. On the pick step it follows the reveal phase.
-  String _lineFor(OnboardingStep step) => step == OnboardingStep.pick
-      ? _pickLine(_reveal.phase)
-      : beatFor(step).line;
+  String _lineFor(OnboardingStep step, AppLocalizations l10n) {
+    if (step == OnboardingStep.pick) return _pickLine(_reveal.phase, l10n);
+    final base = beatFor(step).lineFor(l10n);
+    if (step == OnboardingStep.hello) {
+      final hint = noaLanguageLine(
+        visible: kAppLanguageVisible,
+        phone: devicePrimaryLanguage(),
+        serverCodes: widget.serverCodes,
+      );
+      if (hint != null) return '$base $hint';
+    }
+    return base;
+  }
 
-  String _pickLine(PickPhase phase) => switch (phase) {
-    PickPhase.dealing || PickPhase.finding => guideLineFinding,
-    PickPhase.almost => guideLineAlmost,
-    PickPhase.revealed => guideLinePick,
+  String _pickLine(PickPhase phase, AppLocalizations l10n) => switch (phase) {
+    PickPhase.dealing || PickPhase.finding => l10n.onboardingPickFinding,
+    PickPhase.almost => l10n.onboardingPickAlmost,
+    PickPhase.revealed => l10n.onboardingPick,
   };
 
   void _enterPick() {
@@ -174,7 +193,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _onRevealPhase() {
     // A pick, once made, keeps its own line.
     if (!mounted || _step != OnboardingStep.pick || _starting) return;
-    setState(() => _bubbleText = _pickLine(_reveal.phase));
+    setState(() => _bubbleText = _pickLine(_reveal.phase, context.l10n));
   }
 
   /// The tallest Noa's bubble gets on the interests step, from her longest
@@ -182,6 +201,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   /// never changes layout when a longer line comes up. The bubble's own
   /// geometry: 14 + 14 side padding, the 14 tail, 10 + 10 top and bottom.
   double _interestsBubbleHeight(BuildContext context, double bubbleWidth) {
+    final l10n = context.l10n;
     final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
     final style = EverloreTheme.aiText.copyWith(
       fontSize: 16,
@@ -190,11 +210,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       letterSpacing: 0,
     );
     var tallest = 0.0;
-    for (final line in const [
-      guideLineInterests,
-      guideLineInterestsPicked,
-      guideLineInterestsFive,
-      guideLineInterestsLimit,
+    for (final line in [
+      l10n.onboardingInterests,
+      l10n.onboardingInterestsPicked,
+      l10n.onboardingInterestsFive,
+      l10n.onboardingInterestsLimit,
     ]) {
       final painter = TextPainter(
         text: TextSpan(text: line, style: style),
@@ -218,10 +238,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _goToStep(OnboardingStep next) {
     // The reveal restarts first so the bubble opens on "finding".
     if (next == OnboardingStep.pick) _enterPick();
+    final l10n = context.l10n;
     setState(() {
       _slideDir = next.index > _step.index ? 1 : -1;
       _step = next;
-      _bubbleText = _lineFor(next);
+      _bubbleText = _lineFor(next, l10n);
     });
 
     _applyGuideBeat(next);
@@ -251,7 +272,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _saving = false;
         _error = userFacingError(
           e,
-          fallback: 'Could not save your name. Please try again.',
+          fallback: context.l10n.onboardingNameSaveError,
         );
       });
       return;
@@ -263,7 +284,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _onInterestTap(String id) {
     final result = _picks.toggle(id);
-    setState(() => _bubbleText = interestsLineFor(result, _picks.count));
+    setState(
+      () => _bubbleText = interestsLineFor(result, _picks.count, context.l10n),
+    );
   }
 
   /// Leaves the interests step. The picks are saved (device, then account)
@@ -327,7 +350,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() {
       _starting = true;
       _pickedCardId = card.id;
-      _bubbleText = guideLinePicked;
+      _bubbleText = context.l10n.onboardingPicked;
     });
 
     _guideCtrl.pose(GuidePose.folded);
@@ -683,7 +706,7 @@ class _HelloStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NeuButton(label: "Let's begin", onTap: onBegin);
+    return NeuButton(label: context.l10n.onboardingHelloBegin, onTap: onBegin);
   }
 }
 
@@ -724,13 +747,14 @@ class _NameStepState extends State<_NameStep> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final ready = widget.controller.text.trim().length >= 2;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Your name',
+          l10n.onboardingNameLabel,
           style: EverloreTheme.ui(
             size: 13,
             weight: FontWeight.w500,
@@ -742,7 +766,7 @@ class _NameStepState extends State<_NameStep> {
         NeuField(
           controller: widget.controller,
           focusNode: widget.focusNode,
-          hintText: 'Your name',
+          hintText: l10n.onboardingNameLabel,
           autofillHints: const [AutofillHints.name],
           onChanged: (_) {},
         ),
@@ -760,8 +784,8 @@ class _NameStepState extends State<_NameStep> {
         ],
         const SizedBox(height: 12),
         NeuButton(
-          label: 'Continue',
-          loadingLabel: 'Saving…',
+          label: l10n.onboardingContinue,
+          loadingLabel: l10n.onboardingSaving,
           loading: widget.saving,
           onTap: ready && !widget.saving ? widget.onContinue : null,
         ),
@@ -788,6 +812,7 @@ class _GenderStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -796,7 +821,7 @@ class _GenderStep extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'You are…',
+              l10n.onboardingGenderPrompt,
               style: EverloreTheme.ui(
                 size: 13,
                 weight: FontWeight.w500,
@@ -810,7 +835,7 @@ class _GenderStep extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
                 child: Text(
-                  'Skip',
+                  l10n.onboardingSkip,
                   style: TextStyle(
                     fontFamily: EverloreTheme.uiFamily,
                     color: EverloreTheme.ash,
@@ -824,29 +849,29 @@ class _GenderStep extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         _GenderOption(
-          label: 'Male',
+          label: l10n.onboardingGenderMale,
           gender: PlayerGender.male,
           selected: selected == PlayerGender.male,
           onTap: saving ? null : () => onSelect(PlayerGender.male),
         ),
         const SizedBox(height: 9),
         _GenderOption(
-          label: 'Female',
+          label: l10n.onboardingGenderFemale,
           gender: PlayerGender.female,
           selected: selected == PlayerGender.female,
           onTap: saving ? null : () => onSelect(PlayerGender.female),
         ),
         const SizedBox(height: 9),
         _GenderOption(
-          label: 'Non-binary',
+          label: l10n.onboardingGenderNonBinary,
           gender: PlayerGender.nonBinary,
           selected: selected == PlayerGender.nonBinary,
           onTap: saving ? null : () => onSelect(PlayerGender.nonBinary),
         ),
         const SizedBox(height: 12),
         NeuButton(
-          label: 'Continue',
-          loadingLabel: 'Saving…',
+          label: l10n.onboardingContinue,
+          loadingLabel: l10n.onboardingSaving,
           loading: saving,
           onTap: selected != null && !saving ? onContinue : null,
         ),

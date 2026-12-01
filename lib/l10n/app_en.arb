@@ -118,5 +118,226 @@
   "relationPartner": "Partner",
   "@relationPartner": {
     "description": "A family relationship as the player picks it; the value sent to the server stays English."
+  },
+  "onboardingHello": "So. You found your way to Everlore. I'm {name}. I'll have you in a story in under a minute.",
+  "@onboardingHello": {
+    "description": "Noa's greeting on the first onboarding step. Keep concise for the speech bubble.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingLanguageHint": "By the way, stories and the app can be in your language too. Change it in Profile → Language.",
+  "@onboardingLanguageHint": {
+    "description": "One-time note from Noa on the hello step when the phone is in pt or es and the switch is on."
+  },
+  "onboardingName": "First, what should I call you?",
+  "@onboardingName": {
+    "description": "Noa's line on the name step."
+  },
+  "onboardingInterests": "What pulls you in? Pick up to five.",
+  "@onboardingInterests": {
+    "description": "Noa's opening line on the interests step. Short for the tight bubble."
+  },
+  "onboardingInterestsPicked": "Good taste. Keep going, or carry on.",
+  "@onboardingInterestsPicked": {
+    "description": "Noa's line after the player picks 1-4 interests. Short for the tight bubble."
+  },
+  "onboardingInterestsFive": "Five. Decisive. I like that.",
+  "@onboardingInterestsFive": {
+    "description": "Noa's line when the player reaches 5 interests. Short for the tight bubble."
+  },
+  "onboardingInterestsLimit": "Five is plenty. Drop one if you must.",
+  "@onboardingInterestsLimit": {
+    "description": "Noa's line when the player taps a 6th interest. Short for the tight bubble."
+  },
+  "onboardingGender": "And how should the story see you?",
+  "@onboardingGender": {
+    "description": "Noa's line on the gender step."
+  },
+  "onboardingMature": "Some stories get… warm. Are you over 18?",
+  "@onboardingMature": {
+    "description": "Noa's line on the mature themes step."
+  },
+  "onboardingPick": "Pick one. I'll know if you're stalling.",
+  "@onboardingPick": {
+    "description": "Noa's line on the pick step once the starter cards turn over."
+  },
+  "onboardingPickFinding": "Let me find stories that suit you…",
+  "@onboardingPickFinding": {
+    "description": "Noa's line on the pick step while starter cards are dealt."
+  },
+  "onboardingPickAlmost": "Almost… these are good ones.",
+  "@onboardingPickAlmost": {
+    "description": "Noa's second waiting line on the pick step before cards flip."
+  },
+  "onboardingPicked": "Good choice.",
+  "@onboardingPicked": {
+    "description": "Noa's line once the player picks a starter story."
+  },
+  "onboardingInterestEpic": "Epic fantasy",
+  "@onboardingInterestEpic": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestBattle": "Anime & battles",
+  "@onboardingInterestBattle": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestRomance": "Slow-burn romance",
+  "@onboardingInterestRomance": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestFlirty": "Flirty & teasing",
+  "@onboardingInterestFlirty": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestDarkrom": "Dark romance",
+  "@onboardingInterestDarkrom": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestNoir": "Mystery & noir",
+  "@onboardingInterestNoir": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestCyber": "Cyberpunk",
+  "@onboardingInterestCyber": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestAcademia": "Dark academia",
+  "@onboardingInterestAcademia": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestHorror": "Horror",
+  "@onboardingInterestHorror": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestEveryday": "Everyday life",
+  "@onboardingInterestEveryday": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestComedy": "Comedy",
+  "@onboardingInterestComedy": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingInterestCozy": "Cozy & whimsical",
+  "@onboardingInterestCozy": {
+    "description": "Interest tile label (max 2 short lines)."
+  },
+  "onboardingHelloBegin": "Let's begin",
+  "@onboardingHelloBegin": {
+    "description": "Primary button on the onboarding hello step."
+  },
+  "onboardingNameLabel": "Your name",
+  "@onboardingNameLabel": {
+    "description": "Field label and hint on the onboarding name step."
+  },
+  "onboardingNameSaveError": "Could not save your name. Please try again.",
+  "@onboardingNameSaveError": {
+    "description": "Fallback error shown under the name field when saving fails."
+  },
+  "onboardingContinue": "Continue",
+  "@onboardingContinue": {
+    "description": "Continue button on onboarding steps."
+  },
+  "onboardingSaving": "Saving…",
+  "@onboardingSaving": {
+    "description": "Loading label on onboarding Continue buttons."
+  },
+  "onboardingGenderPrompt": "You are…",
+  "@onboardingGenderPrompt": {
+    "description": "Heading above the gender options on onboarding."
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Skip action on the onboarding gender step."
+  },
+  "onboardingGenderMale": "Male",
+  "@onboardingGenderMale": {
+    "description": "Male option label on the onboarding gender step."
+  },
+  "onboardingGenderFemale": "Female",
+  "@onboardingGenderFemale": {
+    "description": "Female option label on the onboarding gender step."
+  },
+  "onboardingGenderNonBinary": "Non-binary",
+  "@onboardingGenderNonBinary": {
+    "description": "Non-binary option label on the onboarding gender step."
+  },
+  "onboardingInterestsHeading": "WHAT YOU LIKE",
+  "@onboardingInterestsHeading": {
+    "description": "Uppercase section label above the onboarding interests grid (1 line)."
+  },
+  "onboardingInterestsCount": "{count} of {max}",
+  "@onboardingInterestsCount": {
+    "description": "Counter showing picked interests out of the maximum.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingInterestsPickedSemantics": "{count, plural, other{{count} of {max} picked}}",
+  "@onboardingInterestsPickedSemantics": {
+    "description": "Screen reader announcement for the picked interests count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingInterestsSurprise": "Surprise me",
+  "@onboardingInterestsSurprise": {
+    "description": "Skip button on the onboarding interests step."
+  },
+  "onboardingMatureGentle": "Keep it gentle",
+  "@onboardingMatureGentle": {
+    "description": "Non-mature choice card on the onboarding mature step."
+  },
+  "onboardingMatureAllow": "Allow mature themes",
+  "@onboardingMatureAllow": {
+    "description": "Mature choice card on the onboarding mature step."
+  },
+  "onboardingMatureFootnote": "You can change this any time in your profile.",
+  "@onboardingMatureFootnote": {
+    "description": "Helper note under the mature themes choice cards."
+  },
+  "onboardingMatureSaveError": "Could not update your preferences. Please try again.",
+  "@onboardingMatureSaveError": {
+    "description": "Fallback error when saving the mature themes preference fails."
+  },
+  "onboardingPickShowOthers": "Show me others",
+  "@onboardingPickShowOthers": {
+    "description": "Button to swap the four starter stories on the pick step."
+  },
+  "welcomeTagline": "Step into a story that remembers you",
+  "@welcomeTagline": {
+    "description": "Subtitle under the EVERLORE wordmark on the welcome screen."
+  },
+  "welcomeFeatureMemory": "A living world that remembers everything",
+  "@welcomeFeatureMemory": {
+    "description": "First feature highlight on the welcome screen."
+  },
+  "welcomeFeatureChoices": "Your story, written by your choices",
+  "@welcomeFeatureChoices": {
+    "description": "Second feature highlight on the welcome screen."
+  },
+  "welcomeFeatureCommunity": "Infinite worlds crafted by our community",
+  "@welcomeFeatureCommunity": {
+    "description": "Third feature highlight on the welcome screen."
+  },
+  "welcomeBegin": "BEGIN YOUR JOURNEY",
+  "@welcomeBegin": {
+    "description": "Primary uppercase button on the welcome screen."
+  },
+  "welcomeExistingAccount": "I already have an account",
+  "@welcomeExistingAccount": {
+    "description": "Secondary sign-in link on the welcome screen."
   }
 }

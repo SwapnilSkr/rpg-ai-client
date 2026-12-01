@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../app/theme/nexus_theme.dart';
 import '../core/guest/guest_session.dart';
+import '../core/l10n/l10n.dart';
 import '../shared/widgets/realm_backdrop.dart';
 import '../shared/widgets/neu.dart';
 
@@ -56,6 +57,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: EverloreTheme.void0,
       body: RealmBackdrop(
@@ -86,7 +88,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Step into a story that remembers you',
+                    l10n.welcomeTagline,
                     textAlign: TextAlign.center,
                     style: GoogleFonts.ebGaramond(
                       color: EverloreTheme.ash,
@@ -99,23 +101,23 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   const Spacer(flex: 2),
 
                   Column(
-                    children: const [
+                    children: [
                       _FeatureRow(
                         icon: Icons.psychology_alt,
                         color: EverloreTheme.violet,
-                        text: 'A living world that remembers everything',
+                        text: l10n.welcomeFeatureMemory,
                       ),
-                      SizedBox(height: 16),
+                      const SizedBox(height: 16),
                       _FeatureRow(
                         icon: Icons.history_edu,
                         color: EverloreTheme.gold,
-                        text: 'Your story, written by your choices',
+                        text: l10n.welcomeFeatureChoices,
                       ),
-                      SizedBox(height: 16),
+                      const SizedBox(height: 16),
                       _FeatureRow(
                         icon: Icons.explore,
                         color: EverloreTheme.cyanBright,
-                        text: 'Infinite worlds crafted by our community',
+                        text: l10n.welcomeFeatureCommunity,
                       ),
                     ],
                   ),
@@ -126,7 +128,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   // guest, and signing in later keeps everything. Players who
                   // already have an account take the quiet link below.
                   NeuButton(
-                    label: 'BEGIN YOUR JOURNEY',
+                    label: l10n.welcomeBegin,
                     icon: Icons.auto_awesome,
                     loading: _starting,
                     onTap: _starting ? null : _begin,
@@ -135,7 +137,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                   TextButton(
                     onPressed: _starting ? null : () => context.push('/auth'),
                     child: Text(
-                      'I already have an account',
+                      l10n.welcomeExistingAccount,
                       style: TextStyle(
                         fontFamily: EverloreTheme.uiFamily,
                         color: EverloreTheme.ash,

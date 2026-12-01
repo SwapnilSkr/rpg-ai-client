@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../app/theme/nexus_theme.dart';
 import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
+import '../core/l10n/l10n.dart';
 import '../shared/widgets/age_confirm_dialog.dart';
 import '../shared/widgets/everlore_ring.dart';
 
@@ -58,7 +59,7 @@ class _OnboardingMatureStepState extends State<OnboardingMatureStep> {
         _saving = false;
         _error = userFacingError(
           e,
-          fallback: 'Could not update your preferences. Please try again.',
+          fallback: context.l10n.onboardingMatureSaveError,
         );
       });
     }
@@ -66,22 +67,23 @@ class _OnboardingMatureStepState extends State<OnboardingMatureStep> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _MatureChoiceCard(
-          label: 'Keep it gentle',
+          label: l10n.onboardingMatureGentle,
           onTap: _saving ? null : _onKeepGentle,
         ),
         const SizedBox(height: 10),
         _MatureChoiceCard(
-          label: 'Allow mature themes',
+          label: l10n.onboardingMatureAllow,
           onTap: _saving ? null : _onAllowMature,
         ),
         const SizedBox(height: 14),
         Text(
-          'You can change this any time in your profile.',
+          l10n.onboardingMatureFootnote,
           textAlign: TextAlign.center,
           style: GoogleFonts.ebGaramond(
             color: EverloreTheme.ash,
