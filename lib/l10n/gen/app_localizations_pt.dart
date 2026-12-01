@@ -5800,4 +5800,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sceneTagMundane => 'Cotidiano';
+
+  @override
+  String get timeAdvanceHours => 'algumas horas';
+
+  @override
+  String get timeAdvanceDay => 'um dia';
+
+  @override
+  String get timeAdvanceDays => 'alguns dias';
+
+  @override
+  String get timeAdvanceSeason => 'uma estação';
 }

@@ -9848,6 +9848,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mundane'**
   String get sceneTagMundane;
+
+  /// Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words.
+  ///
+  /// In en, this message translates to:
+  /// **'several hours'**
+  String get timeAdvanceHours;
+
+  /// Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words.
+  ///
+  /// In en, this message translates to:
+  /// **'a day'**
+  String get timeAdvanceDay;
+
+  /// Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words.
+  ///
+  /// In en, this message translates to:
+  /// **'several days'**
+  String get timeAdvanceDays;
+
+  /// Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words.
+  ///
+  /// In en, this message translates to:
+  /// **'a season'**
+  String get timeAdvanceSeason;
 }
 
 class _AppLocalizationsDelegate

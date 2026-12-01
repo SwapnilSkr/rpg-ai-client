@@ -5717,4 +5717,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceneTagMundane => 'Mundane';
+
+  @override
+  String get timeAdvanceHours => 'several hours';
+
+  @override
+  String get timeAdvanceDay => 'a day';
+
+  @override
+  String get timeAdvanceDays => 'several days';
+
+  @override
+  String get timeAdvanceSeason => 'a season';
 }

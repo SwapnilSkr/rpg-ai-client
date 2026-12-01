@@ -38,6 +38,19 @@ String sceneTagLabel(String tag, AppLocalizations l10n) =>
       _ => humanizeTag(tag),
     };
 
+/// The span after "TIME PASSES —". The server sends one of four fixed English
+/// labels (`TIME_ADVANCE_LABELS` in the generation worker); those are shown in
+/// the player's language. Anything else (an older or narrated label) is shown
+/// as sent, so English reads exactly as before.
+String timeAdvanceLabel(String label, AppLocalizations l10n) =>
+    switch (label) {
+      'several hours' => l10n.timeAdvanceHours,
+      'a day' => l10n.timeAdvanceDay,
+      'several days' => l10n.timeAdvanceDays,
+      'a season' => l10n.timeAdvanceSeason,
+      _ => label,
+    };
+
 /// `3 → "3 echoes"`, `1 → "1 echo"`. Counts reach the player constantly —
 /// realm cards, turn tallies, pending-decision nudges — and "1 echoes" reads
 /// like a database row, not a story.

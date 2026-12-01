@@ -6846,5 +6846,21 @@
   "sceneTagMundane": "Mundane",
   "@sceneTagMundane": {
     "description": "Badge under a story turn naming how the scene was filed (server tag)."
+  },
+  "timeAdvanceHours": "several hours",
+  "@timeAdvanceHours": {
+    "description": "Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words."
+  },
+  "timeAdvanceDay": "a day",
+  "@timeAdvanceDay": {
+    "description": "Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words."
+  },
+  "timeAdvanceDays": "several days",
+  "@timeAdvanceDays": {
+    "description": "Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words."
+  },
+  "timeAdvanceSeason": "a season",
+  "@timeAdvanceSeason": {
+    "description": "Time-skip label after TIME PASSES, mapped from the server's fixed label of the same English words."
   }
 }

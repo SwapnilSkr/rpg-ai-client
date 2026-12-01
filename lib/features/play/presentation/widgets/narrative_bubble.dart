@@ -252,7 +252,9 @@ class _TimePassageHeader extends StatelessWidget {
     final l10n = context.l10n;
     final caption = (label == null || label!.isEmpty)
         ? l10n.playTimePasses
-        : l10n.playTimePassesWithLabel(label!.toUpperCase());
+        : l10n.playTimePassesWithLabel(
+            timeAdvanceLabel(label!, l10n).toUpperCase(),
+          );
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 2),
       child: Column(
@@ -356,7 +358,7 @@ class _TravelHeader extends StatelessWidget {
               child: Text(
                 timeAdvanced == null || timeAdvanced!.trim().isEmpty
                     ? caption
-                    : '$caption — ${timeAdvanced!.trim()}',
+                    : '$caption — ${timeAdvanceLabel(timeAdvanced!.trim(), context.l10n)}',
                 style: EverloreTheme.ui(
                   size: 11,
                   weight: FontWeight.w700,

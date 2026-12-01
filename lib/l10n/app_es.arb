@@ -1623,5 +1623,9 @@
   "sceneTagExploration": "Exploración",
   "sceneTagExistential": "Existencial",
   "sceneTagCosmic": "Cósmico",
-  "sceneTagMundane": "Cotidiano"
+  "sceneTagMundane": "Cotidiano",
+  "timeAdvanceHours": "varias horas",
+  "timeAdvanceDay": "un día",
+  "timeAdvanceDays": "varios días",
+  "timeAdvanceSeason": "una estación"
 }
