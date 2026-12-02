@@ -36,6 +36,14 @@ class _Router extends ChangeNotifier {
   }
 }
 
+class _Lang extends ChangeNotifier {
+  String code = 'en';
+  void set(String next) {
+    code = next;
+    notifyListeners();
+  }
+}
+
 class _Rig {
   _Rig({this.signedIn = true, this.session = true}) {
     service = PushService(
@@ -64,12 +72,15 @@ class _Rig {
       ),
       trackOpened: () => tapsTracked++,
       routerChanges: router,
+      languageChanges: lang,
+      language: () => lang.code,
       signOutBudget: const Duration(milliseconds: 50),
     );
   }
 
   final gateway = _FakeGateway();
   final router = _Router();
+  final lang = _Lang();
   final registered = <(String, int)>[];
   final deleted = <String>[];
   final opened = <String>[];
@@ -95,6 +106,21 @@ void main() {
     await rig.service.onSessionStarted();
     expect(rig.gateway.channels, 1);
     expect(rig.registered, [('tok-1', 330)]);
+  });
+
+  test('a language change re-registers the same token once', () async {
+    final rig = _Rig();
+    await rig.service.init();
+    await rig.settle();
+    expect(rig.registered, [('tok-1', 330)]);
+    rig.lang.set('es');
+    await rig.settle();
+    expect(rig.registered, [('tok-1', 330), ('tok-1', 330)]);
+    // The same language again sends nothing.
+    rig.lang.set('es');
+    await rig.settle();
+    await rig.service.onSessionStarted();
+    expect(rig.registered.length, 2);
   });
 
   test('never registers a guest', () async {

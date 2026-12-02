@@ -6886,5 +6886,40 @@
   "genreCozy": "Cozy",
   "@genreCozy": {
     "description": "Explore genre tab name; the server sends this genre's key, the app shows its own word."
+  },
+  "notificationsBodyFilmReady": "Your film is ready",
+  "@notificationsBodyFilmReady": {
+    "description": "Bell row words for a film that finished, shown in the app's language."
+  },
+  "notificationsBodyReplied": "{name} replied",
+  "@notificationsBodyReplied": {
+    "description": "Bell row words when a character replied in a story.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsBodyStoryMovedOn": "Your story has moved on",
+  "@notificationsBodyStoryMovedOn": {
+    "description": "Bell row words when a solo story moved on while the player was away."
+  },
+  "notificationsBodyMessage": "{name} sent you a message",
+  "@notificationsBodyMessage": {
+    "description": "Bell row words for a direct message from a group member.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsBodyPicture": "{name} sent you a picture",
+  "@notificationsBodyPicture": {
+    "description": "Bell row words for a picture sent by a group member.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

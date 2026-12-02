@@ -5799,4 +5799,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get genreCozy => 'Acogedor';
+
+  @override
+  String get notificationsBodyFilmReady => 'Tu video está listo';
+
+  @override
+  String notificationsBodyReplied(String name) {
+    return '$name respondió';
+  }
+
+  @override
+  String get notificationsBodyStoryMovedOn => 'Tu historia siguió adelante';
+
+  @override
+  String notificationsBodyMessage(String name) {
+    return '$name te envió un mensaje';
+  }
+
+  @override
+  String notificationsBodyPicture(String name) {
+    return '$name te envió una foto';
+  }
 }

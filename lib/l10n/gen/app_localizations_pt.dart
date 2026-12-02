@@ -5830,4 +5830,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get genreCozy => 'Aconchegante';
+
+  @override
+  String get notificationsBodyFilmReady => 'Seu vídeo está pronto';
+
+  @override
+  String notificationsBodyReplied(String name) {
+    return '$name respondeu';
+  }
+
+  @override
+  String get notificationsBodyStoryMovedOn => 'Sua história seguiu em frente';
+
+  @override
+  String notificationsBodyMessage(String name) {
+    return '$name te mandou uma mensagem';
+  }
+
+  @override
+  String notificationsBodyPicture(String name) {
+    return '$name te mandou uma foto';
+  }
 }

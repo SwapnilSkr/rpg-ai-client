@@ -1633,5 +1633,10 @@
   "genreDark": "Sombrio",
   "genreHorror": "Terror",
   "genreModern": "Moderno",
-  "genreCozy": "Aconchegante"
+  "genreCozy": "Aconchegante",
+  "notificationsBodyFilmReady": "Seu vídeo está pronto",
+  "notificationsBodyReplied": "{name} respondeu",
+  "notificationsBodyStoryMovedOn": "Sua história seguiu em frente",
+  "notificationsBodyMessage": "{name} te mandou uma mensagem",
+  "notificationsBodyPicture": "{name} te mandou uma foto"
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/theme/nexus_theme.dart';
+import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/widgets/everlore_network_image.dart';
 import '../../models/app_notification.dart';
 import '../../state/notifications_cubit.dart';
@@ -216,7 +217,7 @@ class _BannerCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        item.body,
+                        bellBody(item, context.l10n),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: EverloreTheme.aiText.copyWith(
@@ -244,10 +245,7 @@ class _BannerCard extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: EverloreTheme.void2,
-          border: Border.all(
-            color: EverloreTheme.goldDim,
-            width: 1.0,
-          ),
+          border: Border.all(color: EverloreTheme.goldDim, width: 1.0),
         ),
         alignment: Alignment.center,
         child: const Icon(

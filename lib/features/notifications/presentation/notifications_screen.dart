@@ -278,7 +278,7 @@ class _NotificationRow extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: '${item.title}, ${item.body}',
+      label: '${item.title}, ${bellBody(item, context.l10n)}',
       child: GestureDetector(
         onTap: () => context.read<NotificationsCubit>().open(item),
         behavior: HitTestBehavior.opaque,
@@ -348,7 +348,7 @@ class _NotificationRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      item.body,
+                      bellBody(item, context.l10n),
                       maxLines: isWhatsNew ? 1 : null,
                       overflow: isWhatsNew ? TextOverflow.ellipsis : null,
                       style: EverloreTheme.aiText.copyWith(
@@ -377,10 +377,7 @@ class _NotificationRow extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: EverloreTheme.void2,
-          border: Border.all(
-            color: EverloreTheme.goldDim,
-            width: 1.0,
-          ),
+          border: Border.all(color: EverloreTheme.goldDim, width: 1.0),
         ),
         alignment: Alignment.center,
         child: const Icon(

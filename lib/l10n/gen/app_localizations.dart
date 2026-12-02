@@ -9908,6 +9908,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cozy'**
   String get genreCozy;
+
+  /// Bell row words for a film that finished, shown in the app's language.
+  ///
+  /// In en, this message translates to:
+  /// **'Your film is ready'**
+  String get notificationsBodyFilmReady;
+
+  /// Bell row words when a character replied in a story.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} replied'**
+  String notificationsBodyReplied(String name);
+
+  /// Bell row words when a solo story moved on while the player was away.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story has moved on'**
+  String get notificationsBodyStoryMovedOn;
+
+  /// Bell row words for a direct message from a group member.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a message'**
+  String notificationsBodyMessage(String name);
+
+  /// Bell row words for a picture sent by a group member.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a picture'**
+  String notificationsBodyPicture(String name);
 }
 
 class _AppLocalizationsDelegate

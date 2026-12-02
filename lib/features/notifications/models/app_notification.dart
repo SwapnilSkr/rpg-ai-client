@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../core/l10n/l10n.dart';
+
 /// The kinds the app knows how to open. Anything else the server sends later
 /// stays in the list and is only marked read when tapped.
 enum NotificationKind {
@@ -36,6 +38,10 @@ class AppNotification extends Equatable {
   final String? mediaId;
   final String title;
   final String body;
+
+  /// The person a row is about (a character's name), when it names one. The
+  /// app words the row itself from this and the kind.
+  final String? speaker;
   final String? imageUrl;
 
   /// The build a `whats_new` row describes; null for every other kind.
@@ -52,6 +58,7 @@ class AppNotification extends Equatable {
     this.mediaId,
     required this.title,
     required this.body,
+    this.speaker,
     this.imageUrl,
     this.releaseBuild,
     required this.createdAt,
@@ -70,6 +77,7 @@ class AppNotification extends Equatable {
     mediaId: mediaId,
     title: title,
     body: body,
+    speaker: speaker,
     imageUrl: imageUrl,
     releaseBuild: releaseBuild,
     createdAt: createdAt,
@@ -85,6 +93,7 @@ class AppNotification extends Equatable {
     mediaId: mediaId,
     title: title,
     body: body,
+    speaker: speaker,
     imageUrl: imageUrl,
     releaseBuild: releaseBuild,
     createdAt: createdAt,
@@ -99,6 +108,10 @@ class AppNotification extends Equatable {
       return v is String && v.isNotEmpty ? v : null;
     }
 
+    final rawSpeaker = raw['speaker'];
+    final speakerText = rawSpeaker is String && rawSpeaker.trim().isNotEmpty
+        ? rawSpeaker
+        : null;
     final id = text('id');
     final type = text('type');
     final created = DateTime.tryParse(text('created_at') ?? '');
@@ -127,6 +140,7 @@ class AppNotification extends Equatable {
       mediaId: text('media_id'),
       title: text('title') ?? '',
       body: text('body') ?? '',
+      speaker: speakerText,
       imageUrl: text('image_url'),
       releaseBuild: releaseBuild,
       createdAt: created,
@@ -144,6 +158,7 @@ class AppNotification extends Equatable {
     mediaId,
     title,
     body,
+    speaker,
     imageUrl,
     releaseBuild,
     createdAt,
@@ -164,4 +179,30 @@ class NotificationsPage {
     required this.unread,
     required this.hasMore,
   });
+}
+
+/// The words under a bell row's title, in the app's language. The server
+/// writes English; every other language is worded here from the row's kind and
+/// the person it is about, so a row never mixes languages.
+String bellBody(AppNotification item, AppLocalizations l10n) {
+  if (l10n.localeName.startsWith('en')) return item.body;
+  switch (item.kind) {
+    case NotificationKind.filmReady:
+      return l10n.notificationsBodyFilmReady;
+    case NotificationKind.storyReply:
+      final speaker = item.speaker;
+      if (speaker != null) return l10n.notificationsBodyReplied(speaker);
+      // A solo save's row is never named; an older group row (it has a
+      // thread) keeps the server's words.
+      if (item.thread == null) return l10n.notificationsBodyStoryMovedOn;
+      return item.body;
+    case NotificationKind.groupDirect:
+      return l10n.notificationsBodyMessage(item.speaker ?? item.title);
+    case NotificationKind.groupSelfie:
+      return l10n.notificationsBodyPicture(item.speaker ?? item.title);
+    case NotificationKind.whatsNew:
+    case NotificationKind.appUpdate:
+    case null:
+      return item.body;
+  }
 }

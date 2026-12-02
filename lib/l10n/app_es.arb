@@ -1633,5 +1633,10 @@
   "genreDark": "Oscuro",
   "genreHorror": "Terror",
   "genreModern": "Moderno",
-  "genreCozy": "Acogedor"
+  "genreCozy": "Acogedor",
+  "notificationsBodyFilmReady": "Tu video está listo",
+  "notificationsBodyReplied": "{name} respondió",
+  "notificationsBodyStoryMovedOn": "Tu historia siguió adelante",
+  "notificationsBodyMessage": "{name} te envió un mensaje",
+  "notificationsBodyPicture": "{name} te envió una foto"
 }

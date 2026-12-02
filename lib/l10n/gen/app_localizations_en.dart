@@ -5747,4 +5747,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get genreCozy => 'Cozy';
+
+  @override
+  String get notificationsBodyFilmReady => 'Your film is ready';
+
+  @override
+  String notificationsBodyReplied(String name) {
+    return '$name replied';
+  }
+
+  @override
+  String get notificationsBodyStoryMovedOn => 'Your story has moved on';
+
+  @override
+  String notificationsBodyMessage(String name) {
+    return '$name sent you a message';
+  }
+
+  @override
+  String notificationsBodyPicture(String name) {
+    return '$name sent you a picture';
+  }
 }

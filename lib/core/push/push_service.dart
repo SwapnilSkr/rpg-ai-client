@@ -12,6 +12,7 @@ import '../auth/auth_service.dart';
 import '../config/env.dart';
 import '../notifications/notification_opener.dart';
 import '../notifications/on_screen.dart';
+import '../l10n/app_language.dart';
 import '../l10n/l10n.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage.dart';
@@ -106,6 +107,8 @@ class PushService {
     Uri? Function()? locate,
     NotificationOpener? opener,
     Listenable? routerChanges,
+    Listenable? languageChanges,
+    String Function()? language,
     void Function()? trackOpened,
     Duration signOutBudget = const Duration(seconds: 3),
   }) : _gateway = gateway,
@@ -117,6 +120,8 @@ class PushService {
        _locate = locate ?? _routerLocation,
        _opener = opener ?? NotificationOpener.instance,
        _routerChanges = routerChanges,
+       _languageChanges = languageChanges ?? appLanguage,
+       _language = language ?? _appLanguageCode,
        _trackOpened = trackOpened ?? _trackPushOpened,
        _signOutBudget = signOutBudget;
 
@@ -131,6 +136,8 @@ class PushService {
   final Uri? Function() _locate;
   final NotificationOpener _opener;
   final Listenable? _routerChanges;
+  final Listenable _languageChanges;
+  final String Function() _language;
   final void Function() _trackOpened;
   final Duration _signOutBudget;
 
@@ -142,6 +149,7 @@ class PushService {
   /// pair is not sent again.
   String? _sentToken;
   int? _sentOffset;
+  String? _sentLanguage;
   Future<void> _queue = Future.value();
 
   /// A tapped message waiting for the app to settle on a real screen.
@@ -165,6 +173,9 @@ class PushService {
       );
       _openedSub = gateway.openedMessages.listen(_onTap, onError: (_) {});
       _ready = true;
+      // The server words a push in the phone's app language, so a switch has
+      // to reach it even though the token and the offset are unchanged.
+      _languageChanges.addListener(_onLanguageChanged);
       unawaited(_pickUpLaunchMessage(gateway));
       unawaited(onSessionStarted());
     } catch (error) {
@@ -213,18 +224,28 @@ class PushService {
   Future<void> _registerToken(String token) {
     final done = _queue.then((_) async {
       final offset = _offset();
-      if (token == _sentToken && offset == _sentOffset) return;
+      final language = _language();
+      if (token == _sentToken &&
+          offset == _sentOffset &&
+          language == _sentLanguage) {
+        return;
+      }
       try {
         if (!await _signedIn()) return;
         await _register(token, offset);
         _sentToken = token;
         _sentOffset = offset;
+        _sentLanguage = language;
       } catch (_) {
         // Quiet by design; the token is never logged.
       }
     });
     _queue = done;
     return done;
+  }
+
+  void _onLanguageChanged() {
+    if (_ready) unawaited(onSessionStarted());
   }
 
   /// Sign-out, before the session token is cleared: the server stops sending
@@ -237,6 +258,7 @@ class PushService {
     } catch (_) {}
     _sentToken = null;
     _sentOffset = null;
+    _sentLanguage = null;
     _pendingOpen = null;
   }
 
@@ -305,6 +327,7 @@ class PushService {
   Future<void> dispose() async {
     await _refreshSub?.cancel();
     await _openedSub?.cancel();
+    _languageChanges.removeListener(_onLanguageChanged);
     if (_watchingRouter) {
       _watchingRouter = false;
       _changes.removeListener(_listen);
@@ -313,6 +336,7 @@ class PushService {
     _gateway = null;
     _sentToken = null;
     _sentOffset = null;
+    _sentLanguage = null;
     _pendingOpen = null;
   }
 
@@ -320,6 +344,8 @@ class PushService {
 
   // No ids: the event only says a message was tapped.
   static void _trackPushOpened() => Telemetry.instance.track('push_opened');
+
+  static String _appLanguageCode() => appLanguage.locale.languageCode;
 
   static int _deviceOffset() => DateTime.now().timeZoneOffset.inMinutes;
 
