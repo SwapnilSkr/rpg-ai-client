@@ -75,7 +75,9 @@ class RealmScreen extends StatelessWidget {
     final template = realm.template;
     final instance = realm.instance;
     final characters = realm.characters.where((c) => !c.isProtagonist).toList();
-    final sceneLabel = instance.currentScene.tag.replaceAll('_', ' ');
+    // The tag is an internal word ("DIALOGUE"); say it the way the world would,
+    // in the app's language, as the realm group card does.
+    final sceneLabel = sceneMomentLabel(instance.currentScene.tag, '', l10n: l10n);
 
     return GuideOnEnter(
       flow: GuideFlows.realm,

@@ -2216,7 +2216,16 @@ class _PlayViewState extends State<_PlayView> {
                                     (showTrailingSlot ? 1 : 0);
                                 // World entities (places/things) harvested from
                                 // memory atoms — computed once for all bubbles.
-                                final loreEntities = _loreEntities(state);
+                                final loreEnglish = _loreEntities(state);
+                                final loreEntities = withShownNames(
+                                  loreEnglish,
+                                  state.entityShownNames,
+                                  {
+                                    for (final c in state.characters)
+                                      c.canonicalName.toLowerCase(),
+                                  },
+                                );
+                                final entityShown = state.entityShownNames;
                                 _choicesPending =
                                     latest != null &&
                                     latest.choices.isNotEmpty &&
@@ -2340,7 +2349,7 @@ class _PlayViewState extends State<_PlayView> {
                                       onEntityTap: (name) => _showEntityMemories(
                                         context,
                                         context.read<PlayCubit>(),
-                                        name,
+                                        entityTagFor(name, entityShown),
                                         title: name,
                                         emptyText: context.l10n
                                             .playEntityMemoriesEmpty(name),
@@ -5599,4 +5608,32 @@ class _CharacterEditSheetState extends State<_CharacterEditSheet> {
       ),
     );
   }
+}
+
+/// The English tagged name behind a name the player tapped: the key whose
+/// shown name matches, else [tapped] itself (English saves, English names).
+String entityTagFor(String tapped, Map<String, String> shown) {
+  for (final e in shown.entries) {
+    if (e.value == tapped) return e.key;
+  }
+  return tapped;
+}
+
+/// [lore] plus, after it, the shown name of each entity that has one, so the
+/// prose links match what a pt/es player reads. A shown name equal to a
+/// character's name is skipped (characters are linked separately).
+List<String> withShownNames(
+  List<String> lore,
+  Map<String, String> shown,
+  Set<String> characterLower,
+) {
+  if (shown.isEmpty) return lore;
+  final extra = <String>[];
+  for (final name in lore) {
+    final s = shown[name];
+    if (s == null) continue;
+    if (characterLower.contains(s.toLowerCase())) continue;
+    extra.add(s);
+  }
+  return [...lore, ...extra];
 }

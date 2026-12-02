@@ -125,6 +125,10 @@ class PlayState extends Equatable {
   final WorldTemplate? template;
   final List<GameEvent> events;
   final List<Memory> memories;
+
+  /// English tagged entity name -> the name a pt/es save's prose uses for it.
+  /// Empty in English.
+  final Map<String, String> entityShownNames;
   final List<CharacterProfile> characters;
   final bool isGenerating;
 
@@ -237,6 +241,7 @@ class PlayState extends Equatable {
     this.template,
     this.events = const [],
     this.memories = const [],
+    this.entityShownNames = const {},
     this.characters = const [],
     this.isGenerating = false,
     this.isRewinding = false,
@@ -277,6 +282,7 @@ class PlayState extends Equatable {
     WorldTemplate? template,
     List<GameEvent>? events,
     List<Memory>? memories,
+    Map<String, String>? entityShownNames,
     List<CharacterProfile>? characters,
     bool? isGenerating,
     bool? isRewinding,
@@ -316,6 +322,7 @@ class PlayState extends Equatable {
       template: template ?? this.template,
       events: events ?? this.events,
       memories: memories ?? this.memories,
+      entityShownNames: entityShownNames ?? this.entityShownNames,
       characters: characters ?? this.characters,
       isGenerating: isGenerating ?? this.isGenerating,
       isRewinding: isRewinding ?? this.isRewinding,
@@ -384,6 +391,7 @@ class PlayState extends Equatable {
     template,
     events,
     memories,
+    entityShownNames,
     characters,
     isGenerating,
     isRewinding,
@@ -849,6 +857,17 @@ class PlayCubit extends Cubit<PlayState> {
               ?.map((e) => Memory.fromJson(e))
               .toList() ??
           [];
+      // Only a pt/es solo save's frame carries this; a frame without it clears
+      // a stale map from a previous save.
+      final entityShownNames = <String, String>{};
+      final rawNames = data['entity_names'];
+      if (rawNames is Map) {
+        rawNames.forEach((k, v) {
+          if (k is String && v is String && v.trim().isNotEmpty) {
+            entityShownNames[k] = v;
+          }
+        });
+      }
       final characters =
           (data['characters'] as List?)
               ?.map(
@@ -875,6 +894,7 @@ class PlayCubit extends Cubit<PlayState> {
           template: template,
           events: _trimEvents(events),
           memories: _trimMemories(memories),
+          entityShownNames: entityShownNames,
           characters: characters,
           totalEvents: totalEvents,
           hasOlderEvents: hasOlderEvents,
