@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/network/api_client.dart';
@@ -80,7 +81,7 @@ class _ContentActionsSheetState extends State<_ContentActionsSheet> {
       setState(() => _busy = false);
       showEverloreNotice(
         context,
-        e.message,
+        serverErrorText(e, fallback: context.l10n.moderationGenericError),
         tone: NoticeTone.error,
         icon: Icons.error_outline_rounded,
       );

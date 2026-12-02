@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/errors/error_codes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/models/world_template.dart';
 import '../../billing/data/billing_repository.dart';
 import '../../creator/data/creator_repository.dart';
@@ -96,7 +98,12 @@ class GroupCreateRepository {
       if (!resting && e.statusCode == 429) rethrow;
       return GroupFaceResult(
         resting ? GroupFaceOutcome.resting : GroupFaceOutcome.unseen,
-        message: e.message,
+        message: serverErrorText(
+          e,
+          fallback: resting
+              ? appL10n().errorPainterResting
+              : appL10n().errorTryShortly,
+        ),
       );
     }
   }

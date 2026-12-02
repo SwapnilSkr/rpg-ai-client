@@ -4,6 +4,7 @@ import '../../../core/telemetry/telemetry.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/models/world_template.dart';
 import '../data/creator_repository.dart';
@@ -473,7 +474,7 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
       if (e.statusCode == 429) {
         return appL10n().creatorTooManyDrafts;
       }
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().forgeDraftFailed);
     }
     return appL10n().forgeDraftFailed;
   }
@@ -518,7 +519,7 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
       if (e.statusCode == 429) {
         return appL10n().creatorTooManyImages;
       }
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().creatorImageFailed);
     }
     return appL10n().creatorImageFailed;
   }
@@ -657,7 +658,7 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
       if (code != null && code.isNotEmpty) {
         if (code == kForgeRateLimitedCode) return _kForgeRestMessage;
         if (code == kForgeMembershipCode) return _kForgeMembershipMessage;
-        return m;
+        return serverErrorText(e, fallback: appL10n().forgeFlickered);
       }
       if (e.statusCode == 429 &&
           m.toLowerCase().contains('template creation rate')) {
@@ -668,7 +669,7 @@ class ForgeWorldCubit extends Cubit<ForgeWorldState> {
           m.toLowerCase().contains('creator')) {
         return _kForgeMembershipMessage;
       }
-      return m;
+      return serverErrorText(e, fallback: appL10n().forgeFlickered);
     }
     final s = e.toString().toLowerCase();
     if (s.contains('rate limit')) {

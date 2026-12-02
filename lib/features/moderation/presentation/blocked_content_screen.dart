@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/network/api_client.dart';
 import '../../../shared/widgets/everlore_empty_state.dart';
 import '../../../shared/widgets/everlore_network_image.dart';
@@ -50,7 +51,10 @@ class _BlockedContentScreenState extends State<BlockedContentScreen> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = e.message;
+        _error = serverErrorText(
+          e,
+          fallback: context.l10n.moderationLoadBlocksError,
+        );
       });
     } catch (_) {
       if (!mounted) return;

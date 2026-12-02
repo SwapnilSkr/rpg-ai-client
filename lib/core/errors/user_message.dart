@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../l10n/l10n.dart';
+import 'error_codes.dart';
 import '../network/api_client.dart';
 import '../telemetry/telemetry.dart';
 
@@ -85,6 +86,9 @@ String userFacingError(Object? error, {required String fallback}) {
     // is no better than showing the fallback, and the fallback at least names
     // the action that failed.
     if (message.toLowerCase() == 'unknown error') return fallback;
+    if (!appSpeaksEnglish) {
+      return playerErrorText(error.code, errorL10n()) ?? fallback;
+    }
     return message;
   }
 

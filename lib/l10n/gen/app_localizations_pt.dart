@@ -5851,4 +5851,103 @@ class AppLocalizationsPt extends AppLocalizations {
   String notificationsBodyPicture(String name) {
     return '$name te mandou uma foto';
   }
+
+  @override
+  String get errorStoryBusy =>
+      'Sua história está ocupada agora. Tente de novo em instantes.';
+
+  @override
+  String get errorTryShortly =>
+      'Isso precisa de um momento. Tente de novo em instantes.';
+
+  @override
+  String get errorVoicesResting => 'As vozes descansam até amanhã.';
+
+  @override
+  String get errorPainterResting => 'O pintor descansa até amanhã.';
+
+  @override
+  String get errorWorldLimit =>
+      'Você já guarda o máximo de mundos que sua assinatura permite.';
+
+  @override
+  String get errorGroupNeedsFaces =>
+      'Cada pessoa precisa de um rosto antes de compartilhar este grupo.';
+
+  @override
+  String get errorGroupLinesRefused =>
+      'Algumas falas deste grupo não podem ser salvas. Mude-as e tente de novo.';
+
+  @override
+  String get errorNamesMustDiffer =>
+      'Cada pessoa precisa de um nome diferente.';
+
+  @override
+  String get errorWorldChanged =>
+      'Este mundo mudou enquanto você editava. Abra-o de novo.';
+
+  @override
+  String get errorImageInvalid =>
+      'Escolha uma imagem PNG, JPEG, WebP ou HEIC de até 15 MB.';
+
+  @override
+  String get errorReportNeedsDetail =>
+      'Conte o que está errado para podermos agir sobre esta denúncia.';
+
+  @override
+  String get errorReportTooLong =>
+      'Os detalhes da denúncia podem ter no máximo 1000 caracteres.';
+
+  @override
+  String get errorActionLength => 'Escreva uma ação entre 1 e 4000 caracteres.';
+
+  @override
+  String get errorLineQuiet => 'Esta fala fica em silêncio.';
+
+  @override
+  String get errorMomentUnseen => 'Este momento não será mostrado.';
+
+  @override
+  String get errorPurchaseOtherAccount =>
+      'Esta compra do Google Play pertence a outra conta Everlore.';
+
+  @override
+  String get errorSessionExpired =>
+      'Sua sessão expirou. Entre de novo para continuar.';
+
+  @override
+  String get errorAccountBlocked => 'Esta conta está bloqueada.';
+
+  @override
+  String get errorSignInToContinue => 'Entre para continuar.';
+
+  @override
+  String get errorConfirmAge =>
+      'Confirme que você tem 18 anos ou mais para permitir temas adultos.';
+
+  @override
+  String get errorCodeInvalid =>
+      'Esse código não está certo. Confira e tente de novo.';
+
+  @override
+  String get errorCodeLocked => 'Tentativas demais. Envie um novo código.';
+
+  @override
+  String get errorCodeExpired => 'Esse código expirou. Envie um novo código.';
+
+  @override
+  String get errorVerifyLimited =>
+      'Tentativas demais. Espere alguns minutos e envie um novo código.';
+
+  @override
+  String get errorSendLimited =>
+      'Você pediu muitos códigos. Espere 10 minutos e tente de novo.';
+
+  @override
+  String get errorPhoneInvalid =>
+      'Esse número não parece certo. Confira e tente de novo.';
+
+  @override
+  String get errorVerifyUnavailable =>
+      'Não conseguimos enviar nem verificar códigos agora. Tente de novo em instantes.';
 }

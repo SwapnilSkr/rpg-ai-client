@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/network/api_client.dart';
@@ -206,7 +207,10 @@ class _ReportSheetState extends State<_ReportSheet> {
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = e.message;
+        _error = serverErrorText(
+          e,
+          fallback: context.l10n.moderationReportSendError,
+        );
       });
     } catch (_) {
       if (!mounted) return;

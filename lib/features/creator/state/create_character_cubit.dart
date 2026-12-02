@@ -4,6 +4,7 @@ import '../../../core/telemetry/telemetry.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/network/api_client.dart';
 import '../data/creator_repository.dart';
 import '../../home/data/home_repository.dart';
@@ -199,7 +200,7 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
     if (e is ApiException) {
       if (e.statusCode == 403) return appL10n().characterDraftNeedsPremium;
       if (e.statusCode == 429) return appL10n().creatorTooManyDrafts;
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().characterDraftFailed);
     }
     return appL10n().characterDraftFailed;
   }
@@ -244,7 +245,7 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
       if (e.statusCode == 429) {
         return appL10n().creatorTooManyImages;
       }
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().creatorImageFailed);
     }
     return appL10n().creatorImageFailed;
   }
@@ -306,7 +307,7 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
       if (e.statusCode == 429) {
         return appL10n().characterCreateTooMany;
       }
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().characterCreateFailed);
     }
     return appL10n().characterCreateFailed;
   }

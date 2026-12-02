@@ -6921,5 +6921,113 @@
         "type": "String"
       }
     }
+  },
+  "errorStoryBusy": "Your story is busy for a moment. Try again shortly.",
+  "@errorStoryBusy": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorTryShortly": "That needs a moment. Try again shortly.",
+  "@errorTryShortly": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorVoicesResting": "Their voices rest until tomorrow.",
+  "@errorVoicesResting": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorPainterResting": "The painter rests until tomorrow.",
+  "@errorPainterResting": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorWorldLimit": "You are already keeping as many worlds as this membership allows.",
+  "@errorWorldLimit": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorGroupNeedsFaces": "Every person needs a face before this group can be shared.",
+  "@errorGroupNeedsFaces": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorGroupLinesRefused": "Some lines in this group can't be saved. Change them and try again.",
+  "@errorGroupLinesRefused": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorNamesMustDiffer": "Each person needs a different name.",
+  "@errorNamesMustDiffer": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorWorldChanged": "This world changed while you were editing. Please reopen it.",
+  "@errorWorldChanged": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorImageInvalid": "Choose a PNG, JPEG, WebP, or HEIC image up to 15 MB.",
+  "@errorImageInvalid": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorReportNeedsDetail": "Tell us what is wrong so we can act on this report.",
+  "@errorReportNeedsDetail": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorReportTooLong": "Report details must be at most 1000 characters.",
+  "@errorReportTooLong": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorActionLength": "Write an action between 1 and 4000 characters.",
+  "@errorActionLength": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorLineQuiet": "This line stays quiet.",
+  "@errorLineQuiet": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorMomentUnseen": "This moment stays unseen.",
+  "@errorMomentUnseen": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorPurchaseOtherAccount": "This Google Play purchase belongs to another Everlore account.",
+  "@errorPurchaseOtherAccount": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorSessionExpired": "Your session has expired. Sign in again to continue.",
+  "@errorSessionExpired": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorAccountBlocked": "This account is blocked.",
+  "@errorAccountBlocked": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorSignInToContinue": "Sign in to continue.",
+  "@errorSignInToContinue": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorConfirmAge": "Please confirm you're 18 or older to allow mature themes.",
+  "@errorConfirmAge": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorCodeInvalid": "That code isn't right. Check it and try again.",
+  "@errorCodeInvalid": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorCodeLocked": "Too many tries. Send a new code.",
+  "@errorCodeLocked": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorCodeExpired": "That code has expired. Send a new code.",
+  "@errorCodeExpired": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorVerifyLimited": "Too many tries. Wait a few minutes, then send a new code.",
+  "@errorVerifyLimited": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorSendLimited": "You've asked for a lot of codes. Wait 10 minutes, then try again.",
+  "@errorSendLimited": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorPhoneInvalid": "That number doesn't look right. Check it and try again.",
+  "@errorPhoneInvalid": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorVerifyUnavailable": "We couldn't send or check codes just now. Try again in a moment.",
+  "@errorVerifyUnavailable": {
+    "description": "Player-facing copy for a server refusal code."
   }
 }

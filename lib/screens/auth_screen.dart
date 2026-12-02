@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../core/auth/auth_service.dart';
 import '../core/auth/google_auth_service.dart';
 import '../core/errors/user_message.dart';
+import '../core/errors/error_codes.dart';
 import '../core/guest/guest_session.dart';
 import '../core/network/api_client.dart';
 import '../core/telemetry/reasons.dart';
@@ -304,7 +305,7 @@ class AuthScreenState extends State<AuthScreen> {
   /// anything else goes through the usual filter.
   String _signInError(Object e, String fallback) {
     if (e is ApiException && e.code != null && e.message.trim().isNotEmpty) {
-      return e.message.trim();
+      return serverErrorText(e, fallback: fallback).trim();
     }
     return userFacingError(e, fallback: fallback);
   }

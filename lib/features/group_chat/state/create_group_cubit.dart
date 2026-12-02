@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/errors/error_codes.dart';
+import '../../../core/l10n/l10n.dart';
 import '../data/group_create_repository.dart';
 import '../models/group_draft.dart';
 import 'create_group_state.dart';
@@ -708,7 +710,7 @@ class CreateGroupCubit extends Cubit<CreateGroupState> {
   static String _message(Object e) {
     if (e is ApiException &&
         const {400, 403, 404, 422, 429}.contains(e.statusCode)) {
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().errorTryShortly);
     }
     return retryMessage;
   }

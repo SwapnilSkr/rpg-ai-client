@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show VoidCallback, visibleForTesting;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/guest/guest_limit.dart';
 import '../../../core/guest/guest_session.dart';
@@ -74,6 +75,12 @@ bool isInkLimitError(String? message, {String? code}) {
 /// otherwise.
 @visibleForTesting
 String playerErrorMessage(Map<String, dynamic> msg, String fallback) {
+  if (!appSpeaksEnglish) {
+    final l10n = errorL10n();
+    return playerErrorText(msg['reason']?.toString(), l10n) ??
+        playerErrorText(msg['code']?.toString(), l10n) ??
+        fallback;
+  }
   final text = msg['message']?.toString().trim() ?? '';
   if (text.isEmpty || !isAuthoredSocketError(msg)) return fallback;
   return text;

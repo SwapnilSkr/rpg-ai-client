@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../shared/models/world_template.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/errors/error_codes.dart';
 import '../../../core/network/api_client.dart';
 import '../data/creator_repository.dart';
 import 'forge_world_cubit.dart' show kForgeRateLimitedCode;
@@ -227,13 +228,13 @@ class MyWorldsCubit extends Cubit<MyWorldsState> {
       if (code != null && code.isNotEmpty) {
         return code == kForgeRateLimitedCode
             ? appL10n().forgeRestMessage
-            : e.message;
+            : serverErrorText(e, fallback: appL10n().forgeFlickered);
       }
       if (e.statusCode == 429 &&
           e.message.toLowerCase().contains('template creation rate')) {
         return appL10n().forgeRestMessage;
       }
-      return e.message;
+      return serverErrorText(e, fallback: appL10n().forgeFlickered);
     }
     final s = e.toString().toLowerCase();
     if (s.contains('rate limit')) {

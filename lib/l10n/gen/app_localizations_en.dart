@@ -5768,4 +5768,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String notificationsBodyPicture(String name) {
     return '$name sent you a picture';
   }
+
+  @override
+  String get errorStoryBusy =>
+      'Your story is busy for a moment. Try again shortly.';
+
+  @override
+  String get errorTryShortly => 'That needs a moment. Try again shortly.';
+
+  @override
+  String get errorVoicesResting => 'Their voices rest until tomorrow.';
+
+  @override
+  String get errorPainterResting => 'The painter rests until tomorrow.';
+
+  @override
+  String get errorWorldLimit =>
+      'You are already keeping as many worlds as this membership allows.';
+
+  @override
+  String get errorGroupNeedsFaces =>
+      'Every person needs a face before this group can be shared.';
+
+  @override
+  String get errorGroupLinesRefused =>
+      'Some lines in this group can\'t be saved. Change them and try again.';
+
+  @override
+  String get errorNamesMustDiffer => 'Each person needs a different name.';
+
+  @override
+  String get errorWorldChanged =>
+      'This world changed while you were editing. Please reopen it.';
+
+  @override
+  String get errorImageInvalid =>
+      'Choose a PNG, JPEG, WebP, or HEIC image up to 15 MB.';
+
+  @override
+  String get errorReportNeedsDetail =>
+      'Tell us what is wrong so we can act on this report.';
+
+  @override
+  String get errorReportTooLong =>
+      'Report details must be at most 1000 characters.';
+
+  @override
+  String get errorActionLength =>
+      'Write an action between 1 and 4000 characters.';
+
+  @override
+  String get errorLineQuiet => 'This line stays quiet.';
+
+  @override
+  String get errorMomentUnseen => 'This moment stays unseen.';
+
+  @override
+  String get errorPurchaseOtherAccount =>
+      'This Google Play purchase belongs to another Everlore account.';
+
+  @override
+  String get errorSessionExpired =>
+      'Your session has expired. Sign in again to continue.';
+
+  @override
+  String get errorAccountBlocked => 'This account is blocked.';
+
+  @override
+  String get errorSignInToContinue => 'Sign in to continue.';
+
+  @override
+  String get errorConfirmAge =>
+      'Please confirm you\'re 18 or older to allow mature themes.';
+
+  @override
+  String get errorCodeInvalid =>
+      'That code isn\'t right. Check it and try again.';
+
+  @override
+  String get errorCodeLocked => 'Too many tries. Send a new code.';
+
+  @override
+  String get errorCodeExpired => 'That code has expired. Send a new code.';
+
+  @override
+  String get errorVerifyLimited =>
+      'Too many tries. Wait a few minutes, then send a new code.';
+
+  @override
+  String get errorSendLimited =>
+      'You\'ve asked for a lot of codes. Wait 10 minutes, then try again.';
+
+  @override
+  String get errorPhoneInvalid =>
+      'That number doesn\'t look right. Check it and try again.';
+
+  @override
+  String get errorVerifyUnavailable =>
+      'We couldn\'t send or check codes just now. Try again in a moment.';
 }

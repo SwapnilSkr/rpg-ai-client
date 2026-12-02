@@ -9938,6 +9938,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} sent you a picture'**
   String notificationsBodyPicture(String name);
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is busy for a moment. Try again shortly.'**
+  String get errorStoryBusy;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'That needs a moment. Try again shortly.'**
+  String get errorTryShortly;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Their voices rest until tomorrow.'**
+  String get errorVoicesResting;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'The painter rests until tomorrow.'**
+  String get errorPainterResting;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already keeping as many worlds as this membership allows.'**
+  String get errorWorldLimit;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Every person needs a face before this group can be shared.'**
+  String get errorGroupNeedsFaces;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Some lines in this group can\'t be saved. Change them and try again.'**
+  String get errorGroupLinesRefused;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person needs a different name.'**
+  String get errorNamesMustDiffer;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'This world changed while you were editing. Please reopen it.'**
+  String get errorWorldChanged;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PNG, JPEG, WebP, or HEIC image up to 15 MB.'**
+  String get errorImageInvalid;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what is wrong so we can act on this report.'**
+  String get errorReportNeedsDetail;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Report details must be at most 1000 characters.'**
+  String get errorReportTooLong;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an action between 1 and 4000 characters.'**
+  String get errorActionLength;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'This line stays quiet.'**
+  String get errorLineQuiet;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'This moment stays unseen.'**
+  String get errorMomentUnseen;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'This Google Play purchase belongs to another Everlore account.'**
+  String get errorPurchaseOtherAccount;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to continue.'**
+  String get errorSessionExpired;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is blocked.'**
+  String get errorAccountBlocked;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue.'**
+  String get errorSignInToContinue;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm you\'re 18 or older to allow mature themes.'**
+  String get errorConfirmAge;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'That code isn\'t right. Check it and try again.'**
+  String get errorCodeInvalid;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Send a new code.'**
+  String get errorCodeLocked;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Send a new code.'**
+  String get errorCodeExpired;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a few minutes, then send a new code.'**
+  String get errorVerifyLimited;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve asked for a lot of codes. Wait 10 minutes, then try again.'**
+  String get errorSendLimited;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'That number doesn\'t look right. Check it and try again.'**
+  String get errorPhoneInvalid;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send or check codes just now. Try again in a moment.'**
+  String get errorVerifyUnavailable;
 }
 
 class _AppLocalizationsDelegate
