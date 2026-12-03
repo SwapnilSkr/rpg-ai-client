@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../core/telemetry/telemetry.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../../core/storage/local_db.dart';
@@ -8,6 +9,7 @@ import '../../../shared/models/world_instance.dart';
 import '../data/home_repository.dart';
 import '../domain/realm_group.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/app_language.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/network/api_client.dart';
 
@@ -80,8 +82,20 @@ class HomeCubit extends Cubit<HomeState> {
   late final StreamSubscription<RealmChange> _realmChangeSub;
   String _search = '';
 
-  HomeCubit() : super(const HomeState()) {
+  /// Fires when the App language changes; a test passes its own.
+  final Listenable _languageChanges;
+
+  HomeCubit({Listenable? languageChanges})
+    : _languageChanges = languageChanges ?? appLanguage,
+      super(const HomeState()) {
     _realmChangeSub = HomeRepository.realmChanges.listen(_onRealmChange);
+    _languageChanges.addListener(_onLanguageChanged);
+  }
+
+  /// Realm titles come from the server in the App language, and this tab
+  /// stays mounted while the player changes it.
+  void _onLanguageChanged() {
+    if (!isClosed) unawaited(loadInstances(silent: true));
   }
 
   void _onRealmChange(RealmChange change) {
@@ -224,6 +238,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   @override
   Future<void> close() async {
+    _languageChanges.removeListener(_onLanguageChanged);
     await _realmChangeSub.cancel();
     return super.close();
   }

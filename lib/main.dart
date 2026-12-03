@@ -188,6 +188,7 @@ class _EverloreAppState extends State<EverloreApp> {
           .then((_) => WhatsNewLauncher.instance.onStart()),
     );
     AuthService.sessionEpoch.addListener(_onSessionEpoch);
+    appLanguage.addListener(_onAppLanguage);
     // Guide arcs are screen-scoped: leaving the surface ends the running arc
     // rather than trailing a tip onto the next one. Modal sheets do not change
     // location, so sheet-bound arcs (the Realm Menu) survive.
@@ -265,6 +266,12 @@ class _EverloreAppState extends State<EverloreApp> {
     return config.uri.path;
   }
 
+  /// Group titles come from the server in the App language. A list nobody has
+  /// opened yet loads in the right one by itself.
+  void _onAppLanguage() {
+    if (_chats.state.hasLoaded) unawaited(_chats.refresh());
+  }
+
   @override
   void dispose() {
     _accountDeletedSub?.cancel();
@@ -273,6 +280,7 @@ class _EverloreAppState extends State<EverloreApp> {
     NotificationOpener.instance.onGone = null;
     NotificationOpener.instance.onUpdateTap = null;
     AuthService.sessionEpoch.removeListener(_onSessionEpoch);
+    appLanguage.removeListener(_onAppLanguage);
     _notifications.close();
     _lifecycle.dispose();
     _guideBack?.removeCallback(guide.handleSystemBack);

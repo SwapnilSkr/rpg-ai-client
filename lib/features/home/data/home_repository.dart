@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../../core/l10n/app_language.dart';
 import '../../../core/auth/auth_service.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/telemetry/telemetry.dart';
@@ -49,6 +50,8 @@ class HomeRepository {
   static final Map<String, RealmTemplateStories> _storiesByTemplateCache = {};
   static final Map<String, RealmPlayStatus> _playStatusCache = {};
   static int _cacheEpoch = AuthService.sessionEpoch.value;
+  // World titles in these answers are in the App language.
+  static String _cacheLanguage = appLanguage.locale.languageCode;
 
   static Stream<RealmChange> get realmChanges => _realmChanges.stream;
 
@@ -66,8 +69,10 @@ class HomeRepository {
 
   static void _syncSessionCache() {
     final epoch = AuthService.sessionEpoch.value;
-    if (_cacheEpoch == epoch) return;
+    final language = appLanguage.locale.languageCode;
+    if (_cacheEpoch == epoch && _cacheLanguage == language) return;
     _cacheEpoch = epoch;
+    _cacheLanguage = language;
     _instancesCache.clear();
     _storiesByTemplateCache.clear();
     _playStatusCache.clear();

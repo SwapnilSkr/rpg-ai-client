@@ -168,6 +168,40 @@ void main() {
       await tester.pump(const Duration(seconds: 25));
     });
 
+    testWidgets('a new App language reloads the cards already on screen', (tester) async {
+      final language = ChangeNotifier();
+      addTearDown(language.dispose);
+      var title = 'The Retired Hero';
+      TemplateRepository.listPublishedOverride = ({
+        int page = 1,
+        int limit = 20,
+        String? search,
+        String? genre,
+        String? kind,
+        Iterable<String>? styles,
+        String? sort,
+        bool forceRefresh = false,
+      }) async => {
+        'templates': [if (kind != 'group') _mockTemplate('hero', title)],
+        'total': 1,
+      };
+
+      await tester.pumpWidget(
+        MaterialApp(home: DiscoverScreen(languageChanges: language)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('The Retired Hero'), findsOneWidget);
+
+      title = 'O Herói Aposentado';
+      // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+      language.notifyListeners();
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('O Herói Aposentado'), findsOneWidget);
+      expect(find.text('The Retired Hero'), findsNothing);
+
+      await tester.pump(const Duration(seconds: 25));
+    });
+
     testWidgets('stale _loadMore response is dropped when a new _load starts after it', (tester) async {
       tester.view.physicalSize = const Size(800, 1400);
       tester.view.devicePixelRatio = 1.0;

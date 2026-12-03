@@ -7,6 +7,7 @@ import '../app/layout/responsive.dart';
 import '../app/theme/nexus_theme.dart';
 import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
+import '../core/l10n/app_language.dart';
 import '../core/l10n/l10n.dart';
 import '../core/guide/guide_anchor.dart';
 import '../core/telemetry/telemetry.dart';
@@ -43,7 +44,10 @@ class DiscoverScreen extends StatefulWidget {
   /// Warms covers before they show; a test passes a fake.
   final CoverWarmer? coverWarmer;
 
-  const DiscoverScreen({super.key, this.coverWarmer});
+  /// Fires when the App language changes; a test passes its own.
+  final Listenable? languageChanges;
+
+  const DiscoverScreen({super.key, this.coverWarmer, this.languageChanges});
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -128,6 +132,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     return result;
   }
 
+  late final Listenable _languageChanges =
+      widget.languageChanges ?? appLanguage;
+
   @override
   void initState() {
     super.initState();
@@ -135,6 +142,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     // list). This tab survives in an IndexedStack, so it has to be told.
     ModerationRepository.revision.addListener(_onBlocksChanged);
     AuthService.sessionEpoch.addListener(_onSessionChanged);
+    // The cards' words come from the server in the App language.
+    _languageChanges.addListener(_onLanguageChanged);
     _scrollController.addListener(_maybeLoadMore);
     _initData();
   }
@@ -143,6 +152,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   void dispose() {
     ModerationRepository.revision.removeListener(_onBlocksChanged);
     AuthService.sessionEpoch.removeListener(_onSessionChanged);
+    _languageChanges.removeListener(_onLanguageChanged);
     _searchDebounce?.cancel();
     _scrollController.dispose();
     _tabScrollController.dispose();
@@ -155,6 +165,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       _filtersByTab.clear();
       _refreshAll();
     }
+  }
+
+  void _onLanguageChanged() {
+    if (mounted) unawaited(_refreshAll());
   }
 
   Future<void> _initData() async {
