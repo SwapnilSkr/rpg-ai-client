@@ -6,14 +6,12 @@ import 'app_language_codes.dart';
 
 export 'app_language_codes.dart';
 
-/// The switch that keeps the app's own translation dark until it is whole
+/// The switch for the app's own translation, on since 1.0.17
 /// (`everlore-docs/phases/app-language.md` §1.6, "A switch keeps it dark").
 ///
 /// While false the stored choice is ignored and the app runs in English for
-/// everyone, so a half-translated app is never shown, and the Profile →
-/// Language section stays hidden. It turns true in the release that follows
-/// the last string batch and the emulator pass.
-const bool kAppLanguageVisible = false;
+/// everyone, and the Profile → Language section stays hidden.
+const bool kAppLanguageVisible = true;
 
 final List<Locale> kAppLocales = List.unmodifiable([
   for (final code in kAppLanguageCodes) Locale(code),

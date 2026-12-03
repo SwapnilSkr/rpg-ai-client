@@ -220,7 +220,10 @@ void main() {
       await c.load();
       expect(c.value, 'pt');
       expect(c.locale, const Locale('en'));
-      expect(kAppLanguageVisible, isFalse);
+    });
+
+    test('the shipped app has the switch on', () {
+      expect(kAppLanguageVisible, isTrue);
     });
 
     test('devicePrimaryLanguage reads the first locale', () {

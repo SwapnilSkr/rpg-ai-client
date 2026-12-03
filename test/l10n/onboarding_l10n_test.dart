@@ -105,7 +105,8 @@ class _MockHttpHeaders extends Fake implements HttpHeaders {
 }
 
 class _MockHttpResponse extends Fake implements HttpClientResponse {
-  static const _body = '{"user":{"_id":"u1","preferences":{"player_name":"Aria"}}}';
+  static const _body =
+      '{"user":{"_id":"u1","preferences":{"player_name":"Aria"}}}';
 
   @override
   int get statusCode => 200;
@@ -176,9 +177,9 @@ Widget _onboardingApp({
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     routerConfig: router,
     builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: TextScaler.linear(textScale),
-      ),
+      data: MediaQuery.of(
+        context,
+      ).copyWith(textScaler: TextScaler.linear(textScale)),
       child: child!,
     ),
   );
@@ -191,9 +192,9 @@ Widget _welcomeApp({required Locale locale, double textScale = 1.0}) {
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     home: Builder(
       builder: (context) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.linear(textScale),
-        ),
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
         child: const WelcomeScreen(),
       ),
     ),
@@ -340,18 +341,12 @@ void main() {
       await _pumpSteps(tester, steps: 25);
 
       expect(find.text('EVERLORE'), findsOneWidget);
-      expect(
-        find.text('Step into a story that remembers you'),
-        findsOneWidget,
-      );
+      expect(find.text('Step into a story that remembers you'), findsOneWidget);
       expect(
         find.text('A living world that remembers everything'),
         findsOneWidget,
       );
-      expect(
-        find.text('Your story, written by your choices'),
-        findsOneWidget,
-      );
+      expect(find.text('Your story, written by your choices'), findsOneWidget);
       expect(
         find.text('Infinite worlds crafted by our community'),
         findsOneWidget,
@@ -708,26 +703,25 @@ void main() {
       );
     });
 
-    testWidgets(
-      'OnboardingScreen hides language hint while kAppLanguageVisible is false',
-      (tester) async {
-        expect(kAppLanguageVisible, isFalse);
-        _setPhoneSize(tester);
-        await tester.pumpWidget(
-          _onboardingApp(
-            locale: const Locale('pt'),
-            serverCodes: const ['pt', 'es'],
-          ),
-        );
-        await _pumpSteps(tester);
+    testWidgets('OnboardingScreen shows no language hint on an English phone', (
+      tester,
+    ) async {
+      // devicePrimaryLanguage reads the real dispatcher: English in tests.
+      _setPhoneSize(tester);
+      await tester.pumpWidget(
+        _onboardingApp(
+          locale: const Locale('pt'),
+          serverCodes: const ['pt', 'es'],
+        ),
+      );
+      await _pumpSteps(tester);
 
-        final pt = lookupAppLocalizations(const Locale('pt'));
-        expect(
-          find.bySemanticsLabel(pt.onboardingHello(guideName)),
-          findsOneWidget,
-        );
-      },
-    );
+      final pt = lookupAppLocalizations(const Locale('pt'));
+      expect(
+        find.bySemanticsLabel(pt.onboardingHello(guideName)),
+        findsOneWidget,
+      );
+    });
   });
 
   group('(e) telemetry props and sent values unchanged in pt/es', () {
