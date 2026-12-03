@@ -251,6 +251,29 @@ MockClient _chronicleAndPersonasClient() {
 }
 
 void main() {
+  group('Keepsakes asks for titles in the app language', () {
+    Future<Map<String, String>> headersFor(String code) async {
+      late Map<String, String> seen;
+      final repository = HttpKeepsakesRepository(
+        baseUrl: 'https://x.test',
+        tokenProvider: () async => 't',
+        languageCode: () => code,
+        client: MockClient((request) async {
+          seen = request.headers;
+          return http.Response('{"items":[]}', 200);
+        }),
+      );
+      await repository.getKeepsakes();
+      return seen;
+    }
+
+    test('pt and es send the header, English sends nothing new', () async {
+      expect((await headersFor('pt'))['X-App-Language'], 'pt');
+      expect((await headersFor('es'))['X-App-Language'], 'es');
+      expect((await headersFor('en')).containsKey('X-App-Language'), isFalse);
+    });
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() {

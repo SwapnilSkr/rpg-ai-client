@@ -11,7 +11,6 @@ import '../l10n/app_language.dart';
 /// English, so English requests (and every request while the switch is off)
 /// carry nothing new. The server answers genre, stat and other world text in
 /// this language.
-@visibleForTesting
 Map<String, String> appLanguageHeader(String code) => {
   if (code != 'en') 'X-App-Language': code,
 };

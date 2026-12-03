@@ -10044,6 +10044,30 @@ abstract class AppLocalizations {
   /// Player-facing copy for a server refusal code.
   ///
   /// In en, this message translates to:
+  /// **'Everlore never writes sexual content involving minors. Rewrite that line and the scene picks up where it left off.'**
+  String get errorLineMinor;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Everlore does not write sexual content between family members. Rewrite that line and the scene picks up where it left off.'**
+  String get errorLineFamily;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Everlore will not generate imagery that sexualises a minor. Change the description and try again.'**
+  String get errorPictureMinor;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
+  /// **'Everlore will not generate sexual imagery involving family members. Change the description and try again.'**
+  String get errorPictureFamily;
+
+  /// Player-facing copy for a server refusal code.
+  ///
+  /// In en, this message translates to:
   /// **'This Google Play purchase belongs to another Everlore account.'**
   String get errorPurchaseOtherAccount;
 

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../../../core/config/env.dart';
+import '../../../core/l10n/app_language.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/storage/secure_storage.dart';
 import '../../home/data/home_repository.dart';
 import '../models/keepsake_item.dart';
@@ -21,14 +23,18 @@ abstract class KeepsakesRepository {
 
 class HttpKeepsakesRepository implements KeepsakesRepository {
   final http.Client _client;
+  final String Function() _languageCode;
   final String? _baseUrl;
   final Future<String?> Function()? _tokenProvider;
 
   HttpKeepsakesRepository({
     http.Client? client,
+    String Function()? languageCode,
     String? baseUrl,
     Future<String?> Function()? tokenProvider,
   })  : _client = client ?? http.Client(),
+        _languageCode =
+            languageCode ?? (() => appLanguage.locale.languageCode),
         _baseUrl = baseUrl,
         _tokenProvider = tokenProvider;
 
@@ -43,6 +49,8 @@ class HttpKeepsakesRepository implements KeepsakesRepository {
       'Accept': 'application/json',
       if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
       ...AppVersionHeaders.current,
+      // World titles come back in this language.
+      ...appLanguageHeader(_languageCode()),
     };
   }
 

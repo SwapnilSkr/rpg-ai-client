@@ -5830,6 +5830,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorMomentUnseen => 'This moment stays unseen.';
 
   @override
+  String get errorLineMinor =>
+      'Everlore never writes sexual content involving minors. Rewrite that line and the scene picks up where it left off.';
+
+  @override
+  String get errorLineFamily =>
+      'Everlore does not write sexual content between family members. Rewrite that line and the scene picks up where it left off.';
+
+  @override
+  String get errorPictureMinor =>
+      'Everlore will not generate imagery that sexualises a minor. Change the description and try again.';
+
+  @override
+  String get errorPictureFamily =>
+      'Everlore will not generate sexual imagery involving family members. Change the description and try again.';
+
+  @override
   String get errorPurchaseOtherAccount =>
       'This Google Play purchase belongs to another Everlore account.';
 

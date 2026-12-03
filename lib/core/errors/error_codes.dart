@@ -56,6 +56,14 @@ String? playerErrorText(String? code, AppLocalizations l10n) {
       return l10n.errorLineQuiet;
     case 'moment_unseen':
       return l10n.errorMomentUnseen;
+    case 'line_minor':
+      return l10n.errorLineMinor;
+    case 'line_family':
+      return l10n.errorLineFamily;
+    case 'picture_minor':
+      return l10n.errorPictureMinor;
+    case 'picture_family':
+      return l10n.errorPictureFamily;
     case 'purchase_other_account':
       return l10n.errorPurchaseOtherAccount;
     case 'UNAUTHENTICATED':

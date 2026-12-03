@@ -6990,6 +6990,22 @@
   "@errorMomentUnseen": {
     "description": "Player-facing copy for a server refusal code."
   },
+  "errorLineMinor": "Everlore never writes sexual content involving minors. Rewrite that line and the scene picks up where it left off.",
+  "@errorLineMinor": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorLineFamily": "Everlore does not write sexual content between family members. Rewrite that line and the scene picks up where it left off.",
+  "@errorLineFamily": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorPictureMinor": "Everlore will not generate imagery that sexualises a minor. Change the description and try again.",
+  "@errorPictureMinor": {
+    "description": "Player-facing copy for a server refusal code."
+  },
+  "errorPictureFamily": "Everlore will not generate sexual imagery involving family members. Change the description and try again.",
+  "@errorPictureFamily": {
+    "description": "Player-facing copy for a server refusal code."
+  },
   "errorPurchaseOtherAccount": "This Google Play purchase belongs to another Everlore account.",
   "@errorPurchaseOtherAccount": {
     "description": "Player-facing copy for a server refusal code."
