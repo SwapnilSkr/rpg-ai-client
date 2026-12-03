@@ -551,10 +551,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get realmPersonaSheetSubtitle =>
-      'Una persona es quien eres al cruzar — un nombre, una historia, una forma de ser.';
+      'Una identidad es quien eres al cruzar — un nombre, una historia, una forma de ser.';
 
   @override
-  String get realmPersonaSheetHeading => 'TUS PERSONAS';
+  String get realmPersonaSheetHeading => 'TUS IDENTIDADES';
 
   @override
   String get realmContinueWithoutPersona => 'Seguir sin una';
@@ -801,7 +801,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get worldFactFullWorldLead => 'Mundo completo · personaje guía';
 
   @override
-  String get worldFactFullWorldNarrator => 'Mundo completo · narrador neutral';
+  String get worldFactFullWorldNarrator => 'Mundo completo · narrador';
 
   @override
   String get worldFactOpenEnded => 'Historia abierta';
@@ -1788,7 +1788,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get playSettingsToneLabel => 'TONO DE NARRACIÓN';
 
   @override
-  String get playSettingsPersonaLabel => 'TU PERSONA';
+  String get playSettingsPersonaLabel => 'TU IDENTIDAD';
 
   @override
   String get playSettingsManage => 'Gestionar';
@@ -2425,10 +2425,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get keepsakesGridViewTooltip => 'Vista de cuadrícula';
 
   @override
-  String get personasTitle => 'Personas';
+  String get personasTitle => 'Identidades';
 
   @override
-  String get personasSubtitleEmpty => 'Identidades guardadas';
+  String get personasSubtitleEmpty => 'Quién eres en cada historia';
 
   @override
   String personasSavedIdentitiesCount(int count) {
@@ -2442,29 +2442,29 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get personasSearchLabel => 'Buscar personas';
+  String get personasSearchLabel => 'Buscar identidades';
 
   @override
-  String get personasNewButton => 'Nueva persona';
+  String get personasNewButton => 'Nueva identidad';
 
   @override
-  String get personasLoadError => 'No se pudieron cargar las personas.';
+  String get personasLoadError => 'No se pudieron cargar tus identidades.';
 
   @override
   String get personasEmptySearch =>
-      'Ninguna persona coincide con esa búsqueda.';
+      'Ninguna identidad coincide con esa búsqueda.';
 
   @override
-  String get personasEmpty => 'Aún no hay personas.';
+  String get personasEmpty => 'Aún no hay identidades.';
 
   @override
-  String get personasCreateButton => 'Crear persona';
+  String get personasCreateButton => 'Crear identidad';
 
   @override
   String get personasGiveFace => 'Crear tu rostro';
 
   @override
-  String get personasEmptyEyebrow => 'BÓVEDA DE PERSONAS';
+  String get personasEmptyEyebrow => 'BÓVEDA DE IDENTIDADES';
 
   @override
   String get personasErrorEyebrow => 'CONEXIÓN PERDIDA';
@@ -2473,17 +2473,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get personasEmptyTitle => '¿En quién te convertirás?';
 
   @override
-  String get personasErrorTitle => 'Tus personas están fuera de alcance';
+  String get personasErrorTitle => 'Tus identidades están fuera de alcance';
 
   @override
   String get personasEmptyMessage =>
       'Crea una identidad reutilizable para tus viajes. Tu nombre, tu voz y tu historia comienzan aquí.';
 
   @override
-  String get personasEditorNewTitle => 'Nueva persona';
+  String get personasEditorNewTitle => 'Nueva identidad';
 
   @override
-  String get personasEditorEditTitle => 'Editar persona';
+  String get personasEditorEditTitle => 'Editar identidad';
 
   @override
   String get personasEditorNewSubtitle =>
@@ -2507,7 +2507,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get personasFieldAgeHint => 'Opcional · 13–120';
 
   @override
-  String get personasFieldEssenceLabel => 'Esencia de la persona';
+  String get personasFieldEssenceLabel => 'Esencia';
 
   @override
   String get personasFieldEssenceHint => 'Algunos rasgos, una voz o un pasado.';
@@ -2528,10 +2528,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Detalles opcionales para futuros viajes.';
 
   @override
-  String get personasEditorSaving => 'Guardando persona…';
+  String get personasEditorSaving => 'Guardando identidad…';
 
   @override
-  String get personasEditorSave => 'Guardar persona';
+  String get personasEditorSave => 'Guardar identidad';
 
   @override
   String get personasFieldRequired => 'OBLIGATORIO';
@@ -4355,7 +4355,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guideSceneMaskBody =>
-      'Cuál de tus personas entra en esta historia: un nombre, un pasado, una manera de ser.';
+      'Cuál de tus identidades entra en esta historia: un nombre, un pasado, una manera de ser.';
 
   @override
   String get guideSceneMeasureTitle => 'La medida';
@@ -4437,7 +4437,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guidePersonasBody =>
-      'Una persona es quien eres al cruzar el umbral: un nombre, un pasado, una manera de ser. Guarda varias y elige una para cada historia.';
+      'Una identidad es quien eres al cruzar el umbral: un nombre, un pasado, una manera de ser. Guarda varias y elige una para cada historia.';
 
   @override
   String get guideChatsTitle => 'Voces en el salón';
@@ -4840,11 +4840,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una historia centrada en un personaje — una compañía principal; el resto del reparto puede surgir con el tiempo.';
 
   @override
-  String get sharedCreatePersonaTitle => 'Crear una persona';
+  String get sharedCreatePersonaTitle => 'Crear una identidad';
 
   @override
   String get sharedCreatePersonaSubtitle =>
-      'Una identidad guardada — quién eres cuando entras en una historia.';
+      'Guarda quién eres cuando entras en una historia.';
 
   @override
   String get sharedAgeConfirmTitle => 'Antes de continuar';
@@ -4996,7 +4996,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron guardar tus intereses. Inténtalo de nuevo.';
 
   @override
-  String get profileYourPersonasRow => 'Tus personas';
+  String get profileYourPersonasRow => 'Tus identidades';
 
   @override
   String get profileYourWorldsRow => 'Tus mundos';

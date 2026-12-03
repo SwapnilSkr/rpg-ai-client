@@ -811,7 +811,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get worldFactFullWorldLead => 'Mundo inteiro · personagem guia';
 
   @override
-  String get worldFactFullWorldNarrator => 'Mundo inteiro · narrador neutro';
+  String get worldFactFullWorldNarrator => 'Mundo inteiro · narrador';
 
   @override
   String get worldFactOpenEnded => 'História aberta';

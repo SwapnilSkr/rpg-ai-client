@@ -219,7 +219,7 @@
   "worldAtAGlance": "RESUMO DO MUNDO",
   "worldFactCharacterFirst": "História focada no personagem",
   "worldFactFullWorldLead": "Mundo inteiro · personagem guia",
-  "worldFactFullWorldNarrator": "Mundo inteiro · narrador neutro",
+  "worldFactFullWorldNarrator": "Mundo inteiro · narrador",
   "worldFactOpenEnded": "História aberta",
   "worldFactChoicesShapePath": "Escolhas moldam o caminho",
   "worldStoryThreadCount": "{count, plural, =0{{count} fios narrativos} =1{{count} fio narrativo} other{{count} fios narrativos}}",
