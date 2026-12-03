@@ -176,6 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final base = beatFor(step).lineFor(l10n);
     if (step == OnboardingStep.hello) {
       final hint = noaLanguageLine(
+        l10n: l10n,
         visible: kAppLanguageVisible,
         phone: devicePrimaryLanguage(),
         serverCodes: _serverCodes,

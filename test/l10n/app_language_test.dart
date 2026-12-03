@@ -10,10 +10,14 @@ AppLanguageController _controller({
   String? stored,
   String phone = '',
   List<String>? writes,
+  bool usedBefore = false,
+  List<bool>? asks,
 }) => AppLanguageController(
   visible: visible,
   read: () async => stored,
   write: (code) async => writes?.add(code),
+  usedBefore: () async => usedBefore,
+  setAskDue: (due) async => asks?.add(due),
   phoneLanguage: () => phone,
 );
 
@@ -107,6 +111,95 @@ void main() {
       final junk = _controller(stored: 'xx', phone: 'pt');
       await junk.load();
       expect(junk.value, 'pt');
+    });
+
+    test('a player who already used the app stays in English and is owed the '
+        'note, whatever the phone speaks', () async {
+      for (final phone in ['es', 'pt', 'en', 'fr']) {
+        final writes = <String>[];
+        final asks = <bool>[];
+        final c = _controller(
+          phone: phone,
+          usedBefore: true,
+          writes: writes,
+          asks: asks,
+        );
+        await c.load();
+        expect(c.locale, const Locale('en'), reason: phone);
+        expect(writes, ['en'], reason: phone);
+        expect(asks, [true], reason: phone);
+      }
+    });
+
+    test(
+      'a new install in its phone\'s language keeps it and is owed nothing',
+      () async {
+        final writes = <String>[];
+        final asks = <bool>[];
+        final c = _controller(phone: 'es', writes: writes, asks: asks);
+        await c.load();
+        expect(c.value, 'es');
+        // Kept, or the next start would take this player for an old one.
+        expect(writes, ['es']);
+        expect(asks, isEmpty);
+      },
+    );
+
+    test('a new install that starts in English is owed the note', () async {
+      final asks = <bool>[];
+      final c = _controller(phone: 'en', asks: asks);
+      await c.load();
+      expect(c.value, 'en');
+      expect(asks, [true]);
+    });
+
+    test('a stored choice is never decided again', () async {
+      final writes = <String>[];
+      final asks = <bool>[];
+      final c = _controller(
+        stored: 'es',
+        phone: 'pt',
+        usedBefore: true,
+        writes: writes,
+        asks: asks,
+      );
+      await c.load();
+      expect(c.value, 'es');
+      expect(writes, isEmpty);
+      expect(asks, isEmpty);
+    });
+
+    test(
+      'the switch off keeps nothing for the release that turns it on',
+      () async {
+        final writes = <String>[];
+        final asks = <bool>[];
+        final c = _controller(
+          visible: false,
+          phone: 'es',
+          usedBefore: true,
+          writes: writes,
+          asks: asks,
+        );
+        await c.load();
+        expect(writes, isEmpty);
+        expect(asks, isEmpty);
+      },
+    );
+
+    test('unreadable storage stays in English and keeps nothing', () async {
+      final writes = <String>[];
+      final c = AppLanguageController(
+        visible: true,
+        read: () async => null,
+        write: (code) async => writes.add(code),
+        usedBefore: () async => throw Exception('locked'),
+        setAskDue: (_) async {},
+        phoneLanguage: () => 'es',
+      );
+      await c.load();
+      expect(c.value, 'en');
+      expect(writes, isEmpty);
     });
 
     test('set applies at once, persists and notifies', () async {

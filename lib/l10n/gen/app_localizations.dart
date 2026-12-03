@@ -265,7 +265,7 @@ abstract class AppLocalizations {
   /// One-time note from Noa on the hello step when the phone is in pt or es and the switch is on.
   ///
   /// In en, this message translates to:
-  /// **'By the way, stories and the app can be in your language too. Change it in Profile → Language.'**
+  /// **'By the way, the app and your stories come in several languages. You can change them in Profile → Language.'**
   String get onboardingLanguageHint;
 
   /// Noa's line on the name step.
@@ -1485,6 +1485,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A whole world, told by a narrator who is not one of its people.'**
   String get worldScopeGameMaster;
+
+  /// Title of the one-time note listing the app's languages. Neutral: it never says which language we think the player speaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Everlore speaks more languages'**
+  String get appLanguageOfferTitle;
+
+  /// Under the title, above the list of every app language.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is available in these languages. Pick the one you like; you can change it any time in Profile → Language. Your stories stay as they are.'**
+  String get appLanguageOfferBody;
 
   /// One-time offer line in a solo story asking if the player wants to switch to their phone's language. Template only in English (English is never offered).
   ///

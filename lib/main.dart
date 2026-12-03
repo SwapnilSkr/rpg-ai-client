@@ -31,6 +31,8 @@ import 'features/notifications/state/notifications_cubit.dart';
 import 'core/rating/rating_prompt.dart';
 import 'core/app_version_headers.dart';
 import 'core/l10n/app_language.dart';
+import 'core/l10n/app_language_offer.dart';
+import 'core/l10n/app_language_offer_host.dart';
 import 'core/l10n/l10n.dart';
 
 Future<void> main() async {
@@ -172,20 +174,30 @@ class _EverloreAppState extends State<EverloreApp> {
         unawaited(UpdateCubit.instance.check(UpdateTrigger.push));
     // The update sheet never lands on a story screen; it waits for the next
     // screen the player opens. The must-update screen ignores this.
-    UpdateCubit.instance.canInterrupt =
-        () => !_storyScreens.contains(_screenName);
+    UpdateCubit.instance.canInterrupt = () =>
+        !_storyScreens.contains(_screenName);
     // The update check runs at start and again after each sign-in. It never
     // blocks startup: it is fire-and-forget with its own 3 s timeout.
     // "What's new" is a once-per-build sheet after an update, on the same
     // gate. It runs after the start's update check settles so the update
     // sheet and the must-update screen win; it never runs again until the
     // next start.
-    WhatsNewLauncher.instance.canInterrupt =
-        () => !_storyScreens.contains(_screenName);
+    WhatsNewLauncher.instance.canInterrupt = () =>
+        !_storyScreens.contains(_screenName);
+    AppLanguageOffer.instance.canInterrupt = () =>
+        !_storyScreens.contains(_screenName);
+    // The note and a screen's walkthrough never share the screen.
+    guide.isSheetUp = () => AppLanguageOffer.instance.state;
+    guide.addListener(AppLanguageOffer.instance.interruptionEnded);
+    _offerSub = AppLanguageOffer.instance.stream.listen((up) {
+      if (!up) guide.sheetClosed();
+    });
     unawaited(
       UpdateCubit.instance
           .check(UpdateTrigger.start)
-          .then((_) => WhatsNewLauncher.instance.onStart()),
+          .then((_) => WhatsNewLauncher.instance.onStart())
+          // Last: it waits for both sheets, then for the next screen.
+          .then((_) => AppLanguageOffer.instance.onStart()),
     );
     AuthService.sessionEpoch.addListener(_onSessionEpoch);
     appLanguage.addListener(_onAppLanguage);
@@ -233,6 +245,7 @@ class _EverloreAppState extends State<EverloreApp> {
     _screenName = screen;
     UpdateCubit.instance.interruptionEnded();
     WhatsNewLauncher.instance.interruptionEnded();
+    AppLanguageOffer.instance.interruptionEnded();
   }
 
   /// Where the update sheet waits: story screens (a turn may be streaming or a
@@ -247,6 +260,7 @@ class _EverloreAppState extends State<EverloreApp> {
     'onboarding',
   };
   String? _screenName;
+  StreamSubscription<bool>? _offerSub;
 
   /// Where the player actually is, pushed routes included.
   ///
@@ -281,6 +295,8 @@ class _EverloreAppState extends State<EverloreApp> {
     NotificationOpener.instance.onUpdateTap = null;
     AuthService.sessionEpoch.removeListener(_onSessionEpoch);
     appLanguage.removeListener(_onAppLanguage);
+    guide.removeListener(AppLanguageOffer.instance.interruptionEnded);
+    _offerSub?.cancel();
     _notifications.close();
     _lifecycle.dispose();
     _guideBack?.removeCallback(guide.handleSystemBack);
@@ -323,9 +339,13 @@ class _EverloreAppState extends State<EverloreApp> {
           child: NotificationBannerHost(
             child: UpdateHost(
               child: WhatsNewHost(
-                child: GuideHost(
-                  child: KeepStoryHost(
-                    child: DismissKeyboard(child: child ?? const SizedBox.shrink()),
+                child: AppLanguageOfferHost(
+                  child: GuideHost(
+                    child: KeepStoryHost(
+                      child: DismissKeyboard(
+                        child: child ?? const SizedBox.shrink(),
+                      ),
+                    ),
                   ),
                 ),
               ),

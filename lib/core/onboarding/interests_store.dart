@@ -18,10 +18,11 @@ class InterestsStore {
   static const _matureStepKey = 'onboarding_mature_done';
   static const _flowDoneKey = 'onboarding_flow_done';
   static const _appLanguageKey = 'app_language';
+  static const _appLanguageAskKey = 'app_language_ask';
 
   /// The App language the player picked on this device (`en`, `pt`, `es`), or
-  /// null before any pick. A device setting, not an account one; sign-out's
-  /// wipe of secure storage resets it to the phone's language.
+  /// null before the first start that can show it. A device setting, not an
+  /// account one; sign-out keeps it.
   static Future<String?> getAppLanguage() async {
     final raw = await _storage.read(key: _appLanguageKey);
     return raw == null || raw.isEmpty ? null : raw;
@@ -29,6 +30,29 @@ class InterestsStore {
 
   static Future<void> saveAppLanguage(String code) =>
       _storage.write(key: _appLanguageKey, value: code);
+
+  /// Whether the one-time "want the app in your language?" is still owed. Only
+  /// a device that already used the app in English ever owes it.
+  static Future<bool> isAppLanguageAskDue() async =>
+      (await _storage.read(key: _appLanguageAskKey)) == 'due';
+
+  static Future<void> setAppLanguageAskDue(bool due) =>
+      _storage.write(key: _appLanguageAskKey, value: due ? 'due' : 'done');
+
+  /// Whether this device was used before this start: signed in or a guest, part
+  /// way through onboarding, or simply started once on an earlier build.
+  static Future<bool> hasUsedAppBefore() async {
+    final stored = await _storage.readAll();
+    return const [
+      'auth_token',
+      'user_data',
+      'whats_new_memory',
+      _onboardedKey,
+      _genderStepKey,
+      _matureStepKey,
+      _flowDoneKey,
+    ].any(stored.containsKey);
+  }
 
   /// Saved interest style keys (e.g. `['noir', 'kdrama']`). Empty if unset.
   static Future<List<String>> getInterests() async {

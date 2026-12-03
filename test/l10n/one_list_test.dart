@@ -11,10 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('one language list', () {
     test('kAppLocales is derived from kAppLanguageCodes', () {
-      expect(
-        kAppLocales,
-        [for (final code in kAppLanguageCodes) Locale(code)],
-      );
+      expect(kAppLocales, [for (final code in kAppLanguageCodes) Locale(code)]);
     });
 
     test('offers return null for English, unsupported, and empty codes', () {
@@ -40,43 +37,81 @@ void main() {
       expect(es.decline, 'Ahora no');
     });
 
-    test('defaultAppLanguage and noaLanguageLine handle pt, es, en, fr, ""', () {
-      expect(defaultAppLanguage('pt'), 'pt');
-      expect(defaultAppLanguage('es'), 'es');
-      expect(defaultAppLanguage('en'), 'en');
-      expect(defaultAppLanguage('fr'), 'en');
-      expect(defaultAppLanguage(''), 'en');
+    test(
+      'defaultAppLanguage and noaLanguageLine handle pt, es, en, fr, ""',
+      () {
+        expect(defaultAppLanguage('pt'), 'pt');
+        expect(defaultAppLanguage('es'), 'es');
+        expect(defaultAppLanguage('en'), 'en');
+        expect(defaultAppLanguage('fr'), 'en');
+        expect(defaultAppLanguage(''), 'en');
 
-      const allCodes = ['pt', 'es', 'en', 'fr'];
-      expect(
-        noaLanguageLine(visible: true, phone: 'pt', serverCodes: allCodes),
-        lookupAppLocalizations(const Locale('pt')).onboardingLanguageHint,
-      );
-      expect(
-        noaLanguageLine(visible: true, phone: 'es', serverCodes: allCodes),
-        lookupAppLocalizations(const Locale('es')).onboardingLanguageHint,
-      );
-      expect(
-        noaLanguageLine(visible: true, phone: 'en', serverCodes: allCodes),
-        isNull,
-      );
-      expect(
-        noaLanguageLine(visible: true, phone: 'fr', serverCodes: allCodes),
-        isNull,
-      );
-      expect(
-        noaLanguageLine(visible: true, phone: '', serverCodes: allCodes),
-        isNull,
-      );
-      expect(
-        noaLanguageLine(visible: false, phone: 'pt', serverCodes: allCodes),
-        isNull,
-      );
-      expect(
-        noaLanguageLine(visible: true, phone: 'pt', serverCodes: const ['es']),
-        isNull,
-      );
-    });
+        const allCodes = ['pt', 'es', 'en', 'fr'];
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('pt')),
+            visible: true,
+            phone: 'pt',
+            serverCodes: allCodes,
+          ),
+          lookupAppLocalizations(const Locale('pt')).onboardingLanguageHint,
+        );
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('es')),
+            visible: true,
+            phone: 'es',
+            serverCodes: allCodes,
+          ),
+          lookupAppLocalizations(const Locale('es')).onboardingLanguageHint,
+        );
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('en')),
+            visible: true,
+            phone: 'en',
+            serverCodes: allCodes,
+          ),
+          isNull,
+        );
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('en')),
+            visible: true,
+            phone: 'fr',
+            serverCodes: allCodes,
+          ),
+          isNull,
+        );
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('en')),
+            visible: true,
+            phone: '',
+            serverCodes: allCodes,
+          ),
+          isNull,
+        );
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('pt')),
+            visible: false,
+            phone: 'pt',
+            serverCodes: allCodes,
+          ),
+          isNull,
+        );
+        expect(
+          noaLanguageLine(
+            l10n: lookupAppLocalizations(const Locale('pt')),
+            visible: true,
+            phone: 'pt',
+            serverCodes: const ['es'],
+          ),
+          isNull,
+        );
+      },
+    );
 
     test('no Dart file under lib/ hardcodes pt or es outside the one list', () {
       final literal = RegExp(r'''['"](?:pt|es)['"]''');
@@ -93,7 +128,8 @@ void main() {
 
       for (final file in files) {
         final lines = file.readAsLinesSync();
-        final isCodesFile = file.path == 'lib/core/l10n/app_language_codes.dart';
+        final isCodesFile =
+            file.path == 'lib/core/l10n/app_language_codes.dart';
         var inLanguageNames = false;
 
         for (var i = 0; i < lines.length; i++) {

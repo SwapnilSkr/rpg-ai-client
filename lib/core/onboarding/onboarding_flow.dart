@@ -1,4 +1,3 @@
-import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
 
@@ -45,12 +44,13 @@ String _genderLine(AppLocalizations l10n) => l10n.onboardingGender;
 String _matureLine(AppLocalizations l10n) => l10n.onboardingMature;
 String _pickLine(AppLocalizations l10n) => l10n.onboardingPick;
 
-/// Noa's one-time note on the hello step telling non-English players whose
-/// phone language is supported that stories and the app can run in their
-/// language. Returns null while [visible] is off, when [phone] is
+/// Noa's one-time note on the hello step that the app and its stories come in
+/// several languages, for a phone set to one of them. It is in the language the
+/// app is in and names none of them. Returns null while [visible] is off, when [phone] is
 /// [kDefaultAppLanguage] or not in [kAppLanguageCodes], or when [serverCodes]
 /// does not include [phone].
 String? noaLanguageLine({
+  required AppLocalizations l10n,
   required bool visible,
   required String phone,
   required List<String> serverCodes,
@@ -60,7 +60,7 @@ String? noaLanguageLine({
     return null;
   }
   if (!serverCodes.contains(phone)) return null;
-  return lookupAppLocalizations(Locale(phone)).onboardingLanguageHint;
+  return l10n.onboardingLanguageHint;
 }
 
 /// The order: hello, name, what pulls you in, gender, mature, pick.

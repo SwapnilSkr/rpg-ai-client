@@ -66,6 +66,9 @@ class WhatsNewLauncher extends Cubit<WhatsNewHostState> {
   /// screen. Default true.
   bool Function() canInterrupt = () => true;
 
+  /// Whether a sheet is up or still to come, so nothing else opens beside it.
+  bool get isWaiting => _busy || _pending != null || state is WhatsNewSheet;
+
   bool _started = false;
   bool _busy = false;
   ReleaseNote? _pending;

@@ -128,7 +128,7 @@
       }
     }
   },
-  "onboardingLanguageHint": "By the way, stories and the app can be in your language too. Change it in Profile → Language.",
+  "onboardingLanguageHint": "By the way, the app and your stories come in several languages. You can change them in Profile → Language.",
   "@onboardingLanguageHint": {
     "description": "One-time note from Noa on the hello step when the phone is in pt or es and the switch is on."
   },
@@ -1049,6 +1049,14 @@
   "worldScopeGameMaster": "A whole world, told by a narrator who is not one of its people.",
   "@worldScopeGameMaster": {
     "description": "Scope description under World at a Glance for a game master world."
+  },
+  "appLanguageOfferTitle": "Everlore speaks more languages",
+  "@appLanguageOfferTitle": {
+    "description": "Title of the one-time note listing the app's languages. Neutral: it never says which language we think the player speaks."
+  },
+  "appLanguageOfferBody": "The app is available in these languages. Pick the one you like; you can change it any time in Profile → Language. Your stories stay as they are.",
+  "@appLanguageOfferBody": {
+    "description": "Under the title, above the list of every app language."
   },
   "storyLanguageOfferQuestion": "Prefer to play in English?",
   "@storyLanguageOfferQuestion": {

@@ -35,14 +35,20 @@ class AppLanguageController extends ChangeNotifier {
     this.visible = kAppLanguageVisible,
     Future<String?> Function()? read,
     Future<void> Function(String code)? write,
+    Future<bool> Function()? usedBefore,
+    Future<void> Function(bool due)? setAskDue,
     String Function()? phoneLanguage,
   }) : _read = read ?? InterestsStore.getAppLanguage,
        _write = write ?? InterestsStore.saveAppLanguage,
+       _usedBefore = usedBefore ?? InterestsStore.hasUsedAppBefore,
+       _setAskDue = setAskDue ?? InterestsStore.setAppLanguageAskDue,
        _phoneLanguage = phoneLanguage ?? devicePrimaryLanguage;
 
   final bool visible;
   final Future<String?> Function() _read;
   final Future<void> Function(String code) _write;
+  final Future<bool> Function() _usedBefore;
+  final Future<void> Function(bool due) _setAskDue;
   final String Function() _phoneLanguage;
 
   String _value = kDefaultAppLanguage;
@@ -52,18 +58,41 @@ class AppLanguageController extends ChangeNotifier {
 
   Locale get locale => Locale(visible ? _value : kDefaultAppLanguage);
 
-  /// Reads the stored choice, or the phone's language on a first launch. Never
-  /// throws: a storage failure leaves the default in place.
+  /// Reads the stored choice. Without one, a new install follows the phone and
+  /// a device that already used the app stays in English, as its player knows
+  /// it. Starting in English owes one note about the other languages
+  /// (`AppLanguageOffer`). Either start is kept, so the next never decides again. Never throws: when the storage
+  /// cannot be read the app stays in English and nothing is kept.
   Future<void> load() async {
     String? stored;
+    bool usedBefore;
     try {
       stored = await _read();
-    } catch (_) {}
-    final next = stored != null && kAppLanguageCodes.contains(stored)
-        ? stored
+      if (stored != null && kAppLanguageCodes.contains(stored)) {
+        _apply(stored);
+        return;
+      }
+      usedBefore = await _usedBefore();
+    } catch (_) {
+      return;
+    }
+    final first = usedBefore
+        ? kDefaultAppLanguage
         : defaultAppLanguage(_phoneLanguage());
-    if (next == _value) return;
-    _value = next;
+    _apply(first);
+    // While the switch is off nobody has seen a language to keep.
+    if (!visible) return;
+    try {
+      // The note first: if only one of the two is written, the next start
+      // sees no language and does both again.
+      if (first == kDefaultAppLanguage) await _setAskDue(true);
+      await _write(first);
+    } catch (_) {}
+  }
+
+  void _apply(String code) {
+    if (code == _value) return;
+    _value = code;
     notifyListeners();
   }
 

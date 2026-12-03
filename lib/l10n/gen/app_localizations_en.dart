@@ -100,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingLanguageHint =>
-      'By the way, stories and the app can be in your language too. Change it in Profile → Language.';
+      'By the way, the app and your stories come in several languages. You can change them in Profile → Language.';
 
   @override
   String get onboardingName => 'First, what should I call you?';
@@ -841,6 +841,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get worldScopeGameMaster =>
       'A whole world, told by a narrator who is not one of its people.';
+
+  @override
+  String get appLanguageOfferTitle => 'Everlore speaks more languages';
+
+  @override
+  String get appLanguageOfferBody =>
+      'The app is available in these languages. Pick the one you like; you can change it any time in Profile → Language. Your stories stay as they are.';
 
   @override
   String get storyLanguageOfferQuestion => 'Prefer to play in English?';

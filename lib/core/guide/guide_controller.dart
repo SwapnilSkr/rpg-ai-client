@@ -147,6 +147,16 @@ class GuideController extends ChangeNotifier {
   /// True while the guide is asking whether to silence every remaining tip.
   bool get isAskingSkipAll => _askingSkipAll;
 
+  /// Whether an arc is on screen, about to open, or has only just closed, so
+  /// nothing else opens across it.
+  bool get isBusy =>
+      _flow != null || _pending.isNotEmpty || _inArcGap || _askingSkipAll;
+
+  /// Set by the UI: true while a sheet the app opened by itself is up. Such a
+  /// sheet can land before this surface has laid out its anchors, when
+  /// `isCovered` has nothing to measure yet.
+  bool Function() isSheetUp = () => false;
+
   GuideBeat? get currentBeat {
     final flow = _flow;
     if (flow == null || _index < 0 || _index >= flow.beats.length) return null;
@@ -280,7 +290,7 @@ class GuideController extends ChangeNotifier {
     // The surface is there but something is over it — the protagonist sheet on
     // a first play, a dialog, a menu. Hold the arc rather than talking across
     // it; `_onSurfaceChanged` brings it back when the way is clear.
-    if (GuideAnchorRegistry.instance.isCovered(flow.anchorIds)) {
+    if (isSheetUp() || GuideAnchorRegistry.instance.isCovered(flow.anchorIds)) {
       _held[flow.id] = flow;
       return false;
     }
@@ -399,6 +409,9 @@ class GuideController extends ChangeNotifier {
 
   /// Retry anything held back once the surface over it clears.
   void _onSurfaceChanged() => _retryHeld();
+
+  /// The sheet [isSheetUp] spoke of has closed.
+  void sheetClosed() => _retryHeld();
 
   /// Re-offer every arc that came due at a bad moment.
   ///

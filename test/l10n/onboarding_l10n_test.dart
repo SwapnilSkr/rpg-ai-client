@@ -250,7 +250,7 @@ void main() {
       );
       expect(
         en.onboardingLanguageHint,
-        'By the way, stories and the app can be in your language too. Change it in Profile → Language.',
+        'By the way, the app and your stories come in several languages. You can change them in Profile → Language.',
       );
       expect(en.onboardingName, 'First, what should I call you?');
       expect(en.onboardingInterests, 'What pulls you in? Pick up to five.');
@@ -645,6 +645,7 @@ void main() {
     test('returns null when switch is off', () {
       expect(
         noaLanguageLine(
+          l10n: lookupAppLocalizations(const Locale('pt')),
           visible: false,
           phone: 'pt',
           serverCodes: const ['pt', 'es'],
@@ -656,6 +657,7 @@ void main() {
     test('returns null for unsupported phone languages (fr, en)', () {
       expect(
         noaLanguageLine(
+          l10n: lookupAppLocalizations(const Locale('en')),
           visible: true,
           phone: 'fr',
           serverCodes: const ['pt', 'es', 'fr'],
@@ -664,6 +666,7 @@ void main() {
       );
       expect(
         noaLanguageLine(
+          l10n: lookupAppLocalizations(const Locale('en')),
           visible: true,
           phone: 'en',
           serverCodes: const ['en', 'pt', 'es'],
@@ -675,6 +678,7 @@ void main() {
     test('returns null when phone is pt but server list is empty', () {
       expect(
         noaLanguageLine(
+          l10n: lookupAppLocalizations(const Locale('pt')),
           visible: true,
           phone: 'pt',
           serverCodes: const [],
@@ -686,19 +690,21 @@ void main() {
     test('returns Portuguese and Spanish lines when all three hold', () {
       expect(
         noaLanguageLine(
+          l10n: lookupAppLocalizations(const Locale('pt')),
           visible: true,
           phone: 'pt',
           serverCodes: const ['pt', 'es'],
         ),
-        'Aliás, as histórias e o app também podem ser em português. É só mudar em Perfil → Idioma.',
+        'Aliás, o app e as histórias estão disponíveis em vários idiomas. É só mudar em Perfil → Idioma.',
       );
       expect(
         noaLanguageLine(
+          l10n: lookupAppLocalizations(const Locale('es')),
           visible: true,
           phone: 'es',
           serverCodes: const ['pt', 'es'],
         ),
-        'Por cierto, las historias y la app también pueden estar en español. Puedes cambiarlo en Perfil → Idioma.',
+        'Por cierto, la app y las historias están disponibles en varios idiomas. Puedes cambiarlo en Perfil → Idioma.',
       );
     });
 
