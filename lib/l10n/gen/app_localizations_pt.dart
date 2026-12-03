@@ -4019,6 +4019,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get forgeFlagKindTextShort => 'texto';
 
   @override
+  String get forgeFlagYes => 'sim';
+
+  @override
+  String get forgeFlagNo => 'não';
+
+  @override
   String forgeFlagMeta(String type, String value) {
     return '$type · padrão: $value';
   }
@@ -5178,7 +5184,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get membershipPromoArtDesc =>
-      'Capas e rascunhos de história não gastam tinta.';
+      'Capas e rascunhos de história não gastam Tinta.';
 
   @override
   String get membershipPromoFootnote =>
@@ -5244,7 +5250,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String membershipBalanceSubtitle(String tier) {
-    return '$tier · Turnos comuns custam 1 de Tinta. Um turno que falha nunca consome tinta.';
+    return '$tier · Turnos comuns custam 1 de Tinta. Um turno que falha nunca consome Tinta.';
   }
 
   @override
@@ -5950,4 +5956,344 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get errorVerifyUnavailable =>
       'Não conseguimos enviar nem verificar códigos agora. Tente de novo em instantes.';
+
+  @override
+  String get groupErrorAddTitle => 'Adicione um título.';
+
+  @override
+  String get groupErrorAddSetting => 'Diga onde estão.';
+
+  @override
+  String get groupErrorAddName => 'Adicione um nome.';
+
+  @override
+  String get groupErrorAddLook => 'Descreva a aparência.';
+
+  @override
+  String get groupErrorAddPersonality => 'Adicione uma personalidade.';
+
+  @override
+  String get groupErrorAddKnowsYou => 'Diga como vocês se conhecem.';
+
+  @override
+  String groupErrorTooLong(int count) {
+    return 'Use menos de $count caracteres.';
+  }
+
+  @override
+  String groupErrorPeopleCount(int min, int max) {
+    return 'Um grupo precisa de $min a $max pessoas.';
+  }
+
+  @override
+  String get groupErrorAgeRange =>
+      'A idade deve ser um número inteiro de 18 a 99.';
+
+  @override
+  String get groupErrorAgeMinimum => 'A idade mínima é 18 anos.';
+
+  @override
+  String get groupErrorAddText => 'Escreva algo aqui.';
+
+  @override
+  String get groupErrorOneShortLine =>
+      'Use uma única linha de até 120 caracteres.';
+
+  @override
+  String get groupErrorOneLine => 'Use uma única linha.';
+
+  @override
+  String get groupErrorNameCharacters =>
+      'Nomes não podem ter : * ou @, nem começar ou terminar com espaço.';
+
+  @override
+  String get groupErrorAddVoiceLine => 'Adicione pelo menos uma fala.';
+
+  @override
+  String get groupErrorVoiceLinesMax => 'Use no máximo 8 falas.';
+
+  @override
+  String get groupErrorFirstMessages =>
+      'Cada pessoa precisa de exatamente 3 primeiras mensagens.';
+
+  @override
+  String get groupErrorAddTopic => 'Adicione pelo menos um assunto.';
+
+  @override
+  String get groupErrorAddOpening =>
+      'Adicione pelo menos uma fala de abertura.';
+
+  @override
+  String get groupErrorOpeningName =>
+      'Esta fala precisa ser de alguém do grupo.';
+
+  @override
+  String get groupErrorCheckLines =>
+      'Algumas falas deste grupo não podem ser salvas. Revise cada parte e tente de novo.';
+
+  @override
+  String get groupFaceSlow =>
+      'Está demorando mais que o normal. Tente de novo daqui a pouco.';
+
+  @override
+  String get errorTryInAMoment => 'Tente de novo em instantes.';
+
+  @override
+  String get mediaVideoResting => 'As visões descansam até amanhã.';
+
+  @override
+  String get mediaRequestResting => 'Seu pedido espera até amanhã.';
+
+  @override
+  String storyDateDay(int day) {
+    return 'Dia $day';
+  }
+
+  @override
+  String storyDateDayOfMonth(int day, String month) {
+    return 'Dia $day de $month';
+  }
+
+  @override
+  String storyDateMonth(String month) {
+    return '$month';
+  }
+
+  @override
+  String storyDateYear(int year) {
+    return 'Ano $year';
+  }
+
+  @override
+  String get tomeCalendarFallback => 'Calendário';
+
+  @override
+  String get tomeTimelineFallback => 'Linha do tempo';
+
+  @override
+  String get tomePlaceUnnamedFallback => 'Um lugar sem nome';
+
+  @override
+  String get tomePlaceFallback => 'Este lugar';
+
+  @override
+  String get chronicleErrorLoad => 'Não foi possível carregar esta crônica.';
+
+  @override
+  String get chronicleErrorLoadMemories =>
+      'Não foi possível carregar estas memórias.';
+
+  @override
+  String get chronicleErrorSaveMemory =>
+      'Não foi possível salvar essa memória.';
+
+  @override
+  String get chronicleErrorDeleteMemory =>
+      'Não foi possível apagar essa memória.';
+
+  @override
+  String get chronicleErrorSaveChange =>
+      'Não foi possível salvar essa mudança.';
+
+  @override
+  String get chronicleErrorLoadCalendar =>
+      'Não foi possível carregar o calendário.';
+
+  @override
+  String get chronicleErrorSwitchTimeline =>
+      'Não foi possível trocar de linha do tempo.';
+
+  @override
+  String get chronicleErrorLoadPlaces =>
+      'Não foi possível carregar os lugares.';
+
+  @override
+  String get chronicleErrorLoadBonds => 'Não foi possível carregar os laços.';
+
+  @override
+  String get chronicleErrorLoadThreads => 'Não foi possível carregar os fios.';
+
+  @override
+  String get chronicleErrorLoadRecap => 'Não foi possível carregar o resumo.';
+
+  @override
+  String countryName(String iso) {
+    String _temp0 = intl.Intl.selectLogic(iso, {
+      'AF': 'Afeganistão',
+      'AL': 'Albânia',
+      'DZ': 'Argélia',
+      'AD': 'Andorra',
+      'AO': 'Angola',
+      'AR': 'Argentina',
+      'AM': 'Armênia',
+      'AU': 'Austrália',
+      'AT': 'Áustria',
+      'AZ': 'Azerbaijão',
+      'BS': 'Bahamas',
+      'BH': 'Barein',
+      'BD': 'Bangladesh',
+      'BB': 'Barbados',
+      'BY': 'Bielorrússia',
+      'BE': 'Bélgica',
+      'BZ': 'Belize',
+      'BJ': 'Benin',
+      'BT': 'Butão',
+      'BO': 'Bolívia',
+      'BA': 'Bósnia e Herzegovina',
+      'BW': 'Botsuana',
+      'BR': 'Brasil',
+      'BN': 'Brunei',
+      'BG': 'Bulgária',
+      'BF': 'Burquina Faso',
+      'BI': 'Burundi',
+      'KH': 'Camboja',
+      'CM': 'Camarões',
+      'CA': 'Canadá',
+      'CV': 'Cabo Verde',
+      'CF': 'República Centro-Africana',
+      'TD': 'Chade',
+      'CL': 'Chile',
+      'CN': 'China',
+      'CO': 'Colômbia',
+      'KM': 'Comores',
+      'CD': 'República Democrática do Congo',
+      'CG': 'República do Congo',
+      'CR': 'Costa Rica',
+      'CI': 'Costa do Marfim',
+      'HR': 'Croácia',
+      'CU': 'Cuba',
+      'CY': 'Chipre',
+      'CZ': 'Tchéquia',
+      'DK': 'Dinamarca',
+      'DJ': 'Djibuti',
+      'DO': 'República Dominicana',
+      'EC': 'Equador',
+      'EG': 'Egito',
+      'SV': 'El Salvador',
+      'EE': 'Estônia',
+      'SZ': 'Essuatíni',
+      'ET': 'Etiópia',
+      'FJ': 'Fiji',
+      'FI': 'Finlândia',
+      'FR': 'França',
+      'GA': 'Gabão',
+      'GM': 'Gâmbia',
+      'GE': 'Geórgia',
+      'DE': 'Alemanha',
+      'GH': 'Gana',
+      'GR': 'Grécia',
+      'GT': 'Guatemala',
+      'GN': 'Guiné',
+      'GY': 'Guiana',
+      'HT': 'Haiti',
+      'HN': 'Honduras',
+      'HK': 'Hong Kong',
+      'HU': 'Hungria',
+      'IS': 'Islândia',
+      'IN': 'Índia',
+      'ID': 'Indonésia',
+      'IR': 'Irã',
+      'IQ': 'Iraque',
+      'IE': 'Irlanda',
+      'IL': 'Israel',
+      'IT': 'Itália',
+      'JM': 'Jamaica',
+      'JP': 'Japão',
+      'JO': 'Jordânia',
+      'KZ': 'Cazaquistão',
+      'KE': 'Quênia',
+      'XK': 'Kosovo',
+      'KW': 'Kuwait',
+      'KG': 'Quirguistão',
+      'LA': 'Laos',
+      'LV': 'Letônia',
+      'LB': 'Líbano',
+      'LS': 'Lesoto',
+      'LR': 'Libéria',
+      'LY': 'Líbia',
+      'LI': 'Liechtenstein',
+      'LT': 'Lituânia',
+      'LU': 'Luxemburgo',
+      'MO': 'Macau',
+      'MG': 'Madagascar',
+      'MW': 'Malaui',
+      'MY': 'Malásia',
+      'MV': 'Maldivas',
+      'ML': 'Mali',
+      'MT': 'Malta',
+      'MR': 'Mauritânia',
+      'MU': 'Maurício',
+      'MX': 'México',
+      'MD': 'Moldávia',
+      'MC': 'Mônaco',
+      'MN': 'Mongólia',
+      'ME': 'Montenegro',
+      'MA': 'Marrocos',
+      'MZ': 'Moçambique',
+      'MM': 'Mianmar (Birmânia)',
+      'NA': 'Namíbia',
+      'NP': 'Nepal',
+      'NL': 'Países Baixos',
+      'NZ': 'Nova Zelândia',
+      'NI': 'Nicarágua',
+      'NE': 'Níger',
+      'NG': 'Nigéria',
+      'MK': 'Macedônia do Norte',
+      'NO': 'Noruega',
+      'OM': 'Omã',
+      'PK': 'Paquistão',
+      'PS': 'Territórios palestinos',
+      'PA': 'Panamá',
+      'PG': 'Papua-Nova Guiné',
+      'PY': 'Paraguai',
+      'PE': 'Peru',
+      'PH': 'Filipinas',
+      'PL': 'Polônia',
+      'PT': 'Portugal',
+      'PR': 'Porto Rico',
+      'QA': 'Catar',
+      'RO': 'Romênia',
+      'RU': 'Rússia',
+      'RW': 'Ruanda',
+      'SA': 'Arábia Saudita',
+      'SN': 'Senegal',
+      'RS': 'Sérvia',
+      'SG': 'Singapura',
+      'SK': 'Eslováquia',
+      'SI': 'Eslovênia',
+      'SO': 'Somália',
+      'ZA': 'África do Sul',
+      'KR': 'Coreia do Sul',
+      'SS': 'Sudão do Sul',
+      'ES': 'Espanha',
+      'LK': 'Sri Lanka',
+      'SD': 'Sudão',
+      'SE': 'Suécia',
+      'CH': 'Suíça',
+      'SY': 'Síria',
+      'TW': 'Taiwan',
+      'TJ': 'Tadjiquistão',
+      'TZ': 'Tanzânia',
+      'TH': 'Tailândia',
+      'TG': 'Togo',
+      'TT': 'Trinidad e Tobago',
+      'TN': 'Tunísia',
+      'TR': 'Turquia',
+      'TM': 'Turcomenistão',
+      'UG': 'Uganda',
+      'UA': 'Ucrânia',
+      'AE': 'Emirados Árabes Unidos',
+      'GB': 'Reino Unido',
+      'US': 'Estados Unidos',
+      'UY': 'Uruguai',
+      'UZ': 'Uzbequistão',
+      'VE': 'Venezuela',
+      'VN': 'Vietnã',
+      'YE': 'Iêmen',
+      'ZM': 'Zâmbia',
+      'ZW': 'Zimbábue',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 }

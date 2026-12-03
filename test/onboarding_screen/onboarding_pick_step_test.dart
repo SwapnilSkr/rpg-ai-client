@@ -8,6 +8,7 @@ import 'package:everlore/screens/onboarding_pick_step.dart';
 import 'package:everlore/shared/media/cover_warmer.dart';
 import 'package:everlore/shared/models/world_template.dart';
 import 'package:everlore/shared/widgets/everlore_network_image.dart';
+import 'package:everlore/l10n/gen/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -160,6 +161,44 @@ void main() {
         reveal.dispose();
       },
     );
+
+    testWidgets("a card's corner label is in the app's language", (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final choices = StarterChoices(
+        warmer: (urls, {timeout = coverWarmTimeout}) async {},
+        loader: ({count = 4, exclude = const []}) async => [
+          for (final (i, genre) in ['cozy', 'horror', 'modern', 'epic'].indexed)
+            _template(i, title: 'World $i', genre: genre),
+        ],
+      );
+      await choices.load();
+      final reveal = PickReveal(choices)..start();
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('es'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: EverloreTheme.dark,
+          home: Scaffold(
+            body: OnboardingPickStep(
+              choices: choices,
+              reveal: reveal,
+              onPick: (_) {},
+            ),
+          ),
+        ),
+      );
+      await _settle(tester);
+      for (final label in ['ACOGEDOR', 'TERROR', 'MODERNO', 'ÉPICO']) {
+        expect(find.text(label), findsOneWidget);
+      }
+      expect(find.text('COZY'), findsNothing);
+      reveal.dispose();
+    });
 
     testWidgets(
       'while loading no card shows, then all four appear in the same frame (assert 4 cards at once, never 1-3)',

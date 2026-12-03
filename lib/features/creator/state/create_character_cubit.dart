@@ -214,7 +214,10 @@ class CreateCharacterCubit extends Cubit<CreateCharacterState> {
     if (prompt.isEmpty) return;
     emit(state.copyWith(isImageBusy: true, clearImageError: true));
     try {
-      final url = await CreatorRepository.generateImage(prompt);
+      final url = await CreatorRepository.generateImage(
+        prompt,
+        narrativeStyle: state.narrativeStyle,
+      );
       emit(state.copyWith(imageUrl: url, isImageBusy: false));
     } catch (e) {
       emit(state.copyWith(isImageBusy: false, imageError: _imageErr(e)));

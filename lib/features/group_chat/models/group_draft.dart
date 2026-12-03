@@ -7,6 +7,8 @@
 /// server adds later is never dropped by an edit (§6a).
 library;
 
+import '../../../core/l10n/l10n.dart';
+
 /// The four authored starting bonds, in plain words for the picker. The model
 /// never returns one; the player chooses from these.
 enum GroupCloseness {
@@ -67,41 +69,48 @@ class GroupForm {
   /// Field errors keyed by path (`title`, `people.1.age`, ...); empty when the
   /// form may be sent. Messages are written for the player.
   Map<String, String> validate() {
+    final l10n = appL10n();
     final errors = <String, String>{};
-    _length(errors, 'title', title, titleMax, 'a title');
-    _length(errors, 'setting', setting, settingMax, 'where they are');
+    _length(errors, 'title', title, titleMax, l10n.groupErrorAddTitle);
+    _length(errors, 'setting', setting, settingMax, l10n.groupErrorAddSetting);
     if (people.length < minPeople || people.length > maxPeople) {
-      errors['people'] = 'A group needs $minPeople to $maxPeople people.';
+      errors['people'] = l10n.groupErrorPeopleCount(minPeople, maxPeople);
     }
     final seen = <String, List<int>>{};
     for (var i = 0; i < people.length; i++) {
       final p = people[i];
       final at = 'people.$i';
-      _length(errors, '$at.name', p.name, GroupFormPerson.nameMax, 'a name');
+      _length(
+        errors,
+        '$at.name',
+        p.name,
+        GroupFormPerson.nameMax,
+        l10n.groupErrorAddName,
+      );
       final age = p.age;
       if (age == null || age < 18 || age > 99) {
-        errors['$at.age'] = 'Age must be a whole number from 18 to 99.';
+        errors['$at.age'] = l10n.groupErrorAgeRange;
       }
       _length(
         errors,
         '$at.look',
         p.look,
         GroupFormPerson.lookMax,
-        'how they look',
+        l10n.groupErrorAddLook,
       );
       _length(
         errors,
         '$at.personality',
         p.personality,
         GroupFormPerson.personalityMax,
-        'a personality',
+        l10n.groupErrorAddPersonality,
       );
       _length(
         errors,
         '$at.knowsPlayer',
         p.knowsPlayer,
         GroupFormPerson.knowsPlayerMax,
-        'how they know you',
+        l10n.groupErrorAddKnowsYou,
       );
       final name = p.name.trim().toLowerCase();
       if (name.isNotEmpty) seen.putIfAbsent(name, () => []).add(i);
@@ -109,7 +118,7 @@ class GroupForm {
     for (final same in seen.values) {
       if (same.length < 2) continue;
       for (final i in same) {
-        errors['people.$i.name'] = 'Each person needs a different name.';
+        errors['people.$i.name'] = l10n.errorNamesMustDiffer;
       }
     }
     return errors;
@@ -120,13 +129,13 @@ class GroupForm {
     String path,
     String value,
     int max,
-    String what,
+    String addText,
   ) {
     final length = value.trim().length;
     if (length == 0) {
-      errors[path] = 'Add $what.';
+      errors[path] = addText;
     } else if (length > max) {
-      errors[path] = 'Keep this under $max characters.';
+      errors[path] = appL10n().groupErrorTooLong(max);
     }
   }
 }
@@ -564,8 +573,9 @@ class GroupDraft {
   /// means it may be sent. Messages are written for the player.
   Map<String, String> validate() {
     final errors = <String, String>{};
-    const addText = 'Add something here.';
-    const oneLine = 'Keep this to one line of 120 characters or fewer.';
+    final l10n = appL10n();
+    final addText = l10n.groupErrorAddText;
+    final oneLine = l10n.groupErrorOneShortLine;
 
     // A written line: present, one line, at most 120 characters.
     void written(String path, String? value) {
@@ -581,9 +591,9 @@ class GroupDraft {
       if (value == null || value.trim().isEmpty) errors[path] = addText;
     }
 
-    if (title.trim().isEmpty) errors['title'] = 'Add a title.';
+    if (title.trim().isEmpty) errors['title'] = l10n.groupErrorAddTitle;
     if (cast.length < 2 || cast.length > 6) {
-      errors['seed_cast'] = 'A group needs 2 to 6 people.';
+      errors['seed_cast'] = l10n.groupErrorPeopleCount(2, 6);
     }
     final names = <String, int>{};
     for (var i = 0; i < cast.length; i++) {
@@ -591,20 +601,18 @@ class GroupDraft {
       final at = 'seed_cast.$i';
       final key = p.name.trim().toLowerCase();
       if (key.isEmpty) {
-        errors['$at.name'] = 'Add a name.';
+        errors['$at.name'] = l10n.groupErrorAddName;
       } else if (names.containsKey(key)) {
-        errors['$at.name'] = 'Each person needs a different name.';
-        errors['seed_cast.${names[key]}.name'] =
-            'Each person needs a different name.';
+        errors['$at.name'] = l10n.errorNamesMustDiffer;
+        errors['seed_cast.${names[key]}.name'] = l10n.errorNamesMustDiffer;
       } else {
         names[key] = i;
       }
       if (key.isNotEmpty &&
           (p.name != p.name.trim() || p.name.contains(RegExp(r'[:\r\n*@]')))) {
-        errors['$at.name'] =
-            "Names can't contain : * or @, or start or end with a space.";
+        errors['$at.name'] = l10n.groupErrorNameCharacters;
       }
-      if (p.age < 18) errors['$at.group.age'] = 'Age must be 18 or over.';
+      if (p.age < 18) errors['$at.group.age'] = l10n.groupErrorAgeMinimum;
       text('$at.group.speech', p.speech);
       text('$at.group.wants', p.wants);
       if (isNsfwCapable || p.intimacy.isNotEmpty) {
@@ -612,23 +620,22 @@ class GroupDraft {
       }
       if (isNsfwCapable || p.voice.isNotEmpty) {
         if (p.voice.isEmpty) {
-          errors['$at.group.voice'] = 'Add at least one line.';
+          errors['$at.group.voice'] = l10n.groupErrorAddVoiceLine;
         } else if (p.voice.length > 8) {
-          errors['$at.group.voice'] = 'Keep this to 8 lines or fewer.';
+          errors['$at.group.voice'] = l10n.groupErrorVoiceLinesMax;
         }
         for (var j = 0; j < p.voice.length; j++) {
           final line = p.voice[j];
           if (line.trim().isEmpty) {
             errors['$at.group.voice.$j'] = addText;
           } else if (line.contains(RegExp(r'[\r\n]'))) {
-            errors['$at.group.voice.$j'] = 'Keep this to one line.';
+            errors['$at.group.voice.$j'] = l10n.groupErrorOneLine;
           }
         }
       }
       if (p.firstTexts.isNotEmpty) {
         if (p.firstTexts.length != 3) {
-          errors['$at.first_texts'] =
-              'Each person needs exactly 3 first messages.';
+          errors['$at.first_texts'] = l10n.groupErrorFirstMessages;
         }
         for (var j = 0; j < p.firstTexts.length; j++) {
           written('$at.first_texts.$j', p.firstTexts[j]);
@@ -640,18 +647,17 @@ class GroupDraft {
         }
       }
     }
-    if (topics.isEmpty) errors['topics'] = 'Add at least one topic.';
+    if (topics.isEmpty) errors['topics'] = l10n.groupErrorAddTopic;
     for (var i = 0; i < topics.length; i++) {
       text('topics.$i', topics[i]);
     }
     if (openingLines.isEmpty) {
-      errors['opening_lines'] = 'Add at least one opening line.';
+      errors['opening_lines'] = l10n.groupErrorAddOpening;
     }
     for (var i = 0; i < openingLines.length; i++) {
       final line = openingLines[i];
       if (!names.containsKey(line.name.trim().toLowerCase())) {
-        errors['opening_lines.$i.name'] =
-            'This line has to name someone in the group.';
+        errors['opening_lines.$i.name'] = l10n.groupErrorOpeningName;
       }
       text('opening_lines.$i.text', line.text);
     }

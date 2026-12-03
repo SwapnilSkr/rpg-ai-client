@@ -5022,6 +5022,14 @@
   "@forgeFlagKindTextShort": {
     "description": "Short type label for string flag."
   },
+  "forgeFlagYes": "yes",
+  "@forgeFlagYes": {
+    "description": "The starting value of a yes/no remembered thing, inside forgeFlagMeta."
+  },
+  "forgeFlagNo": "no",
+  "@forgeFlagNo": {
+    "description": "The starting value of a yes/no remembered thing, inside forgeFlagMeta."
+  },
   "forgeFlagMeta": "{type} · default: {value}",
   "@forgeFlagMeta": {
     "description": "Metadata line under a flag name showing its type and default value.",
@@ -7029,5 +7037,222 @@
   "errorVerifyUnavailable": "We couldn't send or check codes just now. Try again in a moment.",
   "@errorVerifyUnavailable": {
     "description": "Player-facing copy for a server refusal code."
+  },
+  "groupErrorAddTitle": "Add a title.",
+  "@groupErrorAddTitle": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddSetting": "Add where they are.",
+  "@groupErrorAddSetting": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddName": "Add a name.",
+  "@groupErrorAddName": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddLook": "Add how they look.",
+  "@groupErrorAddLook": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddPersonality": "Add a personality.",
+  "@groupErrorAddPersonality": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddKnowsYou": "Add how they know you.",
+  "@groupErrorAddKnowsYou": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorTooLong": "Keep this under {count} characters.",
+  "@groupErrorTooLong": {
+    "description": "Player-facing copy.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupErrorPeopleCount": "A group needs {min} to {max} people.",
+  "@groupErrorPeopleCount": {
+    "description": "Player-facing copy.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "groupErrorAgeRange": "Age must be a whole number from 18 to 99.",
+  "@groupErrorAgeRange": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAgeMinimum": "Age must be 18 or over.",
+  "@groupErrorAgeMinimum": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddText": "Add something here.",
+  "@groupErrorAddText": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorOneShortLine": "Keep this to one line of 120 characters or fewer.",
+  "@groupErrorOneShortLine": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorOneLine": "Keep this to one line.",
+  "@groupErrorOneLine": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorNameCharacters": "Names can't contain : * or @, or start or end with a space.",
+  "@groupErrorNameCharacters": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddVoiceLine": "Add at least one line.",
+  "@groupErrorAddVoiceLine": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorVoiceLinesMax": "Keep this to 8 lines or fewer.",
+  "@groupErrorVoiceLinesMax": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorFirstMessages": "Each person needs exactly 3 first messages.",
+  "@groupErrorFirstMessages": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddTopic": "Add at least one topic.",
+  "@groupErrorAddTopic": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorAddOpening": "Add at least one opening line.",
+  "@groupErrorAddOpening": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorOpeningName": "This line has to name someone in the group.",
+  "@groupErrorOpeningName": {
+    "description": "Player-facing copy."
+  },
+  "groupErrorCheckLines": "Some lines in this group can't be saved. Check each part and try again.",
+  "@groupErrorCheckLines": {
+    "description": "Player-facing copy."
+  },
+  "groupFaceSlow": "This is taking longer than usual. Try again in a while.",
+  "@groupFaceSlow": {
+    "description": "Player-facing copy."
+  },
+  "errorTryInAMoment": "Try again in a moment.",
+  "@errorTryInAMoment": {
+    "description": "Player-facing copy."
+  },
+  "mediaVideoResting": "The visions rest until tomorrow.",
+  "@mediaVideoResting": {
+    "description": "Player-facing copy."
+  },
+  "mediaRequestResting": "The requested media waits until tomorrow.",
+  "@mediaRequestResting": {
+    "description": "Player-facing copy."
+  },
+  "storyDateDay": "Day {day}",
+  "@storyDateDay": {
+    "description": "Player-facing copy.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "storyDateDayOfMonth": "Day {day} of {month}",
+  "@storyDateDayOfMonth": {
+    "description": "Player-facing copy.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "storyDateMonth": "of {month}",
+  "@storyDateMonth": {
+    "description": "Player-facing copy.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "storyDateYear": "Year {year}",
+  "@storyDateYear": {
+    "description": "Player-facing copy.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "tomeCalendarFallback": "Calendar",
+  "@tomeCalendarFallback": {
+    "description": "Player-facing copy."
+  },
+  "tomeTimelineFallback": "Timeline",
+  "@tomeTimelineFallback": {
+    "description": "Player-facing copy."
+  },
+  "tomePlaceUnnamedFallback": "An unnamed place",
+  "@tomePlaceUnnamedFallback": {
+    "description": "Player-facing copy."
+  },
+  "tomePlaceFallback": "This place",
+  "@tomePlaceFallback": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoad": "Could not load this chronicle.",
+  "@chronicleErrorLoad": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoadMemories": "Could not load these memories.",
+  "@chronicleErrorLoadMemories": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorSaveMemory": "Could not save that memory.",
+  "@chronicleErrorSaveMemory": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorDeleteMemory": "Could not delete that memory.",
+  "@chronicleErrorDeleteMemory": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorSaveChange": "Could not save that change.",
+  "@chronicleErrorSaveChange": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoadCalendar": "Could not load the calendar.",
+  "@chronicleErrorLoadCalendar": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorSwitchTimeline": "Could not switch timeline.",
+  "@chronicleErrorSwitchTimeline": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoadPlaces": "Could not load places.",
+  "@chronicleErrorLoadPlaces": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoadBonds": "Could not load bonds.",
+  "@chronicleErrorLoadBonds": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoadThreads": "Could not load threads.",
+  "@chronicleErrorLoadThreads": {
+    "description": "Player-facing copy."
+  },
+  "chronicleErrorLoadRecap": "Could not load the recap.",
+  "@chronicleErrorLoadRecap": {
+    "description": "Player-facing copy."
+  },
+  "countryName": "{iso, select, other{}}",
+  "@countryName": {
+    "description": "A country by its ISO 3166 code, from CLDR. Empty means the English name on kDialCodes, so English lists none.",
+    "placeholders": {"iso": {"type": "String"}}
   }
 }

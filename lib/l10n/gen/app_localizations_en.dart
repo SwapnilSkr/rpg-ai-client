@@ -3959,6 +3959,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgeFlagKindTextShort => 'text';
 
   @override
+  String get forgeFlagYes => 'yes';
+
+  @override
+  String get forgeFlagNo => 'no';
+
+  @override
   String forgeFlagMeta(String type, String value) {
     return '$type · default: $value';
   }
@@ -5866,4 +5872,160 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorVerifyUnavailable =>
       'We couldn\'t send or check codes just now. Try again in a moment.';
+
+  @override
+  String get groupErrorAddTitle => 'Add a title.';
+
+  @override
+  String get groupErrorAddSetting => 'Add where they are.';
+
+  @override
+  String get groupErrorAddName => 'Add a name.';
+
+  @override
+  String get groupErrorAddLook => 'Add how they look.';
+
+  @override
+  String get groupErrorAddPersonality => 'Add a personality.';
+
+  @override
+  String get groupErrorAddKnowsYou => 'Add how they know you.';
+
+  @override
+  String groupErrorTooLong(int count) {
+    return 'Keep this under $count characters.';
+  }
+
+  @override
+  String groupErrorPeopleCount(int min, int max) {
+    return 'A group needs $min to $max people.';
+  }
+
+  @override
+  String get groupErrorAgeRange => 'Age must be a whole number from 18 to 99.';
+
+  @override
+  String get groupErrorAgeMinimum => 'Age must be 18 or over.';
+
+  @override
+  String get groupErrorAddText => 'Add something here.';
+
+  @override
+  String get groupErrorOneShortLine =>
+      'Keep this to one line of 120 characters or fewer.';
+
+  @override
+  String get groupErrorOneLine => 'Keep this to one line.';
+
+  @override
+  String get groupErrorNameCharacters =>
+      'Names can\'t contain : * or @, or start or end with a space.';
+
+  @override
+  String get groupErrorAddVoiceLine => 'Add at least one line.';
+
+  @override
+  String get groupErrorVoiceLinesMax => 'Keep this to 8 lines or fewer.';
+
+  @override
+  String get groupErrorFirstMessages =>
+      'Each person needs exactly 3 first messages.';
+
+  @override
+  String get groupErrorAddTopic => 'Add at least one topic.';
+
+  @override
+  String get groupErrorAddOpening => 'Add at least one opening line.';
+
+  @override
+  String get groupErrorOpeningName =>
+      'This line has to name someone in the group.';
+
+  @override
+  String get groupErrorCheckLines =>
+      'Some lines in this group can\'t be saved. Check each part and try again.';
+
+  @override
+  String get groupFaceSlow =>
+      'This is taking longer than usual. Try again in a while.';
+
+  @override
+  String get errorTryInAMoment => 'Try again in a moment.';
+
+  @override
+  String get mediaVideoResting => 'The visions rest until tomorrow.';
+
+  @override
+  String get mediaRequestResting => 'The requested media waits until tomorrow.';
+
+  @override
+  String storyDateDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String storyDateDayOfMonth(int day, String month) {
+    return 'Day $day of $month';
+  }
+
+  @override
+  String storyDateMonth(String month) {
+    return 'of $month';
+  }
+
+  @override
+  String storyDateYear(int year) {
+    return 'Year $year';
+  }
+
+  @override
+  String get tomeCalendarFallback => 'Calendar';
+
+  @override
+  String get tomeTimelineFallback => 'Timeline';
+
+  @override
+  String get tomePlaceUnnamedFallback => 'An unnamed place';
+
+  @override
+  String get tomePlaceFallback => 'This place';
+
+  @override
+  String get chronicleErrorLoad => 'Could not load this chronicle.';
+
+  @override
+  String get chronicleErrorLoadMemories => 'Could not load these memories.';
+
+  @override
+  String get chronicleErrorSaveMemory => 'Could not save that memory.';
+
+  @override
+  String get chronicleErrorDeleteMemory => 'Could not delete that memory.';
+
+  @override
+  String get chronicleErrorSaveChange => 'Could not save that change.';
+
+  @override
+  String get chronicleErrorLoadCalendar => 'Could not load the calendar.';
+
+  @override
+  String get chronicleErrorSwitchTimeline => 'Could not switch timeline.';
+
+  @override
+  String get chronicleErrorLoadPlaces => 'Could not load places.';
+
+  @override
+  String get chronicleErrorLoadBonds => 'Could not load bonds.';
+
+  @override
+  String get chronicleErrorLoadThreads => 'Could not load threads.';
+
+  @override
+  String get chronicleErrorLoadRecap => 'Could not load the recap.';
+
+  @override
+  String countryName(String iso) {
+    String _temp0 = intl.Intl.selectLogic(iso, {'other': ''});
+    return '$_temp0';
+  }
 }

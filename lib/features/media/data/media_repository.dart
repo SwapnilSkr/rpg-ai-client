@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../../core/config/env.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/storage/secure_storage.dart';
 import '../../../core/telemetry/telemetry.dart';
 import '../models/media_usage.dart';
@@ -19,10 +20,10 @@ class MediaRestingException implements Exception {
   const MediaRestingException({required this.kind, this.resetsAt = ''});
 
   String get restingCopy => switch (kind) {
-    'voice' => 'Their voices rest until tomorrow.',
-    'picture' => 'The painter rests until tomorrow.',
-    'video' => 'The visions rest until tomorrow.',
-    _ => 'The requested media waits until tomorrow.',
+    'voice' => appL10n().errorVoicesResting,
+    'picture' => appL10n().errorPainterResting,
+    'video' => appL10n().mediaVideoResting,
+    _ => appL10n().mediaRequestResting,
   };
 
   @override
@@ -59,11 +60,7 @@ class MediaRequestResponse {
   final String? url;
   final String? mediaId;
 
-  const MediaRequestResponse({
-    required this.status,
-    this.url,
-    this.mediaId,
-  });
+  const MediaRequestResponse({required this.status, this.url, this.mediaId});
 
   bool get isReady => status == 'ready' && url != null && url!.isNotEmpty;
   bool get isQueued => status == 'queued';
@@ -84,9 +81,9 @@ class MediaRepository {
     http.Client? client,
     String? baseUrl,
     Future<String?> Function()? tokenProvider,
-  })  : _client = client ?? http.Client(),
-        _baseUrl = baseUrl,
-        _tokenProvider = tokenProvider;
+  }) : _client = client ?? http.Client(),
+       _baseUrl = baseUrl,
+       _tokenProvider = tokenProvider;
 
   String get baseUrl => _baseUrl ?? AppConfig.apiBaseUrl;
 

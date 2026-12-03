@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../shared/models/event.dart' show TravelMove;
 
 /// Client mirror of `timeService.listCalendar` — the calendar definitions,
@@ -39,7 +40,7 @@ class StoryCalendar extends Equatable {
 
   factory StoryCalendar.fromJson(Map<String, dynamic> json) => StoryCalendar(
     id: json['id'] as String? ?? '',
-    name: json['name'] as String? ?? 'Calendar',
+    name: json['name'] as String? ?? appL10n().tomeCalendarFallback,
     eras:
         (json['eras'] as List?)?.map((e) => e.toString()).toList() ?? const [],
     months:
@@ -56,22 +57,26 @@ class StoryCalendar extends Equatable {
   /// Render a story-calendar date into a readable in-world label using this
   /// calendar's month/era names. Falls back to whatever partial fields exist.
   String formatDate(StoryDate? date) {
-    if (date == null) return 'Unrecorded time';
+    final l10n = appL10n();
+    if (date == null) return l10n.tomeAlmanacUnrecordedTime;
     if (date.label != null && date.label!.trim().isNotEmpty) return date.label!;
 
-    final parts = <String>[];
-    if (date.day != null) parts.add('Day ${date.day}');
-    if (date.month != null &&
-        date.month! >= 1 &&
-        date.month! <= months.length) {
-      parts.add('of ${months[date.month! - 1].name}');
-    }
+    final day = date.day;
+    final month = date.month;
+    final monthName = month != null && month >= 1 && month <= months.length
+        ? months[month - 1].name
+        : null;
+    final head = switch ((day, monthName)) {
+      (final int d, final String m) => l10n.storyDateDayOfMonth(d, m),
+      (final int d, null) => l10n.storyDateDay(d),
+      (null, final String m) => l10n.storyDateMonth(m),
+      (null, null) => '',
+    };
     final yearEra = <String>[];
-    if (date.year != null) yearEra.add('Year ${date.year}');
+    if (date.year != null) yearEra.add(l10n.storyDateYear(date.year!));
     if (date.era != null && date.era!.trim().isNotEmpty) yearEra.add(date.era!);
-    final head = parts.join(' ');
     final tail = yearEra.join(' ');
-    if (head.isEmpty && tail.isEmpty) return 'Unrecorded time';
+    if (head.isEmpty && tail.isEmpty) return l10n.tomeAlmanacUnrecordedTime;
     if (head.isEmpty) return tail;
     if (tail.isEmpty) return head;
     return '$head, $tail';
@@ -150,7 +155,7 @@ class TimelineBranch extends Equatable {
   factory TimelineBranch.fromJson(Map<String, dynamic> json) => TimelineBranch(
     id: json['id'] as String? ?? '',
     timelineId: json['timeline_id'] as String? ?? 'main',
-    name: json['name'] as String? ?? 'Timeline',
+    name: json['name'] as String? ?? appL10n().tomeTimelineFallback,
     parentTimelineId: json['parent_timeline_id'] as String?,
     forkedAtSequence: (json['forked_at_sequence'] as num?)?.toInt() ?? 0,
     status: json['status'] as String? ?? 'active',

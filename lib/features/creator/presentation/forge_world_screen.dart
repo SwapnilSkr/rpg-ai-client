@@ -1855,7 +1855,7 @@ class _FlagRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  entry.name,
+                  entry.name.replaceAll('_', ' '),
                   style: const TextStyle(
                     color: EverloreTheme.parchment,
                     fontSize: 14,
@@ -1864,7 +1864,11 @@ class _FlagRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  l10n.forgeFlagMeta(typeLabel, '${entry.defaultValue}'),
+                  l10n.forgeFlagMeta(typeLabel, switch (entry.defaultValue) {
+                    true => l10n.forgeFlagYes,
+                    false => l10n.forgeFlagNo,
+                    final value => '$value',
+                  }),
                   style: const TextStyle(
                     color: EverloreTheme.ash,
                     fontSize: 11,
@@ -1917,16 +1921,22 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
   late final TextEditingController _descCtrl;
   late final TextEditingController _defaultCtrl;
   late RealmFlagKind _kind;
+  late bool _defaultBool;
 
   @override
   void initState() {
     super.initState();
     final e = widget.existing;
+    _defaultBool = e?.defaultValue == true;
     _kind = e?.kind ?? RealmFlagKind.boolean;
-    _nameCtrl = TextEditingController(text: e?.name ?? '');
+    _nameCtrl = TextEditingController(
+      text: (e?.name ?? '').replaceAll('_', ' '),
+    );
     _descCtrl = TextEditingController(text: e?.description ?? '');
     _defaultCtrl = TextEditingController(
-      text: e == null ? '' : e.defaultValue.toString(),
+      text: e == null || e.defaultValue is bool
+          ? ''
+          : e.defaultValue.toString(),
     );
   }
 
@@ -1942,8 +1952,7 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
     final raw = _defaultCtrl.text.trim();
     switch (_kind) {
       case RealmFlagKind.boolean:
-        final lower = raw.toLowerCase();
-        return lower == 'true' || lower == '1' || lower == 'yes';
+        return _defaultBool;
       case RealmFlagKind.integer:
         return int.tryParse(raw) ?? 0;
       case RealmFlagKind.string:
@@ -2019,18 +2028,32 @@ class _FlagEditorSheetState extends State<_FlagEditorSheet> {
                 setState(() => _kind = v ?? RealmFlagKind.boolean),
           ),
           const SizedBox(height: 12),
-          TextField(
-            controller: _defaultCtrl,
-            maxLength: 80,
-            style: const TextStyle(color: EverloreTheme.parchment),
-            decoration: InputDecoration(
-              labelText: _kind == RealmFlagKind.boolean
-                  ? l10n.forgeFlagDefaultBoolLabel
-                  : l10n.forgeFlagDefaultLabel,
-              labelStyle: const TextStyle(color: EverloreTheme.ash),
-              counterText: '',
+          // A switch, not a typed word: "sim" and "sí" used to save as no.
+          if (_kind == RealmFlagKind.boolean)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                l10n.forgeFlagDefaultBoolLabel,
+                style: const TextStyle(color: EverloreTheme.ash, fontSize: 14),
+              ),
+              subtitle: Text(
+                _defaultBool ? l10n.forgeFlagYes : l10n.forgeFlagNo,
+                style: const TextStyle(color: EverloreTheme.parchment),
+              ),
+              value: _defaultBool,
+              onChanged: (v) => setState(() => _defaultBool = v),
+            )
+          else
+            TextField(
+              controller: _defaultCtrl,
+              maxLength: 80,
+              style: const TextStyle(color: EverloreTheme.parchment),
+              decoration: InputDecoration(
+                labelText: l10n.forgeFlagDefaultLabel,
+                labelStyle: const TextStyle(color: EverloreTheme.ash),
+                counterText: '',
+              ),
             ),
-          ),
           const SizedBox(height: 12),
           TextField(
             controller: _descCtrl,

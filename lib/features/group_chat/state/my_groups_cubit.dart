@@ -189,6 +189,6 @@ class MyGroupsCubit extends Cubit<MyGroupsState> {
         const {400, 403, 404, 429}.contains(e.statusCode)) {
       return serverErrorText(e, fallback: appL10n().errorTryShortly);
     }
-    return 'Try again in a moment.';
+    return appL10n().errorTryInAMoment;
   }
 }

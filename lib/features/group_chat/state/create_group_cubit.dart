@@ -13,13 +13,10 @@ import 'create_group_state.dart';
 /// editing it, saving, faces, publishing. Every call is injected so tests run
 /// without a network.
 class CreateGroupCubit extends Cubit<CreateGroupState> {
-  static const faceMissingMessage =
-      'Every person needs a face before this group can be shared.';
-  static const faceSlowMessage =
-      'This is taking longer than usual. Try again in a while.';
-  static const retryMessage = 'Try again in a moment.';
-  static const checkMessage =
-      "Some lines in this group can't be saved. Check each part and try again.";
+  static String get faceMissingMessage => appL10n().errorGroupNeedsFaces;
+  static String get faceSlowMessage => appL10n().groupFaceSlow;
+  static String get retryMessage => appL10n().errorTryInAMoment;
+  static String get checkMessage => appL10n().groupErrorCheckLines;
 
   final Future<GroupDraft> Function(GroupForm form) _draftFn;
   final Future<String> Function(GroupDraft draft) _createFn;

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../app/theme/nexus_theme.dart';
 import '../../core/auth/auth_service.dart';
@@ -141,14 +142,14 @@ class EverloreTopBar extends StatelessWidget {
 /// A granted reserve runs to eight digits, and printing it in full would eat
 /// the space the page title needs.
 @visibleForTesting
-String compactInk(int? balance) {
+String compactInk(int? balance, [String locale = 'en']) {
   if (balance == null) return '\u2014';
   final value = balance.abs();
   if (value < 10000) return '$balance';
   if (value < 1000000) return '${(balance / 1000).toStringAsFixed(0)}K';
   final millions = balance / 1000000;
   return millions.abs() < 10
-      ? '${millions.toStringAsFixed(1)}M'
+      ? '${NumberFormat('0.0', locale).format(millions)}M'
       : '${millions.toStringAsFixed(0)}M';
 }
 
@@ -305,7 +306,7 @@ class _InkBalanceChipState extends State<EverloreInkBalanceChip>
                   )
                 else
                   Text(
-                    compactInk(balance),
+                    compactInk(balance, context.l10n.localeName),
                     style: EverloreTheme.ui(
                       size: 13,
                       color: EverloreTheme.parchment,

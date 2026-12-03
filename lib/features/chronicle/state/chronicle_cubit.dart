@@ -12,6 +12,7 @@ import '../data/relationship_ledger.dart';
 import '../data/threads_data.dart';
 import '../data/recap_data.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/l10n/l10n.dart';
 
 enum ChronicleTab {
   recap,
@@ -303,7 +304,7 @@ class ChronicleCubit extends Cubit<ChronicleState> {
         state.copyWith(
           isLoading: false,
           isLoadingMore: false,
-          error: userFacingError(e, fallback: 'Could not load this chronicle.'),
+          error: userFacingError(e, fallback: appL10n().chronicleErrorLoad),
         ),
       );
     }
@@ -371,7 +372,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
         state.copyWith(
           isLoading: false,
           isLoadingMoreMemories: false,
-          error: userFacingError(e, fallback: 'Could not load these memories.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorLoadMemories,
+          ),
         ),
       );
     }
@@ -426,7 +430,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
     } catch (e) {
       emit(
         state.copyWith(
-          error: userFacingError(e, fallback: 'Could not save that memory.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorSaveMemory,
+          ),
         ),
       );
     }
@@ -444,7 +451,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
     } catch (e) {
       emit(
         state.copyWith(
-          error: userFacingError(e, fallback: 'Could not delete that memory.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorDeleteMemory,
+          ),
         ),
       );
     }
@@ -466,7 +476,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
     } catch (e) {
       emit(
         state.copyWith(
-          error: userFacingError(e, fallback: 'Could not save that change.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorSaveChange,
+          ),
         ),
       );
     }
@@ -481,7 +494,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: userFacingError(e, fallback: 'Could not load the calendar.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorLoadCalendar,
+          ),
         ),
       );
     }
@@ -497,7 +513,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
     } catch (e) {
       emit(
         state.copyWith(
-          error: userFacingError(e, fallback: 'Could not switch timeline.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorSwitchTimeline,
+          ),
         ),
       );
     }
@@ -512,7 +531,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: userFacingError(e, fallback: 'Could not load places.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorLoadPlaces,
+          ),
         ),
       );
     }
@@ -527,7 +549,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: userFacingError(e, fallback: 'Could not load bonds.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorLoadBonds,
+          ),
         ),
       );
     }
@@ -542,7 +567,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: userFacingError(e, fallback: 'Could not load threads.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorLoadThreads,
+          ),
         ),
       );
     }
@@ -557,7 +585,10 @@ class ChronicleCubit extends Cubit<ChronicleState> {
       emit(
         state.copyWith(
           isLoading: false,
-          error: userFacingError(e, fallback: 'Could not load the recap.'),
+          error: userFacingError(
+            e,
+            fallback: appL10n().chronicleErrorLoadRecap,
+          ),
         ),
       );
     }

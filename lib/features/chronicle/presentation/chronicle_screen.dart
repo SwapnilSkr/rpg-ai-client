@@ -18,6 +18,7 @@ import 'widgets/echoes_filter_bar.dart';
 import '../../play/presentation/widgets/narrative_bubble.dart';
 import '../../../../app/theme/nexus_theme.dart';
 import '../../../../shared/widgets/everlore_empty_state.dart';
+import '../../../../shared/widgets/everlore_notice.dart';
 import '../../../../shared/widgets/everlore_ring.dart';
 import '../../../../shared/widgets/page_skeletons.dart';
 
@@ -103,7 +104,12 @@ class _ChronicleViewState extends State<_ChronicleView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ChronicleCubit, ChronicleState>(
+    return BlocConsumer<ChronicleCubit, ChronicleState>(
+      // A page that failed to load, or a change that was not kept, says so.
+      listenWhen: (before, after) =>
+          after.error != null && after.error != before.error,
+      listener: (context, state) =>
+          showEverloreNotice(context, state.error!, tone: NoticeTone.error),
       builder: (context, state) {
         return GuideOnEnter(
           // Held back until the scroll has actually unrolled — an empty
@@ -200,9 +206,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(0, 8, 0, 80),
-                child: Center(
-                  child: EverloreRing(size: 22),
-                ),
+                child: Center(child: EverloreRing(size: 22)),
               ),
             )
           else
@@ -288,9 +292,7 @@ class _ChronicleViewState extends State<_ChronicleView> {
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(0, 8, 0, 80),
-                child: Center(
-                  child: EverloreRing(size: 22),
-                ),
+                child: Center(child: EverloreRing(size: 22)),
               ),
             )
           else
@@ -449,7 +451,11 @@ class _ChronicleViewState extends State<_ChronicleView> {
         ),
         content: Text(
           l10n.echoesDeleteDialogBody,
-          style: const TextStyle(color: EverloreTheme.ash, fontSize: 14, height: 1.5),
+          style: const TextStyle(
+            color: EverloreTheme.ash,
+            fontSize: 14,
+            height: 1.5,
+          ),
         ),
         actions: [
           TextButton(

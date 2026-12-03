@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 
 import '../../../app/theme/nexus_theme.dart';
 import '../../../core/l10n/l10n.dart';
@@ -84,7 +85,8 @@ class _BillingScreenState extends State<BillingScreen> {
       _error = null;
     });
     try {
-      _user ??= await AuthService.getCachedUser() ??
+      _user ??=
+          await AuthService.getCachedUser() ??
           await AuthService.getCurrentUser();
       if (widget.wallet == null) {
         final wallet = await BillingRepository.instance.wallet(
@@ -396,19 +398,12 @@ class _BillingScreenState extends State<BillingScreen> {
   }
 }
 
-/// Thousands separators, without pulling in `intl` for one label.
+/// Thousands separators, as the app's language writes them.
 ///
 /// A granted reserve runs to eight digits, and `100000000 Ink` is a figure no
 /// one can read at a glance on the one screen that exists to state it exactly.
-String _grouped(int value) {
-  final digits = value.abs().toString();
-  final buffer = StringBuffer(value < 0 ? '-' : '');
-  for (var i = 0; i < digits.length; i++) {
-    if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
-    buffer.write(digits[i]);
-  }
-  return buffer.toString();
-}
+String _grouped(int value, String locale) =>
+    NumberFormat.decimalPattern(locale).format(value);
 
 String _billingTierLabel(String tier, AppLocalizations l10n) {
   return switch (tier) {
@@ -463,7 +458,7 @@ class _InkBalance extends StatelessWidget {
                         ? l10n.membershipUnlimitedInk
                         : l10n.membershipInkBalance(
                             wallet.balance,
-                            _grouped(wallet.balance),
+                            _grouped(wallet.balance, context.l10n.localeName),
                           ),
                     maxLines: 1,
                     style: EverloreTheme.serifDisplay(
@@ -568,10 +563,7 @@ class _PurchaseCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               busy
-                  ? EverloreRing(
-                      size: 18,
-                      color: accent,
-                    )
+                  ? EverloreRing(size: 18, color: accent)
                   : Text(
                       price ?? '—',
                       style: EverloreTheme.ui(
@@ -615,11 +607,7 @@ class _PromoFeatureRow extends StatelessWidget {
               color: EverloreTheme.goldDim.withValues(alpha: 0.25),
             ),
           ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: EverloreTheme.gold,
-          ),
+          child: Icon(icon, size: 18, color: EverloreTheme.gold),
         ),
         const SizedBox(width: 14),
         Expanded(

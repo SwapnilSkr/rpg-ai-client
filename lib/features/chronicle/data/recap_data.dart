@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import 'relationship_ledger.dart' show RelationshipMeters;
 
 /// Client mirror of `memoryService.buildRecap` (Phase 10 memory-aware recap).
@@ -40,7 +41,7 @@ class RecapBond extends Equatable {
 
   factory RecapBond.fromJson(Map<String, dynamic> json) => RecapBond(
     id: json['id'] as String? ?? '',
-    name: json['name'] as String? ?? 'Someone',
+    name: json['name'] as String? ?? appL10n().groupRoomSomeoneFallback,
     disposition: json['disposition'] as String?,
     meters: json['meters'] != null
         ? RelationshipMeters.fromJson(Map<String, dynamic>.from(json['meters']))

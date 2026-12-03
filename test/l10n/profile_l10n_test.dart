@@ -808,7 +808,12 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text(l10n.membershipInkBalance(1250, '1,250')), findsOneWidget);
+        expect(find.text(
+            l10n.membershipInkBalance(
+              1250,
+              l10n.localeName == 'en' ? '1,250' : '1.250',
+            ),
+          ), findsOneWidget);
         expect(find.text(l10n.membershipSectionPlans), findsOneWidget);
         expect(find.text(l10n.membershipPlanPremiumTitle), findsOneWidget);
         expect(find.text(l10n.membershipPlanCreatorTitle), findsOneWidget);

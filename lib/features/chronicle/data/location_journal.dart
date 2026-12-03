@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import 'calendar_data.dart' show TimeAnchor;
 
 /// Client mirror of `locationService` (Phase 10 Location Journal surface).
@@ -32,7 +33,7 @@ class LocationPlace extends Equatable {
 
   factory LocationPlace.fromJson(Map<String, dynamic> json) => LocationPlace(
     entityId: json['entity_id'] as String? ?? '',
-    name: json['name'] as String? ?? 'An unnamed place',
+    name: json['name'] as String? ?? appL10n().tomePlaceUnnamedFallback,
     eventCount: (json['event_count'] as num?)?.toInt() ?? 0,
     memoryCount: (json['memory_count'] as num?)?.toInt() ?? 0,
     firstSeenSequence: (json['first_seen_sequence'] as num?)?.toInt(),
@@ -200,7 +201,7 @@ class LocationJournal extends Equatable {
         (v as List?)?.map((e) => e.toString()).toList() ?? const [];
     return LocationJournal(
       entityId: loc['entity_id'] as String? ?? '',
-      name: loc['name'] as String? ?? 'This place',
+      name: loc['name'] as String? ?? appL10n().tomePlaceFallback,
       permanentFacts: strList(loc['permanent_facts']),
       currentState: strList(loc['current_state']),
       events:

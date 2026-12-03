@@ -10,6 +10,7 @@ import '../core/l10n/l10n.dart';
 import '../core/onboarding/interests_store.dart';
 import '../core/onboarding/onboarding_flow.dart';
 import '../core/onboarding/pick_reveal.dart';
+import '../shared/models/explore_genre.dart';
 import '../shared/models/world_template.dart';
 import '../shared/widgets/everlore_network_image.dart';
 import 'onboarding_dealt_card.dart';
@@ -435,7 +436,8 @@ class _StarterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasCover = card.imageUrl.isNotEmpty || card.imageThumbUrl.isNotEmpty;
-    final shelf = card.genre?.trim() ?? '';
+    final genre = card.genre?.trim() ?? '';
+    final shelf = ExploreGenre(key: genre, label: genre).labelIn(context.l10n);
 
     return GestureDetector(
       onTap: onTap,

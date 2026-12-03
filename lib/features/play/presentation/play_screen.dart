@@ -2116,6 +2116,7 @@ class _PlayViewState extends State<_PlayView> {
                         worldState: state.instance!.worldState,
                         definitions:
                             state.template?.baseStatsTemplate ?? const {},
+                        labels: state.template?.statLabels ?? const {},
                         expanded: _statsExpanded,
                         onToggle: () =>
                             setState(() => _statsExpanded = !_statsExpanded),

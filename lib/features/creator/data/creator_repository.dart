@@ -147,10 +147,16 @@ class CreatorRepository {
 
   /// Generate a preview image from a prompt → returns its CDN URL. Re-callable
   /// to re-roll until the creator is satisfied.
-  static Future<String> generateImage(String prompt) async {
+  static Future<String> generateImage(
+    String prompt, {
+    String narrativeStyle = '',
+  }) async {
     final response = await ApiClient.post(
       '/templates/image/generate',
-      body: {'prompt': prompt},
+      body: {
+        'prompt': prompt,
+        if (narrativeStyle.isNotEmpty) 'narrative_style': narrativeStyle,
+      },
     );
     final map = Map<String, dynamic>.from(response as Map);
     unawaited(BillingRepository.instance.refreshInBackground());

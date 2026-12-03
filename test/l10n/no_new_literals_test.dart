@@ -9,7 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// It scans `lib/` for user-facing string literals: the argument of `Text(`,
 /// and the named arguments `label:`, `title:`, `hintText:`, `tooltip:`,
 /// `subtitle:`, `message:` and `semanticLabel:` given a quoted literal that
-/// holds a letter once its `$interpolations` are taken out. Counts per area
+/// holds a letter once its `$interpolations` are taken out. It also counts any
+/// literal shaped like a sentence (a capital, a space, a full stop at the end)
+/// wherever it sits, because cubits, models and enums hold player copy too;
+/// comments, logs, asserts and exceptions are skipped. Counts per area
 /// are compared with `literal_baseline.json`: more fails and names the file
 /// and line, fewer passes and says to lower the baseline. A structural scan
 /// only; it reads no list of words.
@@ -101,6 +104,13 @@ final _namedArg = RegExp(
   '\\b(?:label|title|hintText|tooltip|subtitle|message|semanticLabel)'
   '\\s*:\\s*$_quoted',
 );
+/// `'Add a title.'` in a model, `"Names can't contain …"` in a cubit.
+final _sentence = RegExp(
+  r'''(?:'[A-Z](?:\\.|[^'\\\n])* (?:\\.|[^'\\\n])*[.!?…]'|"[A-Z](?:\\.|[^"\\\n])* (?:\\.|[^"\\\n])*[.!?…]")''',
+);
+final _notForPlayers = RegExp(
+  r'^\s*(?:///?|\*)|\b(?:debugPrint|print|log|assert|throw|StateError|UnsupportedError|ArgumentError)\b',
+);
 final _interpolation = RegExp(r'\$\{[^}]*\}|\$[A-Za-z_]\w*');
 final _letter = RegExp(r'\p{L}', unicode: true);
 
@@ -128,6 +138,17 @@ Map<String, List<_Hit>> _scan(Directory lib) {
         if (!_letter.hasMatch(inner.replaceAll(_interpolation, ''))) continue;
         final line = '\n'.allMatches(source.substring(0, m.start)).length + 1;
         hits.add(_Hit(line, literal));
+      }
+    }
+    final lines = source.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      // A literal both scans see is one hit, not two.
+      if (_notForPlayers.hasMatch(lines[i]) ||
+          hits.any((hit) => hit.line == i + 1)) {
+        continue;
+      }
+      for (final m in _sentence.allMatches(lines[i])) {
+        hits.add(_Hit(i + 1, m.group(0)!));
       }
     }
     hits.sort((a, b) => a.line.compareTo(b.line));

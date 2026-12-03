@@ -6813,6 +6813,18 @@ abstract class AppLocalizations {
   /// **'text'**
   String get forgeFlagKindTextShort;
 
+  /// The starting value of a yes/no remembered thing, inside forgeFlagMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'yes'**
+  String get forgeFlagYes;
+
+  /// The starting value of a yes/no remembered thing, inside forgeFlagMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'no'**
+  String get forgeFlagNo;
+
   /// Metadata line under a flag name showing its type and default value.
   ///
   /// In en, this message translates to:
@@ -10100,6 +10112,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t send or check codes just now. Try again in a moment.'**
   String get errorVerifyUnavailable;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a title.'**
+  String get groupErrorAddTitle;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add where they are.'**
+  String get groupErrorAddSetting;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name.'**
+  String get groupErrorAddName;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add how they look.'**
+  String get groupErrorAddLook;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a personality.'**
+  String get groupErrorAddPersonality;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add how they know you.'**
+  String get groupErrorAddKnowsYou;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this under {count} characters.'**
+  String groupErrorTooLong(int count);
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'A group needs {min} to {max} people.'**
+  String groupErrorPeopleCount(int min, int max);
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Age must be a whole number from 18 to 99.'**
+  String get groupErrorAgeRange;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Age must be 18 or over.'**
+  String get groupErrorAgeMinimum;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something here.'**
+  String get groupErrorAddText;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this to one line of 120 characters or fewer.'**
+  String get groupErrorOneShortLine;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this to one line.'**
+  String get groupErrorOneLine;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Names can\'t contain : * or @, or start or end with a space.'**
+  String get groupErrorNameCharacters;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one line.'**
+  String get groupErrorAddVoiceLine;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this to 8 lines or fewer.'**
+  String get groupErrorVoiceLinesMax;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person needs exactly 3 first messages.'**
+  String get groupErrorFirstMessages;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one topic.'**
+  String get groupErrorAddTopic;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one opening line.'**
+  String get groupErrorAddOpening;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'This line has to name someone in the group.'**
+  String get groupErrorOpeningName;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Some lines in this group can\'t be saved. Check each part and try again.'**
+  String get groupErrorCheckLines;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual. Try again in a while.'**
+  String get groupFaceSlow;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get errorTryInAMoment;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'The visions rest until tomorrow.'**
+  String get mediaVideoResting;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested media waits until tomorrow.'**
+  String get mediaRequestResting;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String storyDateDay(int day);
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} of {month}'**
+  String storyDateDayOfMonth(int day, String month);
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'of {month}'**
+  String storyDateMonth(String month);
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year}'**
+  String storyDateYear(int year);
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get tomeCalendarFallback;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get tomeTimelineFallback;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'An unnamed place'**
+  String get tomePlaceUnnamedFallback;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'This place'**
+  String get tomePlaceFallback;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this chronicle.'**
+  String get chronicleErrorLoad;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load these memories.'**
+  String get chronicleErrorLoadMemories;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that memory.'**
+  String get chronicleErrorSaveMemory;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete that memory.'**
+  String get chronicleErrorDeleteMemory;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save that change.'**
+  String get chronicleErrorSaveChange;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the calendar.'**
+  String get chronicleErrorLoadCalendar;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not switch timeline.'**
+  String get chronicleErrorSwitchTimeline;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load places.'**
+  String get chronicleErrorLoadPlaces;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load bonds.'**
+  String get chronicleErrorLoadBonds;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load threads.'**
+  String get chronicleErrorLoadThreads;
+
+  /// Player-facing copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the recap.'**
+  String get chronicleErrorLoadRecap;
+
+  /// A country by its ISO 3166 code, from CLDR. Empty means the English name on kDialCodes, so English lists none.
+  ///
+  /// In en, this message translates to:
+  /// **'{iso, select, other{}}'**
+  String countryName(String iso);
 }
 
 class _AppLocalizationsDelegate

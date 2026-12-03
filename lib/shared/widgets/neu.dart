@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../app/theme/nexus_theme.dart';
 import '../../core/l10n/l10n.dart';
+import '../../core/l10n/text_fold.dart';
 import '../app_icons.dart';
 import 'everlore_ring.dart';
 import 'everlore_sheet.dart';
@@ -361,6 +362,39 @@ class DialCode {
   final String name;
   final String code; // e.g. '+1'
   const DialCode(this.flag, this.name, this.code);
+
+  /// The ISO 3166 code the flag spells out in regional indicators.
+  String get iso => String.fromCharCodes([
+    for (final rune in flag.runes) rune - 0x1F1E6 + 0x41,
+  ]);
+
+  /// The country as the app's language names it; English is [name].
+  String nameIn(AppLocalizations l10n) {
+    final shown = l10n.countryName(iso);
+    return shown.isEmpty ? name : shown;
+  }
+}
+
+/// The picker's list in the app's language: alphabetical by the shown name, and found
+/// by that name, the English one or the code, accents aside.
+List<DialCode> searchDialCodes(String query, AppLocalizations l10n) {
+  final codes = [...kDialCodes];
+  if (l10n.countryName(codes.first.iso).isNotEmpty) {
+    codes.sort(
+      (a, b) => foldForMatch(
+        a.nameIn(l10n),
+      ).compareTo(foldForMatch(b.nameIn(l10n))),
+    );
+  }
+  final q = foldForMatch(query.trim());
+  if (q.isEmpty) return codes;
+  return [
+    for (final c in codes)
+      if (foldForMatch(c.nameIn(l10n)).contains(q) ||
+          foldForMatch(c.name).contains(q) ||
+          c.code.contains(q))
+        c,
+  ];
 }
 
 /// Comprehensive set of dialing codes covering the major sovereign countries
@@ -623,14 +657,7 @@ class _DialCodeSheetState extends State<_DialCodeSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final q = _query.trim().toLowerCase();
-    final results = q.isEmpty
-        ? kDialCodes
-        : kDialCodes
-              .where(
-                (c) => c.name.toLowerCase().contains(q) || c.code.contains(q),
-              )
-              .toList();
+    final results = searchDialCodes(_query, l10n);
     final viewInsets = MediaQuery.of(context).viewInsets.bottom;
 
     return Padding(
@@ -691,7 +718,7 @@ class _DialCodeSheetState extends State<_DialCodeSheet> {
                   return ListTile(
                     leading: Text(c.flag, style: const TextStyle(fontSize: 22)),
                     title: Text(
-                      c.name,
+                      c.nameIn(l10n),
                       style: TextStyle(
                         fontFamily: EverloreTheme.uiFamily,
                         color: EverloreTheme.parchment,

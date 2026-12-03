@@ -3,11 +3,15 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../../../../app/theme/nexus_theme.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/motion.dart';
+import '../../../../shared/text_format.dart';
 import '../../../../shared/models/world_template.dart';
 
 class WorldStateBar extends StatelessWidget {
   final Map<String, num> worldState;
   final Map<String, StatDefinition> definitions;
+
+  /// Each stat's name in the story's language; a stat with none keeps its key.
+  final Map<String, String> labels;
   final bool expanded;
   final VoidCallback onToggle;
 
@@ -19,6 +23,7 @@ class WorldStateBar extends StatelessWidget {
     super.key,
     required this.worldState,
     this.definitions = const {},
+    this.labels = const {},
     this.expanded = false,
     required this.onToggle,
     this.deltas,
@@ -70,7 +75,10 @@ class WorldStateBar extends StatelessWidget {
                           const SizedBox(width: 8),
                           if (deltas != null && deltas!.isNotEmpty)
                             Expanded(
-                              child: _CollapsedDeltaTicker(deltas: deltas!),
+                              child: _CollapsedDeltaTicker(
+                                deltas: deltas!,
+                                labels: labels,
+                              ),
                             ),
                         ],
                       ),
@@ -98,7 +106,7 @@ class WorldStateBar extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: _RPGStatBar(
-                      label: _formatLabel(e.key),
+                      label: worldStatLabel(e.key, labels),
                       value: e.value.toDouble(),
                       definition: definitions[e.key],
                       delta: deltas?[e.key],
@@ -111,23 +119,22 @@ class WorldStateBar extends StatelessWidget {
       ),
     );
   }
+}
 
-  String _formatLabel(String key) {
-    return key
-        .replaceAll('_', ' ')
-        .split(' ')
-        .map(
-          (w) => w.isNotEmpty ? '${w[0].toUpperCase()}${w.substring(1)}' : '',
-        )
-        .join(' ');
-  }
+/// A stat as the world page names it: its shown name when the story has one,
+/// else its key, every word capitalised.
+@visibleForTesting
+String worldStatLabel(String key, Map<String, String> labels) {
+  final shown = labels[key] ?? key;
+  return statDisplayName(shown.replaceAll('_', ' '), translated: shown != key);
 }
 
 /// Inline summary of the latest turn's stat movement, shown collapsed —
 /// the "+5 Renown" beat the player feels without opening the panel.
 class _CollapsedDeltaTicker extends StatelessWidget {
   final Map<String, num> deltas;
-  const _CollapsedDeltaTicker({required this.deltas});
+  final Map<String, String> labels;
+  const _CollapsedDeltaTicker({required this.deltas, required this.labels});
 
   @override
   Widget build(BuildContext context) {
@@ -160,7 +167,7 @@ class _CollapsedDeltaTicker extends StatelessWidget {
   }
 
   String _label(String key) {
-    final pretty = key.replaceAll('_', ' ');
+    final pretty = (labels[key] ?? key).replaceAll('_', ' ');
     return pretty.isEmpty
         ? pretty
         : '${pretty[0].toUpperCase()}${pretty.substring(1)}';

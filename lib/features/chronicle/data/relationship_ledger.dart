@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../core/l10n/l10n.dart';
 import 'calendar_data.dart' show TimeAnchor;
 import '../../../shared/models/character_profile.dart' show RelationshipMoment;
 
@@ -73,7 +74,7 @@ class RelationshipEntry extends Equatable {
   factory RelationshipEntry.fromJson(Map<String, dynamic> json) =>
       RelationshipEntry(
         id: json['id'] as String? ?? '',
-        name: json['name'] as String? ?? 'Someone',
+        name: json['name'] as String? ?? appL10n().groupRoomSomeoneFallback,
         role: json['role'] as String?,
         disposition: json['disposition'] as String?,
         meters: json['meters'] != null
@@ -99,10 +100,11 @@ class RelationshipEntry extends Equatable {
                 )
                 .toList() ??
             const [],
-        portraitUrl: json['portrait_url']?.toString() ??
+        portraitUrl:
+            json['portrait_url']?.toString() ??
             (json['portrait'] is Map
                 ? (json['portrait']['url']?.toString() ??
-                    json['portrait']['asset_key']?.toString())
+                      json['portrait']['asset_key']?.toString())
                 : null),
       );
 
@@ -212,7 +214,7 @@ class CharacterMemories extends Equatable {
         : <String, dynamic>{};
     return CharacterMemories(
       characterId: c['id'] as String? ?? '',
-      name: c['name'] as String? ?? 'Someone',
+      name: c['name'] as String? ?? appL10n().groupRoomSomeoneFallback,
       role: c['role'] as String?,
       memories:
           (json['memories'] as List?)
