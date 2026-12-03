@@ -202,6 +202,43 @@ void main() {
       await tester.pump(const Duration(seconds: 25));
     });
 
+    testWidgets('the server answer stands: no second filter by accents or shown words', (tester) async {
+      TemplateRepository.listPublishedOverride = ({
+        int page = 1,
+        int limit = 20,
+        String? search,
+        String? genre,
+        String? kind,
+        Iterable<String>? styles,
+        String? sort,
+        bool forceRefresh = false,
+      }) async => {
+        'templates': [
+          if (kind != 'group') _mockTemplate('hero', 'O Herói Aposentado'),
+          // Found by its original title, which the card no longer shows.
+          if (kind != 'group') _mockTemplate('inn', 'A Estalagem'),
+        ],
+        'total': 2,
+      };
+
+      await tester.pumpWidget(const MaterialApp(home: DiscoverScreen()));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.byTooltip('Search Explore'));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.enterText(find.byType(TextField), 'heroi');
+      // Before the answer, the old cards narrow without accents.
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.text('O Herói Aposentado'), findsOneWidget);
+      expect(find.text('A Estalagem'), findsNothing);
+
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(find.text('O Herói Aposentado'), findsOneWidget);
+      expect(find.text('A Estalagem'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 25));
+    });
+
     testWidgets('stale _loadMore response is dropped when a new _load starts after it', (tester) async {
       tester.view.physicalSize = const Size(800, 1400);
       tester.view.devicePixelRatio = 1.0;

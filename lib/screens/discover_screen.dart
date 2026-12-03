@@ -9,6 +9,7 @@ import '../core/auth/auth_service.dart';
 import '../core/errors/user_message.dart';
 import '../core/l10n/app_language.dart';
 import '../core/l10n/l10n.dart';
+import '../core/l10n/text_fold.dart';
 import '../core/guide/guide_anchor.dart';
 import '../core/telemetry/telemetry.dart';
 import '../core/telemetry/telemetry_vocabulary.dart';
@@ -65,6 +66,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   CoverWarmer get _warmer => widget.coverWarmer ?? defaultCoverWarmer;
 
   List<WorldTemplate> _templates = [];
+
+  /// The search words [_templates] answers.
+  String _templatesQuery = '';
   bool _isLoading = true;
   bool _isLoadingMore = false;
   int _page = 1;
@@ -239,11 +243,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     });
     final filter = _currentFilter;
     final genre = _currentGenre;
+    final query = search ?? _searchController.text.trim();
     try {
       final result = await TemplateRepository.listPublished(
         page: 1,
         limit: 20,
-        search: search ?? _searchController.text.trim(),
+        search: query,
         genre: genre,
         kind: filter.kind,
         styles: filter.styles.isEmpty ? null : filter.styles,
@@ -265,6 +270,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       }
       setState(() {
         _templates = ranked;
+        _templatesQuery = query;
         _page = 1;
         _total = (result['total'] as num?)?.toInt() ?? ranked.length;
         _isLoading = false;
@@ -439,15 +445,19 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         )
         .toList();
 
-    final query = _searchController.text.trim().toLowerCase();
-    if (query.isEmpty) return unblocked;
+    // Once the server has answered these words its list stands: it also finds
+    // a world by its original title, which the card doesn't show. Filtering
+    // here only narrows the old cards while that answer is on its way.
+    final typed = _searchController.text.trim();
+    if (typed.isEmpty || typed == _templatesQuery) return unblocked;
+    final query = foldForMatch(typed);
     return unblocked
         .where(
           (template) =>
-              template.title.toLowerCase().contains(query) ||
-              template.description.toLowerCase().contains(query) ||
+              foldForMatch(template.title).contains(query) ||
+              foldForMatch(template.description).contains(query) ||
               template.sceneTags.any(
-                (tag) => tag.toLowerCase().contains(query),
+                (tag) => foldForMatch(tag).contains(query),
               ),
         )
         .toList();
@@ -795,13 +805,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           padding: EdgeInsets.fromLTRB(16, 8, 16, 110),
         );
       }
-      final query = _searchController.text.trim().toLowerCase();
+      final query = foldForMatch(_searchController.text.trim());
       final visibleGroups = query.isEmpty
           ? _groupTemplates
           : _groupTemplates
               .where((t) =>
-                  t.title.toLowerCase().contains(query) ||
-                  t.description.toLowerCase().contains(query))
+                  foldForMatch(t.title).contains(query) ||
+                  foldForMatch(t.description).contains(query))
               .toList();
 
       if (visibleGroups.isEmpty) {
